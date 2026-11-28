@@ -148,7 +148,7 @@ static int g_rt_seen_down = 0; static uint32_t g_rt_t0 = 0;
 static void sim_finger(uint32_t now, bool *down, int *sx, int *sy);
 static void sim_band_hook(void)
 {
-    if (!g_rt_on || !g_framecost || lv_scr != LV_SC_MO) return;
+    if (!g_rt_on || !g_framecost || !lv_band_touch_scr()) return;   /* v1.2.30: same screens as lv_ui.cpp ui_band_hook */
     t_ms += (uint32_t)(g_framecost / 13);
     if (!g_bandtouch) return;
     bool d; int x, y; sim_finger(t_ms, &d, &x, &y); if (d) ++g_rt_seen_down;

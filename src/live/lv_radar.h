@@ -405,8 +405,12 @@ static void lv_rd_clamp(void)
 }
 static void lv_rd_rect_blend(LvBand &B, int xa, int ya, int xb, int yb, uint16_t c, int k)
 {
-    for (int x = xa; x <= xb; ++x) { b_blend(B, x, ya, c, k); b_blend(B, x, yb, c, k); }
-    for (int y = ya + 1; y < yb; ++y) { b_blend(B, xa, y, c, k); b_blend(B, xb, y, c, k); }
+    /* v1.2.30: only the band's rows (b_blend clips anyway; same pixels) */
+    const int x0 = xa > B.x0 ? xa : B.x0, x1 = xb < B.x0 + B.w - 1 ? xb : B.x0 + B.w - 1;
+    if (ya >= B.y0 && ya < B.y0 + B.h) for (int x = x0; x <= x1; ++x) b_blend(B, x, ya, c, k);
+    if (yb >= B.y0 && yb < B.y0 + B.h) for (int x = x0; x <= x1; ++x) b_blend(B, x, yb, c, k);
+    const int y0 = ya + 1 > B.y0 ? ya + 1 : B.y0, y1 = yb - 1 < B.y0 + B.h - 1 ? yb - 1 : B.y0 + B.h - 1;
+    for (int y = y0; y <= y1; ++y) { b_blend(B, xa, y, c, k); b_blend(B, xb, y, c, k); }
 }
 static void lv_rd_brackets(LvBand &B, int xa, int ya, int xb, int yb, int L, uint16_t c)
 {
@@ -621,8 +625,11 @@ static void lv_rd_dstream(LvBand &B, float lvl)
     const int br = lv_rd_breath(2400, 2);                  /* gentle 2.4 s breathing, +-2/32 */
     /* 1. the conduit band: 2 px ice core (route px + the next px across) in a 3-step blue glow band either side. Steady, no flicker.
      * Where the route px sits on a nearer tower's edge line (skipped there), the core moves to the other side so it stays 2 px. */
+    /* v1.2.30: every write below lands within 4 px across the wire (|ax|,|ay| <= 1), so route points more than 4 rows outside
+     * this band draw nothing in it; they are skipped instead of walked through ~14 clipped blends each (same pixels). */
+    const int yskip0 = B.y0 - 4, yskip1 = B.y0 + B.h - 1 + 4;
     for (int i = 0; i < n; ++i) {
-        const int x = lv_rd_px[i], y = lv_rd_py[i]; lv_rd_gy = y;
+        const int x = lv_rd_px[i], y = lv_rd_py[i]; if (y < yskip0 || y > yskip1) continue; lv_rd_gy = y;
         if (i > front) { if (i & 1) lv_rd_bl(B, x, y, VIO, 3, 8); continue; }
         int ax, ay; lv_rd_across(i, ax, ay);
         const bool onedge = lv_rd_occ(x, y) == 2;
@@ -642,7 +649,7 @@ static void lv_rd_dstream(LvBand &B, float lvl)
           if (i > front) break;
           for (int t = 0; t < 16; ++t) {
               const int j = i - t; if (j < 0) break;
-              const int x = lv_rd_px[j], y = lv_rd_py[j]; lv_rd_gy = y; int ax, ay; lv_rd_across(j, ax, ay);
+              const int x = lv_rd_px[j], y = lv_rd_py[j]; if (y < yskip0 || y > yskip1) continue; lv_rd_gy = y; int ax, ay; lv_rd_across(j, ax, ay);
               const int e = lv_rd_occ(x, y) == 2 ? -1 : 0;   /* same edge-line shift as the core */
               if (t < 6) {
                   const int kc = t == 0 ? 9 : 11;
@@ -722,9 +729,14 @@ static void lv_rd_cg_lit(LvBand &B)
     const LvTower *T = lv_rd_tower_of(lv_rd_lockmac); if (!T) return;
     const LvFind &f = lv_f[T->i]; const uint16_t C = lv_rd_col(f, 8, 8);
     const int pop = (int)(lv_now - lv_rd_lock_t), kf = pop < 150 ? 4 - pop * 2 / 150 : 2;
-    for (int y = T->byt; y <= T->yt; ++y) { if (y < LV_RD_Y0 || y > LV_RD_CG_YMAX) continue; const float u = T->yt == T->byt ? 1.0f : (float)(y - T->byt) / (T->yt - T->byt);
-        const int xa = (int)(T->bx0 + (T->x0 - T->bx0) * u), xb = (int)(T->bx1 + (T->x1 - T->bx1) * u); for (int x = xa; x <= xb; ++x) b_blend(B, x, y, C, kf); }
-    for (int y = T->yt; y <= T->yb; ++y) { if (y < LV_RD_Y0 || y > LV_RD_CG_YMAX) continue; for (int x = T->x0; x <= T->x1; ++x) b_blend(B, x, y, C, kf); }
+    /* v1.2.30 (Mobandy 2:22 PM "slow and glitchy"): the lit faces were walked whole (every row x every column of the locked tower,
+     * ~100k b_blend calls on the pulled-up close-up) in EVERY band, and b_blend threw away all but the band's rows. The loops now
+     * stop at the band's rows / columns; b_blend still clips, so the pixels are the same. */
+    const int bya = B.y0, byb = B.y0 + B.h - 1, bxa = B.x0, bxb = B.x0 + B.w - 1;
+    for (int y = T->byt > bya ? T->byt : bya; y <= T->yt && y <= byb; ++y) { if (y < LV_RD_Y0 || y > LV_RD_CG_YMAX) continue; const float u = T->yt == T->byt ? 1.0f : (float)(y - T->byt) / (T->yt - T->byt);
+        int xa = (int)(T->bx0 + (T->x0 - T->bx0) * u), xb = (int)(T->bx1 + (T->x1 - T->bx1) * u); if (xa < bxa) xa = bxa; if (xb > bxb) xb = bxb; for (int x = xa; x <= xb; ++x) b_blend(B, x, y, C, kf); }
+    { const int xa = T->x0 > bxa ? T->x0 : bxa, xb = T->x1 < bxb ? T->x1 : bxb;
+      for (int y = T->yt > bya ? T->yt : bya; y <= T->yb && y <= byb; ++y) { if (y < LV_RD_Y0 || y > LV_RD_CG_YMAX) continue; for (int x = xa; x <= xb; ++x) b_blend(B, x, y, C, kf); } }
     b_line(B, T->x0, T->yt, T->x0, T->yb, C); b_line(B, T->x1, T->yt, T->x1, T->yb, C);
     b_line(B, T->x0, T->yt, T->x1, T->yt, C); b_line(B, T->x0, T->yb, T->x1, T->yb, C);
     b_line(B, T->bx0, T->byt, T->bx1, T->byt, C); b_line(B, T->bx0, T->byt, T->x0, T->yt, C); b_line(B, T->bx1, T->byt, T->x1, T->yt, C);
@@ -1429,16 +1441,20 @@ static void lv_rd_info_tower_fade(LvBand &B, int frame, const LvFind &f, const u
     const int k = (int)lv_lroundf(a * 256.f);
     /* The monolith also stamps 1 px at y=37 (side peak) and y=246 (base). The mix window is
      * still y=38..245, same as the original bak[] fade; those two rows are drawn, not mixed. */
+    /* v1.2.30 (Mobandy 2:22 PM "when the towers come forth, slow and glitchy"): the fly-in used to redraw the WHOLE monolith
+     * (~130 primitives, 22 snprintf hex plates) once per band ROW through a 1-row band, ~200 times a frame. The monolith only
+     * overwrites pixels (fills, lines, glyphs; nothing reads a neighbour row), so drawing it once over a chunk of up to
+     * LV_RD_FADE_CH rows and mixing each saved row back gives the same pixels at 1/8 of the calls. Stack: 8 x 105 x 2 = 1,680 B. */
+#define LV_RD_FADE_CH 8
     const int y0d = b_ylo(B, LV_RD_INFO_TY0 - 1), y1d = b_yhi(B, LV_RD_INFO_TY1 + 1);
-    for (int y = y0d; y <= y1d; ++y) {
-        uint16_t line[105];
-        uint16_t *row = B.px + (y - B.y0) * B.w;
-        const bool mix = (y >= ya && y <= yb && xb >= xa);
-        const int n = xb - xa + 1, off = xa - B.x0;
-        if (mix) for (int i = 0; i < n; ++i) line[i] = row[off + i];
-        LvBand one = B; one.px = row; one.y0 = y; one.h = 1;
-        lv_rd_info_tower(one, frame, f, mac);
-        if (mix) for (int i = 0; i < n; ++i) row[off + i] = lv_mix(line[i], row[off + i], k, 256);
+    const int n = xb - xa + 1, off = xa - B.x0;
+    for (int c0 = y0d; c0 <= y1d; c0 += LV_RD_FADE_CH) {
+        const int c1 = c0 + LV_RD_FADE_CH - 1 < y1d ? c0 + LV_RD_FADE_CH - 1 : y1d;
+        uint16_t line[LV_RD_FADE_CH][105];
+        for (int y = c0; y <= c1; ++y) if (y >= ya && y <= yb) { const uint16_t *row = B.px + (y - B.y0) * B.w; for (int i = 0; i < n; ++i) line[y - c0][i] = row[off + i]; }
+        LvBand ch = B; ch.px = B.px + (c0 - B.y0) * B.w; ch.y0 = c0; ch.h = c1 - c0 + 1;
+        lv_rd_info_tower(ch, frame, f, mac);
+        for (int y = c0; y <= c1; ++y) if (y >= ya && y <= yb) { uint16_t *row = B.px + (y - B.y0) * B.w; for (int i = 0; i < n; ++i) row[off + i] = lv_mix(line[y - c0][i], row[off + i], k, 256); }
     }
 }
 #endif

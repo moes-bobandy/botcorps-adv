@@ -27,9 +27,9 @@ struct LkIo {
 #include "lv_build_3locks.h"   /* fw-3locks-1116: CONTROLbot v6 + BOTpheus EB3 + HACKbot game switches */
 
 #ifdef BOTCORPS_BUILD_ID
-#define LV_VERSION "cyd-livescan v1.2.29 " BOTCORPS_BUILD_ID   /* v1.2.29: CONTROLbot is the post-CALbot start page (LV_PG_DEFAULT). v1.2.28: v1.2.27 with the unreachable screens physically removed (no clip blob, no TTY / glossary / HOT COLD HUNT / old TERM / old SCAN). v1.2.27: v1.2.26 + lossless flash packs (glossary layers, TERMINALbot no-rain colours). v1.2.26: LOGbot log subscreen, home order, CONTROLbot panel + EXIT, GIBSONbot size, LOGbot lag. v1.2.22: v1.2.21 + theme refresh (CYBER TEAL / VAPOR GRID / AMBER CRT in place of NEON GRAPE / CIRCUIT / SONAR, + SUNSET / TRON / ACID GRID, VAPOR GRID default, pager pips follow the theme) */
+#define LV_VERSION "cyd-livescan v1.2.30 " BOTCORPS_BUILD_ID   /* v1.2.30: GIBSON radar frame cost (lock fly-in / folders) + touch read per band on the radar. v1.2.29: CONTROLbot is the post-CALbot start page (LV_PG_DEFAULT). v1.2.28: v1.2.27 with the unreachable screens physically removed (no clip blob, no TTY / glossary / HOT COLD HUNT / old TERM / old SCAN). v1.2.27: v1.2.26 + lossless flash packs (glossary layers, TERMINALbot no-rain colours). v1.2.26: LOGbot log subscreen, home order, CONTROLbot panel + EXIT, GIBSONbot size, LOGbot lag. v1.2.22: v1.2.21 + theme refresh (CYBER TEAL / VAPOR GRID / AMBER CRT in place of NEON GRAPE / CIRCUIT / SONAR, + SUNSET / TRON / ACID GRID, VAPOR GRID default, pager pips follow the theme) */
 #else
-#define LV_VERSION "cyd-livescan v1.2.29"
+#define LV_VERSION "cyd-livescan v1.2.30"
 #endif
 
 /* ---------- finds ---------- */
@@ -885,6 +885,14 @@ static void lv_pad_snap(const LvRect *R, int n, int &x, int &y);   /* v1.1: CONT
 #include "lv_term_ps.h"   /* MOCK 2026-11-25: PowerShell + Matrix area-scan (LV_SC_TPS) */
 #endif
 
+/* v1.2.30 (Mobandy 2:22 PM "the folders are very slow responsive"): screens whose frame can run past one touch sample get the
+ * touch panel read after every band (lv_ui.cpp ui_band_hook; the host sim's rtap model uses the same predicate). It was the Dojo
+ * only; the GIBSON radar's folder frames run ~35-50 ms on the CYD, long enough to swallow a quick folder tap. */
+static inline bool lv_band_touch_scr(void) { return lv_scr == LV_SC_RADAR
+#if LV_MO_INSIDE
+    || lv_scr == LV_SC_MO
+#endif
+    ; }
 /* ---------- flow ---------- */
 static uint32_t lv_flash_t = 0;
 static int lv_soon_kind = 0, lv_soon_scr = 0; static uint32_t lv_soon_t = 0;

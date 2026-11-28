@@ -121,9 +121,9 @@ static bool lv_read_tap(int *ox, int *oy)
  * Also the only safe place to hand the emblem cache back for a radio init: between bands no emblem pointer is live. */
 static void ui_band_hook(void)
 {
-    if (lv_scr != LV_SC_MO) return;
+    if (!lv_band_touch_scr()) return;   /* v1.2.30: the GIBSON radar too (was the Dojo only) */
     lv_touch_sample();
-    mo_emb_service();
+    if (lv_scr == LV_SC_MO) mo_emb_service();
 }
 #endif
 
@@ -807,7 +807,7 @@ void lv_ui_begin(void)
     lv_begin(&s_radio, ui_blit, th, millis(), cal_ok);
 #if LV_CYD27_LOGSUB
     lv_log_sd_hook = r_log_sd; lv_log_heap_hook = r_log_heap; lv_log_save_hook = r_log_save;
-    lv_log_pushf(LV_LOG_SYS, "BOOT v1.2.29 heap %uK", (unsigned)(ESP.getFreeHeap() / 1024));
+    lv_log_pushf(LV_LOG_SYS, "BOOT v1.2.30 heap %uK", (unsigned)(ESP.getFreeHeap() / 1024));
     lv_log_pushf(LV_LOG_SYS, "TOUCH cal %s", cal_ok ? "saved" : "missing");
 #endif
 #if LV_MO_INSIDE

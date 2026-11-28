@@ -448,6 +448,7 @@ int main(int argc, char **argv)
 #endif
         }
         else if (!strcmp(cmd, "page")) { int p; if (fscanf(sc, "%d", &p) != 1) return 2; lv_pg_set_page(p); lv_pg_dirty = true; }
+        else if (!strcmp(cmd, "pgstate")) { printf("t=%u pgstate scr=%d page=%d default=%d hold=%d pan=%d dirty=%d fails=%d\n", t_ms, lv_scr, lv_pg_page, LV_PG_DEFAULT, (int)lv_pg_cb_hold, lv_cb_pan?1:0, (int)lv_cb_panel_dirty, lv_cb_pan_fails); }
 #if LV_CB
 #if LV_CB
         else if (!strcmp(cmd, "cblauncher")) { if (fscanf(sc, "%d", &lv_cb_has_launcher) != 1) return 2; lv_cb_panel_dirty = true; }   /* v1.2.12 SIM: pretend a Launcher is (1) / is not (0) in the test partition */

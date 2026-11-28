@@ -51,7 +51,7 @@
 #define LV_PG_GIBSON   2
 #define LV_PG_CTL      3
 #endif
-#define LV_PG_DEFAULT  LV_PG_GIBSON
+#define LV_PG_DEFAULT  LV_PG_CTL   /* v1.2.29 (Mobandy 12:51 PM "control bot to be the main startup bot"): after CALbot the pager opens on CONTROLbot. Applies to every layout above (LV_PG_CTL is 3, 4, or 3). Was LV_PG_GIBSON. */
 #ifndef LV_PG_MS
 #define LV_PG_MS       100   /* v1.2.20 (Mobandy "then build", hit-list item 2): 233 -> 100 ms, ~3 slide frames instead of ~8: each 240x296 slide frame is ~30 ms of SPI (no TE sync), so fewer frames = fewer torn frames */
 #endif

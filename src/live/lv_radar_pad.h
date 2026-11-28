@@ -116,7 +116,7 @@ static const char *lv_rd_pad_go(int id)
     }
     if (id == 6) {
         if (lv_rd_lock) { lv_rd_release(); lv_rd_log("RELEASED"); return "pad-b-unlock"; }
-        lv_go(lv_rd_from == LV_SC_RADAR || lv_rd_from == LV_SC_BOOT || lv_rd_from == LV_SC_HOME_INTRO || lv_rd_from == LV_SC_CAL ? LV_SC_HOME : lv_rd_from);
+        lv_go(lv_rd_from == LV_SC_RADAR || lv_rd_from == LV_SC_CAL ? LV_SC_HOME : lv_rd_from);
         return "pad-b-back";
     }
 #if LV_RD_FOLD

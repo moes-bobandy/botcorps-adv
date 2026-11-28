@@ -35,7 +35,6 @@ static uint32_t g_tscr = 0;   /* v1.1 waitscr / tickrel */
 #include "touch_model.h"
 
 static uint16_t fb[320][240];
-static std::vector<uint8_t> blob;
 static uint8_t ibuf[LK_INFL_CAP];
 static uint32_t t_ms = 0;
 static int g_dead = 0;
@@ -60,20 +59,7 @@ static int infl(const uint8_t *src, uint32_t len, uint8_t *dst, uint32_t cap)
     int r = inflate(&z, Z_FINISH); int out = (int)z.total_out; inflateEnd(&z);
     return r == Z_STREAM_END ? out : -1;
 }
-/* SIM_FWPAL=1 models the firmware's lv_ui.cpp palette cache exactly: s_pal is refreshed by lv_use_pal() only
- * before lv_tap() and before lv_tick(), never inside them (pre-fix builds). SIM_FWPAL=2 models the fixed
- * firmware, where ui_raw_draw() also re-validates the cache on every draw. Default: the palette ui_raw_draw resolves. */
-static int g_fwpal = -1, g_fwpal_clip = -1;
-static void sim_use_pal(void) { if (g_fwpal > 0) g_fwpal_clip = lk_clip_of_seg(lv_play.seg); }
-static void raw_draw(int y, int x, int n, const uint8_t *idx)
-{
-    if (g_fwpal < 0) { const char *e = getenv("SIM_FWPAL"); g_fwpal = e && *e == '1' ? 1 : e && *e == '2' ? 2 : 0; }
-    if (g_fwpal == 2) g_fwpal_clip = lk_clip_of_seg(lv_play.seg); /* fixed firmware: ui_raw_draw re-validates s_pal */
-    const uint16_t *pal = LK_CLIP[g_fwpal && g_fwpal_clip >= 0 ? g_fwpal_clip : lk_clip_of_seg(lv_play.seg)].pal;
-    if (g_dev) { static uint16_t l[240]; for (int i = 0; i < n; ++i) l[i] = pal[idx[i]]; dev_blit(x, y, n, 1, l); }
-    for (int i = 0; i < n; ++i) wput(y, x + i, pal[idx[i]]);
-    dev_after_blit();
-}
+static void sim_use_pal(void) {}   /* v1.2.28: no clip palette any more (clip player removed) */
 static void blit(int x, int y, int w, int h, const uint16_t *px)
 {
     dev_blit(x, y, w, h, px);
@@ -236,13 +222,6 @@ static void dump(const char *path)
     }
     fclose(f);
 }
-static void tap_key(int k, LkIo &io)
-{
-    const LvRect r = lv_key_rect(k);
-    printf("  key %d at %d,%d -> %s\n", k, (r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2, lv_tap((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2));
-    for (int i = 0; i < 3; ++i) tick1(io);
-}
-
 /* MOCK ONLY — never called from firmware. Overpaints the TERMINALbot face box after the locked
  * pager page has been rendered. Eyes stay in the locked 22x22 boxes at face-local (22,22)-(43,43)
  * and (66,22)-(87,43). */
@@ -330,12 +309,8 @@ static void sim_tf_b(int phase)
 
 int main(int argc, char **argv)
 {
-    FILE *bf = fopen("src/lock/live/lock_blob_live.bin", "rb");
-    if (!bf || argc < 3) { fprintf(stderr, "usage: sim_live script outdir (run from repo root)\n"); return 1; }
-    blob.resize(LK_BLOB_SIZE);
-    if (fread(blob.data(), 1, LK_BLOB_SIZE, bf) != LK_BLOB_SIZE) return 1;
-    LkIo io{blob.data(), infl, lv_clip_draw, ibuf};
-    /* fw-3locks: SIM_THEME=N boots with NVS lktheme=N (persistence test) */ lv_begin(&FAKE, blit, raw_draw, getenv("SIM_THEME") ? atoi(getenv("SIM_THEME")) : LV_THEME_DEFAULT, 0, !(argc > 3 && !strcmp(argv[3], "nocal")));
+    LkIo io{infl, ibuf};   /* v1.2.28: inflate hook + buffer only (no clip blob) */
+    /* fw-3locks: SIM_THEME=N boots with NVS lktheme=N (persistence test) */ lv_begin(&FAKE, blit, getenv("SIM_THEME") ? atoi(getenv("SIM_THEME")) : LV_THEME_DEFAULT, 0, !(argc > 3 && !strcmp(argv[3], "nocal")));
 #if LV_CYD27_LOGSUB   /* v1.2.26 host stand-ins for the lv_ui.cpp LOGbot hooks: SD = the outdir's filesystem (statvfs), SAVE = outdir/logs/logbot_<n>.txt. No heap hook on the host ("--"). */
     { static std::string od; od = argv[2];
       lv_log_sd_hook = [](uint32_t *fr, uint32_t *sz) -> int { struct statvfs v; if (statvfs(od.c_str(), &v)) return 0; *fr = (uint32_t)((uint64_t)v.f_bavail * v.f_frsize >> 20); *sz = (uint32_t)((uint64_t)v.f_blocks * v.f_frsize >> 20); return 1; };
@@ -370,7 +345,7 @@ int main(int argc, char **argv)
         else if (!strcmp(cmd, "up")) { int ms; if (fscanf(sc, "%d", &ms) != 1) return 2; g_down = false; for (int e = 0; e < ms; e += 30) tick1(io); }
         else if (!strcmp(cmd, "recstart")) { char nm[64]; if (fscanf(sc, "%63s", nm) != 1) return 2; char p[512]; snprintf(p, sizeof p, "%s/%s.rgb", argv[2], nm); g_rec = fopen(p, "wb"); }
         else if (!strcmp(cmd, "recstop")) { if (g_rec) fclose(g_rec); g_rec = nullptr; remove("/tmp/.sim_rec_part"); }
-        else if (!strcmp(cmd, "tap")) { int x, y; if (fscanf(sc, "%d %d", &x, &y) != 2) return 2; sim_use_pal(); const char *r = lv_tap(x, y); printf("t=%u tap %d,%d -> %s (scr=%d seg=%d)\n", t_ms, x, y, r, lv_scr, lv_play.seg); }
+        else if (!strcmp(cmd, "tap")) { int x, y; if (fscanf(sc, "%d %d", &x, &y) != 2) return 2; sim_use_pal(); const char *r = lv_tap(x, y); printf("t=%u tap %d,%d -> %s (scr=%d seg=%d)\n", t_ms, x, y, r, lv_scr, -1); }
         else if (!strcmp(cmd, "waitscr")) {   /* v1.1 waitscr N: tick (30 ms) until lv_scr == N (max 5 s); remembers that time for tickrel */
             int n; if (fscanf(sc, "%d", &n) != 1) return 2; int k = 0; while (lv_scr != n && k++ < 167) tick1(io);
             g_tscr = t_ms; printf("t=%u waitscr %d -> scr=%d%s\n", t_ms, n, lv_scr, lv_scr == n ? "" : " (TIMEOUT)"); }
@@ -427,12 +402,6 @@ int main(int argc, char **argv)
                    nm, f, t_ms, lv_rd_info_t, (int)((uint32_t)(t_ms - lv_rd_info_t) * 3u / 100u),
                    lv_rd_hunting, lv_rd_miss, lv_rd_info_f.rssi);
         }
-#if LV_HC_GAME
-        else if (!strcmp(cmd, "hctowers")) {   /* MOCK 1111 game: the fake nodes, their heat, the target and the finger boxes this frame */
-            printf("HC t=%u phase=%d round=%d n=%d target=NODE %02d probes=%d heat=%d prev=%d score=%d best=%d\n", t_ms, lv_hc_phase, lv_hc_round, lv_hc_n, lv_hc_tgt + 1, lv_hc_probes, lv_hc_heat, lv_hc_prev, lv_hc_score, lv_hc_best);
-            for (int k = 0; k < lv_hc_nhb; ++k) { const LvHcHit &h = lv_hc_hb[k]; printf("  HCT NODE %02d heat=%d Z=%.2f hit={%d,%d,%d,%d} cx=%d%s\n", h.i + 1, lv_hc_tgt >= 0 ? lv_hc_heat_of(h.i) : -1, h.Z, h.xa, h.ya, h.xb, h.yb, h.cx, h.i == lv_hc_tgt ? "  <TARGET>" : ""); }
-        }
-#endif
 #if LV_DL_GAME
         else if (!strcmp(cmd, "dllevel")) { int n; if (fscanf(sc, "%d", &n) != 1) return 2; lv_dl_round = n; lv_dl_try = 0; lv_dl_enter(); printf("t=%u DL SIM shortcut: level %d intro\n", t_ms, n); }   /* MOCK 1112: jump to a level (renders only) */
         else if (!strcmp(cmd, "dlboot")) { lv_go(LV_SC_DL); if (lv_scr != LV_SC_DL) lv_go(LV_SC_DL); lv_dl_boot(); printf("t=%u DL SIM shortcut: slot intro (EXAMPLE DATA)\n", t_ms); }
@@ -481,7 +450,7 @@ int main(int argc, char **argv)
 #endif
         else if (!strcmp(cmd, "controlbot")) { int k; if (fscanf(sc, "%d", &k) != 1) return 2; lv_set_theme_any(LV_CB_FW[k]); lv_cb_dirty = true; }   /* fw-3locks: CONTROLbot v6 slot k (locked order) */
         else if (!strcmp(cmd, "cbscr")) {   /* sim only: enter the real LV_SC_CONTROLBOT (lv_cb_frame + tinted ticker), skipping lv_go's pager remap */
-            lv_scr = LV_SC_CONTROLBOT; lv_cb_enter(); lv_enter = true; lv_play.seg = -1;
+            lv_scr = LV_SC_CONTROLBOT; lv_cb_enter(); lv_enter = true;
             printf("t=%u cbscr -> scr=%d theme=%d\n", t_ms, lv_scr, lv_theme);
         }
         else if (!strcmp(cmd, "tkstill")) {   /* fw-3locks: redraw the firmware ticker at the lock still's clock (now off alert), default text, then restore lv_now */
@@ -490,25 +459,9 @@ int main(int argc, char **argv)
             LvTickCtx c{LV_R_TICK.x0, LV_R_TICK.x1}; lv_render(lv_cb_tint_active() ? lv_blit_hw : lv_blit, LV_R_TICK, lv_scene_ticker, &c); lv_now = keep; }
 #endif
         else if (!strcmp(cmd, "motion")) { int m; if (fscanf(sc, "%d", &m) != 1) return 2; lv_motion = m != 0; }   /* BG MOTION (CONTROLbot chip) without the CTL tap */
-        else if (!strcmp(cmd, "type")) {
-            char line[128]; if (!fgets(line, sizeof line, sc)) return 2;
-            char *s = line; while (*s == ' ') ++s;
-            for (; *s && *s != '\n'; ++s) {
-                if (*s == '~') { tap_key(LV_KEY_ENTER, io); continue; }
-                if (*s == ' ') { tap_key(LV_KEY_SPACE, io); continue; }
-                int k = -1; bool sh = false;
-                for (int r = 0; r < 4 && k < 0; ++r) for (int c = 0; c < 10; ++c) { if (LV_KROW[r][c] == *s) { k = r * 10 + c; break; } if (LV_KROW_S[r][c] == *s) { k = r * 10 + c; sh = true; break; } }
-                if (k < 0) { fprintf(stderr, "no key for '%c'\n", *s); return 3; }
-                if (sh != lv_shift) tap_key(LV_KEY_SHIFT, io);
-                tap_key(k, io);
-                if (sh) tap_key(LV_KEY_SHIFT, io);
-            }
-        }
-        else if (!strcmp(cmd, "dump")) { char nm[64]; if (fscanf(sc, "%63s", nm) != 1) return 2; char p[512]; snprintf(p, sizeof p, "%s/%s.rgb", argv[2], nm); dump(p); printf("DUMP %s scr=%d seg=%d clipframe=%d t=%u\n", nm, lv_scr, lv_play.seg, lv_play.seg >= 0 && lv_play.shown >= 0 ? LK_SEG[lv_play.seg].f0 + lv_play.shown : -1, t_ms);
+        else if (!strcmp(cmd, "dump")) { char nm[64]; if (fscanf(sc, "%63s", nm) != 1) return 2; char p[512]; snprintf(p, sizeof p, "%s/%s.rgb", argv[2], nm); dump(p); printf("DUMP %s scr=%d seg=%d clipframe=%d t=%u\n", nm, lv_scr, -1, -1, t_ms);
             /* live overlay rects at this instant: masks (always repainted) + tints that are not plain clip pixels + an active press flash */
             printf("OVL %s", nm);
-            for (int i = 0; i < lv_nmask; ++i) printf(" m:%d,%d,%d,%d", lv_masks[i].x0, lv_masks[i].y0, lv_masks[i].x1, lv_masks[i].y1);
-            for (int i = 0; i < lv_ntint; ++i) { const LvTS t = lv_tint_state(lv_tints[i].id); if (t.mode != LV_TM_RAW || t.deco) printf(" t%d:%d,%d,%d,%d", lv_tints[i].id, lv_tints[i].r.x0, lv_tints[i].r.y0, lv_tints[i].r.x1, lv_tints[i].r.y1); }
             if (lv_flash_r.x1 >= lv_flash_r.x0) printf(" f:%d,%d,%d,%d", lv_flash_r.x0, lv_flash_r.y0, lv_flash_r.x1, lv_flash_r.y1);
             printf("\n"); }
         else if (!strcmp(cmd, "devrec")) { /* v1.2.17 devrec N NAME: N frames on the DEVICE timeline (dev_model.h). NAME.rgb = each finished
@@ -539,13 +492,6 @@ int main(int argc, char **argv)
             g_dev = false; fclose(fo); fclose(fc); fclose(ft); t_ms = (uint32_t)(E / 1000.0);
             printf("t=%u devrec %s %d frames\n", t_ms, nm, n);
         }
-#ifdef LV_SIM_IDXCAP
-        else if (!strcmp(cmd, "idxrec")) { /* idxrec N NAME: N ticks, the clip index map (240x320 u8) per tick appended to NAME.idx */
-            int n; char nm[64]; if (fscanf(sc, "%d %63s", &n, nm) != 2) return 2; char p[512]; snprintf(p, sizeof p, "%s/%s.idx", argv[2], nm);
-            FILE *o = fopen(p, "wb"); for (int i = 0; i < n; ++i) { tick1(io); fwrite(lv_sim_idx, 1, sizeof lv_sim_idx, o); } fclose(o);
-            printf("t=%u idxrec %s %d frames\n", t_ms, nm, n);
-        }
-#endif
         else if (!strcmp(cmd, "rec")) { /* rec N NAME: N ticks, one frame per tick appended to NAME.rgb */
             int n; char nm[64]; if (fscanf(sc, "%d %63s", &n, nm) != 2) return 2; char p[512]; snprintf(p, sizeof p, "%s/%s.rgb", argv[2], nm);
             FILE *o = fopen(p, "wb"); fclose(o);
@@ -556,13 +502,9 @@ int main(int argc, char **argv)
 #if LV_MO_INSIDE || LV_CT_INSIDE || LV_TR_INSIDE
         else if (!strcmp(cmd, "itwstate")) { itw_dump(); }
 #endif
-        else if (!strcmp(cmd, "go")) { int k; if (fscanf(sc, "%d", &k) != 1) return 2; lv_go(k); }
-        else if (!strcmp(cmd, "cmd")) {   /* MOCK: run an lv_cmd line (scan, psterm, ...) */
-            char line[128]; if (!fgets(line, sizeof line, sc)) return 2;
-            char *p = line; while (*p == ' ' || *p == '\t') ++p;
-            char *e = p + strlen(p); while (e > p && (e[-1] == '\n' || e[-1] == '\r')) *--e = 0;
-            lv_cmd(p);
-        }
+        else if (!strcmp(cmd, "go")) { int k; if (fscanf(sc, "%d", &k) != 1) return 2;   /* v1.2.28: removed screen ids are refused */
+            const bool ok = k == LV_SC_HOME || k == LV_SC_CAL || k == LV_SC_RADAR || k == LV_SC_DL || k == LV_SC_MO || k == LV_SC_CONTROLBOT || (k >= LV_SC_TPS && k <= LV_SC_TPSG2);
+            if (ok) lv_go(k); else printf("t=%u go %d: removed screen (v1.2.28)\n", t_ms, k); }
         else if (!strcmp(cmd, "probe")) { /* probe NAME X Y: what a tap there does, in a forked child (no side effects) */
             char nm[64]; int x, y; if (fscanf(sc, "%63s %d %d", nm, &x, &y) != 3) return 2;
             int pf[2]; if (pipe(pf)) return 3; fflush(stdout);
@@ -664,10 +606,9 @@ int main(int argc, char **argv)
             else return 2;
             printf("t=%u termface %s phase=%d\n", t_ms, kind, phase);
         }
-        else if (!strcmp(cmd, "log")) { for (int k = (lv_tn < 20 ? lv_tn : 20) - 1; k >= 0; --k) printf("  | %s\n", lv_line_back(k)); }
+        else if (!strcmp(cmd, "log")) { const uint32_t a = lv_log_first(); for (uint32_t k = lv_log_seq > 20 && lv_log_seq - 20 > a ? lv_log_seq - 20 : a; k < lv_log_seq; ++k) { const LvLogE *e = lv_log_at(k); if (e) printf("  | %u %d %s\n", e->ms, e->kind, e->t); } }   /* v1.2.28: the LOGbot ring (the TTY ring is removed) */
     }
     printf("px pushed by overlays: %ld\n", g_px_pushed);
-    printf("SHADOW peak %d of %d bytes\n", lv_shadow_peak, LV_SHADOW_CAP);
     if (g_dead) printf("DEAD TARGETS: %d\n", g_dead);
     return 0;
 }

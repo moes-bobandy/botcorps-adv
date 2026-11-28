@@ -938,10 +938,8 @@ static void lv_tps_g_scene(LvBand &B, void *)
 #define LV_TPS2_MAXR 40
 /* v1.2.23: G2 chrome. Stripe Slot back is the uniform sub-screen back (LV_R_BANNER_BACK).
  * Typist starts at y=25 when it still fits so the slot does not cover the first line.
- * Live typed TERM (old LV_SC_TERM, code kept) is a small pill in the bottom-right
- * unused corner, right of the "gibson>" prompt, below the last device row. */
-static const LvRect LV_R_G2_TERM     = {208, 307, 238, 318};
-static const LvRect LV_R_G2_TERM_HIT = {200, 304, 239, 319};
+ * v1.2.28: the old live typed TERM (LV_SC_TERM) and the small "term" pill that opened it from the bottom-right
+ * corner are removed; that corner is plain typist background and a tap there does nothing. */
 
 struct LvTps2Model {
     char line[LV_TPS2_MAXR][60];
@@ -1183,7 +1181,7 @@ static void lv_c22_script_build(LvTps2Model &m)
 
     /* ---- Var E: dmesg / boot log that settles into Gibson> ---- */
     if (var == 5) {
-        push(10, 0, "0.00 cyd-livescan v1.2.27");
+        push(10, 0, "0.00 cyd-livescan v1.2.28");
         push(10, 0, "0.04 radios up      wifi  ble");
         push(10, 0, "0.12 scan start");
         for (int i = 0; i < 6; ++i) push(5, 1, "%s", LOGO[i]);
@@ -1192,7 +1190,7 @@ static void lv_c22_script_build(LvTps2Model &m)
             const int tagl = (int)strlen(tag);
             char meta[44];
             const int pad = LV_TPS2_COLS - 9 - tagl;
-            snprintf(meta, sizeof meta, "  v1.2.27%*s%s", pad > 0 ? pad : 1, "", tag);
+            snprintf(meta, sizeof meta, "  v1.2.28%*s%s", pad > 0 ? pad : 1, "", tag);
             push(9, 1, "%s", meta);
         }
         push(10, 2, "1.18 wifi         %3d live", nw);
@@ -1247,7 +1245,7 @@ static void lv_c22_script_build(LvTps2Model &m)
             push(11, 0, "%s", bar);
         }
         for (int i = 0; i < 6; ++i) push(5, 1, "%s", LOGO[i]);
-        push(9, 1, "  v1.2.27");
+        push(9, 1, "  v1.2.28");
         {
             char rule[44];
             snprintf(rule, sizeof rule, "-- scan ");
@@ -1309,8 +1307,8 @@ static void lv_c22_script_build(LvTps2Model &m)
         const char *tag = LV_TPS_DATA_TAG;
         const int tagl = (int)strlen(tag);
         char meta[44];
-        const int pad = LV_TPS2_COLS - 9 - tagl;  /* "  v1.2.27" is 9 */
-        snprintf(meta, sizeof meta, "  v1.2.27%*s%s", pad > 0 ? pad : 1, "", tag);
+        const int pad = LV_TPS2_COLS - 9 - tagl;  /* "  v1.2.28" is 9 */
+        snprintf(meta, sizeof meta, "  v1.2.28%*s%s", pad > 0 ? pad : 1, "", tag);
         push(9, 0, "%s", meta);
     }
 
@@ -1730,13 +1728,6 @@ static void lv_tps_g2_scene(LvBand &B, void *)
     lv_banner_back_draw(B);
 
 #if LV_CYD22_G2
-    /* Plain "term" glyphs in the old pill's corner; the hit rect is unchanged. No box. */
-    {
-        const char *lab = "term";
-        const int tx = 214, ty = 310;
-        for (int i = 0; lab[i]; ++i)
-            lv_tps2_draw_char(B, P, tx + i * 6, ty, lab[i], LV_TPS2_R_SEC, LV_TPS2_R_NONE, LV_TPS2_R_NONE, false);
-    }
     /* Comparison stills: label the scan-chart variation on-image, same typist face. */
 #if defined(BOTCORPS_CYD_LIVESCAN) && !defined(BOTCORPS_CYD)
     /* Comparison stills only: never painted in the CYD bin. */
@@ -1749,26 +1740,6 @@ static void lv_tps_g2_scene(LvBand &B, void *)
             lv_tps2_draw_char(B, P, 6 + i * 6, 310, lab[i], LV_TPS2_R_SEC, LV_TPS2_R_NONE, LV_TPS2_R_NONE, false);
     }
 #endif
-#else
-    /* Small live-TERM control in the unused bottom-right corner (does not overlap typist on the default 20-device layout). */
-    {
-        const int x0 = LV_R_G2_TERM.x0, y0c = LV_R_G2_TERM.y0, x1 = LV_R_G2_TERM.x1, y1 = LV_R_G2_TERM.y1;
-        const uint16_t gold = lv_hex(0xffb000);
-        const uint16_t ink = P.multi ? lv_tps2_shade_at(P, LV_TPS2_R_TAG, (x0 + x1) / 2, (y0c + y1) / 2) : P.pal[LV_TPS2_R_TAG];
-        for (int y = y0c; y <= y1; ++y) for (int x = x0; x <= x1; ++x) {
-            const int cap = ((y - y0c) < 2 || (y1 - y) < 2) ? (2 - (((y - y0c) < 2) ? (y - y0c) : (y1 - y))) : 0;
-            if (x < x0 + cap || x > x1 - cap) continue;
-            uint16_t c = lv_hex(0x100408);
-            if (y == y0c || x == x0 + cap) c = lv_dim(gold, 4, 8);
-            else if (y == y1 || x == x1 - cap) c = gold;
-            b_pix(B, x, y, c);
-        }
-        const char *lab = "TERM";
-        const int tx = x0 + 4, ty = y0c + 3;
-        for (int i = 0; lab[i]; ++i)
-            lv_tps2_draw_char(B, P, tx + i * 6, ty, lab[i], LV_TPS2_R_TAG, LV_TPS2_R_T1, LV_TPS2_R_NONE, false);
-        (void)ink;
-    }
 #endif
 }
 
@@ -1850,12 +1821,8 @@ static void lv_tps_leave(void)
 static const char *lv_tps_tap(int x, int y)
 {
 #if LV_TPS_G2_ONLY
-    if (lv_scr == LV_SC_TPSG2 && lv_in(LV_R_G2_TERM_HIT, x, y)) {
-        lv_go_soon(LV_SC_TERM, 0);
-        return "g2-live-term";   /* v1.2.23: small unused-corner control opens the live typed terminal */
-    }
     (void)x; (void)y;
-    return "none";   /* CYD-22: Stripe Slot back is gone; exit is a ~1s long-press (lv_tps_g2_touch). TERM pill keeps its tap. */
+    return "none";   /* CYD-22: Stripe Slot back is gone; exit is a ~1s long-press (lv_tps_g2_touch). v1.2.28: the TERM pill and its route are removed. */
 #else
     (void)x; (void)y;
     return lv_back();   /* no chrome: any tap leaves */
@@ -1884,7 +1851,6 @@ static void lv_tps_g2_touch(bool down, int x, int y)
         lv_g2_hold_y = y;
         return;
     }
-    if (lv_in(LV_R_G2_TERM_HIT, lv_g2_hold_x, lv_g2_hold_y)) return;   /* TERM pill keeps its tap; hold there does not exit */
     if ((int)(lv_now - lv_g2_hold_t0) < LV_G2_HOLD_MS) return;
     lv_g2_hold_on = false;
     lv_g2_ate = true;   /* swallow the release tap so it cannot fire on the destination screen */

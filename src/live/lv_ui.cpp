@@ -1,8 +1,8 @@
 #if defined(BOTCORPS_CYD) && defined(BOTCORPS_CYD_LIVESCAN) && BOTCORPS_CYD_LIVESCAN
 /*
- * CYD glue for the live-scan build (env cyd_livescan). Same clip path as lock_ui.cpp
- * (ROM tinfl, swapped palette, pushImage, release-fired taps, NVS theme) over the
- * non-game clip blob lk_blob_live, plus the real radios behind LvRadio:
+ * CYD glue for the live-scan build (env cyd_livescan): ROM tinfl for the packed CONTROLbot / pager assets,
+ * pushImage/DMA, release-fired taps, NVS theme (v1.2.28: the lk_blob_live clip blob and its palette path are
+ * removed; no reachable screen played a clip), plus the real radios behind LvRadio:
  *   WiFi : warm async scanning on Core 0, epoch-tagged result handoff.
  *   BLE  : warm NimBLE async scanning on Core 0; no driver calls on the UI core.
  *   DEAUTH watch: passive promiscuous mgmt filter, channel hop 1-13, counts 0xC0/0xA0
@@ -29,14 +29,8 @@ extern "C" {
 #include "miniz.h" /* esp_rom/include: ROM tinfl */
 }
 
-extern "C" const uint8_t lk_blob_live[];
-extern "C" const uint8_t lk_blob_live_end[];
-
 static tinfl_decompressor s_infl;
 static uint8_t s_buf[LK_INFL_CAP];
-static uint16_t s_line[240];
-static uint16_t s_pal[256];
-static int s_pal_clip = -1;
 
 static int lv_infl(const uint8_t *src, uint32_t len, uint8_t *dst, uint32_t cap)
 {
@@ -44,21 +38,6 @@ static int lv_infl(const uint8_t *src, uint32_t len, uint8_t *dst, uint32_t cap)
     size_t in = len, out = cap;
     tinfl_status st = tinfl_decompress(&s_infl, src, &in, dst, dst, &out, TINFL_FLAG_USING_NON_WRAPPING_OUTPUT_BUF);
     return st == TINFL_STATUS_DONE ? (int)out : -1;
-}
-
-/* s_pal mirrors the palette of the clip now playing. lv_go() (also run from inside lv_tick via lv_go_soon)
- * switches clips mid-tick, so the cache is re-validated on every raw draw, not only before lv_tick/lv_tap:
- * a stale cache painted the new clip's keyframe with the old clip's palette (home chips "inverted"). */
-static void lv_use_pal(void)
-{
-    const int c = lk_clip_of_seg(lv_play.seg);
-    if (c == s_pal_clip) return;
-    s_pal_clip = c;
-    memset(s_pal, 0, sizeof s_pal);
-    for (int i = 0; i < LK_CLIP[c].npal; ++i) {
-        const uint16_t v = LK_CLIP[c].pal[i];
-        s_pal[i] = (uint16_t)((v >> 8) | (v << 8));
-    }
 }
 
 /* Store wire-order RGB565 so LovyanGFX can DMA without a colour-conversion copy. */
@@ -98,13 +77,6 @@ static void ui_dma_draw(int x, int y, int w, int h, const uint16_t *px, bool wir
     if (s_dma_h == s_dma_rows) ui_dma_flush();
 }
 
-static void ui_raw_draw(int y, int x, int n, const uint8_t *idx)
-{
-    lv_use_pal();
-    for (int i = 0; i < n; ++i) s_line[i] = s_pal[idx[i]];
-    ui_dma_draw(x, y, n, 1, s_line, true);
-}
-
 /* v1.2.11: the final blit of an lv_render band goes straight from the band half to the panel by DMA (swapped to
  * wire order in place). The previous band's DMA is waited for first, so at most one transfer is in flight and the half
  * lv_render draws into next is always idle. Every other blit keeps the old copy/synchronous path. */
@@ -126,7 +98,7 @@ static void ui_blit(int x, int y, int w, int h, const uint16_t *px)
     ui_dma_draw(x, y, w, h, px, false);
 }
 
-static const LkIo s_io{lk_blob_live, lv_infl, lv_clip_draw, s_buf};
+static const LkIo s_io{lv_infl, s_buf};
 
 static bool s_tdown = false; static int s_tx = 0, s_ty = 0;   /* live finger state for lv_touch (radar hold-to-lock) */
 static LvTapFilt s_tf = {};   /* v1.2.10: the old lv_read_tap statics, now shared with the Dojo band hook */
@@ -318,7 +290,6 @@ static void mo_emb_release(void) {}
 #endif
 static void radio_heap_prep(const char *tag)
 {
-    lv_shadow_vacate();
     mo_emb_request_free();   /* v1.2.10: the UI core frees the Dojo emblems between bands (was a cross-core free mid-draw) */
     lv_pg_leave_cache();
     heap_log(tag);
@@ -722,7 +693,7 @@ static void ui_live_init(void)
     initialized = true;
     // Account for every persistent UI allocation BEFORE reserving graphics headroom.
     /* v1.2.4: do not pre-alloc the 32 KB tint shadow; vacate before radio init */
-    if (!lv_port_under) lv_port_under = (uint16_t *)malloc(LV_PORT_MAXGLOW * sizeof(uint16_t));
+    /* v1.2.28: the 19,190 B HOME port glow buffer (lv_port_under) is gone with the port layer. */
 #if LV_RD_CHARGE
     if (!lv_rd_cgb) {
         lv_rd_cgb = (LvRdCgBuf *)malloc(sizeof(LvRdCgBuf));
@@ -792,8 +763,7 @@ void lv_ui_begin(void)
     }
     if (th < 0 || th >= LV_NTHEME_ALL) th = LV_THEME_DEFAULT;   /* 0..28 (CONTROLbot themes) */
     ui_live_init(); // NVS/display startup allocations are now included in the heap budget.
-    Serial.printf("[live] blob=%u (expect %u) theme=%d %dx%d\n", (unsigned)(lk_blob_live_end - lk_blob_live),
-                  (unsigned)LK_BLOB_SIZE, th, (int)g_cyd.width(), (int)g_cyd.height());
+    Serial.printf("[live] theme=%d %dx%d\n", th, (int)g_cyd.width(), (int)g_cyd.height());
     heap_log("begin");
 #ifdef LV_QEMU_TOUR
     const bool cal_ok = true;   /* QEMU timing tour only */
@@ -801,10 +771,10 @@ void lv_ui_begin(void)
     const bool cal_ok = botcorps_cyd_has_valid_cal();   /* if true, display begin already applied it from NVS */
 #endif
     Serial.printf("[live] CALbot: saved cal %s\n", cal_ok ? "valid (cv=3) - hold 1 s to redo" : "missing - capture 4 corners");
-    lv_begin(&s_radio, ui_blit, ui_raw_draw, th, millis(), cal_ok);
+    lv_begin(&s_radio, ui_blit, th, millis(), cal_ok);
 #if LV_CYD27_LOGSUB
     lv_log_sd_hook = r_log_sd; lv_log_heap_hook = r_log_heap; lv_log_save_hook = r_log_save;
-    lv_log_pushf(LV_LOG_SYS, "BOOT v1.2.27 heap %uK", (unsigned)(ESP.getFreeHeap() / 1024));
+    lv_log_pushf(LV_LOG_SYS, "BOOT v1.2.28 heap %uK", (unsigned)(ESP.getFreeHeap() / 1024));
     lv_log_pushf(LV_LOG_SYS, "TOUCH cal %s", cal_ok ? "saved" : "missing");
 #endif
 #if LV_MO_INSIDE
@@ -824,7 +794,6 @@ void lv_ui_begin(void)
 #endif
     /* item 3: draw frame 0 of the real (themed) first screen, THEN raise the backlight, so the panel turns on
      * already showing the correct themed frame instead of a black fill or a legacy/unthemed intro. */
-    lv_use_pal();
     g_cyd.startWrite();
     lv_tick(s_io, millis());
     ui_live_end();
@@ -906,7 +875,6 @@ void lv_ui_loop(void)
         lv_cal_raw(d, rx, ry, millis());
     }
     else if (lv_read_tap(&x, &y)) {
-        lv_use_pal();
         g_cyd.startWrite();
         const char *a = lv_tap(x, y);
         ui_live_end();
@@ -918,7 +886,6 @@ void lv_ui_loop(void)
     // Advance the deadline, not completion time; bound catch-up after a slow frame.
     if ((int32_t)(now - next) >= 30) next = now;
     next += 30;
-    lv_use_pal();
     g_cyd.startWrite();
     const uint32_t t_us = micros();
     lv_tick(s_io, now);

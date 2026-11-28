@@ -1,0 +1,23 @@
+t=0 BACKLIGHT 80% (duty 204/255) (SIM)
+t=0 CONTROLbot boot settings scan=0 vol=40 bri=80 chime=1 time=0 bar=3 tone=0 rain=1 rainmode=0
+t=9000 NVS lktheme=2 (SIM)
+GLBENCH scr=9 full paint avg 335.1 us, inflates/paint 0.00
+GLFLASH rect 29,158,72,218 avg 28.5 us, inflates/paint 0.00
+GLFLASH rect 75,228,118,288 avg 23.9 us, inflates/paint 0.00
+TICKBENCH gloss_rain scr=9 ticks 300 avg 29.1 us max 128.0 us glinfl 0
+t=18300 tap 50,120 -> BLUETOOTH (scr=9 seg=-1)
+GLBENCH scr=10 full paint avg 178.2 us, inflates/paint 0.00
+GLFLASH rect 29,158,72,218 avg 16.1 us, inflates/paint 0.00
+TNRBENCH theme=2 full board (104 rows x 240) avg 8.47 us ck=101692000
+TICKBENCH term_t2 scr=3 ticks 300 avg 79.4 us max 145.4 us glinfl 0
+t=28650 NVS lktheme=0 (SIM)
+TNRBENCH theme=0 full board (104 rows x 240) avg 10.48 us ck=0
+TICKBENCH term_t0 scr=3 ticks 300 avg 78.1 us max 158.2 us glinfl 0
+t=38100 NVS lktheme=1 (SIM)
+TNRBENCH theme=1 full board (104 rows x 240) avg 8.30 us ck=22560000
+t=38550 NVS lktheme=2 (SIM)
+TICKBENCH scan scr=4 ticks 300 avg 57.7 us max 119.8 us glinfl 0
+TICKBENCH home_pager scr=2 ticks 300 avg 322.0 us max 549.4 us glinfl 0
+px pushed by overlays: 61994853
+SHADOW peak 29943 of 32768 bytes
+MOUI tot=0 part=0

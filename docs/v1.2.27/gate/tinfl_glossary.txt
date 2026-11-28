@@ -1,0 +1,5 @@
+GLOSS full paint: BASE c0-2        chunks  3 raw  22098 B  host tinfl     55.5 us  (398 MB/s)
+GLOSS full paint: P0 c4-9          chunks  6 raw  41579 B  host tinfl    105.5 us  (394 MB/s)
+DESC page layer P2 (c12)           chunks  1 raw   3419 B  host tinfl      9.2 us  (373 MB/s)
+one 8 KB-class BASE chunk (c1)     chunks  1 raw   8156 B  host tinfl     14.1 us  (580 MB/s)
+REF shipped: CONTROLbot 20 strips  chunks 20 raw 153600 B  host tinfl    178.1 us  (863 MB/s)

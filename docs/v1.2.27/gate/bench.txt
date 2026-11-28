@@ -1,0 +1,33 @@
+tick 300
+motion 1
+theme 2
+go 9
+tick 10
+glbench 200
+glflash 500 29 158 72 218
+glflash 500 75 228 118 288
+tickbench 300 gloss_rain
+tap 50 120
+tick 30
+glbench 200
+glflash 500 29 158 72 218
+go 3
+tick 15
+tnrbench 2000
+tickbench 300 term_t2
+theme 0
+go 3
+tick 15
+tnrbench 2000
+tickbench 300 term_t0
+theme 1
+go 3
+tick 15
+tnrbench 2000
+theme 2
+go 4
+tick 15
+tickbench 300 scan
+go 2
+tick 30
+tickbench 300 home_pager

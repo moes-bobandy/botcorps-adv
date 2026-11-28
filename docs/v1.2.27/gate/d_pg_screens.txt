@@ -1,0 +1,10 @@
+dl_intro.rgb                 frames=  1 diff_px=0
+dl_play.rgb                  frames=  1 diff_px=0
+dojo.rgb                     frames=  1 diff_px=0
+gib_scan.rgb                 frames=  1 diff_px=0
+gib_sel_deck.rgb             frames=  1 diff_px=0
+pager0.rgb                   frames=  1 diff_px=0
+pager1.rgb                   frames=  1 diff_px=0
+pager2.rgb                   frames=  1 diff_px=0
+pager3.rgb                   frames=  1 diff_px=0
+FILES 9 FRAMES 9 TOTAL_DIFF_PX 0

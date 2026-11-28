@@ -1,0 +1,7 @@
+tps_G2_full.rgb              frames=  1 diff_px=19
+tps_G2_materialize.rgb       frames=  1 diff_px=19
+tps_G2_scroll.rgb            frames=180 diff_px=3420
+FILES 3 FRAMES 182 TOTAL_DIFF_PX 3458
+DIFF ('tps_G2_full.rgb', 1, 19, 'frames [0] bbox (54,60)-(58,66)')
+DIFF ('tps_G2_materialize.rgb', 1, 19, 'frames [0] bbox (54,60)-(58,66)')
+DIFF ('tps_G2_scroll.rgb', 180, 3420, 'frames [0, 1, 2, 3, 4] bbox (54,60)-(58,66)')

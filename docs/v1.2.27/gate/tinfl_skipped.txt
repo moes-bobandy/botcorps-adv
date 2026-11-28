@@ -1,0 +1,11 @@
+LV_PORT_PAL          raw  18864 (ok 18864) chunks 3 z   3152 host tinfl    26.0 us
+LV_PORT_HOME_C0      raw  38306 (ok 38306) chunks 5 z  15252 host tinfl    83.1 us
+LV_PORT_SCAN_C0      raw  36252 (ok 36252) chunks 5 z  10395 host tinfl    63.1 us
+LV_PORT_TERM_C0      raw  15288 (ok 15288) chunks 2 z   4045 host tinfl    25.6 us
+LV_PORT_HOME_GLOW    raw 115140 (ok 115140) chunks 15 z   3526 host tinfl    88.9 us
+LV_PORT_HOME_RAIN    raw  24000 (ok 24000) chunks 3 z    534 host tinfl    13.1 us
+LV_PORT_SCAN_GLOW    raw  36348 (ok 36348) chunks 5 z   2004 host tinfl    30.6 us
+LV_PORT_SCAN_RAIN    raw  49000 (ok 49000) chunks 6 z   3185 host tinfl    38.3 us
+LV_PORT_TERM_RAIN    raw  42080 (ok 42080) chunks 6 z   3411 host tinfl    37.5 us
+LVC_VAR              raw  37550 (ok 37550) chunks 5 z   3344 host tinfl    36.5 us
+LVC_BASE             raw  27594 (ok 27594) chunks 4 z   4762 host tinfl    40.9 us

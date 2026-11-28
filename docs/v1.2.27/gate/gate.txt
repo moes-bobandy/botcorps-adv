@@ -1,0 +1,303 @@
+tick 300
+motion 1
+theme 0
+go 9
+tick 10
+dump gl_t0
+rec 12 gl_rec_t0
+theme 1
+go 9
+tick 10
+dump gl_t1
+rec 12 gl_rec_t1
+theme 2
+go 9
+tick 10
+dump gl_t2
+rec 12 gl_rec_t2
+theme 3
+go 9
+tick 10
+dump gl_t3
+rec 12 gl_rec_t3
+theme 4
+go 9
+tick 10
+dump gl_t4
+rec 12 gl_rec_t4
+theme 5
+go 9
+tick 10
+dump gl_t5
+rec 12 gl_rec_t5
+theme 6
+go 9
+tick 10
+dump gl_t6
+rec 12 gl_rec_t6
+theme 7
+go 9
+tick 10
+dump gl_t7
+rec 12 gl_rec_t7
+theme 8
+go 9
+tick 10
+dump gl_t8
+rec 12 gl_rec_t8
+theme 9
+go 9
+tick 10
+dump gl_t9
+rec 12 gl_rec_t9
+theme 10
+go 9
+tick 10
+dump gl_t10
+rec 12 gl_rec_t10
+theme 11
+go 9
+tick 10
+dump gl_t11
+rec 12 gl_rec_t11
+theme 2
+go 9
+tick 8
+tap 50 58
+tick 3
+dump gl_flash_d0_t2
+tick 20
+dump gld_d0_t2
+theme 2
+go 9
+tick 8
+tap 50 121
+tick 3
+dump gl_flash_d1_t2
+tick 20
+dump gld_d1_t2
+theme 2
+go 9
+tick 8
+tap 188 58
+tick 3
+dump gl_flash_d2_t2
+tick 20
+dump gld_d2_t2
+theme 2
+go 9
+tick 8
+tap 188 121
+tick 3
+dump gl_flash_d3_t2
+tick 20
+dump gld_d3_t2
+theme 2
+go 9
+tick 8
+tap 50 188
+tick 3
+dump gl_flash_d4_t2
+tick 20
+dump gld_d4_t2
+theme 2
+go 9
+tick 8
+tap 96 188
+tick 3
+dump gl_flash_d5_t2
+tick 20
+dump gld_d5_t2
+theme 2
+go 9
+tick 8
+tap 142 188
+tick 3
+dump gl_flash_d6_t2
+tick 20
+dump gld_d6_t2
+theme 2
+go 9
+tick 8
+tap 188 188
+tick 3
+dump gl_flash_d7_t2
+tick 20
+dump gld_d7_t2
+theme 2
+go 9
+tick 8
+tap 50 258
+tick 3
+dump gl_flash_d8_t2
+tick 20
+dump gld_d8_t2
+theme 2
+go 9
+tick 8
+tap 96 258
+tick 3
+dump gl_flash_d9_t2
+tick 20
+dump gld_d9_t2
+theme 2
+go 9
+tick 8
+tap 142 258
+tick 3
+dump gl_flash_d10_t2
+tick 20
+dump gld_d10_t2
+theme 2
+go 9
+tick 8
+tap 188 258
+tick 3
+dump gl_flash_d11_t2
+tick 20
+dump gld_d11_t2
+theme 7
+go 9
+tick 8
+tap 50 58
+tick 3
+dump gl_flash_d0_t7
+tick 20
+dump gld_d0_t7
+theme 7
+go 9
+tick 8
+tap 50 121
+tick 3
+dump gl_flash_d1_t7
+tick 20
+dump gld_d1_t7
+theme 7
+go 9
+tick 8
+tap 188 58
+tick 3
+dump gl_flash_d2_t7
+tick 20
+dump gld_d2_t7
+theme 7
+go 9
+tick 8
+tap 188 121
+tick 3
+dump gl_flash_d3_t7
+tick 20
+dump gld_d3_t7
+theme 7
+go 9
+tick 8
+tap 50 188
+tick 3
+dump gl_flash_d4_t7
+tick 20
+dump gld_d4_t7
+theme 7
+go 9
+tick 8
+tap 96 188
+tick 3
+dump gl_flash_d5_t7
+tick 20
+dump gld_d5_t7
+theme 7
+go 9
+tick 8
+tap 142 188
+tick 3
+dump gl_flash_d6_t7
+tick 20
+dump gld_d6_t7
+theme 7
+go 9
+tick 8
+tap 188 188
+tick 3
+dump gl_flash_d7_t7
+tick 20
+dump gld_d7_t7
+theme 7
+go 9
+tick 8
+tap 50 258
+tick 3
+dump gl_flash_d8_t7
+tick 20
+dump gld_d8_t7
+theme 7
+go 9
+tick 8
+tap 96 258
+tick 3
+dump gl_flash_d9_t7
+tick 20
+dump gld_d9_t7
+theme 7
+go 9
+tick 8
+tap 142 258
+tick 3
+dump gl_flash_d10_t7
+tick 20
+dump gld_d10_t7
+theme 7
+go 9
+tick 8
+tap 188 258
+tick 3
+dump gl_flash_d11_t7
+tick 20
+dump gld_d11_t7
+theme 2
+go 2
+tick 30
+dump home_after_gl
+page 4
+tick 30
+dump ctl_after_gl
+page 0
+tick 30
+dump page0_after_gl
+theme 0
+go 3
+tick 15
+dump term_t0
+rec 30 term_rec_t0
+theme 1
+go 3
+tick 15
+dump term_t1
+rec 30 term_rec_t1
+theme 2
+go 3
+tick 15
+dump term_t2
+rec 30 term_rec_t2
+theme 3
+go 3
+tick 15
+dump term_t3
+rec 30 term_rec_t3
+theme 6
+go 3
+tick 15
+dump term_t6
+rec 30 term_rec_t6
+theme 9
+go 3
+tick 15
+dump term_t9
+rec 30 term_rec_t9
+theme 2
+go 9
+tick 5
+go 3
+tick 10
+dump term_after_gl
+go 9
+tick 10
+dump gl_after_term

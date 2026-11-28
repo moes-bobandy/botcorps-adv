@@ -1,0 +1,12 @@
+calbot_1.rgb                 frames=  1 diff_px=0
+calbot_1_holding.rgb         frames=  1 diff_px=0
+calbot_1_locked.rgb          frames=  1 diff_px=0
+calbot_2.rgb                 frames=  1 diff_px=0
+calbot_3.rgb                 frames=  1 diff_px=0
+calbot_4.rgb                 frames=  1 diff_px=0
+calbot_flow.rgb              frames=414 diff_px=0
+calbot_ok.rgb                frames=  1 diff_px=0
+calbot_released.rgb          frames=  1 diff_px=0
+calbot_then_boot.rgb         frames=  1 diff_px=0
+calbot_then_home.rgb         frames=  1 diff_px=0
+FILES 11 FRAMES 424 TOTAL_DIFF_PX 0

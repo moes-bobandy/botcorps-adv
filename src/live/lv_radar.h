@@ -6,6 +6,8 @@
 #include <math.h>
 #include <stdarg.h>
 #include "lv_select.h"   /* v1.2.11 LOCKED: the shared sub-screen selection (pull-up + folder drop) */
+/* v1.2.31: tower-forward list (lv_term_ps.h, G2 typist). Forward declared; the cursor row / scroll top live here. */
+struct LvBand; static void lv_rd_list_draw(LvBand &B); static int lv_rd_list_sel = 0, lv_rd_list_top = 0;
 static void lv_press(LvRect r);
 #define LV_RD_F 120.0f
 #define LV_RD_HOR 138
@@ -1251,7 +1253,7 @@ static void lv_scene_radar(LvBand &B, void *)
  * HUNT + MAC tail / name | a signal meter from the real dBm (lv_rd_level) | live dBm | WARMER / COLDER / STEADY = only the
  * change of the real dBm between two reads (+-2 dB = STEADY). No arrow, compass or bearing: nothing implies direction. */
 /* item 6: the top-banner 11-bar meter is restored below, so the 3x clear_top_meter glyph helper (lv_rd_r3) is gone. */
-static bool lv_hunt_bar_on(void) { return lv_rd_hunting && lv_rd_tgt_have && lv_scr == LV_SC_RADAR; }
+static bool lv_hunt_bar_on(void) { return false; }   /* v1.2.31 (Mobandy): the hunt meter is gone from the top banner (it lives in the HUNT folder); the normal ticker keeps scrolling. lv_hunt_bar below stays compiled, unused. */
 static void lv_hunt_bar(LvBand &B)
 {
     const uint16_t MAG = lv_hex(0xff2ad4), GOLD = lv_hex(0xffb000);
@@ -1346,7 +1348,7 @@ static void lv_rd_lock_on(int i)
     char m[18]; lv_macstr(lv_f[i].mac, m); lv_rd_log("LOCK %s  IGNORE / WATCH / HUNT", m);
 #if LV_RD_FOLD
     if (lv_rd_fold_mode != 1) { lv_rd_fold_mode = 1; lv_rd_fold_t = lv_sel_clk_now(lv_rd_fclk, lv_now); lv_rd_fold_from = lv_rd_camx; }
-    memcpy(lv_rd_fold_mac, lv_f[i].mac, 6); lv_rd_fsel = 0;   /* v1.2.14: the folder cursor starts on HUNT */
+    memcpy(lv_rd_fold_mac, lv_f[i].mac, 6); lv_rd_fsel = 0; lv_rd_list_sel = i; lv_rd_list_top = 0;   /* v1.2.14: the folder cursor starts on HUNT */
 #endif
 }
 static void lv_rd_hunt_go(int i)
@@ -1422,7 +1424,7 @@ static void lv_rd_info_tower(LvBand &B, int frame, const LvFind &f, const uint8_
     for (int x = 103; x <= 120; x++) lvi_line(B, x, 46 - (x - 102) / 2, x, 245 - (x - 102) / 2, 0x071420);
     lvi_box(B, 16, 46, 87, 200, 0x42c9de); lvi_line(B, 16, 46, 34, 38, 0x69e7f0); lvi_line(B, 34, 38, 120, 38, 0x69e7f0); lvi_line(B, 103, 46, 120, 38, 0x30a2b8); lvi_line(B, 120, 38, 120, 236, 0x27849a); lvi_line(B, 103, 245, 120, 236, 0x27849a);
     if (b_yhit(B, 40, 46)) { char l[16]; lv_label(f, l, 13); lvi_rect(B, 19, 40, 56, 7, 0x050e18); lvi_txt(B, 21, 41, l, 0x30e8ff); }   /* v1.2.17: name plate rows 40..46 only */
-    lv_rd_info_rows(B, frame, mac);
+    if (lv_scr == LV_SC_RADAR) lv_rd_list_draw(B); else lv_rd_info_rows(B, frame, mac);   /* v1.2.31: the radar tower-forward face is the G2 typed tower list */
 }
 #if LV_RD_INFO_TOWER_PULL
 /* v1.2.16: crossfade the verbatim INFO monolith over the current band (alpha = lv_sel_pull p).
@@ -1598,6 +1600,24 @@ static void lv_rd_info_draw(LvBand &B)
 static void lv_rd_info_scene_top(LvBand &B, void *) { lv_rd_info_draw(B); }
 static bool lv_rd_info_on(void) { return lv_rd_info; }
 #endif
+
+/* v1.2.31 HUNT folder meter: the LOCKED 14-band thermometer (LV_RD_HM_COL/GLO/HI/DIM, glow / fill / 2-row highlight per band)
+ * laid along the folder bar row, dBm label after it. Level = hunt read (lv_rd_hm_target) while hunting, else the scan read. */
+static void lv_rd_fold_meter(LvBand &B, int x, int y, int i)
+{
+    const LvFind *f = lv_rd_hunting && lv_rd_tgt_have ? &lv_rd_tgt : i >= 0 ? &lv_f[i] : nullptr;
+    int tg = f ? (lv_rd_level(*f) * LV_RD_HM_N + 30) / 60 : 0; if (lv_rd_hunting) tg = lv_rd_hm_target(lv_now);
+    tg = tg < 0 ? 0 : tg > LV_RD_HM_N ? LV_RD_HM_N : tg;
+    static int lit = 0; static uint32_t st = 0;   /* D4 landing pace: one band per 150 ms toward the signal */
+    if ((int32_t)(lv_now - st) >= 150) { st = lv_now; lit += lit < tg ? 1 : lit > tg ? -1 : 0; }
+    char lab[16]; snprintf(lab, sizeof lab, "%d", f ? (lv_rd_hunting && lv_rd_tgt_have ? lv_rd_tgt.rssi : f->rssi) : 0);
+    for (int k = 0; k < LV_RD_HM_N; ++k) {
+        const int cx = x + k * 6;
+        if (k < lit) { b_fill(B, cx, y, 5, 9, lv_hex(LV_RD_HM_GLO[k])); b_fill(B, cx + 1, y + 1, 3, 7, lv_hex(LV_RD_HM_COL[k])); b_fill(B, cx + 1, y + 1, 3, 2, lv_hex(LV_RD_HM_HI[k])); }
+        else b_fill(B, cx, y + 1, 5, 7, lv_hex(LV_RD_HM_DIM));
+    }
+    b_text35(B, x + LV_RD_HM_N * 6 + 2, y + 2, lab, lv_hex(lit ? LV_RD_HM_COL[lit - 1] : 0x808080));
+}
 #if LV_RD_FOLD
 /* the three action folders: HACKbot DOWNLOAD's Joey folder frame (lv_dl_folder: tab, 3D lip, scanlines), same drop law */
 static void lv_rd_fold1(LvBand &B, int j, int ys, float ph)
@@ -1628,7 +1648,8 @@ static void lv_rd_fold1(LvBand &B, int j, int ys, float ph)
     const int bw = 70, by = y + 34; int fill = 0;
     if (j == 0 && i >= 0) fill = (bw - 4) * lv_rd_level(lv_rd_hunting && lv_rd_tgt_have ? lv_rd_tgt : lv_f[i]) / 60;
     else if (j == 2 && wat) fill = bw - 4;
-    lvi_box(B, x + 4, by, bw, 7, c); if (fill > 0) lvi_rect(B, x + 6, by + 2, fill, 3, c);
+    if (j == 0) lv_rd_fold_meter(B, x + 4, by - 1, i); else {   /* v1.2.31: HUNT folder = the locked thermometer meter */
+    lvi_box(B, x + 4, by, bw, 7, c); if (fill > 0) lvi_rect(B, x + 6, by + 2, fill, 3, c); }
     lvi_txt(B, x + w - 4 - lv_w35(t), by + 1, t, c);
 }
 static void lv_rd_fold_draw(LvBand &B)

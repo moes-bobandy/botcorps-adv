@@ -1181,7 +1181,7 @@ static void lv_c22_script_build(LvTps2Model &m)
 
     /* ---- Var E: dmesg / boot log that settles into Gibson> ---- */
     if (var == 5) {
-        push(10, 0, "0.00 cyd-livescan v1.2.30");
+        push(10, 0, "0.00 cyd-livescan v1.2.31");
         push(10, 0, "0.04 radios up      wifi  ble");
         push(10, 0, "0.12 scan start");
         for (int i = 0; i < 6; ++i) push(5, 1, "%s", LOGO[i]);
@@ -1190,7 +1190,7 @@ static void lv_c22_script_build(LvTps2Model &m)
             const int tagl = (int)strlen(tag);
             char meta[44];
             const int pad = LV_TPS2_COLS - 9 - tagl;
-            snprintf(meta, sizeof meta, "  v1.2.30%*s%s", pad > 0 ? pad : 1, "", tag);
+            snprintf(meta, sizeof meta, "  v1.2.31%*s%s", pad > 0 ? pad : 1, "", tag);
             push(9, 1, "%s", meta);
         }
         push(10, 2, "1.18 wifi         %3d live", nw);
@@ -1245,7 +1245,7 @@ static void lv_c22_script_build(LvTps2Model &m)
             push(11, 0, "%s", bar);
         }
         for (int i = 0; i < 6; ++i) push(5, 1, "%s", LOGO[i]);
-        push(9, 1, "  v1.2.30");
+        push(9, 1, "  v1.2.31");
         {
             char rule[44];
             snprintf(rule, sizeof rule, "-- scan ");
@@ -1312,8 +1312,8 @@ static void lv_c22_script_build(LvTps2Model &m)
         const char *tag = LV_TPS_DATA_TAG;
         const int tagl = (int)strlen(tag);
         char meta[44];
-        const int pad = LV_TPS2_COLS - 9 - tagl;  /* "  v1.2.30" is 9 */
-        snprintf(meta, sizeof meta, "  v1.2.30%*s%s", pad > 0 ? pad : 1, "", tag);
+        const int pad = LV_TPS2_COLS - 9 - tagl;  /* "  v1.2.31" is 9 */
+        snprintf(meta, sizeof meta, "  v1.2.31%*s%s", pad > 0 ? pad : 1, "", tag);
         push(9, 0, "%s", meta);
     }
 
@@ -1866,4 +1866,67 @@ static void lv_tps_g2_touch(bool down, int x, int y)
 }
 #endif
 
+
+/* ===== v1.2.31 (Mobandy): the pulled-up INFO monolith's face on the GIBSON radar is a terminal readout of the current towers, typed
+ * by the G2 TERMINALbot typist verbatim (lv_tps2_init_pal / lv_tps2_draw_char dense 3x5, C22 var-6 pace + jitter, LEAD fresh glyph
+ * with MID bloom, CUR block cursor, 420 ms blink) on the G2 pure-black field. L / R (lv_radar_pad.h) move a reverse-video highlight
+ * (the G2 HOT shade bar, row text in the field colour, '>' cursor); the list scrolls to keep it in view and the towers never change. ===== */
+#define LV_RDL_LX 19
+#define LV_RDL_HY 49
+#define LV_RDL_Y0 58
+#define LV_RDL_PITCH 16
+#define LV_RDL_SLOTS 11
+static void lv_rd_list_fmt(int idx, bool sel, char *l1, char *l2)
+{
+    const LvFind &f = lv_f[idx]; char nm[16]; lv_label(f, nm, 13);
+    snprintf(l1, 20, "%c%02d %.13s", sel ? '>' : ' ', idx + 1, nm);
+    if (f.kind == LV_K_WIFI) snprintf(l2, 20, "  %4d CH%02d WIFI", f.rssi, f.ch); else snprintf(l2, 20, "  %4d CH-- BLE", f.rssi);
+}
+static LvBand lv_rd_list_clip(LvBand &B, int ya, int yb, bool &ok)
+{
+    LvBand s = B; if (ya < B.y0) ya = B.y0; if (yb > B.y0 + B.h - 1) yb = B.y0 + B.h - 1; ok = yb >= ya;
+    if (ok) { s.px = B.px + (ya - B.y0) * B.w; s.y0 = ya; s.h = yb - ya + 1; } return s;
+}
+static void lv_rd_list_draw(LvBand &B)
+{
+    if (lv_nf <= 0) return;
+    if (lv_rd_list_sel >= lv_nf) lv_rd_list_sel = lv_nf - 1;
+    if (lv_rd_list_sel < lv_rd_list_top) lv_rd_list_top = lv_rd_list_sel;
+    if (lv_rd_list_sel > lv_rd_list_top + LV_RDL_SLOTS - 1) lv_rd_list_top = lv_rd_list_sel - LV_RDL_SLOTS + 1;
+    if (lv_rd_list_top > lv_nf - LV_RDL_SLOTS) lv_rd_list_top = lv_nf - LV_RDL_SLOTS > 0 ? lv_nf - LV_RDL_SLOTS : 0;
+    const int el = (int)(lv_rd_fclk.vt - lv_rd_fold_t) - LV_RD_FCAM_MS;   /* after the tower lands */
+    if (el < 0) return;
+    char hdr[24]; snprintf(hdr, sizeof hdr, "TOWER %02d/%02d", lv_rd_list_sel + 1, lv_nf);
+    const int n = lv_nf - lv_rd_list_top < LV_RDL_SLOTS ? lv_nf - lv_rd_list_top : LV_RDL_SLOTS;
+    { bool ok; LvBand c = lv_rd_list_clip(B, 47, 244, ok); if (ok) b_fill(c, 17, c.y0, 85, c.h, LV_TPSC_BG); }
+    LvTps2Pal P; lv_tps2_init_pal(P);
+    const int nl = 1 + 2 * n; int t_cur = 180, cur_x = LV_RDL_LX, cur_y = LV_RDL_HY; bool typing = false;
+    for (int r = 0; r < nl; ++r) {
+        char l1[20], l2[20]; const char *s; int idx = -1, y;
+        if (r == 0) { s = hdr; y = LV_RDL_HY; }
+        else { idx = lv_rd_list_top + (r - 1) / 2; lv_rd_list_fmt(idx, idx == lv_rd_list_sel, l1, l2); s = (r & 1) ? l1 : l2; y = LV_RDL_Y0 + ((r - 1) / 2) * LV_RDL_PITCH + ((r & 1) ? 0 : 7); }
+        const int k = r == 0 ? 5 : 2, ms_per = k == 5 ? 10 : 12;
+        const bool grp_end = r == 0 || (r > 0 && !(r & 1));
+        const int pause_after = (k == 5) ? 120 : grp_end ? 70 : 32;
+        if (el < t_cur) break;
+        const int L = (int)strlen(s), dt = el - t_cur; int shown = 0, acc = 0;
+        for (int ci = 0; ci < L; ++ci) { const int step = ms_per + ((r * 7 + ci * 11) % 3) * (ms_per / 3); if (dt >= acc) shown = ci + 1; acc += step; }
+        if (dt < acc) typing = true;
+        const bool sel = idx >= 0 && idx == lv_rd_list_sel;
+        if (sel && (r & 1)) { bool ok; LvBand c = lv_rd_list_clip(B, y - 1, y + 12, ok); if (ok) for (int py = c.y0; py < c.y0 + c.h; ++py) for (int px = LV_RDL_LX - 1; px < LV_RDL_LX + 71; ++px) b_pix(c, px, py, lv_tps2_shade_at(P, LV_TPS2_R_HOT, px, py)); }
+        for (int ci = 0; ci < shown; ++ci) {
+            const int x = LV_RDL_LX + ci * 4; const bool fresh = ci == shown - 1 && dt < acc;
+            if (sel) { char g[2] = {s[ci], 0}; b_text35(B, x, y, g, LV_TPSC_BG); continue; }
+            int fg = LV_TPS2_R_BODY;
+            if (fresh) fg = LV_TPS2_R_LEAD;
+            else if (r == 0) fg = LV_TPS2_R_TAG;
+            else if (r & 1) fg = ci <= 3 ? LV_TPS2_R_SEC : LV_TPS2_R_BODY;
+            else fg = ci <= 6 ? LV_TPS2_R_HOT : ci <= 11 ? LV_TPS2_R_SEC : LV_TPS2_R_TAG;
+            lv_tps2_draw_char(B, P, x, y, s[ci], fg, fresh ? LV_TPS2_R_MID : LV_TPS2_R_NONE, LV_TPS2_R_NONE, true);
+        }
+        cur_x = LV_RDL_LX + shown * 4; cur_y = y;
+        t_cur += acc + pause_after; if (el < t_cur) break;
+    }
+    if (typing || ((lv_now / 420) & 1)) { bool ok; LvBand c = lv_rd_list_clip(B, cur_y, cur_y + 6, ok); if (ok && cur_x < 98) for (int py = c.y0; py < c.y0 + c.h; ++py) for (int px = cur_x; px < cur_x + 4; ++px) b_pix(c, px, py, lv_tps2_shade_at(P, LV_TPS2_R_CUR, px, py)); }
+}
 #endif /* LV_TERM_PS */

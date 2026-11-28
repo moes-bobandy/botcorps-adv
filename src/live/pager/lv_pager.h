@@ -4,6 +4,10 @@
  * and instrument panel (CONTROLbot keeps the locked v6 live panel), and LV_PG_N theme-ink pips.
  * v1.2.2: arrow-chip cycle buttons (theme-ink accent); page order HACKbot, BOTpheus,
  * GIBSONbot, CONTROLbot (starts on GIBSONbot; v1.2.6 dropped the TERMINALbot page).
+ * v1.2.31 pin-scroll (Mobandy 2026-11-28): arrow chips removed. The whole left / right
+ * pin-rail is the cycle control (LEFT = cycle left, RIGHT = cycle right — same action
+ * as the old chips, never back/forward). Pin artwork is the v6 board stills at full
+ * length, pixel-mask identical to pre-arrow 9f01f0a. No press glow.
  * LV_PG_TERMINAL_PAGE (mock/v1219, default 1): restore the v1.2.5 gold TERMINALbot page as
  * slot 3 in the 5-page order BOTpheus, HACKbot, GIBSONbot, TERMINALbot, CONTROLbot. Swipe on the coil strip
  * (LV_PG_COIL) or tap a chip flips pages, 233 ms ease-in-out cubic, no wrap (edge bounce
@@ -451,38 +455,46 @@ static void lv_pg_compose_row(uint16_t *row, int y, int page, LvPgSet &S)
 #endif
 }
 
-/* ---- v1.2.2 (Mobandy 12:04 PM ET): arrow chips replace the Matrix pills. Same 24 x 36 boxes,
- * same hit rects, same 130 ms press flash, over pins 1-3 only (3V/GND/D23 and EN/VP/VN), never the
- * coil (32,30)-(207,69) or the face (65,88)-(174,197). Dark IC body, metallic side pins, theme-ink
- * arrow (left = previous page, right = next). Drawn with integer fillRoundRect / fillTriangle / pin
- * rects, so the glossy float pill shader can go and the app still fits ota_0. ---- */
-static const LvRect LV_PG_PILL_L = {5, 32, 28, 67}, LV_PG_PILL_R = {211, 32, 234, 67};    /* painted chips (24 x 36) */
-static const LvRect LV_PG_PILL_LH = {3, 30, 30, 69}, LV_PG_PILL_RH = {209, 30, 236, 69};  /* hit rects: rail only, never the coil well */
+/* ---- v1.2.31 pin-scroll (Mobandy 2026-11-28): arrow chips are gone.
+ * The v6 board stills already carry the full-length side pin rails (20 pads at a
+ * 14 px pitch, y=32..304: 3V/GND/D23..SD0 and EN/VP/VN..3V3). Those stills are a
+ * pixel-mask match of pre-arrow commit 9f01f0a (the last firmware before c19f1ad
+ * painted the chips over pins 1-3). Theme ink may recolour the pads; the shape
+ * and length do not change. The coil (32,30)-(207,69), the face, the banner
+ * (y<=29) and the mounting-hole rings (y=308..314) stay out of the hit.
+ * LEFT rail = cycle left (dir -1), RIGHT rail = cycle right (dir +1), same as
+ * the old chips. No wrap: a tap past an end is the usual 18 px bounce.
+ * No press feedback is painted (the optional glow was not approved). ---- */
+static const LvRect LV_PG_PILL_L = {5, 32, 28, 67}, LV_PG_PILL_R = {211, 32, 234, 67};    /* retired arrow-chip paint boxes (kept for the 0 px gate) */
+static const LvRect LV_PG_PIN_L  = {3, 32, 30, 304}, LV_PG_PIN_R  = {209, 32, 236, 304};  /* pin-art extent: first pin y=32 .. last pin y=304 */
 static const LvRect LV_PG_COIL = {32, 30, 207, 69};   /* the only swipe zone: the coil strip above the chip */
-static int lv_pg_pill_on = 0; static uint32_t lv_pg_pill_t = 0;   /* 1 left, 2 right: pressed flash */
+/* Generous LEFT / RIGHT hit, length of the restored pin strip only (not the banner or the
+ * mounting holes). Width steps inward past the pin art, then stops short of every other
+ * control: coil (32,30)-(207,69), face (53,78)-(187,212), panel (45,220)-(196,290). */
+static const LvRect LV_PG_PINHIT_L[3] = {
+    {  0,  32,  31,  69 },   /* L-coil:  (0,32) 32x38 — stops 1 px short of the coil at x=32 */
+    {  0,  70,  52, 219 },   /* L-face:  (0,70) 53x150 — stops 1 px short of the face at x=53 */
+    {  0, 220,  44, 304 },   /* L-panel: (0,220) 45x85 — stops 1 px short of the panel at x=45 */
+};
+static const LvRect LV_PG_PINHIT_R[3] = {
+    { 208,  32, 239,  69 },   /* R-coil:  (208,32) 32x38 — stops 1 px short of the coil at x=207 */
+    { 188,  70, 239, 219 },   /* R-face:  (188,70) 52x150 — stops 1 px short of the face at x=187 */
+    { 197, 220, 239, 304 },   /* R-panel: (197,220) 43x85 — stops 1 px short of the panel at x=196 */
+};
+static const LvRect LV_PG_PILL_LH = {0, 32, 52, 304}, LV_PG_PILL_RH = {188, 32, 239, 304}; /* union bbox (not a single hit; the 3 rects above are) */
+static int lv_pg_pill_on = 0; static uint32_t lv_pg_pill_t = 0;   /* 1 left, 2 right: 130 ms press state (no glow painted) */
 #define LV_PG_PILL_MS 130
-static uint32_t lv_pg_pill_guard = 0;   /* v1.2.5: ignore further chip taps until the flip has settled */
+static uint32_t lv_pg_pill_guard = 0;   /* v1.2.5: ignore further rail taps until the flip has settled */
 #define LV_PG_PILL_DEBOUNCE 280
-static int lv_pg_chip_at(int x, int y)   /* 1 left, 2 right, 0 none; chip wins over the coil when the point is near both */
+static int lv_pg_chip_at(int x, int y)   /* 1 left, 2 right, 0 none; pin-rail wins over the coil when the point is near both */
 {
     if (lv_ls_active()) return 0;
-    const int pad = 6;
-    const LvRect *R[2] = { &LV_PG_PILL_LH, &LV_PG_PILL_RH };
-    int best = 0; long bd = 1L << 30;
-    for (int i = 0; i < 2; ++i) {
-        const LvRect &C = *R[i];
-        const bool in = (x >= C.x0 - pad && x <= C.x1 + pad && y >= C.y0 - pad && y <= C.y1 + pad);
-        if (!in) continue;
-        const int cx = (C.x0 + C.x1) / 2, cy = (C.y0 + C.y1) / 2;
-        const long d = (long)(x - cx) * (x - cx) + (long)(y - cy) * (y - cy);
-        if (d < bd) { bd = d; best = i + 1; }
-    }
-    if (best == 1 && lv_pg_page == 0) return 0;   /* no page to the left of the first pager page */
-    if (best == 2 && lv_pg_page == LV_PG_N - 1) return 0;   /* no page to the right of the last pager page */
-    return best;
+    for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_L[i], x, y)) return 1;
+    for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_R[i], x, y)) return 2;
+    return 0;   /* always hittable inside the strip: start_slide bounces at an end */
 }
 
-/* compact IC: rounded body + 6 metallic side pins + a 10x15 bit-mask arrow in theme ink */
+/* compact IC: kept compiled so a future revert can paint the chips again. Not called. */
 static const uint16_t LV_PG_ARW[15] = { /* bit 0 = base, bit 7 = tip */
     0x0080, 0x00C0, 0x00E0, 0x00F0, 0x00F8,
     0x00FC, 0x00FE, 0x00FF, 0x00FE, 0x00FC,
@@ -525,12 +537,8 @@ static void lv_pg_chip_row(uint16_t *row, int y, const LvRect &P, int dir, bool 
 
 static void lv_pg_pills_row(uint16_t *row, int y)
 {
-    if (lv_ls_active()) return;   /* CYD-27 mock: no pager arrow chips on the LOGbot subscreen */
-    if (y < LV_PG_PILL_L.y0 || y > LV_PG_PILL_L.y1) return;
-    if (lv_pg_page != 0)   /* no left arrow chip on the first pager page */
-        lv_pg_chip_row(row, y, LV_PG_PILL_L, -1, lv_pg_pill_on == 1);
-    if (lv_pg_page != LV_PG_N - 1)   /* no right arrow chip on the last pager page */
-        lv_pg_chip_row(row, y, LV_PG_PILL_R, +1, lv_pg_pill_on == 2);
+    if (lv_ls_active()) return;   /* CYD-27 mock: no pager chrome on the LOGbot subscreen */
+    (void)row; (void)y;   /* v1.2.31: nothing painted over the pins (no chips, no press glow) */
 }
 
 static float lv_pg_ease(float t)
@@ -772,8 +780,8 @@ static const char *lv_pg_tap(int x, int y)
 #endif
     if (lv_pg_pill_guard && (int32_t)(lv_now - lv_pg_pill_guard) < LV_PG_PILL_DEBOUNCE) return "pager-chip-debounce";
     { const int ch = lv_pg_chip_at(x, y);
-      if (ch == 1) { lv_pg_pill_go(1, -1); return "pager-chip-left-prev"; }
-      if (ch == 2) { lv_pg_pill_go(2, +1); return "pager-chip-right-next"; } }
+      if (ch == 1) { lv_pg_pill_go(1, -1); return "pager-pin-left"; }
+      if (ch == 2) { lv_pg_pill_go(2, +1); return "pager-pin-right"; } }
     if (y <= LV_PG_TICK_Y1) return "pager-ticker";   /* banner: not a swipe zone, does not jump to SCAN */
     if (lv_in(LV_PG_COIL, x, y)) return "pager-coil";
     if (lv_pg_page == LV_PG_CTL) return lv_controlbot_tap(x, y);

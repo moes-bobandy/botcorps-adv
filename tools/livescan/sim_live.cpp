@@ -465,6 +465,7 @@ int main(int argc, char **argv)
             LvTickCtx c{LV_R_TICK.x0, LV_R_TICK.x1}; lv_render(lv_cb_tint_active() ? lv_blit_hw : lv_blit, LV_R_TICK, lv_scene_ticker, &c); lv_now = keep; }
 #endif
         else if (!strcmp(cmd, "motion")) { int m; if (fscanf(sc, "%d", &m) != 1) return 2; lv_motion = m != 0; }   /* BG MOTION (CONTROLbot chip) without the CTL tap */
+        else if (!strcmp(cmd, "redraw")) { sim_use_pal(); lv_enter = true; lv_tick(io, t_ms); printf("t=%u redraw scr=%d\n", t_ms, lv_scr); }   /* HOST MOCK: force one paint at the current clock (lv_enter), no time step */
         else if (!strcmp(cmd, "dump")) { char nm[64]; if (fscanf(sc, "%63s", nm) != 1) return 2; char p[512]; snprintf(p, sizeof p, "%s/%s.rgb", argv[2], nm); dump(p); printf("DUMP %s scr=%d seg=%d clipframe=%d t=%u\n", nm, lv_scr, -1, -1, t_ms);
             /* live overlay rects at this instant: masks (always repainted) + tints that are not plain clip pixels + an active press flash */
             printf("OVL %s", nm);

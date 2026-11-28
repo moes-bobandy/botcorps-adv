@@ -1,0 +1,43 @@
+CYD pin-scroll mock — touch zones
+Native panel 240x320. Rects are (x, y, w, h) with the origin at the top-left, inclusive.
+
+The scroll zone is the restored PIN UI only: first pad y=32 through last pad y=304
+(20 pins at a 14 px pitch). It is not the full screen edge. Banner / pips (y<=29)
+and the mounting-hole rings (y=308..314) are outside the zone.
+
+Width is generous: it starts at the outer board edge (x=0 / x=239) and extends
+inward past the pin labels, then STOPS SHORT of every other control. No overlap
+with the coil swipe, the bot face, or the role panel.
+
+LEFT  = cycle LEFT  (same action as the old left arrow chip, dir -1, no wrap / bounce at the end)
+RIGHT = cycle RIGHT (same action as the old right arrow chip, dir +1, no wrap / bounce at the end)
+Never back/forward.
+
+LEFT
+  LEFT-coil   (  0,  32, 32,  38)  x=0..31   y=32..69    stops short of COIL  (32,30)-(207,69)
+  LEFT-face   (  0,  70, 53, 150)  x=0..52   y=70..219   stops short of FACE  (53,78)-(187,212)
+  LEFT-panel  (  0, 220, 45,  85)  x=0..44   y=220..304  stops short of PANEL (45,220)-(196,290)
+
+RIGHT
+  RIGHT-coil  (208,  32, 32,  38)  x=208..239 y=32..69    stops short of COIL  (32,30)-(207,69)
+  RIGHT-face  (188,  70, 52, 150)  x=188..239 y=70..219   stops short of FACE  (53,78)-(187,212)
+  RIGHT-panel (197, 220, 43,  85)  x=197..239 y=220..304  stops short of PANEL (45,220)-(196,290)
+
+Verified taps (CONTROLbot page, mock sim):
+  (31,50)  pager-pin-left     (32,50)  pager-coil
+  (52,100) pager-pin-left     (53,100) controlbot-theme   (face)
+  (44,230) pager-pin-left     (45,230) cb-scan            (panel)
+  (16,32)  pager-pin-left     (16,31)  none               (above first pin)
+  (16,304) pager-pin-left     (16,305) none               (below last pin)
+  (208,50) pager-pin-right    (207,50) pager-coil
+  (188,100) pager-pin-right   (187,100) controlbot-theme
+  (197,230) pager-pin-right   (196,230) cb-rotate
+
+Optional press flash tints only the pin art, not the extra inward gutter:
+  LEFT art  (3,32,28,273)   i.e. (3,32)-(30,304)
+  RIGHT art (209,32,28,273) i.e. (209,32)-(236,304)
+
+Pre-arrow pin-art source (full-length rails under the v1.2.1 Matrix pills):
+  9f01f0a09f7a1f7133a6606d7548f5fb1dccaca6  (9f01f0a, CYD v1.2.1). Arrow chips landed in c19f1ad.
+  Pin-pixel MASK of the mock after vs a no-pill render of 9f01f0a: 0 px on both rails.
+  v1.2.30 stills already carried that same mask under the chips; only the overlay was removed.

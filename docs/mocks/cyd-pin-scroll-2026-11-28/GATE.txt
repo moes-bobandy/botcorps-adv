@@ -1,0 +1,11 @@
+pin-scroll mock gate (sim-only, not a board pass)
+base: v1.2.30  0389859
+pre-arrow pin art: 9f01f0a09f7a1f7133a6606d7548f5fb1dccaca6
+
+after_control vs v1.2.30 control: 1381 px, ALL inside old chip boxes (5,32)-(28,67) and (211,32)-(234,67); 0 px outside
+after_gibson  vs v1.2.30 gibson:  1381 px, ALL inside old chip boxes; 0 px outside
+pin MASK after vs 9f01f0a no-pill (CONTROL and GIBSON, both rails y=30..305 and ex-chip y=32..67): 0 px
+9f01f0a no-pill pin rails vs 3891839 (CYD v1.2, never had pills/chips): 0 px on both rails
+
+@3x stills are an exact 3x nearest-neighbor of @1x (checked below).
+Touch zones do not overlap coil / face / panel (tap script, see TOUCH_ZONES.txt).

@@ -16,11 +16,54 @@ static inline uint16_t lv_gl_col(uint16_t i, int x, int y)
     const uint16_t c = LV_GL_PAL[i][LV_THEME_BASE];
     return lv_gl_themed(i) && lv_reink_on() ? lv_multi_ink(c, x, y) : c;
 }
-/* decode row y of layer L into ids[] (pixels the layer keeps transparent are left alone) */
-static void lv_gl_dec(const LvGlLayer &L, int y, uint16_t *ids)
+#if LV_PACK_GL
+/* v1.2.27 (Mobandy 2026-11-28 11:20 AM ET): the row-RLE layers are raw deflate in whole-row chunks (<= LV_GL_ZCAP raw).
+ * Slot 0 (the base layer) inflates into lv_cb_io->buf[0 .. 8191], slot 1 (the screen layer) into buf[8192 .. 16383]: the
+ * clip buffer is idle on the glossary (no clip plays here) and no new RAM is used. lv_gl_zk = the chunk held in each slot;
+ * lv_gloss_paint forgets both (a clip, the pager or CONTROLbot may have used the buffer since), and anything here that
+ * inflates tells the pager and CONTROLbot their cached chunks are gone. A paint walks rows top to bottom, so each chunk
+ * is inflated once per paint. Same bytes as v1.2.26 (tools/pack/gen_v1227_pack.py checks every chunk). */
+static_assert(2 * LV_GL_ZCAP <= LK_INFL_CAP, "two glossary chunks must fit the clip buffer");
+static int8_t lv_gl_zk[2] = {-1, -1};   /* 2 B .bss (chunk index <= 127) */
+#ifndef BOTCORPS_CYD
+static uint32_t lv_gl_ninfl = 0;   /* HOST SIM ONLY: chunks inflated (perf counter) */
+#define LV_GL_NINFL() (++lv_gl_ninfl)
+#else
+#define LV_GL_NINFL() ((void)0)
+#endif
+static const uint8_t *lv_gl_rowp(int li, int slot, int r)   /* r = row index relative to the layer's y0 */
 {
+    if (!lv_cb_io) return nullptr;
+    const LvGlLayer &L = LV_GL_LAYER[li];
+    const LvGlZL &Z = LV_GL_ZL[li];
+    int c = Z.c0;
+    while (c + 1 < Z.c0 + Z.n && r >= LV_GL_ZROW[c + 1]) ++c;
+    uint8_t *dst = lv_cb_io->buf + slot * LV_GL_ZCAP;
+    if (lv_gl_zk[slot] != c) {
+        const uint32_t want = L.off[LV_GL_ZROW[c + 1]] - L.off[LV_GL_ZROW[c]];
+        lv_cb_cached = -1;   /* CONTROLbot strip cache */
+        lv_pg_set[0].fkey = lv_pg_set[0].pkey = -1;   /* pager face chunk lives in the buffer tail */
+        if (lv_pg_set[1].mem == lv_pg_set[0].mem) lv_pg_set[1].fkey = lv_pg_set[1].pkey = -1;
+        LV_GL_NINFL();
+        if (lv_cb_io->inflate(LV_GL_Z + LV_GL_ZOFF[c], LV_GL_ZOFF[c + 1] - LV_GL_ZOFF[c], dst, LV_GL_ZCAP) != (int)want) { lv_gl_zk[slot] = -1; return nullptr; }
+        lv_gl_zk[slot] = (int8_t)c;
+    }
+    return dst + (L.off[r] - L.off[LV_GL_ZROW[c]]);
+}
+#endif
+/* decode row y of layer L into ids[] (pixels the layer keeps transparent are left alone) */
+static void lv_gl_dec(int li, int slot, int y, uint16_t *ids)
+{
+    const LvGlLayer &L = LV_GL_LAYER[li];
     if (y < L.y0 || y > L.y1) return;
+#if LV_PACK_GL
+    const uint8_t *p = lv_gl_rowp(li, slot, y - L.y0);
+    if (!p) return;
+    const uint8_t *e = p + (L.off[y - L.y0 + 1] - L.off[y - L.y0]);
+#else
+    (void)slot;
     const uint8_t *p = L.dat + L.off[y - L.y0], *e = L.dat + L.off[y - L.y0 + 1];
+#endif
     uint16_t m0 = L.m0, m1 = L.m1, m2 = L.m2; int x = L.x0;
     while (p < e) {
         const uint8_t b = *p++; const int sel = b >> 6; uint16_t v; int n;
@@ -60,7 +103,7 @@ static void lv_gl_scene(LvBand &B, void *)
     uint16_t ids[240];   /* stack: lv_bandbuf is this band's pixels */
     const int L = lv_gl_layer();
     for (int y = B.y0; y < B.y0 + B.h; ++y) {
-        lv_gl_dec(LV_GL_LAYER[0], y, ids); lv_gl_dec(LV_GL_LAYER[L], y, ids);
+        lv_gl_dec(0, 0, y, ids); lv_gl_dec(L, 1, y, ids);
         uint16_t *o = B.px + (y - B.y0) * B.w;
         for (int x = B.x0; x < B.x0 + B.w; ++x) o[x - B.x0] = lv_gl_col(ids[x], x, y);
         if (L == 1 && y >= LV_GL_RY0 && y <= LV_GL_RY1)
@@ -78,6 +121,9 @@ static void lv_gloss_paint(const LvRect &r0)
 {
     const int x0 = r0.x0 < 0 ? 0 : r0.x0, x1 = r0.x1 > 239 ? 239 : r0.x1, y0 = r0.y0 < 0 ? 0 : r0.y0, y1 = r0.y1 > 319 ? 319 : r0.y1;
     if (x0 > x1 || y0 > y1) return;
+#if LV_PACK_GL
+    lv_gl_zk[0] = lv_gl_zk[1] = -1;   /* v1.2.27: the clip buffer may have been used since the last paint */
+#endif
     auto part = [](int a, int b, int c, int d) { if (a <= c && b <= d) lv_render(lv_blit_hw, {(int16_t)a, (int16_t)b, (int16_t)c, (int16_t)d}, lv_gl_scene, 0); };
     if (y0 == 0) part(x0, 0, x1, 0);
     const int t0 = y0 > 1 ? y0 : 1, t1 = y1 < 23 ? y1 : 23;

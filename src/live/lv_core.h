@@ -20,9 +20,9 @@
 #include "lv_build_3locks.h"   /* fw-3locks-1116: CONTROLbot v6 + BOTpheus EB3 + HACKbot game switches */
 
 #ifdef BOTCORPS_BUILD_ID
-#define LV_VERSION "cyd-livescan v1.2.26 " BOTCORPS_BUILD_ID   /* v1.2.26: LOGbot log subscreen, home order, CONTROLbot panel + EXIT, GIBSONbot size, LOGbot lag. v1.2.22: v1.2.21 + theme refresh (CYBER TEAL / VAPOR GRID / AMBER CRT in place of NEON GRAPE / CIRCUIT / SONAR, + SUNSET / TRON / ACID GRID, VAPOR GRID default, pager pips follow the theme) */
+#define LV_VERSION "cyd-livescan v1.2.27 " BOTCORPS_BUILD_ID   /* v1.2.27: v1.2.26 + lossless flash packs (glossary layers, TERMINALbot no-rain colours). v1.2.26: LOGbot log subscreen, home order, CONTROLbot panel + EXIT, GIBSONbot size, LOGbot lag. v1.2.22: v1.2.21 + theme refresh (CYBER TEAL / VAPOR GRID / AMBER CRT in place of NEON GRAPE / CIRCUIT / SONAR, + SUNSET / TRON / ACID GRID, VAPOR GRID default, pager pips follow the theme) */
 #else
-#define LV_VERSION "cyd-livescan v1.2.26"
+#define LV_VERSION "cyd-livescan v1.2.27"
 #endif
 
 /* ---------- finds ---------- */
@@ -938,7 +938,18 @@ static uint16_t lv_multi_ink(uint16_t c, int x, int y)
 }
 static uint16_t lv_pc(const uint16_t *pal, uint8_t i, int x, int y) { return lv_reink_on() ? lv_multi_ink(pal[i], x, y) : pal[i]; }
 #include "lv_port.h"   /* LOCKED mocks ported over the clip: HOME tap glow (O), SCAN glow, main-bot rain */
+/* v1.2.27 (Mobandy 2026-11-28 11:20 AM ET): lossless flash packs, tools/pack/gen_v1227_pack.py. 0 = the v1.2.26 arrays. */
+#ifndef LV_PACK_GL
+#define LV_PACK_GL LV_CB   /* glossary row-RLE layers as raw-deflate row chunks, inflated into lv_cb_io->buf (needs LV_CB) */
+#endif
+#ifndef LV_PACK_TNR
+#define LV_PACK_TNR 1      /* TERMINALbot no-rain board colours as palette runs, decoded in place */
+#endif
+#if LV_PACK_GL
+#include "lv_glossary_data_z.h"
+#else
 #include "lv_glossary_data.h"   /* item 2: LOCKED MORPHEUSbot glossary pixels (flash); runtime in lv_glossary.h */
+#endif
 /* item 4 (fw-fix7-1106): the MORPHEUSbot look on the BOOT chip. LK_S_BOOT keeps playing from the locked blob; the rows it
  * pushes over the chip / the bottom-right silk go out as RGB565 with each clip colour the generator learnt swapped for the
  * MORPHEUSbot art (tools/port/gen_boot_morpheus.py: morpheus_chip(SIZES['boot']), "MORPHEUSbot", "MORPHEUS REV C"). A row
@@ -1133,17 +1144,32 @@ static const uint8_t *lv_hk_rename(int y, int x, int n, const uint8_t *idx)
 #define LV_TERM_NORAIN 1   /* mock/v1220 item 1b: TERMINALbot sub-screen board rain removed (lv_term_norain.h); 0 = item 1 */
 #endif
 #if LV_TERM_NORAIN
+#if LV_PACK_TNR
+#include "lv_term_norain_z.h"
+#else
 #include "lv_term_norain.h"
+#endif
 static inline bool lv_tnr_row(int y, int x, int n) { return lv_scr == LV_SC_TERM && lv_native_theme(lv_theme) && lv_theme < LV_TNR_NTHEME && y >= LV_TNR_Y0 && y <= LV_TNR_Y1 && x <= LV_TNR_X1 && x + n > LV_TNR_X0; }
 static void lv_tnr_apply(int y, int x, int n, uint16_t *lb)   /* pin the rain pixels on this run to the bare board (RGB565, before the re-ink) */
 {
     const int th = lv_theme, r = y - LV_TNR_Y0, xe = x + n - 1 < LV_TNR_X1 ? x + n - 1 : LV_TNR_X1;
-    const uint8_t *bits = LV_TNR_BITS + r * LV_TNR_NB; int k = LV_TNR_OFF[r];
+    const uint8_t *bits = LV_TNR_BITS + r * LV_TNR_NB;
+#if LV_PACK_TNR
+    const uint8_t *q = LV_TNR_RUN + 2 * LV_TNR_ROFF[th * (LV_TNR_Y1 - LV_TNR_Y0 + 1) + r]; int left = q[1]; uint16_t v = LV_TNR_PAL[q[0]];
+    for (int px = LV_TNR_X0; px <= xe; ++px) {
+        const int i = px - LV_TNR_X0; if (!(bits[i >> 3] >> (i & 7) & 1)) continue;
+        if (!left) { q += 2; v = LV_TNR_PAL[q[0]]; left = q[1]; }
+        if (px >= x) lb[px - x] = v;
+        --left;
+    }
+#else
+    int k = LV_TNR_OFF[r];
     for (int px = LV_TNR_X0; px <= xe; ++px) {
         const int i = px - LV_TNR_X0; if (!(bits[i >> 3] >> (i & 7) & 1)) continue;
         if (px >= x) lb[px - x] = LV_TNR_RGB[th][k];
         ++k;
     }
+#endif
 }
 #endif
 #ifdef LV_SIM_IDXCAP

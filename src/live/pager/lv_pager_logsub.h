@@ -152,7 +152,7 @@ static void lv_ls_strip_row(uint16_t *row, int y)
  * Every entry prints whole: "MM:SS body", the body word-wraps under itself (indent 6) onto up to 3 lines; an
  * entry that would not fit whole at the top is left out, never cut. No sample tag, no sample rows. */
 #define LV_LSB_COLS 25
-#define LV_LSB_IND  6
+#define LV_LSB_IND  5   /* v1.2.28 (Mobandy 12:53 PM gap): body starts right after the 5-glyph MM:SS stamp, 2 px gap (was 6 cells: a 5 px gap) */
 #define LV_LSB_PITCH 7
 #define LV_LSB_NL   14
 #define LV_LSB_MAXL 3
@@ -245,7 +245,7 @@ static void lv_lsb_face_row(uint16_t *row, int y)
         if (k == 0) { char ts[8]; lv_log_stamp(e->ms, ts); lv_lsb_text35(row, y, LV_LSB_X0, gy, ts, 5, newest ? C17_HOT : C17_MID); }
         const int age = lv_lsb_lay.n - 1 - i;
         const int role = newest ? (flare ? C17_HOT : C17_LEAD) : (age <= 2 ? C17_TAG : C17_BODY);
-        lv_lsb_text35(row, y, LV_LSB_X0 + LV_LSB_IND * 4, gy, e->t + st[k], ln[k], role);
+        lv_lsb_text35(row, y, LV_LSB_X0 + LV_LSB_IND * 4 + 1, gy, e->t + st[k], ln[k], role);   /* v1.2.28: 2 px after the stamp (was 5 px) */
         return;
     }
 }

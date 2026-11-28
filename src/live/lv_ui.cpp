@@ -146,6 +146,19 @@ static bool s_batch_ready = false;
 static uint32_t s_deauth = 0, s_mgmt = 0;
 static uint8_t s_ch = 1;
 static bool s_deauth_done = false;
+/* v1.2.28: the last radio failure, written by the radio task under s_radio_mux, read by the UI through r_sys(5) into the LOGbot log */
+static char s_radio_err[56] = "";
+static void radio_fail(const char *what, int code)
+{
+    char b[56];
+    char c[12] = ""; if (code) snprintf(c, sizeof c, " %d", code);   /* esp_err_t / Arduino return code when the call gives one */
+    snprintf(b, sizeof b, "%s%s h%uK b%uK", what, c, (unsigned)(ESP.getFreeHeap() / 1024),
+             (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL) / 1024));   /* h = free heap, b = largest block */
+    portENTER_CRITICAL(&s_radio_mux);
+    memcpy(s_radio_err, b, sizeof b);
+    portEXIT_CRITICAL(&s_radio_mux);
+    Serial.printf("[live] radio FAIL: %s\n", b);
+}
 
 static RadioRequest radio_request(void)
 {
@@ -291,9 +304,13 @@ static void mo_emb_release(void) {}
 static void radio_heap_prep(const char *tag)
 {
     mo_emb_request_free();   /* v1.2.10: the UI core frees the Dojo emblems between bands (was a cross-core free mid-draw) */
-    lv_pg_leave_cache();
+    /* v1.2.28: same for the pager slide cache + CONTROLbot panel: this used to call lv_pg_leave_cache() here, on Core 0,
+     * while the UI core could be mid-draw from those buffers. Ask the UI core (top of lv_tick), hold re-allocation, wait <= 2 s. */
+    lv_heap_hold = true; lv_heap_free_req = true;
+    for (int k = 0; k < 400 && lv_heap_free_req; ++k) vTaskDelay(pdMS_TO_TICKS(5));
     heap_log(tag);
 }
+static void radio_heap_release(void) { mo_emb_release(); lv_heap_hold = false; }
 
 static void lv_radio_task(void *)
 {
@@ -311,7 +328,8 @@ static void lv_radio_task(void *)
                 if (r.kind == LV_RK_BLE) {
                     radio_heap_prep("scan prep BLE");
                     failed = !NimBLEDevice::init("");
-                    mo_emb_release();
+                    radio_heap_release();
+                    if (failed) radio_fail("BLE init", 0);
                     Serial.printf("[live] NimBLE init %s heap free=%u largest=%u\n", failed ? "FAIL" : "ok",
                                   (unsigned)ESP.getFreeHeap(), (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL));
                     if (!failed) {
@@ -321,7 +339,8 @@ static void lv_radio_task(void *)
                 } else if (r.kind != LV_RK_NONE) {
                     radio_heap_prep("scan prep WIFI");
                     WiFi.persistent(false); failed = !WiFi.mode(WIFI_STA);
-                    mo_emb_release();
+                    radio_heap_release();
+                    if (failed) radio_fail("WIFI init", 0);
                     Serial.printf("[live] WiFi.mode STA %s heap free=%u largest=%u\n", failed ? "FAIL" : "ok",
                                   (unsigned)ESP.getFreeHeap(), (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL));
                     if (!failed) WiFi.disconnect(false, false);
@@ -336,7 +355,9 @@ static void lv_radio_task(void *)
             if (warm == LV_RK_DEAUTH && !failed) {
                 wifi_promiscuous_filter_t flt = {.filter_mask = WIFI_PROMIS_FILTER_MASK_MGMT};
                 esp_wifi_set_promiscuous_filter(&flt); esp_wifi_set_promiscuous_rx_cb(promisc_cb);
-                failed = esp_wifi_set_promiscuous(true) != ESP_OK;
+                const esp_err_t pe = esp_wifi_set_promiscuous(true);
+                failed = pe != ESP_OK;
+                if (failed) radio_fail("PROMISC err", (int)pe);
             }
             if (failed) { Serial.printf("[live] radio mode %d init failed heap free=%u largest=%u\n", warm,
                                           (unsigned)ESP.getFreeHeap(), (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL)); radio_publish(r, -2); }
@@ -349,11 +370,11 @@ static void lv_radio_task(void *)
                 scanning = ret != WIFI_SCAN_FAILED;
                 Serial.printf("[live] WiFi.scanNetworks ret=%d (FAILED=%d) heap free=%u largest=%u\n", ret, (int)WIFI_SCAN_FAILED,
                               (unsigned)ESP.getFreeHeap(), (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL));
-                if (!scanning) { failed = true; radio_publish(r, -2); }
+                if (!scanning) { radio_fail("WIFI scan start", ret); failed = true; radio_publish(r, -2); }
             } else {
                 const int n = WiFi.scanComplete();
                 if (n != WIFI_SCAN_RUNNING) {
-                    if (n < 0) { failed = true; radio_publish(r, -2); }
+                    if (n < 0) { radio_fail("WIFI scan end", n); failed = true; radio_publish(r, -2); }
                     else radio_publish(r, radio_wifi_results(s_radio_work, LV_MAXF, n));
                     WiFi.scanDelete(); scanning = false;
                 }
@@ -367,7 +388,7 @@ static void lv_radio_task(void *)
                 end = millis() + (r.ms ? r.ms : 5000) + 500;
                 Serial.printf("[live] NimBLE scan start %s heap free=%u largest=%u\n", scanning ? "ok" : "FAIL",
                               (unsigned)ESP.getFreeHeap(), (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL));
-                if (!scanning) { failed = true; radio_publish(r, -2); }
+                if (!scanning) { radio_fail("BLE scan start", 0); failed = true; radio_publish(r, -2); }
             } else if (!sc->isScanning() || (int32_t)(millis() - end) >= 0) {
                 if (sc->isScanning()) sc->stop();
                 radio_publish(r, radio_ble_results(s_radio_work, LV_MAXF, sc));
@@ -413,6 +434,14 @@ static void r_sys(int what, char *out, int n)
     case 3:
         snprintf(out, n, "flash %uKB app %uKB", (unsigned)(ESP.getFlashChipSize() / 1024), (unsigned)(ESP.getSketchSize() / 1024));
         break;
+    case 5: {   /* v1.2.28: last radio failure (radio task), for the LOGbot log */
+        char b[56];
+        portENTER_CRITICAL(&s_radio_mux);
+        memcpy(b, s_radio_err, sizeof b);
+        portEXIT_CRITICAL(&s_radio_mux);
+        snprintf(out, n, "%s", b);
+        break;
+    }
     default:
         snprintf(out, n, "touch cal %s", botcorps_cyd_has_valid_cal() ? "OK (NVS)" : "MISSING");
         break;
@@ -703,7 +732,11 @@ static void ui_live_init(void)
     if (!s_radio_task && xTaskCreatePinnedToCore(lv_radio_task, "lv_radio", 6144, nullptr, 1, &s_radio_task, 0) != pdPASS)
         Serial.println("[live] radio worker allocation FAILED");
     const uint32_t caps = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT;
-    const size_t reserve = 105 * 1024;
+    /* v1.2.28 (radio scan failed): the 105 KiB radio reserve did not count the HOME buffers that stay allocated while the radio
+     * starts (LOGbot/TERMINALbot panel buffer 21,584 B + LOGbot log ring 2,816 B), so on HOME the radio got ~24 KB less than
+     * planned. They are counted now. v1.2.28 starts with ~30,022 B more heap than v1.2.26 here (.bss -10,672, .data -160, no 19,190 B
+     * port glow buffer), so the DMA / band sizes picked below are the same or larger than v1.2.26 picked, and the gain goes to the radio. */
+    const size_t reserve = 105 * 1024 + 21584 + 2816;
     // A 24-row fallback is mandatory. Grow to 64 only while leaving space for two 16-row DMA strips.
     /* v1.2.11: same 11,520 B as the v1.2.10 24-row band, now DMA-capable and split into two 12-row halves (render
      * N+1 while N transfers). Grows to 2 x 24 rows only if that still leaves the radio reserve. */

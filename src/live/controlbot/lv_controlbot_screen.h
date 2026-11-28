@@ -72,11 +72,17 @@ static void lv_cb_scene(LvBand &B, void *)
             for (int x = B.x0 > LV_CB_BOT.x0 ? B.x0 : LV_CB_BOT.x0; x < B.x0 + B.w && x <= LV_CB_BOT.x1; ++x) o[x - B.x0] = lv_hi(o[x - B.x0]);
     }
 }
-static void lv_cb_enter(void) { lv_cb_dirty = true; lv_cb_cached = -1; }
+/* v1.2.28 (CONTROLbot freeze): the panel used to be malloc'd, fully redrawn, pushed and freed on EVERY 30 ms frame even when
+ * nothing changed; when the 21,584 B malloc failed on the board the scanline fallback made each of those frames ~14x slower
+ * (sim LV_SIM_CB_NOHEAP: 557 ms vs 40 ms), so the screen looked frozen. Now the panel is only rebuilt and pushed when what it
+ * shows changed (setting / theme slot / tap flash on-off / full repaint); the pixels on the panel are the same. */
+static int lv_cb_shown_slot = -1; static bool lv_cb_shown_blk = false;
+static void lv_cb_enter(void) { lv_cb_dirty = true; lv_cb_cached = -1; lv_cb_shown_slot = -1; }
 static void lv_cb_frame(bool full)   /* the locked frames are final colours: lv_blit_hw (no sentinel re-ink) */
 {
     const int slot = lv_cb_slot();
-    if (full || lv_cb_dirty || lv_cb_panel_dirty || lv_cb_pan_slot != slot) lv_cb_panel_build(slot);   /* heap only while drawing */
+    const bool panel = full || lv_cb_dirty || lv_cb_panel_dirty || lv_cb_shown_slot != slot || lv_cb_shown_blk != lv_cb_blk_on;
+    if (panel) lv_cb_panel_build(slot);   /* heap only while drawing; on malloc failure the scanline fallback paints it */
     if (full || lv_cb_dirty) {
         lv_cb_cached = -1;   /* io->buf may have been used by a clip since the last frame */
         lv_render(lv_blit_hw, LvRect{0, 0, 239, 0}, lv_cb_scene, 0);
@@ -84,10 +90,11 @@ static void lv_cb_frame(bool full)   /* the locked frames are final colours: lv_
         lv_render(lv_blit_hw, LvRect{239, 1, 239, 23}, lv_cb_scene, 0);
         lv_render(lv_blit_hw, LvRect{0, 24, 239, 319}, lv_cb_scene, 0);
         lv_cb_dirty = false;
-    } else {   /* a setting changed: repaint the panel only */
+    } else if (panel) {   /* a setting changed: repaint the panel only */
         lv_cb_cached = -1;
         lv_render(lv_blit_hw, LvRect{LV_CB_PX0, LV_CB_PY0, LV_CB_PX0 + LV_CB_PW - 1, LV_CB_PY0 + LV_CB_PH - 1}, lv_cb_scene, 0);
     }
+    if (panel) { lv_cb_panel_dirty = false; lv_cb_shown_slot = slot; lv_cb_shown_blk = lv_cb_blk_on; }   /* painted (buffer or fallback) */
     if (lv_cb_blk_on && (int32_t)(lv_now - lv_cb_blk_t) >= LV_CB_BLK_MS) { lv_cb_blk_on = false; lv_cb_panel_dirty = true; }   /* v1.1: flash over -> next frame shows the new value plain */
     if (lv_cb_flash_on && (int32_t)(lv_now - lv_cb_flash_t) >= 130) {   /* end of the tap flash (same 130 ms as the firmware press flash) */
         lv_cb_flash_on = false; lv_cb_cached = -1; lv_render(lv_blit_hw, LV_CB_BOT, lv_cb_scene, 0);

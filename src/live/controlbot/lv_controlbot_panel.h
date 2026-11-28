@@ -88,11 +88,21 @@ static void lv_cb_put(int x, int y, uint32_t rgb, bool txt)
     const uint16_t o = lv_cb_reink(role, c, x, y, sx, sy);
     if (lv_cb_rowout) lv_cb_rowout[x] = o; else lv_cb_pan[(y - LV_CB_PY0) * LV_CB_PW + (x - LV_CB_PX0)] = o;
 }
-static void lv_cb_fill(int x, int y, int w, int h, uint32_t c) { for (int j = y; j < y + h; ++j) for (int i = x; i < x + w; ++i) lv_cb_put(i, j, c, false); }
+/* v1.2.28 (CONTROLbot freeze, Mobandy 12:51 PM): in the no-heap scanline fallback every primitive used to walk its whole
+ * rect and drop all but one row in lv_cb_put, so one 240 px row cost a full 152 x 71 panel draw (71 of them per panel
+ * repaint, every 30 ms frame on the CONTROLbot screen). fill / text now clip to the one row being drawn: same pixels,
+ * same order, about one panel draw per whole panel. */
+static void lv_cb_fill(int x, int y, int w, int h, uint32_t c)
+{
+    int j0 = y, j1 = y + h;
+    if (lv_cb_rowout) { if (lv_cb_rowy < j0 || lv_cb_rowy >= j1) return; j0 = lv_cb_rowy; j1 = j0 + 1; }
+    for (int j = j0; j < j1; ++j) for (int i = x; i < x + w; ++i) lv_cb_put(i, j, c, false);
+}
 static void lv_cb_frame(int x, int y, int w, int h, uint32_t c) { lv_cb_fill(x, y, w, 1, c); lv_cb_fill(x, y + h - 1, w, 1, c); lv_cb_fill(x, y, 1, h, c); lv_cb_fill(x + w - 1, y, 1, h, c); }
 static int lv_cb_tw(const char *s) { const int n = (int)strlen(s); return n ? 6 * n - 1 : 0; }
 static void lv_cb_text(int x, int y, const char *s, uint32_t c)
 {
+    if (lv_cb_rowout && (lv_cb_rowy < y || lv_cb_rowy >= y + 7)) return;   /* v1.2.28: scanline fallback, row not in this text */
     for (int i = 0; s[i]; ++i) { const int g = s[i] < 32 || s[i] > 126 ? 0 : s[i] - 32;
         for (int cx = 0; cx < 5; ++cx) { const uint8_t bits = LV_GLCD[g * 5 + cx]; for (int cy = 0; cy < 7; ++cy) if (bits >> cy & 1) lv_cb_put(x + 6 * i + cx, y + cy, c, true); } }
 }
@@ -142,7 +152,7 @@ static bool lv_cb_panel_build(int slot)
 #ifdef LV_SIM_CB_NOHEAP
     if (!lv_cb_pan && getenv("LV_SIM_CB_NOHEAP")) { ++lv_cb_pan_fails; return false; }   /* host: replay the device malloc failure */
 #endif
-    if (!lv_cb_pan) lv_cb_pan = (uint16_t *)malloc(LV_CB_PW * LV_CB_PH * 2);
+    if (!lv_cb_pan && !lv_heap_hold) lv_cb_pan = (uint16_t *)malloc(LV_CB_PW * LV_CB_PH * 2);   /* v1.2.28: not while the radio inits */
     if (!lv_cb_pan) { ++lv_cb_pan_fails; return false; }
     lv_cb_panel_draw(slot);
     lv_cb_pan_slot = slot; lv_cb_panel_dirty = false;

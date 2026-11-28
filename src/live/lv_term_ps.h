@@ -1277,7 +1277,12 @@ static void lv_c22_script_build(LvTps2Model &m)
         }
         if (extra > 0) push(4, 5, "  +%d more", extra);
         if (n_dev == 0) {
-            if (lv_job != LV_J_NONE) push(1, 5, "  SCANNING...");
+            /* v1.2.28 (Mobandy 12:55 PM "SCANNING blinks drawn over another text"): with the radio failing, this row swapped
+             * "SCANNING..." and "no devices on grid" every ~2 s (G2 restarts the scan 2 s after each failure), two different
+             * labels on the same row. Now there is one label at a time: SCANNING... blinks on its own (500 ms, the row is
+             * cleared by the band fill and re-pushed by the dirty-row blit), a failed scan is one steady line until the retry. */
+            if (lv_job != LV_J_NONE) push(1, 5, "%s", ((lv_now / 500) & 1) ? "" : "  SCANNING...");
+            else if (lv_scan_failed) push(3, 5, "  radio scan failed, retrying");
             else push(3, 5, "  no devices on grid");
         }
         {
@@ -1750,7 +1755,7 @@ static void lv_tps_frame(void)
 #if LV_CYD22_G2
     /* Keep scanning while G2 is up (low-power typist is supposed to stay live). lv_auto
      * defaults to OFF, so without this the enter-time LV_J_ALL job was a one-shot. */
-    if (lv_scr == LV_SC_TPSG2 && lv_job == LV_J_NONE && (int32_t)(lv_now - lv_auto_t) >= 2000)
+    if (lv_scr == LV_SC_TPSG2 && lv_job == LV_J_NONE && (int32_t)(lv_now - lv_auto_t) >= (lv_scan_failed ? 20000 : 2000))   /* v1.2.28: 20 s after a failed scan */
         lv_job_start(LV_J_ALL, -1);
     /* Late finds must choose the blit BEFORE the scene runs. The typist used to set
      * lv_tps_full inside the scene and lv_tps_frame then cleared it at the end of the

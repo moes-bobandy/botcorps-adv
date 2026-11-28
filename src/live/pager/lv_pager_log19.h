@@ -159,6 +159,34 @@ static inline bool lv_ls_active(void); static void lv_ls_rows(void); static bool
 static void lv_lsb_panel(void);
 #endif
 #endif
+#if LV_CYD27_LOGSUB
+/* v1.2.28 (Mobandy 12:56 PM "make sure the font in log bots home screen generates and doesnt just sit there"): the five plate rows
+ * are the real lv_log.h ring, newest at the bottom: SCAN tab = WIFI + BLE lines, SYS tab = SYS lines. Same "HH:MM:SS text" shape,
+ * same 24 glyphs, same roles, same arriving-row flare as the locked plate; only the words are live. k = 0 newest. */
+static bool lv_lb_live_match(int tab, const LvLogE &e) { return tab == 0 ? e.kind != LV_LOG_SYS : e.kind == LV_LOG_SYS; }
+static const LvLogE *lv_lb_live_at(int tab, int k)
+{
+    const uint32_t lo = lv_log_first();
+    for (uint32_t s = lv_log_seq; s > lo; ) { --s; const LvLogE *e = lv_log_at(s); if (e && lv_lb_live_match(tab, *e) && k-- == 0) return e; }
+    return nullptr;
+}
+static int lv_lb_live_row(const LvLogE &e, char out[28])
+{
+    const uint32_t s = e.ms / 1000u;
+    snprintf(out, 25, "%02u:%02u:%02u %s", (unsigned)(s / 3600u % 100u), (unsigned)(s / 60u % 60u), (unsigned)(s % 60u), e.t);
+    static const char *const EV[] = {"FAIL", "ERR", "SCAN", "BOOT", "SAVE", "WARN", "DEAUTH", "STOP"};   /* event word pops, as HUNT/ERR/BOOT did */
+    for (int i = 9; out[i]; ++i) for (const char *w : EV) {
+        int j = 0; while (w[j] && out[i + j] && ((out[i + j] | 32) == (w[j] | 32))) ++j;
+        if (!w[j]) return i;
+    }
+    return -1;
+}
+static uint32_t lv_lb_live_key(void)   /* changes when a row arrives or the newest row's 240 ms flare ends */
+{
+    const LvLogE *n = lv_lb_live_at(lv_lb_tab, 0);
+    return lv_log_seq * 2u + (n && (uint32_t)(lv_now - n->ms) < 240u ? 1u : 0u);
+}
+#endif
 static void lv_lb_render(void)
 {
     const int PW = LV_CB_PW, PH = LV_CB_PH;
@@ -187,10 +215,21 @@ static void lv_lb_render(void)
 #endif
     /* log rows: 5 newest, newest at the bottom, older rows step down in brightness.
      * age_ms is settled (>=240) so the arriving-row snap flare does not replay. */
+#if LV_CYD27_LOGSUB
+    const LvLogE *nw = lv_lb_live_at(lv_lb_tab, 0);
+    const int age_ms = nw && (uint32_t)(lv_now - nw->ms) < 240u ? (int)(lv_now - nw->ms) : 240;
+    for (int k = 0; k < 5; ++k) {
+        const int y = 237 + k * 9, age = 4 - k;
+        char buf[28] = ""; int ev = -1;
+        const LvLogE *e = lv_lb_live_at(lv_lb_tab, age);
+        if (e) ev = lv_lb_live_row(*e, buf);
+        else if (age == 0 && !nw) snprintf(buf, sizeof buf, "         %s", lv_lb_tab == 0 ? "WAITING FOR SCAN" : "NO SYS LINES");
+#else
     const int a = lv_lb_arrivals(), age_ms = 240;
     for (int k = 0; k < 5; ++k) {
         const int idx = a + k, y = 237 + k * 9, age = 4 - k;
         char buf[28]; const int ev = lv_lb_row(lv_lb_tab, idx + 8, buf);
+#endif
         const int base = age == 0 ? C17_TAG : age <= 2 ? C17_BODY : age == 3 ? C17_HOT : C17_MID;
         for (int c = 0; buf[c]; ++c) {
             int role = base;
@@ -210,8 +249,14 @@ static void lv_lb_panel_row(uint16_t *row, int y)
     if (lv_ls_active() && lv_ls_stale()) lv_lb_key = 0xFFFFFFFFu;
 #endif
     const int slot = lv_cb_slot();
-    if (lv_lb_keytab != lv_lb_tab || lv_lb_keyslot != slot || lv_lb_key == 0xFFFFFFFFu) {
-        lv_lb_key = 1; lv_lb_keytab = lv_lb_tab; lv_lb_keyslot = slot; lv_lb_render();
+#if LV_CYD27_LOGSUB
+    const uint32_t lk = lv_ls_active() ? 1u : lv_lb_live_key();   /* v1.2.28: a new log line (or its flare ending) re-rasters the plate */
+    if (lk == 0xFFFFFFFFu) lv_lb_key = 0xFFFFFFFFu;
+#else
+    const uint32_t lk = 1;
+#endif
+    if (lv_lb_keytab != lv_lb_tab || lv_lb_keyslot != slot || lv_lb_key == 0xFFFFFFFFu || lv_lb_key != lk) {
+        lv_lb_key = lk; lv_lb_keytab = lv_lb_tab; lv_lb_keyslot = slot; lv_lb_render();
     }
     memcpy(row + LV_CB_PX0, lv_c17_buf[y - LV_CB_PY0], LV_CB_PW * 2);
 }

@@ -286,6 +286,12 @@ static int lv_scr = LV_SC_CAL, lv_theme = LV_THEME_DEFAULT;
 static bool lv_motion = true, lv_enter = true;
 static uint32_t lv_now, lv_clip_t, lv_boot_ms;
 #include "lv_log.h"   /* v1.2.26: LOGbot subscreen real log ring (LV_CYD27_LOGSUB) */
+/* v1.2.28 (radio scan failed, Mobandy 12:54 PM): the radio task (Core 0) used to free the pager slide cache and the CONTROLbot
+ * panel itself (radio_heap_prep -> lv_pg_leave_cache) while the UI core could be drawing from them. Now it only raises
+ * lv_heap_free_req and lv_heap_hold; the UI core frees at the top of its next lv_tick, and while lv_heap_hold is set the pager
+ * does not take those buffers back (slide cache / panel buffer fall back to their no-heap paths) until the radio stack is up. */
+static volatile bool lv_heap_free_req = false, lv_heap_hold = false;
+static bool lv_scan_failed = false;   /* v1.2.28: the last scan failed (cleared by the next good one) -> LOGbot / G2 retry slower, G2 says so */
 
 static LvFind lv_f[LV_MAXF];
 static int lv_nf = 0;
@@ -553,8 +559,14 @@ static void lv_job_tick(void)
     }
     const bool wifi_phase = (lv_job == LV_J_WIFI) || (lv_job == LV_J_ALL && lv_job_phase == 0);
     const int r = wifi_phase ? lv_radio->wifi_poll(lv_tmp, LV_MAXF) : lv_radio->ble_poll(lv_tmp, LV_MAXF);
-    if (r < -1) { lv_radio->stop(); lv_job = LV_J_NONE; lv_hunt = -1; lv_event(true, "RADIO SCAN FAILED"); return; }
+    if (r < -1) {   /* v1.2.28: the LOGbot log gets the failing call + heap from the radio task (sys 5), the ticker keeps its words */
+        char why[64] = ""; lv_radio->sys(5, why, sizeof why);
+        lv_radio->stop(); lv_job = LV_J_NONE; lv_hunt = -1;
+        lv_print("RADIO FAIL %s", why[0] ? why : "no detail"); lv_scan_failed = true;
+        lv_event(true, "RADIO SCAN FAILED"); return;
+    }
     if (r < 0) return;
+    lv_scan_failed = false;
     lv_store(wifi_phase ? LV_K_WIFI : LV_K_BLE, lv_tmp, r);
 #if LV_CYD27_LOGSUB
     for (int i = 0; i < r && i < 16; ++i) {   /* v1.2.26: what the radio really reported, one LOGbot line per device (first 16) */
@@ -1230,7 +1242,7 @@ static void lv_begin(const LvRadio *radio, lv_blit_fn blit, int theme, uint32_t 
     lv_theme = (theme >= 0 && theme < LV_NTHEME_ALL) ? theme : LV_THEME_DEFAULT;   /* fw-3locks-1116: the boot NVS theme may be a CONTROLbot v6 theme (12..25) */
     lv_now = lv_boot_ms = now; lv_clip_t = now; lv_auto_t = now;
     lv_print("BOTCORPS %s", LV_VERSION);
-    lv_print("type 'help'. scans: tap SCAN or 'scan'");
+    lv_print("live log: radios scan on LOGbot, GIBSON, Dojo, G2");   /* v1.2.28: the TTY ('help', 'scan') is gone */
     lv_cal_nvs = cal_valid; lv_cal_t0 = lv_cal_open = now; lv_cal_hold0 = 0;
     if (cal_valid) lv_cal_phase = LV_CAL_NVS; else lv_cal_start_run(now);
     lv_go(LV_SC_CAL);
@@ -1255,6 +1267,10 @@ static void lv_cb_rotate_go(void)
 static void lv_tick(const LkIo &io, uint32_t now)
 {
     lv_now = now;
+    if (lv_heap_free_req) { lv_pg_leave_cache(); lv_pg_dirty = true; lv_heap_free_req = false; }   /* v1.2.28: UI core frees for the radio */
+#if LV_MO_INSIDE
+    mo_emb_service();   /* v1.2.28: Dojo emblem free for the radio, on every screen (was serviced only on the Dojo, so off it the radio task sat out its 2 s timeout before every init) */
+#endif
 #if LV_CB
     lv_cb_io = &io;
     lv_cb_sound_tick(now);   /* CONTROLbot TONE sequencer */
@@ -1262,6 +1278,20 @@ static void lv_tick(const LkIo &io, uint32_t now)
 #endif
     if (lv_scr == LV_SC_CAL) { lv_cal_tick(now); return; }
     lv_job_tick();
+#if LV_CYD19_LOGBOT && !defined(LV_GATE_NO_AUTOSCAN)   /* LV_GATE_NO_AUTOSCAN: sim-only, keeps the v1.2.27 data timeline for the 0 px gate */
+    /* v1.2.28 (LOGbot not generating, Mobandy 12:53 / 12:56 PM): nothing started a scan on the LOGbot page or its subscreen, so the
+     * log only grew when GIBSON / Dojo / G2 had been opened. While LOGbot is up the radios feed it: a WIFI+BLE pass on arrival,
+     * then another 8 s after each start (20 s while the last pass failed, so a broken radio is retried, logged, not hammered). */
+    {
+        static uint32_t lb_scan_t = 0; static bool lb_was = false;
+        const bool on = lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_LOGBOT && !lv_pg_anim && !lv_pg_dragging;
+        if (on && lv_job == LV_J_NONE && (!lb_was || (uint32_t)(now - lb_scan_t) >= (lv_scan_failed ? 20000u : 8000u))) {
+            lb_scan_t = now;
+            lv_job_start(lv_scanmix == 1 ? LV_J_WIFI : lv_scanmix == 2 ? LV_J_BLE : LV_J_ALL, -1);
+        }
+        lb_was = on;
+    }
+#endif
     /* MULTI: auto re-scan */
     if (lv_job != LV_J_NONE) lv_auto_t = now;
     else if (lv_auto && (int32_t)(now - lv_auto_t) >= (lv_auto == 1 ? 30000 : 60000)) {

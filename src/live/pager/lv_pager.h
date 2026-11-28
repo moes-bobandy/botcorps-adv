@@ -147,6 +147,7 @@ static const uint8_t *lv_pg_strip(int slot, int s)
 static void *lv_pg_slide_alloc(uint32_t bytes)
 {
     if (!bytes || lv_pg_slide_used + bytes > LV_PG_SLIDE_CAP) return nullptr;
+    if (lv_heap_hold) return nullptr;   /* v1.2.28: radio stack initialising; the flip draws without the second set */
     void *p = malloc(bytes);
     if (!p) return nullptr;
     lv_pg_slide_used += bytes;
@@ -642,6 +643,11 @@ static void lv_pg_blit(int a, int b, int off, bool full)
         lv_render(lv_blit_hw, LvRect{239, 1, 239, 23}, lv_pg_scene, &c);
         lv_render(lv_blit_dirty_hw, LvRect{0, 24, 239, 319}, lv_pg_scene, &c);   /* perf-all r2: still page sends changed rows only */
     }
+    /* v1.2.28 (CONTROLbot freeze, Mobandy 12:51 PM): the panel is on the glass now, from lv_cb_pan or, when its 21,584 B malloc
+     * failed on the board, from the scanline fallback. Only a successful build used to clear the flag, so after a failed malloc
+     * lv_cb_panel_dirty stayed true, lv_pg_frame saw body = true on every 30 ms tick, and the CONTROLbot page re-rendered its whole
+     * body through the 71-row fallback forever (the freeze). */
+    if (need_cb) lv_cb_panel_dirty = false;
     if (!lv_pg_cache_on && a != LV_PG_CTL) lv_pg_cb_release();
 #if LV_PG_PROF
     if (lv_pg_prof) {

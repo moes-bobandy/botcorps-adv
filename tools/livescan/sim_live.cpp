@@ -81,8 +81,10 @@ static int fk_wifi_start(void) { fk_starts++; if (fk_job) fk_overlap++; fk_job =
 static uint32_t fk_ble_ms = 5000; static int fk_ovr_m5 = -1, fk_ovr_rssi = 0, fk_ble_n = 0, fk_holdpoll = 0;  /* scanhold: freeze in-flight poll (sim only, for HOLD stills) */
 static int fk_ble_start(uint32_t ms) { fk_ble_ms = ms; fk_ble_n++; fk_starts++; if (fk_job) fk_overlap++; fk_job = 2; fk_t0 = t_ms; return 0; }
 static int fk_deauth_start(uint32_t) { fk_starts++; if (fk_job) fk_overlap++; fk_job = 3; fk_t0 = t_ms; return 0; }
+static int fk_fail = 0;   /* v1.2.28 sim: 'radiofail 1' makes the next polls report a radio failure (-2), as the board's radio task does */
 static int fk_wifi_poll(LvFind *o, int max)
 {
+    if (fk_fail) { if (t_ms - fk_t0 < 1500) return -1; fk_job = 0; return -2; }   /* the board's radio task fails after its heap prep + init */
     if (fk_holdpoll) return -1;   /* sim-only: freeze this pass */
     if (t_ms - fk_t0 < 1200) return -1;
     const LvFind F[] = {mk("HomeNet-5G", -52, 6, 3, 0, 0, 0, 1), mk("Flock-A7F21C", -61, 11, 3, 0, 0, 0, 2), mk("TELLO-5A21B3", -66, 1, 0, 0, 0, 0, 3),
@@ -95,6 +97,7 @@ static int fk_wifi_poll(LvFind *o, int max)
 }
 static int fk_ble_poll(LvFind *o, int max)
 {
+    if (fk_fail) { if (t_ms - fk_t0 < 1500) return -1; fk_job = 0; return -2; }   /* the board's radio task fails after its heap prep + init */
     if (fk_holdpoll) return -1;   /* sim-only: freeze this pass */
     if (t_ms - fk_t0 < fk_ble_ms) return -1;
     const LvFind F[] = {mk("", -48, 0, 0, 0x004C, 0x12, 0, 10), mk("Flipper Zeph", -58, 0, 0, 0xFFFF, 0, 0, 11), mk("", -63, 0, 0, 0x0075, 0, 0xFD5A, 12),
@@ -119,6 +122,7 @@ static void fk_sys(int w, char *o, int n)
     else if (w == 2) snprintf(o, n, "reset: POWERON (SIM)");
     else if (w == 3) snprintf(o, n, "flash 4MB DIO, app slot 3MB (SIM)");
     else if (w == 4) snprintf(o, n, "touch cal: 8-pt matrix OK (SIM)");
+    else if (w == 5) snprintf(o, n, "%s", fk_fail ? "WIFI init h38K b22K" : "");
 }
 static void fk_save(int t) { printf("t=%u NVS lktheme=%d (SIM)\n", t_ms, t); }   /* fw-3locks: log the theme save (was a no-op) */
 static uint8_t fk_nvs[2][16 * 6]; static int fk_nvs_n[2] = {0, 0};   /* SIM NVS for radar rdign / rdwat */
@@ -377,6 +381,7 @@ int main(int argc, char **argv)
             printf("t=%u rtap glass %d,%d %dms -> last raw->cal %d,%d -> tap %d,%d -> %s (scr=%d)\n", t_ms, X, Y, ms, last_x, last_y, ox, oy, r ? r : "(no tap)", lv_scr);
         }
         else if (!strcmp(cmd, "molive")) { mo_live_update(); printf("t=%u MOLIVE nf=%d job=%d tot=%d pillars=%d:", t_ms, lv_nf, lv_job, mo_live_tot, mo_live_np); for (int i = 0; i < MO_N; ++i) if (mo_live_n[i]) printf(" %s=%d@%d", MO_DEV[i].name, mo_live_n[i], mo_live_db[i]); printf("  tk='%s'\n", lv_tk_msg); }
+        else if (!strcmp(cmd, "radiofail")) { if (fscanf(sc, "%d", &fk_fail) != 1) return 2; printf("t=%u radiofail %d (SIM)\n", t_ms, fk_fail); }
         else if (!strcmp(cmd, "framecost")) { if (fscanf(sc, "%d", &g_framecost) != 1) return 2; printf("t=%u framecost %d ms per Dojo frame (device model)\n", t_ms, g_framecost); }
         else if (!strcmp(cmd, "bandtouch")) { if (fscanf(sc, "%d", &g_bandtouch) != 1) return 2; printf("t=%u bandtouch %d (%s)\n", t_ms, g_bandtouch, g_bandtouch ? "v1.2.10: touch read after every band" : "v1.2.9: touch read between frames only"); }
         else if (!strcmp(cmd, "rhold")) {   /* finger down on (x,y) for ms, then the release-edge tap, as lv_ui.cpp does */

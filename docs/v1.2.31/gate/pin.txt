@@ -1,0 +1,59 @@
+waitscr 2
+tick 400
+page 0
+tick 20
+dump pg0
+page 1
+tick 20
+dump pg1
+page 2
+tick 20
+dump pg2
+page 3
+tick 20
+dump pg3
+page 4
+tick 20
+dump pg4
+page 3
+tick 400
+tap 31 50
+tick 400
+dump after_L_coil
+tap 230 50
+tick 400
+dump after_R_coil_back
+tap 52 100
+tick 400
+dump after_L_face
+tap 230 150
+tick 400
+dump after_R_face
+tap 40 230
+tick 400
+dump after_L_panel
+tap 230 280
+tick 400
+dump after_R_panel
+tap 2 304
+tick 400
+dump after_L_last
+tap 237 33
+tick 400
+dump after_R_first
+page 0
+tick 400
+tap 10 100
+tick 400
+dump bounce_left_first
+page 3
+tick 400
+tap 53 100
+tick 400
+dump face_not_scroll
+tap 32 50
+tick 400
+dump coil_not_scroll
+tap 45 230
+tick 400
+dump panel_not_scroll

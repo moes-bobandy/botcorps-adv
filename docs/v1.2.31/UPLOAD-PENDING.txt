@@ -1,0 +1,3 @@
+v1.2.31 built 2026-11-28 (America/New_York). NOT uploaded: BOTcorps PC is offline and Mobandy said build only.
+Ready script (not run): webui-v1231-upload.ps1
+Bin: /workspace/out/fw-bigbot-1117/v1.2.31/BOTcorps-CYD-v1.2.31.bin 1,776,368 B sha256 4ca920738733584375008af25b773e09a50ed65958d21543740dc1ac56fa0435

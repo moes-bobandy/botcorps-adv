@@ -1,0 +1,41 @@
+waitscr 2
+motion 1
+go 8
+tick 300
+tap 216 292
+rec 75 m_open
+tap 160 66
+rec 230 m_hunt
+tap 60 292
+rec 8 m_r01
+tap 60 292
+rec 8 m_r02
+tap 60 292
+rec 8 m_r03
+tap 60 292
+rec 8 m_r04
+tap 60 292
+rec 8 m_r05
+tap 60 292
+rec 8 m_r06
+tap 60 292
+rec 8 m_r07
+tap 60 292
+rec 8 m_r08
+tap 60 292
+rec 8 m_r09
+tap 60 292
+rec 8 m_r10
+tap 60 292
+rec 8 m_r11
+tap 60 292
+rec 8 m_r12
+tap 60 292
+rec 8 m_r13
+tap 24 292
+rec 8 m_l1
+tap 24 292
+rec 8 m_l2
+tap 24 292
+rec 8 m_l3
+rec 20 m_end

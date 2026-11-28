@@ -1,0 +1,36 @@
+== v1.2.30 run 1
+arrive   n=260 ms med   26.8 max   33.8 | cpu med   14.8 max   19.3 | px med 50834 max 76514 | step med 30 max 34 | >30ms frames 2 | span 7771 ms
+idle2    n=30 ms med   26.7 max   29.2 | cpu med   16.8 max   19.2 | px med 49274 max 55874 | step med 30 max 30 | >30ms frames 0 | span 870 ms
+fold     n=60 ms med   34.6 max   40.0 | cpu med   28.9 max   35.0 | px med 34274 max 58994 | step med 35 max 41 | >30ms frames 58 | span 2073 ms
+foldtap  n=30 ms med   34.5 max   42.2 | cpu med   29.0 max   34.2 | px med 23234 max 47234 | step med 35 max 43 | >30ms frames 27 | span 1006 ms
+foldA    n=30 ms med   35.1 max   44.7 | cpu med   29.5 max   34.4 | px med 23714 max 39794 | step med 36 max 45 | >30ms frames 28 | span 1035 ms
+== v1.2.30 run 2
+arrive   n=260 ms med   26.5 max   33.3 | cpu med   14.6 max   19.7 | px med 50834 max 76514 | step med 30 max 34 | >30ms frames 1 | span 7770 ms
+idle2    n=30 ms med   26.6 max   30.0 | cpu med   15.8 max   17.9 | px med 49034 max 56594 | step med 30 max 31 | >30ms frames 1 | span 870 ms
+fold     n=60 ms med   33.2 max   40.9 | cpu med   26.9 max   38.1 | px med 35114 max 59234 | step med 34 max 41 | >30ms frames 55 | span 1989 ms
+foldtap  n=30 ms med   32.3 max   40.7 | cpu med   26.7 max   34.2 | px med 23354 max 39074 | step med 33 max 41 | >30ms frames 22 | span 935 ms
+foldA    n=30 ms med   33.8 max   39.6 | cpu med   28.0 max   32.4 | px med 22514 max 44594 | step med 34 max 40 | >30ms frames 27 | span 996 ms
+== v1.2.30 run 3
+arrive   n=260 ms med   26.6 max   33.1 | cpu med   14.7 max   25.3 | px med 50834 max 76514 | step med 30 max 34 | >30ms frames 9 | span 7770 ms
+idle2    n=30 ms med   26.8 max   29.3 | cpu med   15.8 max   20.2 | px med 49034 max 57074 | step med 30 max 30 | >30ms frames 0 | span 870 ms
+fold     n=60 ms med   32.8 max   43.5 | cpu med   26.8 max   40.2 | px med 34514 max 59474 | step med 33 max 44 | >30ms frames 51 | span 1968 ms
+foldtap  n=30 ms med   33.1 max   41.9 | cpu med   27.0 max   35.3 | px med 22514 max 40274 | step med 34 max 42 | >30ms frames 24 | span 951 ms
+foldA    n=30 ms med   31.9 max   46.0 | cpu med   26.5 max   38.8 | px med 22994 max 47714 | step med 32 max 46 | >30ms frames 24 | span 951 ms
+== v1.2.31 run 1
+arrive   n=260 ms med   25.7 max   32.7 | cpu med   12.5 max   18.1 | px med 50834 max 76514 | step med 30 max 33 | >30ms frames 1 | span 7770 ms
+idle2    n=30 ms med   25.8 max   31.0 | cpu med   14.8 max   18.5 | px med 48914 max 56594 | step med 30 max 31 | >30ms frames 1 | span 870 ms
+fold     n=60 ms med   31.8 max   38.4 | cpu med   26.6 max   35.0 | px med 25994 max 59234 | step med 32 max 39 | >30ms frames 48 | span 1885 ms
+foldtap  n=30 ms med   36.7 max   43.6 | cpu med   32.3 max   40.3 | px med 22034 max 36194 | step med 37 max 44 | >30ms frames 30 | span 1083 ms
+foldA    n=30 ms med   36.8 max   43.8 | cpu med   31.9 max   39.3 | px med 22994 max 35714 | step med 37 max 44 | >30ms frames 30 | span 1078 ms
+== v1.2.31 run 2
+arrive   n=260 ms med   25.8 max   33.5 | cpu med   13.0 max   17.4 | px med 50834 max 76514 | step med 30 max 34 | >30ms frames 1 | span 7770 ms
+idle2    n=30 ms med   25.7 max   28.6 | cpu med   14.5 max   17.6 | px med 49154 max 56594 | step med 30 max 30 | >30ms frames 0 | span 870 ms
+fold     n=60 ms med   33.0 max   39.3 | cpu med   28.2 max   35.3 | px med 25874 max 58994 | step med 33 max 40 | >30ms frames 57 | span 1992 ms
+foldtap  n=30 ms med   33.6 max   40.8 | cpu med   29.4 max   35.9 | px med 22154 max 34994 | step med 34 max 41 | >30ms frames 30 | span 1005 ms
+foldA    n=30 ms med   34.5 max   41.3 | cpu med   30.1 max   37.8 | px med 22754 max 36194 | step med 35 max 42 | >30ms frames 30 | span 1040 ms
+== v1.2.31 run 3
+arrive   n=260 ms med   25.6 max   33.3 | cpu med   12.6 max   20.1 | px med 50834 max 76514 | step med 30 max 34 | >30ms frames 1 | span 7770 ms
+idle2    n=30 ms med   25.6 max   28.5 | cpu med   14.4 max   17.3 | px med 49034 max 56594 | step med 30 max 30 | >30ms frames 0 | span 870 ms
+fold     n=60 ms med   31.5 max   39.0 | cpu med   26.0 max   34.1 | px med 25394 max 58994 | step med 32 max 40 | >30ms frames 49 | span 1882 ms
+foldtap  n=30 ms med   31.9 max   41.9 | cpu med   27.7 max   35.5 | px med 22154 max 36434 | step med 32 max 42 | >30ms frames 29 | span 956 ms
+foldA    n=30 ms med   33.5 max   42.0 | cpu med   28.8 max   35.9 | px med 22154 max 34274 | step med 34 max 43 | >30ms frames 30 | span 1002 ms

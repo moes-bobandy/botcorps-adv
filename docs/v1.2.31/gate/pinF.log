@@ -1,0 +1,63 @@
+t=0 BACKLIGHT 80% (duty 204/255) (SIM)
+t=0 CONTROLbot boot settings scan=0 vol=40 bri=80 chime=1 time=0 bar=3 tone=0 rain=1 rainmode=0
+t=2010 waitscr 2 -> scr=2
+DUMP pg0 scr=2 seg=-1 clipframe=-1 t=14610
+OVL pg0
+DUMP pg1 scr=2 seg=-1 clipframe=-1 t=15210
+OVL pg1
+DUMP pg2 scr=2 seg=-1 clipframe=-1 t=15810
+OVL pg2
+DUMP pg3 scr=2 seg=-1 clipframe=-1 t=16410
+OVL pg3
+DUMP pg4 scr=2 seg=-1 clipframe=-1 t=17010
+OVL pg4
+t=29010 tap 31,50 -> pager-pin-left (scr=2 seg=-1)
+PAGER: slide frames=3 avg=284 us max=291 us infl=21 cache=35016 rle=35016
+DUMP after_L_coil scr=2 seg=-1 clipframe=-1 t=41010
+OVL after_L_coil
+t=41010 tap 230,50 -> pager-pin-right (scr=2 seg=-1)
+PAGER: slide frames=3 avg=311 us max=437 us infl=21 cache=35016 rle=35016
+DUMP after_R_coil_back scr=2 seg=-1 clipframe=-1 t=53010
+OVL after_R_coil_back
+t=53010 tap 52,100 -> pager-pin-left (scr=2 seg=-1)
+PAGER: slide frames=3 avg=261 us max=290 us infl=21 cache=35016 rle=35016
+DUMP after_L_face scr=2 seg=-1 clipframe=-1 t=65010
+OVL after_L_face
+t=65010 tap 230,150 -> pager-pin-right (scr=2 seg=-1)
+PAGER: slide frames=3 avg=305 us max=425 us infl=21 cache=35016 rle=35016
+DUMP after_R_face scr=2 seg=-1 clipframe=-1 t=77010
+OVL after_R_face
+t=77010 tap 40,230 -> pager-pin-left (scr=2 seg=-1)
+PAGER: slide frames=3 avg=238 us max=248 us infl=21 cache=35016 rle=35016
+DUMP after_L_panel scr=2 seg=-1 clipframe=-1 t=89010
+OVL after_L_panel
+t=89010 tap 230,280 -> pager-pin-right (scr=2 seg=-1)
+PAGER: slide frames=3 avg=299 us max=416 us infl=21 cache=35016 rle=35016
+DUMP after_R_panel scr=2 seg=-1 clipframe=-1 t=101010
+OVL after_R_panel
+t=101010 tap 2,304 -> pager-pin-left (scr=2 seg=-1)
+PAGER: slide frames=3 avg=247 us max=256 us infl=21 cache=35016 rle=35016
+DUMP after_L_last scr=2 seg=-1 clipframe=-1 t=113010
+OVL after_L_last
+t=113010 tap 237,33 -> pager-pin-right (scr=2 seg=-1)
+PAGER: slide frames=3 avg=311 us max=425 us infl=21 cache=35016 rle=35016
+DUMP after_R_first scr=2 seg=-1 clipframe=-1 t=125010
+OVL after_R_first
+t=137010 tap 10,100 -> pager-pin-left (scr=2 seg=-1)
+PAGER: slide frames=3 avg=917 us max=935 us infl=21 cache=35016 rle=35016
+DUMP bounce_left_first scr=2 seg=-1 clipframe=-1 t=149010
+OVL bounce_left_first
+t=161010 NVS lktheme=12 (SIM)
+t=161010 tap 53,100 -> controlbot-theme (scr=2 seg=-1)
+DUMP face_not_scroll scr=2 seg=-1 clipframe=-1 t=173010
+OVL face_not_scroll
+t=173010 tap 32,50 -> pager-coil (scr=2 seg=-1)
+DUMP coil_not_scroll scr=2 seg=-1 clipframe=-1 t=185010
+OVL coil_not_scroll
+t=185010 BACKLIGHT 80% (duty 204/255) (SIM)
+t=185010 NVS scan=1 vol=40 bri=80 chime=1 time=0 bar=3 tone=0 sleep=0 (SIM)
+t=185010 tap 45,230 -> cb-scan (scr=2 seg=-1)
+DUMP panel_not_scroll scr=2 seg=-1 clipframe=-1 t=197010
+OVL panel_not_scroll
+px pushed by overlays: 107937724
+MOUI tot=0 part=0

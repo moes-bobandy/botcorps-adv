@@ -1,0 +1,8 @@
+termlist stills vs 06f556a running the SAME script (old build: the row/pin taps land on nothing, so it stays on the radar)
+s1_none.rgb diff 4874 in_panel 4874 outside_panel 0 outside_bbox none
+s2_sel.rgb diff 5138 in_panel 4952 outside_panel 186 outside_bbox (93, 139, 109, 156)
+s3_pin_down.rgb diff 5154 in_panel 4934 outside_panel 220 outside_bbox (132, 118, 150, 137)
+s3b_pin_up.rgb diff 5051 in_panel 4906 outside_panel 145 outside_bbox (92, 139, 105, 151)
+f1_none.rgb diff 5342 in_panel 5342 outside_panel 0 outside_bbox none
+f2_sel.rgb diff 5503 in_panel 5370 outside_panel 133 outside_bbox (134, 135, 146, 147)
+f3_trend.rgb diff 5545 in_panel 5403 outside_panel 142 outside_bbox (129, 135, 142, 148)

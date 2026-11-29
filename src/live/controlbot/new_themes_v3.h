@@ -3,13 +3,16 @@
 /* v1.2.22 theme refresh (Mobandy 2026-11-25): EXT 0 = CYBER TEAL (was NEON GRAPE), 12 = VAPOR GRID (was CIRCUIT), 13 = AMBER CRT
  * (was SONAR), + 16..18 SUNSET / TRON / ACID GRID. Patterns ported verbatim from mock/cyd-theme-refresh-2026-11-25 7c3c717. */
 #include <cmath>
-#define EXT_NTHEME 19
+#define EXT_NTHEME 25   /* split-themes mock 2026-11-29: + 19..24 two-colour splits (POLICE SIREN structure, no white seam) */
 static const uint32_t EXT_ACC[EXT_NTHEME]  = {0x00e0a8, 0xdd00ac, 0x92ff02, 0x00ffff, 0x345efb, 0xfd6b00, 0xffda00, 0xff24fd, 0x20fe01, 0x00fe02, 0xfe0001, 0xff0052,
-                                              0x00e8ff, 0xffb010, 0xc9a8ff, 0x9aa36a, 0xff7a18, 0x40f0ff, 0xa8ff20};
+                                              0x00e8ff, 0xffb010, 0xc9a8ff, 0x9aa36a, 0xff7a18, 0x40f0ff, 0xa8ff20,
+                                              0xff2ea6, 0x9a2cff, 0xff7618, 0x00c8b4, 0xffc420, 0xff20d0};
 static const uint32_t EXT_ACCD[EXT_NTHEME] = {0x005c44, 0x68004f, 0x4a6010, 0x00636d, 0x0e5166, 0x61480f, 0x6a5a00, 0x690d69, 0x0d690d, 0x086908, 0x690405, 0x690022,
-                                              0x3b1866, 0x683c00, 0x4f3f72, 0x3a4a2a, 0x691808, 0x0a3a5c, 0x2a6908};
+                                              0x3b1866, 0x683c00, 0x4f3f72, 0x3a4a2a, 0x691808, 0x0a3a5c, 0x2a6908,
+                                              0x681244, 0x3f1268, 0x683009, 0x005249, 0x68500d, 0x680d55};
 static const uint32_t EXT_HDR[EXT_NTHEME]  = {0x78ffd8, 0xdc4aac, 0xb9fb4f, 0x4afffc, 0x6891ff, 0xf4b24c, 0xffe86a, 0xff6afd, 0x6aff6b, 0x6afe6c, 0xff6a6b, 0xff6a96,
-                                              0xff78e0, 0xffe082, 0xffc2ee, 0xd8cc98, 0xffc878, 0xc0ffff, 0xe0ff88};
+                                              0xff78e0, 0xffe082, 0xffc2ee, 0xd8cc98, 0xffc878, 0xc0ffff, 0xe0ff88,
+                                              0x82a6ff, 0xbaff78, 0x788ae4, 0xffa596, 0xb88aff, 0x8cffca};
 static bool ext_multi(int t) { return (t >= 7 && t <= 10) || t >= 12; }
 static uint32_t ext_lerp_ring(const uint32_t *P, int n, int u, int period)   /* smooth cyclic blend through n stops */
 {
@@ -17,6 +20,14 @@ static uint32_t ext_lerp_ring(const uint32_t *P, int n, int u, int period)   /* 
     return lv_mix3(P[k % n], P[(k + 1) % n], f, seg);
 }
 static uint32_t ext_hash(int a, int b) { uint32_t h = (uint32_t)(a * 73856093) ^ (uint32_t)(b * 19349663); h ^= h >> 13; h *= 0x5bd1e995u; h ^= h >> 15; return h; }
+/* split-themes mock (Mobandy 2026-11-29): two-colour splits cloned from POLICE SIREN (themes_spec_v2.h SEC_SIREN): left colour | right
+ * colour, LED module gaps every 15 rows (45 % darker), same as SIREN. SIREN has a 9 px WHITE seam (x 116..124) down the middle; these do
+ * NOT: the halves meet at x 120 with no divider (Mobandy: no white line). SIREN itself is unchanged. */
+static uint32_t ext_split(uint32_t l, uint32_t r, int x, int y)
+{
+    const uint32_t c = x < 120 ? l : r;
+    return (y % 15 == 14) ? lv_mix3(c, 0, 45, 100) : c;
+}
 static uint32_t ext_theme_at(int t, int x, int y)
 {
     switch (t) {
@@ -81,6 +92,12 @@ static uint32_t ext_theme_at(int t, int x, int y)
         if (hline || vline) return lv_mix3(0xc8ff20, 0x00ffc8, dy, 165);
         return lv_mix3(0x186820, 0x084040, dy, 165);
     }
+    case 19: return ext_split(0xff2ea6, 0x2f6bff, x, y);   /* PINK BLUE SPLIT */
+    case 20: return ext_split(0x9a2cff, 0x8cff1e, x, y);   /* PURPLE LIME SPLIT */
+    case 21: return ext_split(0xff7618, 0x1e3cd2, x, y);   /* ORANGE DARK BLUE SPLIT */
+    case 22: return ext_split(0x00c8b4, 0xff6a50, x, y);   /* TEAL CORAL SPLIT */
+    case 23: return ext_split(0xffc420, 0x8a3cff, x, y);   /* GOLD VIOLET SPLIT */
+    case 24: return ext_split(0xff20d0, 0x40ffa8, x, y);   /* MAGENTA MINT SPLIT */
     default: return lv_theme_at(t, x, y);
     }
 }

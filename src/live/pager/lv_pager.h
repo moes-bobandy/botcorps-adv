@@ -559,8 +559,39 @@ static int lv_pg_off_now(void)
     return (int)lroundf((lv_pg_dir > 0 ? -1.f : 1.f) * (float)LV_PG_BOUNCE * u);
 }
 
+#if LV_CYD17_PANEL_TERM
+/* pagecycle fix (scratch/cyd-pagecycle-2026-11-28): sliding between two CYD-17 panel pages (BOTpheus<->GIBSONbot, TERMINALbot<->HACKbot).
+ * lv_pg_scene_row composed row y of page A, then row y of page B, so the single shared 152x71 lv_c17_buf / lv_c17_key flipped pages on every
+ * panel row and lv_c17_render ran ~142x in the first slide frame (~180 ms, model) -> that frame blew the 100 ms slide and the flip became
+ * one ~230-260 ms hitch. Here the band is composed page by page (A rows, then B rows): same pixels, 2 renders per band.
+ * lv_c17_lastpg = -1 before pass A reproduces the old state (every panel row after the first re-keyed the page: t0 = lv_now, rel 0). */
+static void lv_pg_scene_2pass(LvBand &B, int page_a, int page_b, int off)
+{
+    uint16_t r[240];
+    const int k = off < 0 ? -off : off;
+    for (int pass = 0; pass < 2; ++pass) {
+        const int pg = pass ? page_b : page_a;
+        if (pass == 0 && B.y0 < LV_CB_PY0 + LV_CB_PH && B.y0 + B.h > LV_CB_PY0) lv_c17_lastpg = -1;   /* only a band that holds panel rows: the old loop never touched c17 state elsewhere */
+        for (int y = B.y0; y < B.y0 + B.h; ++y) {
+            lv_pg_compose_row(r, y, pg, lv_pg_set[pass]);
+            lv_pg_pills_row(r, y);
+            uint16_t *d = B.px + (y - B.y0) * B.w;
+            for (int x = B.x0; x < B.x0 + B.w; ++x) {
+                bool fromA; int sx;
+                if (off <= -240 || off >= 240) { fromA = false; sx = x; }
+                else if (off < 0) { fromA = x < 240 - k; sx = fromA ? x + k : x - (240 - k); }
+                else { fromA = x >= off; sx = fromA ? x - off : 240 - off + x; }
+                if (fromA == (pass == 0)) d[x - B.x0] = r[sx];
+            }
+        }
+    }
+}
+#endif
 static void lv_pg_scene_row(LvBand &B, int page_a, int page_b, int off)
 {
+#if LV_CYD17_PANEL_TERM
+    if (off != 0 && page_b != page_a && page_a != LV_PG_CTL && page_b != LV_PG_CTL && lv_c17_ix(page_a) >= 0 && lv_c17_ix(page_b) >= 0) { lv_pg_scene_2pass(B, page_a, page_b, off); return; }
+#endif
     uint16_t ra[240], rb[240], out[240];
     for (int y = B.y0; y < B.y0 + B.h; ++y) {
         lv_pg_compose_row(ra, y, page_a, lv_pg_set[0]);

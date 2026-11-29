@@ -1,0 +1,49 @@
+tick 300
+page 0
+tick 60
+tap 20 150
+rec 16 pd_0tobounceL
+page 0
+tick 60
+tap 230 150
+rec 16 pd_0to1
+page 1
+tick 60
+tap 20 150
+rec 16 pd_1to0
+page 1
+tick 60
+tap 230 150
+rec 16 pd_1to2
+page 2
+tick 60
+tap 20 150
+rec 16 pd_2to1
+page 2
+tick 60
+tap 230 150
+rec 16 pd_2to3
+page 3
+tick 60
+tap 20 150
+rec 16 pd_3to2
+page 3
+tick 60
+tap 230 150
+rec 16 pd_3to4
+page 4
+tick 60
+tap 20 150
+rec 16 pd_4to3
+page 4
+tick 60
+tap 230 150
+rec 16 pd_4to5
+page 5
+tick 60
+tap 20 150
+rec 16 pd_5to4
+page 5
+tick 60
+tap 230 150
+rec 16 pd_5tobounceR

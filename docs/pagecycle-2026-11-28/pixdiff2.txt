@@ -1,0 +1,45 @@
+tick 300
+page 0
+tick 25
+tap 230 150
+rec 11 ch_r0
+tick 7
+tap 230 150
+rec 11 ch_r1
+tick 7
+tap 230 150
+rec 11 ch_r2
+tick 7
+tap 230 150
+rec 11 ch_r3
+tick 7
+tap 230 150
+rec 11 ch_r4
+tick 7
+tick 400
+tap 20 150
+rec 11 ch_l0
+tick 13
+tap 20 150
+rec 11 ch_l1
+tick 13
+tap 20 150
+rec 11 ch_l2
+tick 13
+tap 20 150
+rec 11 ch_l3
+tick 13
+tap 20 150
+rec 11 ch_l4
+tick 13
+page 4
+tick 2
+tap 230 150
+rec 3 q1
+tap 20 150
+rec 12 q2
+tick 700
+tap 230 40
+rec 12 q3
+tap 20 280
+rec 12 q4

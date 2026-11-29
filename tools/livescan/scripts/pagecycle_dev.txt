@@ -1,0 +1,91 @@
+tick 300
+page 0
+tick 60
+devrec 30 idle_p0
+page 1
+tick 60
+devrec 30 idle_p1
+page 2
+tick 60
+devrec 30 idle_p2
+page 3
+tick 60
+devrec 30 idle_p3
+page 4
+tick 60
+devrec 30 idle_p4
+page 5
+tick 60
+devrec 30 idle_p5
+page 0
+tick 60
+mcount 1
+tapcost 20 150 0tobounceL
+devrec 14 xit_0tobounceL
+mcount 0
+page 0
+tick 60
+mcount 1
+tapcost 230 150 0to1
+devrec 14 xit_0to1
+mcount 0
+page 1
+tick 60
+mcount 1
+tapcost 20 150 1to0
+devrec 14 xit_1to0
+mcount 0
+page 1
+tick 60
+mcount 1
+tapcost 230 150 1to2
+devrec 14 xit_1to2
+mcount 0
+page 2
+tick 60
+mcount 1
+tapcost 20 150 2to1
+devrec 14 xit_2to1
+mcount 0
+page 2
+tick 60
+mcount 1
+tapcost 230 150 2to3
+devrec 14 xit_2to3
+mcount 0
+page 3
+tick 60
+mcount 1
+tapcost 20 150 3to2
+devrec 14 xit_3to2
+mcount 0
+page 3
+tick 60
+mcount 1
+tapcost 230 150 3to4
+devrec 14 xit_3to4
+mcount 0
+page 4
+tick 60
+mcount 1
+tapcost 20 150 4to3
+devrec 14 xit_4to3
+mcount 0
+page 4
+tick 60
+mcount 1
+tapcost 230 150 4to5
+devrec 14 xit_4to5
+mcount 0
+page 5
+tick 60
+mcount 1
+tapcost 20 150 5to4
+devrec 14 xit_5to4
+mcount 0
+page 5
+tick 60
+mcount 1
+tapcost 230 150 5tobounceR
+devrec 14 xit_5tobounceR
+mcount 0

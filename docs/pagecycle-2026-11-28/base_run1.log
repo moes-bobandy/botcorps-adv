@@ -1,0 +1,58 @@
+t=0 BACKLIGHT 80% (duty 204/255) (SIM)
+t=0 CONTROLbot boot settings scan=0 vol=40 bri=80 chime=1 time=0 bar=3 tone=0 rain=1 rainmode=0
+t=13209 devrec idle_p0 30 frames
+t=16545 devrec idle_p1 30 frames
+t=19862 devrec idle_p2 30 frames
+t=22534 devrec idle_p3 30 frames
+t=26075 devrec idle_p4 30 frames
+t=29313 devrec idle_p5 30 frames
+TAPCOST 0tobounceL tap 20,150 -> pager-pin-left handler_ms=29.42 inflates=0 rle_bytes=35016 slide_used=35016
+PAGER: slide frames=1 avg=985 us max=985 us infl=7 cache=35016 rle=35016
+t=32256 devrec xit_0tobounceL 14 frames
+MCOUNT malloc=2 bytes=80072 free=1 peak_live_approx=45056
+TAPCOST 0to1 tap 230,150 -> pager-pin-right handler_ms=28.72 inflates=4294967289 rle_bytes=35016 slide_used=43432
+PAGER: slide frames=1 avg=669 us max=669 us infl=14 cache=43432 rle=35016
+t=34730 devrec xit_0to1 14 frames
+MCOUNT malloc=3 bytes=80072 free=2 peak_live_approx=45056
+TAPCOST 1to0 tap 20,150 -> pager-pin-left handler_ms=28.86 inflates=4294967282 rle_bytes=35016 slide_used=43432
+PAGER: slide frames=1 avg=881 us max=881 us infl=14 cache=43432 rle=35016
+t=37699 devrec xit_1to0 14 frames
+MCOUNT malloc=3 bytes=80072 free=2 peak_live_approx=45056
+TAPCOST 1to2 tap 230,150 -> pager-pin-right handler_ms=29.73 inflates=4294967282 rle_bytes=35016 slide_used=43432
+PAGER: slide frames=1 avg=1870 us max=1870 us infl=14 cache=43432 rle=35016
+t=40382 devrec xit_1to2 14 frames
+MCOUNT malloc=3 bytes=80072 free=2 peak_live_approx=45056
+TAPCOST 2to1 tap 20,150 -> pager-pin-left handler_ms=29.57 inflates=4294967282 rle_bytes=35016 slide_used=43432
+PAGER: slide frames=1 avg=1841 us max=1841 us infl=14 cache=43432 rle=35016
+t=43023 devrec xit_2to1 14 frames
+MCOUNT malloc=3 bytes=80072 free=2 peak_live_approx=45056
+TAPCOST 2to3 tap 230,150 -> pager-pin-right handler_ms=29.45 inflates=4294967282 rle_bytes=35016 slide_used=35016
+PAGER: slide frames=1 avg=517 us max=517 us infl=7 cache=35016 rle=35016
+t=45281 devrec xit_2to3 14 frames
+MCOUNT malloc=3 bytes=101656 free=1 peak_live_approx=66640
+TAPCOST 3to2 tap 20,150 -> pager-pin-left handler_ms=29.08 inflates=4294967289 rle_bytes=35016 slide_used=35016
+PAGER: slide frames=1 avg=450 us max=450 us infl=7 cache=35016 rle=35016
+t=47880 devrec xit_3to2 14 frames
+MCOUNT malloc=2 bytes=80072 free=2 peak_live_approx=45056
+TAPCOST 3to4 tap 230,150 -> pager-pin-right handler_ms=29.64 inflates=4294967289 rle_bytes=35016 slide_used=35016
+PAGER: slide frames=2 avg=330 us max=332 us infl=14 cache=35016 rle=35016
+t=50419 devrec xit_3to4 14 frames
+MCOUNT malloc=2 bytes=80072 free=2 peak_live_approx=45056
+TAPCOST 4to3 tap 20,150 -> pager-pin-left handler_ms=29.21 inflates=4294967282 rle_bytes=35016 slide_used=35016
+PAGER: slide frames=1 avg=576 us max=576 us infl=7 cache=35016 rle=35016
+t=52684 devrec xit_4to3 14 frames
+MCOUNT malloc=3 bytes=101656 free=1 peak_live_approx=66640
+TAPCOST 4to5 tap 230,150 -> pager-pin-right handler_ms=29.16 inflates=4294967289 rle_bytes=35016 slide_used=43432
+PAGER: slide frames=1 avg=1936 us max=1936 us infl=7 cache=43432 rle=35016
+t=55328 devrec xit_4to5 14 frames
+MCOUNT malloc=3 bytes=80072 free=2 peak_live_approx=45056
+TAPCOST 5to4 tap 20,150 -> pager-pin-left handler_ms=29.07 inflates=4294967289 rle_bytes=35016 slide_used=43432
+PAGER: slide frames=1 avg=2183 us max=2183 us infl=7 cache=43432 rle=35016
+t=58108 devrec xit_5to4 14 frames
+MCOUNT malloc=3 bytes=80072 free=2 peak_live_approx=45056
+TAPCOST 5tobounceR tap 230,150 -> pager-pin-right handler_ms=29.03 inflates=4294967289 rle_bytes=35016 slide_used=35016
+PAGER: slide frames=1 avg=367 us max=367 us infl=0 cache=35016 rle=35016
+t=60604 devrec xit_5tobounceR 14 frames
+MCOUNT malloc=2 bytes=80072 free=1 peak_live_approx=45056
+px pushed by overlays: 45966754
+MOUI tot=0 part=0

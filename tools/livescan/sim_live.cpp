@@ -43,6 +43,13 @@ static long g_px_pushed = 0;
  * that changes more than once between wstart and wstop showed an intermediate state on the panel (a flash). */
 static bool g_w = false; static uint16_t g_w0[320][240]; static uint8_t g_wc[320][240]; static long g_wblack = 0, g_wpx = 0;
 static int g_wpx_x = -1, g_wpx_y = -1;
+#include <stdlib.h>
+/* pagecycle probe (sim-only, scratch/cyd-pagecycle-2026-11-28): malloc/free/realloc accounting through ld --wrap */
+extern "C" { void *__real_malloc(size_t); void __real_free(void *); void *__real_realloc(void *, size_t); }
+static long g_mc_n = 0, g_mc_b = 0, g_mc_f = 0, g_mc_peak = 0, g_mc_live = 0; static bool g_mc_on = false;
+extern "C" void *__wrap_malloc(size_t n) { if (g_mc_on) { ++g_mc_n; g_mc_b += (long)n; g_mc_live += (long)n; if (g_mc_live > g_mc_peak) g_mc_peak = g_mc_live; } return __real_malloc(n); }
+extern "C" void __wrap_free(void *p) { if (g_mc_on && p) ++g_mc_f; __real_free(p); }
+extern "C" void *__wrap_realloc(void *p, size_t n) { if (g_mc_on) { ++g_mc_n; g_mc_b += (long)n; } return __real_realloc(p, n); }
 #include "dev_model.h"   /* v1.2.17: device timeline model (devrec), host only */
 static inline void wput(int y, int x, uint16_t v)
 {
@@ -350,6 +357,12 @@ int main(int argc, char **argv)
         else if (!strcmp(cmd, "recstart")) { char nm[64]; if (fscanf(sc, "%63s", nm) != 1) return 2; char p[512]; snprintf(p, sizeof p, "%s/%s.rgb", argv[2], nm); g_rec = fopen(p, "wb"); }
         else if (!strcmp(cmd, "recstop")) { if (g_rec) fclose(g_rec); g_rec = nullptr; remove("/tmp/.sim_rec_part"); }
         else if (!strcmp(cmd, "tap")) { int x, y; if (fscanf(sc, "%d %d", &x, &y) != 2) return 2; sim_use_pal(); const char *r = lv_tap(x, y); printf("t=%u tap %d,%d -> %s (scr=%d seg=%d)\n", t_ms, x, y, r, lv_scr, -1); }
+        else if (!strcmp(cmd, "mcount")) { int on; if (fscanf(sc, "%d", &on) != 1) return 2; if (on) { g_mc_n = g_mc_b = g_mc_f = g_mc_peak = g_mc_live = 0; g_mc_on = true; } else { g_mc_on = false; printf("MCOUNT malloc=%ld bytes=%ld free=%ld peak_live_approx=%ld\n", g_mc_n, g_mc_b, g_mc_f, g_mc_peak); } }
+        else if (!strcmp(cmd, "tapcost")) { /* tapcost X Y NAME: lv_tap on the device model: handler CPU x SIM_DEV_K is charged to the timeline (the loop is blocked) */
+            int x, y; char nm[64]; if (fscanf(sc, "%d %d %63s", &x, &y, nm) != 3) return 2; const double K = getenv("SIM_DEV_K") ? atof(getenv("SIM_DEV_K")) : 1.0;
+            g_pc_c17_n = 0; g_pc_c17_us = 0; sim_use_pal(); const double h0 = dev_host_us(); const unsigned ni0 = lv_pg_ninfl; const char *r = lv_tap(x, y); const double us = (dev_host_us() - h0) * K;
+            t_ms += (unsigned)(us / 1000.0 + 0.5); g_pc_c17_n = 0; g_pc_c17_us = 0;
+            printf("TAPCOST %s tap %d,%d -> %s handler_ms=%.2f inflates=%u rle_bytes=%u slide_used=%u\n", nm, x, y, r, us / 1000.0, lv_pg_ninfl - ni0, (unsigned)lv_pg_rle_n, (unsigned)lv_pg_slide_used); }
         else if (!strcmp(cmd, "waitscr")) {   /* v1.1 waitscr N: tick (30 ms) until lv_scr == N (max 5 s); remembers that time for tickrel */
             int n; if (fscanf(sc, "%d", &n) != 1) return 2; int k = 0; while (lv_scr != n && k++ < 167) tick1(io);
             g_tscr = t_ms; printf("t=%u waitscr %d -> scr=%d%s\n", t_ms, n, lv_scr, lv_scr == n ? "" : " (TIMEOUT)"); }
@@ -491,7 +504,7 @@ int main(int argc, char **argv)
                 g_dev_cpu = now; g_dev_cpu_acc = 0; const long px0 = g_dev_px; const int w0 = g_dev_nwin; dev_mark();
                 lv_tick(io, t_ms);
                 dev_cpu(); E = g_dev_cpu > g_dev_dma ? g_dev_cpu : g_dev_dma;
-                fprintf(ft, "f=%d start=%.3f ms=%.3f cpu=%.3f step=%.3f px=%ld win=%d\n", i, now / 1000.0, (E - now) / 1000.0, g_dev_cpu_acc / 1000.0, last_s < 0 ? 0.0 : (now - last_s) / 1000.0, g_dev_px - px0, g_dev_nwin - w0);
+                fprintf(ft, "f=%d start=%.3f ms=%.3f cpu=%.3f step=%.3f px=%ld win=%d c17n=%ld c17ms=%.2f\n", i, now / 1000.0, (E - now) / 1000.0, g_dev_cpu_acc / 1000.0, last_s < 0 ? 0.0 : (now - last_s) / 1000.0, g_dev_px - px0, g_dev_nwin - w0, g_pc_c17_n, g_pc_c17_us * g_dev_k / 1000.0); g_pc_c17_n = 0; g_pc_c17_us = 0;
                 last_s = now;
                 put(fo, fb);
                 while (cam <= E) { dev_panel_at(cam); put(fc, g_cam); cam += LV_DEV_CAM_MS * 1000.0; }

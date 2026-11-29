@@ -117,8 +117,15 @@ static int lv_c17_settle_ms(int page)
 }
 
 
+#if LV_PG_PROF
+static long g_pc_c17_n = 0; static double g_pc_c17_us = 0;   /* pagecycle probe (sim only) */
+static double pc_now_us(void) { timespec t; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &t); return t.tv_sec * 1e6 + t.tv_nsec / 1e3; }
+#endif
 static void lv_c17_render(int page, int rel)
 {
+#if LV_PG_PROF
+    const double pc0 = pc_now_us(); struct PcT { double t0; ~PcT() { ++g_pc_c17_n; g_pc_c17_us += pc_now_us() - t0; } } pct{pc0};
+#endif
     for (int by = 0; by < LV_CB_PH; ++by) {   /* locked plate frame (same call as the v1.2.22 panels), black field */
         uint16_t tmp[240]; memset(tmp, 0, sizeof tmp);
         lv_pg_pan_plate(tmp, LV_CB_PY0 + by, lv_pg_fx_acc(), lv_rgb(0, 0, 0));

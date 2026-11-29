@@ -1,0 +1,20 @@
+screen frames diff_px diff_px_outside_radar_disk(r50.5 @ (119.5,142.5))
+dl 35 0 0
+dlplay 35 0 0
+g2 35 0 0
+gib 35 0 0
+gibdeck 35 0 0
+logsub 35 21 21
+mo 35 0 0
+p0 35 0 0
+p1 35 0 0
+p2 35 0 0
+p3 35 0 0
+p4 35 0 0
+p5 35 0 0
+rsfind 35 0 0
+rslist 35 0 0
+rsmain 35 0 0
+rsradar 35 14375 0
+rstrack 35 0 0
+TOTAL frames 630 outside-disk px 21

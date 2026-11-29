@@ -1,0 +1,9 @@
+SAMPLE build (LV_RS_SAMPLE=1), lock sim_script (page 7): new vs ceae9db
+radarbot_1_main@1x.png diff px 0 outside radar disk 0
+radarbot_2_sweep@1x.png diff px 544 outside radar disk 0
+radarbot_2_sweep_acid@1x.png diff px 569 outside radar disk 0
+radarbot_2_sweep_amber@1x.png diff px 565 outside radar disk 0
+radarbot_2_sweep_prism@1x.png diff px 681 outside radar disk 0
+radarbot_3_finder@1x.png diff px 0 outside radar disk 0
+radarbot_4_nearest@1x.png diff px 0 outside radar disk 0
+radarbot_5_track@1x.png diff px 0 outside radar disk 0

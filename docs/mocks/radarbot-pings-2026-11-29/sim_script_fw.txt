@@ -1,0 +1,31 @@
+tick 300
+motion 1
+theme 22
+page 7
+tick 100
+dump main
+tap 120 140
+tick 400
+dump radar_a
+tick 23
+dump radar_b
+theme 23
+tick 10
+dump radar_amber
+theme 28
+tick 10
+dump radar_acid
+theme 9
+tick 10
+dump radar_prism
+theme 22
+tick 10
+tap 103 262
+tick 60
+dump find
+tap 140 262
+tick 60
+dump list
+tap 177 262
+tick 300
+dump track

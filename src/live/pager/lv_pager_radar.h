@@ -295,22 +295,31 @@ static void lv_rs_radar_row(uint16_t *row, int y)
         else if ((rd == 34 || rd == 17) && ((lx + ly) & 1) == 0) row[x] = lv_mix(row[x], inkH, 14, 16);
         if ((lx == 54 || lx == 55 || ly == 54 || ly == 55) && ((lx + ly) & 3) < 2 && d < 49.5f && dl > 0.06f) row[x] = lv_mix(row[x], inkM, 10, 16);
     }
+    /* v1.2.32 fix (Mobandy 2026-11-29 3:09 PM ET: "hard to track the pings"): pings are BIGGER (core radius 2.6/1.9/1.3 -> 3.4/2.8/2.2, ring 1 px, so the NEAREST bracket (h 5) still sits clear)
+     * and BRIGHTER (core is the theme LEAD ink lifted toward white, never below 11/16 strength as it ages, was 5/16), and they sit
+     * ON TOP of the rain: pass 0 cuts a 1.5 px dark keyline around every ping so the rain glyphs never show through it, pass 1 paints
+     * ring + core opaque over that. Rain, sweep, rings, brackets and text are unchanged. */
+    for (int pass = 0; pass < 2; ++pass)
     for (int i = 0; i < lv_rs_f.nb; ++i) {
         const float bx = lv_rs_f.bx[i], by = lv_rs_f.by[i], since = lv_rs_f.since[i];
-        const float dyb = (float)ly - by; if (dyb < -7.f || dyb > 7.f) continue;
-        const float rb = lv_rs_f.dbm[i] > -52 ? 2.6f : (lv_rs_f.dbm[i] > -68 ? 1.9f : 1.3f);
+        const float dyb = (float)ly - by; if (dyb < -10.f || dyb > 10.f) continue;
+        const float rb = lv_rs_f.dbm[i] > -52 ? 3.4f : (lv_rs_f.dbm[i] > -68 ? 2.8f : 2.2f);
         const float fade = 1.f - since / LV_RS_2PI * 0.88f;
-        const int a = (int)(fade * 16.f + 0.5f);
+        const int a = 11 + (int)(fade * 5.f + 0.5f);              /* 11..16 of 16: an old ping dims a little, never into the rain */
+        const int wk = since < 1.0f ? (int)((1.f - since) * 8.f) + 4 : 4;   /* white lift: a fresh hit flares, then holds at 4/16 */
         const float ringr = since < 1.0f ? 2.f + since * 9.f : -1.f;
-        for (int lx = (int)bx - 8; lx <= (int)bx + 8; ++lx) {
+        for (int lx = (int)bx - 11; lx <= (int)bx + 11; ++lx) {
             if (lx < 2 || lx >= LV_PG_FX_S - 2) continue;
             const float dx = (float)lx - bx, d = sqrtf(dx * dx + dyb * dyb);
             const int x = X0 + lx;
             const float cr = sqrtf((lx - 54.5f) * (lx - 54.5f) + (ly - cy) * (ly - cy)); if (cr > LV_RS_R + 0.5f) continue;
-            if (d <= rb) row[x] = lv_mix(row[x], lv_rs_ink(C17_LEAD, x, y), a < 5 ? 5 : a, 16);
-            else if (d <= rb + 1.f) row[x] = lv_mix(row[x], lv_rs_ink(C17_HOT, x, y), a < 4 ? 4 : (a * 3) / 4, 16);
-            else if (ringr > 0.f && fabsf(d - ringr - rb) < 0.6f) row[x] = lv_mix(row[x], lv_rs_ink(C17_LEAD, x, y), (int)((1.f - since) * 14.f), 16);
+            if (pass == 0) { if (d <= rb + 2.5f) row[x] = lv_mix(row[x], lv_rgb(0, 0, 0), 14, 16); continue; }
+            const uint16_t bg = lv_rgb(0, 0, 0);
+            if (d <= rb) row[x] = lv_mix(bg, lv_mix(lv_rs_ink(C17_LEAD, x, y), lv_hex(0xFFFFFF), wk, 16), a, 16);
+            else if (d <= rb + 1.0f) row[x] = lv_mix(bg, lv_rs_ink(C17_HOT, x, y), a, 16);
+            else if (ringr > 0.f && fabsf(d - ringr - rb) < 0.7f) row[x] = lv_mix(row[x], lv_rs_ink(C17_LEAD, x, y), 6 + (int)((1.f - since) * 10.f), 16);
         }
+        if (pass == 0) continue;
         if (i == lv_rs_f.near) {
             const int ix = (int)(bx + 0.5f), iy = (int)(by + 0.5f), h = 5, ry = ly - iy;
             if (ry == -h || ry == h) { for (int k = 0; k < 3; ++k) { const int xs[2] = { ix - h + k, ix + h - k }; for (int s = 0; s < 2; ++s) if (xs[s] >= 2 && xs[s] < LV_PG_FX_S - 2) row[X0 + xs[s]] = lv_rs_ink(C17_LEAD, X0 + xs[s], y); } }

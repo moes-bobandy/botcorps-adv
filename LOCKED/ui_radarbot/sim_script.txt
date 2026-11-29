@@ -1,0 +1,22 @@
+tick 300
+motion 1
+page 6
+theme 22
+tick 150
+rec 60 rm_main
+tap 120 140
+rec 90 rm_sweep
+tap 103 262
+rec 90 rm_find
+tap 140 262
+rec 60 rm_list
+tap 177 262
+rec 90 rm_track
+tap 66 262
+tick 10
+theme 23
+rec 45 rm_amber
+theme 28
+rec 45 rm_acid
+theme 9
+rec 45 rm_prism

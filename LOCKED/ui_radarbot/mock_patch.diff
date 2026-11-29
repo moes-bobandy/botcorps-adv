@@ -1,0 +1,116 @@
+diff --git a/src/live/lv_core.h b/src/live/lv_core.h
+index 9e85cf3..9e7c691 100644
+--- a/src/live/lv_core.h
++++ b/src/live/lv_core.h
+@@ -271,16 +271,17 @@ static bool lv_rs_on = false;
+ #endif
+ #if LV_CYD27_LOGSUB
+ static bool lv_ls_on = false;
+-#if LV_MOCK_RADARBOT
+-#define LV_BANNER_BACK_LS (lv_scr == LV_SC_HOME && (lv_ls_on || lv_rs_on))
+-#else
+ #define LV_BANNER_BACK_LS (lv_scr == LV_SC_HOME && lv_ls_on)
+-#endif
+ #else
+ #define LV_BANNER_BACK_LS 0
+ #endif
++#if LV_MOCK_RADARBOT
++#define LV_BANNER_BACK_RS (lv_scr == LV_SC_HOME && lv_rs_on)   /* MOCK: back-arrow on the RADARbot sub; does NOT disable the theme-tinted banner (LOGbot's LS path still does) */
++#else
++#define LV_BANNER_BACK_RS 0
++#endif
+ #ifndef LV_BANNER_BACK_ON
+-#define LV_BANNER_BACK_ON (     lv_scr == LV_SC_RADAR     || (LV_DL_GAME && lv_scr == LV_SC_DL)     || (LV_MO_INSIDE && lv_scr == LV_SC_MO)     || LV_BANNER_BACK_CT || LV_BANNER_BACK_TR || LV_BANNER_BACK_LS     || (LV_TERM_PS && lv_scr == LV_SC_TPSG2 && !LV_CYD22_G2))
++#define LV_BANNER_BACK_ON (     lv_scr == LV_SC_RADAR     || (LV_DL_GAME && lv_scr == LV_SC_DL)     || (LV_MO_INSIDE && lv_scr == LV_SC_MO)     || LV_BANNER_BACK_CT || LV_BANNER_BACK_TR || LV_BANNER_BACK_LS || LV_BANNER_BACK_RS     || (LV_TERM_PS && lv_scr == LV_SC_TPSG2 && !LV_CYD22_G2))
+ #endif
+ 
+ /* ---------- state ---------- */
+@@ -718,6 +719,41 @@ struct LvTickCtx { int span0, span1; };
+ #if LV_CB
+ static bool lv_cb_tint_active(void) { return !lv_hunt_bar_on() && !LV_BANNER_BACK_LS && (LV_CB_TICKER_ALL || lv_scr == LV_SC_CONTROLBOT || lv_scr == LV_SC_HOME); }   /* pager home uses the same tinted ticker */
+ #endif
++#if LV_MOCK_RADARBOT
++/* MOCK only: the same Stripe-Slot back geometry as lv_banner_back_draw, but every colour comes from the live
++ * Color UI tint (lv_cb_tint_colors: LV_ACC / LV_HDR of the current theme). The locked red/gold
++ * lv_banner_back_draw is left untouched so LOGbot, GIBSON radar, and the games stay pixel-identical. */
++static void lv_rs_banner_back_draw(LvBand &B)
++{
++    if (!lv_rs_on) return;
++    const int x0 = LV_R_BANNER_BACK.x0, y0 = LV_R_BANNER_BACK.y0;
++    const int x1 = LV_R_BANNER_BACK.x1, y1 = LV_R_BANNER_BACK.y1;
++    const uint16_t acc = lv_hex(lv_cb_g_stripe_a), brt = lv_hex(lv_cb_g_stripe_b);
++    const uint16_t ink = lv_hex(lv_cb_g_ink), bg = lv_hex(lv_cb_g_bg);
++    const uint16_t hi = lv_hex(lv_mix3(lv_cb_g_ink, 0xffffff, 4, 5));
++    const int ph = (int)(lv_now / 40);
++    auto stripe = [&](int x, int y) -> uint16_t {
++        return (((x + (y <= 3 ? y : -y) + ph) / 5) & 1) ? acc : brt;
++    };
++    auto in_stripes = [&](int y) { return y <= 3 || y >= 21; };
++    for (int y = y0; y <= y1; ++y) for (int x = x0; x <= x1; ++x) {
++        uint16_t c = bg;
++        if (in_stripes(y)) c = stripe(x, y);
++        b_pix(B, x, y, c);
++    }
++    for (int y = y0; y <= y1; ++y) b_pix(B, x1, y, in_stripes(y) ? stripe(x1, y) : brt);
++    const int sx = 4, sy = 6, sw = 25, sh = 12;
++    for (int y = 0; y < sh; ++y) for (int x = 0; x < sw; ++x) {
++        const int cap = (y < 2 || y >= sh - 2) ? (2 - ((y < 2) ? y : (sh - 1 - y))) : 0;
++        if (x < cap || x >= sw - cap) continue;
++        uint16_t c = bg;
++        if (y == 0 || x == cap) c = lv_dim(brt, 4, 8);
++        else if (y == sh - 1 || x == sw - cap - 1) c = brt;
++        b_pix(B, sx + x, sy + y, c);
++    }
++    lv_banner_back_chevron(B, 15, 12, ink, hi);
++}
++#endif
+ #ifndef LV_RD_SEL_BANNER_HOOK
+ #define LV_RD_SEL_BANNER_HOOK 1   /* mock/v1220 item 3 (lv_radar.h LV_RD_SEL_BANNER) */
+ #endif
+@@ -732,7 +768,11 @@ static void lv_scene_ticker(LvBand &B, void *vctx)
+ #endif
+     if (lv_hunt_bar_on()) { lv_hunt_bar(B); return; }   /* hunting: the banner stops scrolling and becomes the hunt bar */
+ #if LV_CB
+-    if (lv_cb_tint_active()) { lv_cb_tint_colors(lv_theme); lv_scene_ticker_tint(B, c->span1); return; }   /* fw-3locks-1116 */
++    if (lv_cb_tint_active()) { lv_cb_tint_colors(lv_theme); lv_scene_ticker_tint(B, c->span1);
++#if LV_MOCK_RADARBOT
++        lv_rs_banner_back_draw(B);   /* MOCK: theme-ink Stripe Slot on the RADARbot sub; no-op on every other HOME page */
++#endif
++        return; }   /* fw-3locks-1116 */
+ #endif
+ #if LV_RD_SEL_BANNER_HOOK
+     { char nm[34]; uint16_t dc;   /* mock/v1220 item 3: GIBSON selected tower -> its name, held, in its colour */
+diff --git a/src/live/pager/lv_pager_radar.h b/src/live/pager/lv_pager_radar.h
+index 695b544..26c4bfe 100644
+--- a/src/live/pager/lv_pager_radar.h
++++ b/src/live/pager/lv_pager_radar.h
+@@ -9,7 +9,8 @@
+  *   Bezel / pins / ring stay grey.
+  * SUBSCREEN (tap the chip; the banner Stripe-Slot back returns, same as LOGbot's subscreen): identical board; the centre
+  *   square (65,88)-(174,197) never moves or resizes and shows the selected mode (sweep / Finder / nearest list / BLE track)
+- *   with purple rain behind it. The lower typed home panel is replaced by LOGbot-style control chips (RADAR / FIND / LIST /
++ *   with purple rain behind it. The sweep beam, range rings and blips use the live Color UI accent
++ *   (lv_theme_at / lv_rs_ink) and recolour on every theme, including multi-colour ones; nothing in the sweep is hardcoded. The lower typed home panel is replaced by LOGbot-style control chips (RADAR / FIND / LIST /
+  *   TRACK) plus a short per-mode status line and an EX.DATA tag. Tapping a chip switches the mode; only the square content
+  *   changes. Ink is the live theme (lv_theme_at). Host float trig (a firmware port would use the existing LUTs). */
+ #pragma once
+@@ -215,8 +216,8 @@ static void lv_rs_radar_row(uint16_t *row, int y)
+             const float k = 1.f - dl / 2.2f; const int a = (int)(k * k * 9.f);
+             if (a > 0) row[x] = lv_mix(row[x], inkM, a, 16);
+         }
+-        if (dl < 0.045f + 0.5f / (d + 6.f) && d < LV_RS_R) row[x] = lv_hex(0xFFFFFF);
+-        else if (dl > 6.283f - 0.02f) row[x] = lv_hex(0xFFFFFF);
++        if (dl < 0.045f + 0.5f / (d + 6.f) && d < LV_RS_R) row[x] = lv_rs_ink(C17_LEAD, x, y);   /* beam: live theme, never a hardcoded colour */
++        else if (dl > 6.283f - 0.02f) row[x] = lv_rs_ink(C17_LEAD, x, y);
+         const int rd = (int)(d + 0.5f);
+         if (rd == 50) row[x] = lv_mix(row[x], inkH, 15, 16);
+         else if ((rd == 34 || rd == 17) && ((lx + ly) & 1) == 0) row[x] = lv_mix(row[x], inkH, 14, 16);
+@@ -234,7 +235,7 @@ static void lv_rs_radar_row(uint16_t *row, int y)
+             const float dx = (float)lx - bx, d = sqrtf(dx * dx + dyb * dyb);
+             const int x = X0 + lx;
+             const float cr = sqrtf((lx - 54.5f) * (lx - 54.5f) + (ly - cy) * (ly - cy)); if (cr > LV_RS_R + 0.5f) continue;
+-            if (d <= rb) row[x] = lv_mix(row[x], lv_hex(0xFFFFFF), a < 5 ? 5 : a, 16);
++            if (d <= rb) row[x] = lv_mix(row[x], lv_rs_ink(C17_LEAD, x, y), a < 5 ? 5 : a, 16);
+             else if (d <= rb + 1.f) row[x] = lv_mix(row[x], lv_rs_ink(C17_HOT, x, y), a < 4 ? 4 : (a * 3) / 4, 16);
+             else if (ringr > 0.f && fabsf(d - ringr - rb) < 0.6f) row[x] = lv_mix(row[x], lv_rs_ink(C17_LEAD, x, y), (int)((1.f - since) * 14.f), 16);
+         }

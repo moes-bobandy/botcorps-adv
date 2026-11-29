@@ -1,0 +1,25 @@
+RADARbot MOCK gate (host sim, real C++ renderer). SIM-ONLY, not a board pass. MOCK ONLY, not in any bin.
+base: v1.2.31 code bcd9c72 (branch fw/cyd-v1.2.31-2026-11-28)
+
+Sweep chrome (beam, range rings, blips) uses live Color UI ink (lv_theme_at / lv_rs_ink). The purple rain and
+the flat Blaze Pink #FF1F8E face are unchanged. Mode chips stay in the lower panel.
+
+Banner finding (not RADARbot-only; pre-existing):
+- The HOME pager uses the theme-tinted ticker (lv_cb_tint_active in src/live/lv_core.h:720,
+  lv_scene_ticker_tint via lv_controlbot_tint.h). That is why the MAIN RADARbot page already followed the theme.
+- Opening a Stripe-Slot back screen used to force the locked hazard banner (hardcoded red #e00000 / gold #ffb000)
+  because lv_cb_tint_active() is false when LV_BANNER_BACK_LS is set (lv_core.h:720), and lv_scene_ticker then
+  paints the fallback at lv_core.h:800 and lv_banner_back_draw at lv_core.h:678 (gold 0xffb000).
+- The same fallback is used on LOGbot's subscreen (LV_BANNER_BACK_LS), GIBSON radar, the DL game, and Morpheus
+  (LV_BANNER_BACK_ON). LV_CB_TICKER_ALL defaults to 0 on purpose so those locked screens stay pixel-identical.
+- RADARbot fix is mock-only and scoped: LV_BANNER_BACK_RS (lv_core.h:279) keeps the back arrow but does not
+  disable the tint. lv_rs_banner_back_draw (lv_core.h:726) paints the Stripe Slot in the live tint colours.
+  LOGbot / GIBSON / games still use the locked red/gold path and stay 0 px vs v1.2.31.
+
+1) flag OFF vs unmodified bcd9c72: pages 0-5 0 px; gib_scan 0 px; logsub 0 px back-to-back and flag-off vs flag-on.
+2) flag ON vs bcd9c72: only the pager pip band y=25..29 (7 pips vs 6). logsub 0 px, gib_scan 0 px.
+3) theme recolor proof, same sweep frame, Color UI themes:
+   VAPOR GRID vs AMBER CRT: banner 5475 px, square 7018 px, total 21124 px
+   VAPOR GRID vs ACID GRID: banner 5479 px, square 5156 px, total 19261 px
+   AMBER CRT vs ACID GRID:  banner 5470 px, square 6874 px, total 20975 px
+   VAPOR GRID vs PRISM:     banner 5484 px, square 6532 px, total 20642 px

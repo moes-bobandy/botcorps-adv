@@ -41,6 +41,11 @@
 #define LV_PG_CTL      3
 #define LV_PG_TERMINAL 4
 #define LV_PG_HACKBOT  5
+#if LV_MOCK_FLOCKDRONE
+#undef LV_PG_N
+#define LV_PG_N        7
+#define LV_PG_FLOCKDRONE 6   /* MOCK ONLY: FLOCKdrone mashup, placed last (placement is not decided) */
+#endif
 #elif LV_PG_TERMINAL_PAGE
 #define LV_PG_N        5
 #define LV_PG_BOTPHEUS 0
@@ -117,6 +122,9 @@ static int lv_pg_art(int page)
     /* blobs 0 BOTpheus, 1 GIBSONbot, 2 chip-plate (HACKbot / LOGbot), 3 TERMINALbot; CONTROLbot has none */
     int8_t A[LV_PG_N];
     A[LV_PG_BOTPHEUS] = 0; A[LV_PG_HACKBOT] = 2; A[LV_PG_GIBSON] = 1; A[LV_PG_TERMINAL] = 3; A[LV_PG_LOGBOT] = 2; A[LV_PG_CTL] = -1;
+#if LV_MOCK_FLOCKDRONE
+    A[LV_PG_FLOCKDRONE] = 2;   /* stock chip-plate; no new bot face (placeholder) */
+#endif
 #elif LV_PG_TERMINAL_PAGE
     /* 7db0c6d: blobs 0 BOTpheus, 1 GIBSONbot, 2 HACKbot, 3 TERMINALbot; compose uses blob 2 + gold for TERMINAL */
     static const int8_t A[LV_PG_N] = {0, 2, 1, 3, -1};
@@ -365,7 +373,11 @@ static void lv_pg_pips_row(uint16_t *row, int y, int page)
     uint8_t on[3], dim[3];
     lv_pg_pip_ink(on, dim);
 #if LV_PG_TERMINAL_PAGE && LV_CYD19_LOGBOT
+    #if LV_MOCK_FLOCKDRONE
+    const float CX0 = 96.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* MOCK: 7 pips, centred on x=120 */
+#else
     const float CX0 = 100.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* CYD-19: 6 pips, still centred on x=120 */
+#endif
 #elif LV_PG_TERMINAL_PAGE
     const float CX0 = 104.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* 7db0c6d: 5 pips, still centred on x=120 */
 #else
@@ -449,10 +461,11 @@ static void lv_pg_compose_row(uint16_t *row, int y, int page, LvPgSet &S)
     if (lv_cb_blk_on && page == LV_PG_CTL && y >= lv_cb_blk.y0 && y <= lv_cb_blk.y1)
         for (int x = lv_cb_blk.x0; x <= lv_cb_blk.x1; ++x) row[x] = lv_cb_invert(row[x], x, y);
 
-    if (!lv_ls_active()) lv_pg_pips_row(row, y, page);
 #if LV_CYD27_LOGSUB
-    else lv_ls_strip_row(row, y);
+    if (lv_ls_active()) lv_ls_strip_row(row, y);
+    else
 #endif
+    if (!lv_fd_active()) lv_pg_pips_row(row, y, page);
 }
 
 /* ---- v1.2.31 pin-scroll (Mobandy 2026-11-28): arrow chips are gone.
@@ -488,7 +501,7 @@ static uint32_t lv_pg_pill_guard = 0;   /* v1.2.5: ignore further rail taps unti
 #define LV_PG_PILL_DEBOUNCE 280
 static int lv_pg_chip_at(int x, int y)   /* 1 left, 2 right, 0 none; pin-rail wins over the coil when the point is near both */
 {
-    if (lv_ls_active()) return 0;
+    if (lv_ls_active() || lv_fd_active()) return 0;
     for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_L[i], x, y)) return 1;
     for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_R[i], x, y)) return 2;
     return 0;   /* always hittable inside the strip: start_slide bounces at an end */
@@ -537,7 +550,7 @@ static void lv_pg_chip_row(uint16_t *row, int y, const LvRect &P, int dir, bool 
 
 static void lv_pg_pills_row(uint16_t *row, int y)
 {
-    if (lv_ls_active()) return;   /* CYD-27 mock: no pager chrome on the LOGbot subscreen */
+    if (lv_ls_active() || lv_fd_active()) return;   /* CYD-27 / MOCK: no pager chrome on the subscreen */
     (void)row; (void)y;   /* v1.2.31: nothing painted over the pins (no chips, no press glow) */
 }
 
@@ -763,6 +776,9 @@ static const char *lv_pg_tap(int x, int y)
 {
     if (lv_pg_swiped) { lv_pg_swiped = false; return "pager-swipe"; }
     if (lv_pg_anim) return "pager-busy";
+#if LV_MOCK_FLOCKDRONE
+    if (lv_fd_active()) { const char *a = lv_fd_tap(x, y); return a ? a : "fdsub-none"; }
+#endif
 #if LV_CYD27_LOGSUB
     if (lv_ls_active()) {   /* CYD-27 mock: LOGbot subscreen. Every tap is the "last tap" the TOUCH cell reports. */
         lv_ls_tx = x; lv_ls_ty = y;
@@ -803,6 +819,9 @@ static const char *lv_pg_tap(int x, int y)
         lv_go_soon(LV_SC_TPSG2, 0); return "pager-terminal-g2-panel";
     }
 #endif
+#if LV_MOCK_FLOCKDRONE
+    if (lv_pg_page == LV_PG_FLOCKDRONE && lv_in(LV_CB_FACE, x, y)) { lv_fd_enter(); return "pager-fd-sub"; }   /* MOCK: the F/D chip opens the hunt subscreen */
+#endif
 #if LV_CYD19_LOGBOT
     if (lv_pg_page == LV_PG_LOGBOT && (lv_in(LV_CB_FACE, x, y) || (x >= LV_CB_PX0 && x < LV_CB_PX0 + LV_CB_PW && y >= LV_CB_PY0 && y < LV_CB_PY0 + LV_CB_PH))) {
 #if LV_CYD27_LOGSUB
@@ -817,7 +836,7 @@ static const char *lv_pg_tap(int x, int y)
 static void lv_pg_touch(bool down, int x, int y)
 {
     if (lv_pg_anim) return;
-    if (lv_ls_active()) return;   /* CYD-27 mock: no coil swipe on the subscreen */
+    if (lv_ls_active() || lv_fd_active()) return;   /* CYD-27 / MOCK: no coil swipe on the subscreen */
     if (down) {
         if (!lv_pg_dragging) {
             if (lv_pg_chip_at(x, y)) return;   /* v1.2.5: a chip press is not a coil swipe; wait for the release tap */
@@ -857,5 +876,8 @@ static void lv_pg_set_page(int p)
     lv_pg_page = p; lv_pg_anim = 0; lv_pg_dirty = true;
 #if LV_CYD27_LOGSUB
     lv_ls_on = false;   /* CYD-27 mock: a sim page jump leaves the subscreen */
+#endif
+#if LV_MOCK_FLOCKDRONE
+    lv_fd_on = false;
 #endif
 }

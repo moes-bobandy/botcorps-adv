@@ -32,6 +32,9 @@ static int lv_pg_keep_feat(uint16_t c, int page)
     if (page == LV_PG_TERMINAL) return c == lv_rgb(40, 24, 8) || c == lv_rgb(41, 24, 8);   /* 7db0c6d gold-face eyes (lv_pg_gold of black) stay on top */
 #endif
 #if LV_CYD19_LOGBOT
+#if LV_MOCK_FLOCKDRONE
+    if (page == LV_PG_FLOCKDRONE) return c == 0;   /* MOCK: stock chip-plate eye sockets stay black (placeholder face, no new bot) */
+#endif
     if (page == LV_PG_LOGBOT) return c == 0;   /* house chip-plate sockets (blob 2 / lv_pg_ch_row), same source eyes as TERMINALbot, stay on top */
 #endif
     return 0;
@@ -126,6 +129,10 @@ static void lv_lb_face_row(uint16_t *row, int y, const uint8_t *fr);   /* lv_pag
 static void lv_lb_panel_row(uint16_t *row, int y);
 static int lv_lb_tab = 0;   /* 0 = SCAN LOG, 1 = SYSTEM LOG */
 #endif
+#if LV_MOCK_FLOCKDRONE
+static inline bool lv_fd_active(void);
+static void lv_fd_face_row(uint16_t *row, int y, const uint8_t *fr);   /* lv_pager_flockdrone.h */
+#endif
 #if LV_CYD27_LOGSUB
 static inline bool lv_ls_active(void);   /* lv_pager_logsub.h */
 #if LV_CYD27_LOGSUB_B
@@ -134,6 +141,9 @@ static void lv_lsb_face_row(uint16_t *row, int y);   /* lv_pager_logsub.h: var B
 #endif
 static void lv_pg_face_fx_row(uint16_t *row, int y, int page, const uint8_t *fr)
 {
+#if LV_MOCK_FLOCKDRONE
+    if (page == LV_PG_FLOCKDRONE) { if (y >= LV_PG_FX_Y0 && y <= LV_PG_FX_Y1) lv_fd_face_row(row, y, fr); return; }
+#endif
 #if LV_CYD19_LOGBOT
     if (page == LV_PG_LOGBOT) {
 #if LV_CYD27_LOGSUB && LV_CYD27_LOGSUB_B
@@ -354,10 +364,14 @@ static void lv_pg_pan_terminal(uint16_t *row, int y, uint16_t acc)
 #include "lv_pager_term17.h"   /* CYD-17 mock: terminal-prompt readout panels (off unless LV_CYD17_PANEL_TERM) */
 #include "lv_pager_log19.h"   /* CYD-19 mock: LOGbot page (off unless LV_CYD19_LOGBOT) */
 #include "lv_pager_logsub.h"   /* CYD-27 mock: LOGbot subscreen (off unless LV_CYD27_LOGSUB) */
+#include "lv_pager_flockdrone.h"   /* MOCK ONLY: FLOCKdrone hunt page + list/info panel (off unless LV_MOCK_FLOCKDRONE) */
 static void lv_pg_panel_fx_row(uint16_t *row, int y, int page)
 {
 #if LV_CYD19_LOGBOT
     if (page == LV_PG_LOGBOT) { if (lv_c17_alloc()) lv_lb_panel_row(row, y); return; }
+#endif
+#if LV_MOCK_FLOCKDRONE
+    if (page == LV_PG_FLOCKDRONE && lv_fd_active()) { if (lv_c17_alloc()) lv_fd_panel_row(row, y); return; }
 #endif
 #if LV_CYD17_PANEL_TERM
     if (page != LV_PG_CTL && lv_c17_alloc()) { lv_c17_row(row, y, page); return; }   /* alloc fail -> locked panel */

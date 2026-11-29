@@ -1,0 +1,233 @@
+{
+ "off": {
+  "vs_expected_full_frame": [
+   0,
+   null
+  ],
+  "chip_vs_contrast_mock": [
+   0,
+   null
+  ],
+  "exit_vs_wide_mock": [
+   0,
+   null
+  ],
+  "panel_rest_vs_wide_mock": [
+   0,
+   null
+  ],
+  "outside_panel_dialog_vs_3d7d548": [
+   0,
+   null
+  ],
+  "full_vs_mock_still_raw": [
+   267,
+   [
+    49,
+    25,
+    149,
+    231
+   ]
+  ]
+ },
+ "on": {
+  "vs_expected_full_frame": [
+   0,
+   null
+  ],
+  "chip_vs_contrast_mock": [
+   0,
+   null
+  ],
+  "exit_vs_wide_mock": [
+   0,
+   null
+  ],
+  "panel_rest_vs_wide_mock": [
+   0,
+   null
+  ],
+  "outside_panel_dialog_vs_3d7d548": [
+   0,
+   null
+  ],
+  "full_vs_mock_still_raw": [
+   1171,
+   [
+    49,
+    5,
+    238,
+    237
+   ]
+  ]
+ },
+ "off2": {
+  "vs_expected_full_frame": [
+   0,
+   null
+  ],
+  "chip_vs_contrast_mock": [
+   0,
+   null
+  ],
+  "exit_vs_wide_mock": [
+   0,
+   null
+  ],
+  "panel_rest_vs_wide_mock": [
+   0,
+   null
+  ],
+  "outside_panel_dialog_vs_3d7d548": [
+   0,
+   null
+  ],
+  "full_vs_mock_still_raw": [
+   1377,
+   [
+    49,
+    5,
+    236,
+    231
+   ]
+  ]
+ },
+ "lnchr": {
+  "vs_expected_full_frame": [
+   0,
+   null
+  ],
+  "chip_vs_contrast_mock": [
+   0,
+   null
+  ],
+  "exit_vs_wide_mock": [
+   0,
+   null
+  ],
+  "panel_rest_vs_wide_mock": [
+   0,
+   null
+  ],
+  "outside_panel_dialog_vs_3d7d548": [
+   0,
+   null
+  ],
+  "full_vs_mock_still_raw": [
+   1669,
+   [
+    9,
+    5,
+    238,
+    231
+   ]
+  ]
+ },
+ "confirm": {
+  "vs_expected_full_frame": [
+   0,
+   null
+  ],
+  "chip_vs_contrast_mock": [
+   0,
+   null
+  ],
+  "exit_vs_wide_mock": [
+   0,
+   null
+  ],
+  "panel_rest_vs_wide_mock": [
+   0,
+   null
+  ],
+  "outside_panel_dialog_vs_3d7d548": [
+   0,
+   null
+  ],
+  "full_vs_mock_still_raw": [
+   1008,
+   [
+    49,
+    5,
+    238,
+    231
+   ]
+  ],
+  "dialog_vs_confirm_mock": [
+   0,
+   null
+  ]
+ },
+ "cancel": {
+  "vs_expected_full_frame": [
+   0,
+   null
+  ],
+  "chip_vs_contrast_mock": [
+   0,
+   null
+  ],
+  "exit_vs_wide_mock": [
+   0,
+   null
+  ],
+  "panel_rest_vs_wide_mock": [
+   0,
+   null
+  ],
+  "outside_panel_dialog_vs_3d7d548": [
+   0,
+   null
+  ],
+  "full_vs_mock_still_raw": [
+   936,
+   [
+    1,
+    5,
+    238,
+    231
+   ]
+  ]
+ },
+ "afteroff": {
+  "vs_expected_full_frame": [
+   22271,
+   [
+    0,
+    1,
+    239,
+    315
+   ]
+  ],
+  "chip_vs_contrast_mock": [
+   0,
+   null
+  ],
+  "exit_vs_wide_mock": [
+   0,
+   null
+  ],
+  "panel_rest_vs_wide_mock": [
+   0,
+   null
+  ],
+  "outside_panel_dialog_vs_3d7d548": [
+   22271,
+   [
+    0,
+    1,
+    239,
+    315
+   ]
+  ],
+  "full_vs_mock_still_raw": [
+   777,
+   [
+    1,
+    5,
+    238,
+    231
+   ]
+  ]
+ }
+}

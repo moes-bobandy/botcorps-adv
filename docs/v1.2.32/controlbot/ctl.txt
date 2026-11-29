@@ -1,0 +1,28 @@
+tick 300
+motion 1
+theme 22
+page 3
+tick 2000
+dump off
+tap 80 230
+tick 2000
+dump on
+tap 80 230
+tick 2000
+dump off2
+cblauncher 1
+tick 2000
+dump lnchr
+cblauncher 0
+tick 2000
+tap 156 272
+tick 400
+dump confirm
+tap 20 20
+tick 400
+dump cancel
+tap 156 272
+tick 400
+tap 70 150
+tick 600
+dump afteroff

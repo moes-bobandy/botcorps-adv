@@ -1,0 +1,21 @@
+screen files diff_px in_CTLpanel(45..196,220..290) in_LOGbot_SDfree_cell(15..59,38..55) OTHER
+dl 29 0 0 0 0 []
+dlplay 29 0 0 0 0 []
+g2 29 0 0 0 0 []
+gib 29 0 0 0 0 []
+gibdeck 29 0 0 0 0 []
+logsub 29 11 0 0 11 [(62, 47, 66, 53)]
+mo 29 0 0 0 0 []
+p0 29 0 0 0 0 []
+p1 29 0 0 0 0 []
+p2 29 0 0 0 0 []
+p3 29 31058 31058 0 0 [(49, 223, 187, 289), (49, 223, 191, 289)]
+p3b 29 31058 31058 0 0 [(49, 223, 187, 289), (49, 223, 191, 289)]
+p4 29 0 0 0 0 []
+p5 29 0 0 0 0 []
+p6 29 0 0 0 0 []
+p7 29 0 0 0 0 []
+rsub 29 0 0 0 0 []
+rsubback 29 0 0 0 0 []
+TOTAL 522 62127 62116 0 11
+fixed-FS rerun (/dev/shm outdir, sequential): 464 non-CTL screens (29 themes x 16 kinds), diff px 0

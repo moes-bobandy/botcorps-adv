@@ -263,14 +263,28 @@ static const LvRect LV_R_BANNER_BACK_HIT = {0, 0, 39, 39};
 #ifndef LV_CYD27_LOGSUB_B
 #define LV_CYD27_LOGSUB_B 0   /* CYD-27 variant B (v1.2.26: ON in env cyd_livescan): live log fills the face window; bottom plate is uniform filter/action chips. Needs LV_CYD27_LOGSUB. */
 #endif
+#ifndef LV_MOCK_RADARBOT
+#define LV_MOCK_RADARBOT 0   /* MOCK ONLY (2026-11-28, RADARbot): 7th pager page + radar-blip subscreen (pager/lv_pager_radar.h). Not in any bin. */
+#endif
+#if LV_MOCK_RADARBOT
+static bool lv_rs_on = false;
+#endif
 #if LV_CYD27_LOGSUB
 static bool lv_ls_on = false;
 #define LV_BANNER_BACK_LS (lv_scr == LV_SC_HOME && lv_ls_on)
 #else
 #define LV_BANNER_BACK_LS 0
 #endif
+#if LV_MOCK_RADARBOT
+#define LV_BANNER_BACK_RS (lv_scr == LV_SC_HOME && lv_rs_on)   /* MOCK: back-arrow on the RADARbot sub; does NOT disable the theme-tinted banner (LOGbot's LS path still does) */
+#else
+#define LV_BANNER_BACK_RS 0
+#endif
+#ifndef LV_MOCK_MOGOTCHIBOT
+#define LV_MOCK_MOGOTCHIBOT 0   /* MOCK ONLY (2026-11-29, MOGOTCHIbot): 7th pager page + pet face (pager/lv_pager_mogotchibot.h). Not in any bin. */
+#endif
 #ifndef LV_BANNER_BACK_ON
-#define LV_BANNER_BACK_ON (     lv_scr == LV_SC_RADAR     || (LV_DL_GAME && lv_scr == LV_SC_DL)     || (LV_MO_INSIDE && lv_scr == LV_SC_MO)     || LV_BANNER_BACK_CT || LV_BANNER_BACK_TR || LV_BANNER_BACK_LS     || (LV_TERM_PS && lv_scr == LV_SC_TPSG2 && !LV_CYD22_G2))
+#define LV_BANNER_BACK_ON (     lv_scr == LV_SC_RADAR     || (LV_DL_GAME && lv_scr == LV_SC_DL)     || (LV_MO_INSIDE && lv_scr == LV_SC_MO)     || LV_BANNER_BACK_CT || LV_BANNER_BACK_TR || LV_BANNER_BACK_LS || LV_BANNER_BACK_RS     || (LV_TERM_PS && lv_scr == LV_SC_TPSG2 && !LV_CYD22_G2))
 #endif
 
 /* ---------- state ---------- */
@@ -708,8 +722,47 @@ struct LvTickCtx { int span0, span1; };
 #if LV_CB
 static bool lv_cb_tint_active(void) { return !lv_hunt_bar_on() && !LV_BANNER_BACK_LS && (LV_CB_TICKER_ALL || lv_scr == LV_SC_CONTROLBOT || lv_scr == LV_SC_HOME); }   /* pager home uses the same tinted ticker */
 #endif
+#if LV_MOCK_RADARBOT
+/* MOCK only: the same Stripe-Slot back geometry as lv_banner_back_draw, but every colour comes from the live
+ * Color UI tint (lv_cb_tint_colors: LV_ACC / LV_HDR of the current theme). The locked red/gold
+ * lv_banner_back_draw is left untouched so LOGbot, GIBSON radar, and the games stay pixel-identical. */
+static void lv_rs_banner_back_draw(LvBand &B)
+{
+    if (!lv_rs_on) return;
+    const int x0 = LV_R_BANNER_BACK.x0, y0 = LV_R_BANNER_BACK.y0;
+    const int x1 = LV_R_BANNER_BACK.x1, y1 = LV_R_BANNER_BACK.y1;
+    const uint16_t acc = lv_hex(lv_cb_g_stripe_a), brt = lv_hex(lv_cb_g_stripe_b);
+    const uint16_t ink = lv_hex(lv_cb_g_ink), bg = lv_hex(lv_cb_g_bg);
+    const uint16_t hi = lv_hex(lv_mix3(lv_cb_g_ink, 0xffffff, 4, 5));
+    const int ph = (int)(lv_now / 40);
+    auto stripe = [&](int x, int y) -> uint16_t {
+        return (((x + (y <= 3 ? y : -y) + ph) / 5) & 1) ? acc : brt;
+    };
+    auto in_stripes = [&](int y) { return y <= 3 || y >= 21; };
+    for (int y = y0; y <= y1; ++y) for (int x = x0; x <= x1; ++x) {
+        uint16_t c = bg;
+        if (in_stripes(y)) c = stripe(x, y);
+        b_pix(B, x, y, c);
+    }
+    for (int y = y0; y <= y1; ++y) b_pix(B, x1, y, in_stripes(y) ? stripe(x1, y) : brt);
+    const int sx = 4, sy = 6, sw = 25, sh = 12;
+    for (int y = 0; y < sh; ++y) for (int x = 0; x < sw; ++x) {
+        const int cap = (y < 2 || y >= sh - 2) ? (2 - ((y < 2) ? y : (sh - 1 - y))) : 0;
+        if (x < cap || x >= sw - cap) continue;
+        uint16_t c = bg;
+        if (y == 0 || x == cap) c = lv_dim(brt, 4, 8);
+        else if (y == sh - 1 || x == sw - cap - 1) c = brt;
+        b_pix(B, sx + x, sy + y, c);
+    }
+    lv_banner_back_chevron(B, 15, 12, ink, hi);
+}
+#endif
 #ifndef LV_RD_SEL_BANNER_HOOK
 #define LV_RD_SEL_BANNER_HOOK 1   /* mock/v1220 item 3 (lv_radar.h LV_RD_SEL_BANNER) */
+#endif
+#if LV_MOCK_MOGOTCHIBOT
+static bool lv_mg_banner_active(void);   /* pager/lv_pager_mogotchibot.h, defined later in this TU */
+static void lv_mg_banner_draw(LvBand &B);
 #endif
 #if LV_RD_SEL_BANNER_HOOK
 static bool lv_rd_sel_banner(char *name, int n, uint16_t *col);   /* lv_radar.h */
@@ -721,8 +774,15 @@ static void lv_scene_ticker(LvBand &B, void *vctx)
     if (lv_scr == LV_SC_RADAR && lv_rd_info_on()) { lv_rd_info_draw(B); return; }   /* MOCK 1111 INFO: the file-drop chrome owns the top bar */
 #endif
     if (lv_hunt_bar_on()) { lv_hunt_bar(B); return; }   /* hunting: the banner stops scrolling and becomes the hunt bar */
+#if LV_MOCK_MOGOTCHIBOT
+    if (lv_mg_banner_active()) { lv_mg_banner_draw(B); return; }   /* MOCK: special-edition pet banner, same LV_R_TICK size */
+#endif
 #if LV_CB
-    if (lv_cb_tint_active()) { lv_cb_tint_colors(lv_theme); lv_scene_ticker_tint(B, c->span1); return; }   /* fw-3locks-1116 */
+    if (lv_cb_tint_active()) { lv_cb_tint_colors(lv_theme); lv_scene_ticker_tint(B, c->span1);
+#if LV_MOCK_RADARBOT
+        lv_rs_banner_back_draw(B);   /* MOCK: theme-ink Stripe Slot on the RADARbot sub; no-op on every other HOME page */
+#endif
+        return; }   /* fw-3locks-1116 */
 #endif
 #if LV_RD_SEL_BANNER_HOOK
     { char nm[34]; uint16_t dc;   /* mock/v1220 item 3: GIBSON selected tower -> its name, held, in its colour */
@@ -1363,6 +1423,9 @@ static void lv_tick(const LkIo &io, uint32_t now)
  * opened from it, else the pager; everything else -> the pager */
 static const char *lv_back(void)
 {
+#if LV_MOCK_RADARBOT
+    if (lv_scr == LV_SC_HOME && lv_rs_on) { lv_rs_leave(); return "backbot-radarsub"; }   /* MOCK: RADARbot subscreen -> RADARbot page */
+#endif
 #if LV_CYD27_LOGSUB
     if (lv_scr == LV_SC_HOME && lv_ls_on) { lv_ls_leave(); return "backbot-logsub"; }   /* CYD-27 mock: LOGbot subscreen -> LOGbot pager page */
 #endif

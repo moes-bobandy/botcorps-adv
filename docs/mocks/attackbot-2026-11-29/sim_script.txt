@@ -1,0 +1,16 @@
+tick 300
+motion 1
+page 6
+theme 22
+tick 20
+tap 120 140
+tick 50
+dump ab_1_list
+tap 102 262
+tick 4
+dump ab_2_confirm
+tap 95 169
+tick 27
+dump ab_3_progress
+tick 50
+dump ab_4_saved

@@ -1,0 +1,569 @@
+diff --git a/src/live/lv_core.h b/src/live/lv_core.h
+index 4731a1a..3c63a87 100644
+--- a/src/live/lv_core.h
++++ b/src/live/lv_core.h
+@@ -269,8 +269,17 @@ static bool lv_ls_on = false;
+ #else
+ #define LV_BANNER_BACK_LS 0
+ #endif
++#ifndef LV_MOCK_ATTACKBOT
++#define LV_MOCK_ATTACKBOT 0   /* MOCK ONLY (2026-11-29, ATTACKbot): 7th pager page + list/confirm/progress subscreen (pager/lv_pager_attackbot.h). Not in any bin. */
++#endif
++#if LV_MOCK_ATTACKBOT
++static bool lv_ab_on = false;
++#define LV_BANNER_BACK_AB (lv_scr == LV_SC_HOME && lv_ab_on)   /* MOCK: back-arrow on the ATTACKbot sub; does NOT disable the theme-tinted banner */
++#else
++#define LV_BANNER_BACK_AB 0
++#endif
+ #ifndef LV_BANNER_BACK_ON
+-#define LV_BANNER_BACK_ON (     lv_scr == LV_SC_RADAR     || (LV_DL_GAME && lv_scr == LV_SC_DL)     || (LV_MO_INSIDE && lv_scr == LV_SC_MO)     || LV_BANNER_BACK_CT || LV_BANNER_BACK_TR || LV_BANNER_BACK_LS     || (LV_TERM_PS && lv_scr == LV_SC_TPSG2 && !LV_CYD22_G2))
++#define LV_BANNER_BACK_ON (     lv_scr == LV_SC_RADAR     || (LV_DL_GAME && lv_scr == LV_SC_DL)     || (LV_MO_INSIDE && lv_scr == LV_SC_MO)     || LV_BANNER_BACK_CT || LV_BANNER_BACK_TR || LV_BANNER_BACK_LS || LV_BANNER_BACK_AB     || (LV_TERM_PS && lv_scr == LV_SC_TPSG2 && !LV_CYD22_G2))
+ #endif
+ 
+ /* ---------- state ---------- */
+@@ -708,6 +717,41 @@ struct LvTickCtx { int span0, span1; };
+ #if LV_CB
+ static bool lv_cb_tint_active(void) { return !lv_hunt_bar_on() && !LV_BANNER_BACK_LS && (LV_CB_TICKER_ALL || lv_scr == LV_SC_CONTROLBOT || lv_scr == LV_SC_HOME); }   /* pager home uses the same tinted ticker */
+ #endif
++#if LV_MOCK_ATTACKBOT
++/* MOCK only: the same Stripe-Slot back geometry as lv_banner_back_draw, but every colour comes from the live
++ * Color UI tint (lv_cb_tint_colors: LV_ACC / LV_HDR of the current theme). The locked red/gold
++ * lv_banner_back_draw is left untouched so LOGbot, GIBSON radar, and the games stay pixel-identical. */
++static void lv_ab_banner_back_draw(LvBand &B)
++{
++    if (!lv_ab_on) return;
++    const int x0 = LV_R_BANNER_BACK.x0, y0 = LV_R_BANNER_BACK.y0;
++    const int x1 = LV_R_BANNER_BACK.x1, y1 = LV_R_BANNER_BACK.y1;
++    const uint16_t acc = lv_hex(lv_cb_g_stripe_a), brt = lv_hex(lv_cb_g_stripe_b);
++    const uint16_t ink = lv_hex(lv_cb_g_ink), bg = lv_hex(lv_cb_g_bg);
++    const uint16_t hi = lv_hex(lv_mix3(lv_cb_g_ink, 0xffffff, 4, 5));
++    const int ph = (int)(lv_now / 40);
++    auto stripe = [&](int x, int y) -> uint16_t {
++        return (((x + (y <= 3 ? y : -y) + ph) / 5) & 1) ? acc : brt;
++    };
++    auto in_stripes = [&](int y) { return y <= 3 || y >= 21; };
++    for (int y = y0; y <= y1; ++y) for (int x = x0; x <= x1; ++x) {
++        uint16_t c = bg;
++        if (in_stripes(y)) c = stripe(x, y);
++        b_pix(B, x, y, c);
++    }
++    for (int y = y0; y <= y1; ++y) b_pix(B, x1, y, in_stripes(y) ? stripe(x1, y) : brt);
++    const int sx = 4, sy = 6, sw = 25, sh = 12;
++    for (int y = 0; y < sh; ++y) for (int x = 0; x < sw; ++x) {
++        const int cap = (y < 2 || y >= sh - 2) ? (2 - ((y < 2) ? y : (sh - 1 - y))) : 0;
++        if (x < cap || x >= sw - cap) continue;
++        uint16_t c = bg;
++        if (y == 0 || x == cap) c = lv_dim(brt, 4, 8);
++        else if (y == sh - 1 || x == sw - cap - 1) c = brt;
++        b_pix(B, sx + x, sy + y, c);
++    }
++    lv_banner_back_chevron(B, 15, 12, ink, hi);
++}
++#endif
+ #ifndef LV_RD_SEL_BANNER_HOOK
+ #define LV_RD_SEL_BANNER_HOOK 1   /* mock/v1220 item 3 (lv_radar.h LV_RD_SEL_BANNER) */
+ #endif
+@@ -722,7 +766,11 @@ static void lv_scene_ticker(LvBand &B, void *vctx)
+ #endif
+     if (lv_hunt_bar_on()) { lv_hunt_bar(B); return; }   /* hunting: the banner stops scrolling and becomes the hunt bar */
+ #if LV_CB
+-    if (lv_cb_tint_active()) { lv_cb_tint_colors(lv_theme); lv_scene_ticker_tint(B, c->span1); return; }   /* fw-3locks-1116 */
++    if (lv_cb_tint_active()) { lv_cb_tint_colors(lv_theme); lv_scene_ticker_tint(B, c->span1);
++#if LV_MOCK_ATTACKBOT
++        lv_ab_banner_back_draw(B);   /* MOCK: theme-ink Stripe Slot on the ATTACKbot sub; no-op on every other HOME page */
++#endif
++        return; }   /* fw-3locks-1116 */
+ #endif
+ #if LV_RD_SEL_BANNER_HOOK
+     { char nm[34]; uint16_t dc;   /* mock/v1220 item 3: GIBSON selected tower -> its name, held, in its colour */
+@@ -1366,6 +1414,9 @@ static const char *lv_back(void)
+ #if LV_CYD27_LOGSUB
+     if (lv_scr == LV_SC_HOME && lv_ls_on) { lv_ls_leave(); return "backbot-logsub"; }   /* CYD-27 mock: LOGbot subscreen -> LOGbot pager page */
+ #endif
++#if LV_MOCK_ATTACKBOT
++    if (lv_scr == LV_SC_HOME && lv_ab_on) { lv_ab_leave(); return "backbot-absub"; }   /* MOCK: audit subscreen -> ATTACKbot page */
++#endif
+ #if LV_RD_INFO
+     if (lv_scr == LV_SC_RADAR && lv_rd_info) { lv_rd_info_close(); return "backbot-radar-info"; }   /* MOCK 1111: INFO -> radar, same tower */
+ #endif
+diff --git a/src/live/pager/lv_pager.h b/src/live/pager/lv_pager.h
+index e96b7d5..af3a184 100644
+--- a/src/live/pager/lv_pager.h
++++ b/src/live/pager/lv_pager.h
+@@ -41,6 +41,11 @@
+ #define LV_PG_CTL      3
+ #define LV_PG_TERMINAL 4
+ #define LV_PG_HACKBOT  5
++#if LV_MOCK_ATTACKBOT
++#undef LV_PG_N
++#define LV_PG_N        7
++#define LV_PG_ATTACK   6   /* MOCK ONLY: ATTACKbot, placed last (placement is not decided) */
++#endif
+ #elif LV_PG_TERMINAL_PAGE
+ #define LV_PG_N        5
+ #define LV_PG_BOTPHEUS 0
+@@ -117,6 +122,9 @@ static int lv_pg_art(int page)
+     /* blobs 0 BOTpheus, 1 GIBSONbot, 2 chip-plate (HACKbot / LOGbot), 3 TERMINALbot; CONTROLbot has none */
+     int8_t A[LV_PG_N];
+     A[LV_PG_BOTPHEUS] = 0; A[LV_PG_HACKBOT] = 2; A[LV_PG_GIBSON] = 1; A[LV_PG_TERMINAL] = 3; A[LV_PG_LOGBOT] = 2; A[LV_PG_CTL] = -1;
++#if LV_MOCK_ATTACKBOT
++    A[LV_PG_ATTACK] = 2;   /* stock chip-plate; no new bot face (placeholder) */
++#endif
+ #elif LV_PG_TERMINAL_PAGE
+     /* 7db0c6d: blobs 0 BOTpheus, 1 GIBSONbot, 2 HACKbot, 3 TERMINALbot; compose uses blob 2 + gold for TERMINAL */
+     static const int8_t A[LV_PG_N] = {0, 2, 1, 3, -1};
+@@ -365,7 +373,11 @@ static void lv_pg_pips_row(uint16_t *row, int y, int page)
+     uint8_t on[3], dim[3];
+     lv_pg_pip_ink(on, dim);
+ #if LV_PG_TERMINAL_PAGE && LV_CYD19_LOGBOT
++    #if LV_MOCK_ATTACKBOT
++    const float CX0 = 96.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* MOCK: 7 pips, centred on x=120 */
++#else
+     const float CX0 = 100.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* CYD-19: 6 pips, still centred on x=120 */
++#endif
+ #elif LV_PG_TERMINAL_PAGE
+     const float CX0 = 104.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* 7db0c6d: 5 pips, still centred on x=120 */
+ #else
+@@ -717,6 +729,10 @@ static void lv_pg_frame(bool full)
+     if (slot != seen_slot) { seen_slot = slot; lv_pg_dirty = true; lv_pg_corner_key = -1; lv_pg_rle_slot = -1; }
+ #if LV_CYD27_LOGSUB && LV_CYD27_LOGSUB_B
+     if (lv_ls_active()) lv_lsb_tick();   /* v1.2.26: the SD health read, off the flip-in frame */
++#if LV_MOCK_ATTACKBOT
++    if (lv_ab_active()) lv_ab_tick();
++#endif
++
+ #endif
+     lv_pg_ensure(lv_pg_page);
+     if (lv_pg_anim) {
+@@ -763,6 +779,9 @@ static const char *lv_pg_tap(int x, int y)
+ {
+     if (lv_pg_swiped) { lv_pg_swiped = false; return "pager-swipe"; }
+     if (lv_pg_anim) return "pager-busy";
++#if LV_MOCK_ATTACKBOT
++    if (lv_ab_active()) { lv_ab_tick(); const char *a = lv_ab_tap(x, y); return a ? a : "absub-none"; }
++#endif
+ #if LV_CYD27_LOGSUB
+     if (lv_ls_active()) {   /* CYD-27 mock: LOGbot subscreen. Every tap is the "last tap" the TOUCH cell reports. */
+         lv_ls_tx = x; lv_ls_ty = y;
+@@ -803,6 +822,9 @@ static const char *lv_pg_tap(int x, int y)
+         lv_go_soon(LV_SC_TPSG2, 0); return "pager-terminal-g2-panel";
+     }
+ #endif
++#if LV_MOCK_ATTACKBOT
++    if (lv_pg_page == LV_PG_ATTACK && lv_in(LV_CB_FACE, x, y)) { lv_ab_enter(); return "pager-ab-sub"; }   /* MOCK: the chip opens the audit subscreen */
++#endif
+ #if LV_CYD19_LOGBOT
+     if (lv_pg_page == LV_PG_LOGBOT && (lv_in(LV_CB_FACE, x, y) || (x >= LV_CB_PX0 && x < LV_CB_PX0 + LV_CB_PW && y >= LV_CB_PY0 && y < LV_CB_PY0 + LV_CB_PH))) {
+ #if LV_CYD27_LOGSUB
+@@ -817,7 +839,7 @@ static const char *lv_pg_tap(int x, int y)
+ static void lv_pg_touch(bool down, int x, int y)
+ {
+     if (lv_pg_anim) return;
+-    if (lv_ls_active()) return;   /* CYD-27 mock: no coil swipe on the subscreen */
++    if (lv_ls_active() || lv_ab_active()) return;   /* CYD-27 / MOCK: no coil swipe on the subscreen */
+     if (down) {
+         if (!lv_pg_dragging) {
+             if (lv_pg_chip_at(x, y)) return;   /* v1.2.5: a chip press is not a coil swipe; wait for the release tap */
+@@ -858,4 +880,7 @@ static void lv_pg_set_page(int p)
+ #if LV_CYD27_LOGSUB
+     lv_ls_on = false;   /* CYD-27 mock: a sim page jump leaves the subscreen */
+ #endif
++#if LV_MOCK_ATTACKBOT
++    lv_ab_on = false;
++#endif
+ }
+diff --git a/src/live/pager/lv_pager_attackbot.h b/src/live/pager/lv_pager_attackbot.h
+new file mode 100644
+index 0000000..40bc4bf
+--- /dev/null
++++ b/src/live/pager/lv_pager_attackbot.h
+@@ -0,0 +1,314 @@
++/* MOCK ONLY (2026-11-29, ATTACKbot, sim-only, NOT in any bin): layout of a self-audit page.
++ * Off by default: LV_MOCK_ATTACKBOT is 0, so v1.2.31 renders stay byte-identical (every hook compiles away).
++ * This file only DRAWS plates, labels and EX.DATA sample figures. It does not implement or describe any radio path.
++ *
++ * MAIN page: locked pager board (pins, coil, bezel, banner, pips) + typist panel (placeholder name).
++ *   Face is the stock 110x110 chip-plate (blob 2). No new bot face (name / face / placement TBD).
++ * SUBSCREEN (tap the chip; theme-tinted banner + Stripe-Slot back, same recipe as RADARbot):
++ *   the centre square (65,88)-(174,197) never moves. It shows a network list, a confirm plate, or a progress plate.
++ *   Lower typist panel is replaced by LOGbot-style chips (SCAN / TEST-A / TEST-B / LOG) in the locked chip rects.
++ *   Every figure on screen is stamped EX.DATA. */
++#pragma once
++#if LV_MOCK_ATTACKBOT
++enum { LV_AB_LIST = 0, LV_AB_CONFIRM, LV_AB_PROG, LV_AB_SAVED };
++enum { LV_AB_SCAN = 0, LV_AB_TESTA, LV_AB_TESTB, LV_AB_LOG, LV_AB_NCHIP };
++static uint32_t lv_ab_t0 = 0, lv_ab_flash_t = 0, lv_ab_prog_t0 = 0;
++static int lv_ab_view = LV_AB_LIST, lv_ab_chip = LV_AB_SCAN, lv_ab_flash_id = -1;
++static int lv_ab_sel = 1, lv_ab_pending = LV_AB_TESTA;
++#define LV_AB_NNET 4
++#define LV_AB_PROG_MS 2000
++struct LvAbNet { const char *name; const char *id; int ch; int bars; int clients; };
++/* SAMPLE art only (EX.DATA). Not live readings. */
++static const LvAbNet LV_AB_NET[LV_AB_NNET] = {
++    { "HOME-WIFI", "EX.A1B2",  6, 4, 3 },
++    { "LAB-NET",   "EX.C3D4", 11, 3, 1 },
++    { "IOT-AP",    "EX.E5F6",  1, 2, 5 },
++    { "GUEST",     "EX.G7H8",  6, 1, 0 },
++};
++static const char *const LV_AB_CLAB[LV_AB_NCHIP] = { "SCAN", "TEST-A", "TEST-B", "LOG" };
++/* Same x/y as RADARbot / LOGbot filter-row x and the taller RADARbot chip height. Drawn rects == tap rects. */
++static const LvRect LV_AB_TAB[LV_AB_NCHIP] = {
++    { 49, 240,  82, 285 }, { 86, 240, 119, 285 }, { 123, 240, 156, 285 }, { 160, 240, 193, 285 }
++};
++/* YES / NO on the confirm plate, in screen coords. 45 x 40, inside the locked square. */
++static const LvRect LV_AB_YES = { 73, 150, 117, 189 };
++static const LvRect LV_AB_NO  = { 123, 150, 167, 189 };
++static inline bool lv_ab_active(void) { return lv_ab_on && lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_ATTACK; }
++static void lv_ab_enter(void)
++{
++    lv_ab_on = true; lv_ab_t0 = lv_now; lv_ab_view = LV_AB_LIST; lv_ab_chip = LV_AB_SCAN;
++    lv_ab_flash_id = -1; lv_c17_key = 0xFFFFFFFFu; lv_pg_dirty = true;
++}
++static void lv_ab_leave(void) { lv_ab_on = false; lv_c17_key = 0xFFFFFFFFu; lv_pg_dirty = true; }
++static int lv_ab_pct(void)
++{
++    if (lv_ab_view == LV_AB_SAVED) return 100;
++    if (lv_ab_view != LV_AB_PROG) return 0;
++    uint32_t dt = (uint32_t)(lv_now - lv_ab_prog_t0);
++    int p = (int)((dt * 100u) / LV_AB_PROG_MS);
++    if (p < 0) p = 0; if (p > 100) p = 100; return p;
++}
++static void lv_ab_tick(void)
++{
++    if (!lv_ab_active()) return;
++    if (lv_ab_view == LV_AB_PROG && lv_ab_pct() >= 100) { lv_ab_view = LV_AB_SAVED; lv_pg_dirty = true; }
++}
++static inline uint16_t lv_ab_ink(int role, int x, int y) { return lv_c17_role_px(role, lv_theme_at(lv_theme, x, y)); }
++static void lv_ab_text35(uint16_t *row, int y, int x, int gy, const char *s, uint16_t c)
++{
++    if (y < gy - 1 || y > gy + 5) return;
++    for (int pass = (c == 0 ? 1 : 0); pass < 2; ++pass)
++        for (int i = 0; s[i]; ++i) {
++            int uc = (unsigned char)s[i]; if (uc >= 'a' && uc <= 'z') uc -= 32; if (uc <= 32 || uc > 126) continue;
++            const uint16_t g = LV_F35[uc - 32];
++            for (int bb = 0; bb < 5; ++bb) for (int cc = 0; cc < 3; ++cc) if (g >> (14 - (bb * 3 + cc)) & 1) {
++                const int px = x + i * 4 + cc, py = gy + bb;
++                if (pass == 0) { if (y >= py - 1 && y <= py + 1) { for (int ox = -1; ox <= 1; ++ox) { const int qx = px + ox; if (qx >= LV_PG_FX_X0 + 2 && qx < LV_PG_FX_X0 + LV_PG_FX_S - 2 && (ox == 0 || y == py)) row[qx] = 0; } } }
++                else if (y == py && px >= LV_PG_FX_X0 + 2 && px < LV_PG_FX_X0 + LV_PG_FX_S - 2) row[px] = c;
++            }
++        }
++}
++/* 5x7 into the face row (YES/NO labels). 6 px advance. */
++static void lv_ab_text57(uint16_t *row, int y, int x, int gy, const char *s, uint16_t c)
++{
++    if (y < gy || y > gy + 6) return;
++    const int r = y - gy;
++    for (int i = 0; s[i]; ++i) {
++        int uc = (unsigned char)s[i]; if (uc >= 'a' && uc <= 'z') uc -= 32; if (uc <= 32 || uc > 126) continue;
++        const uint8_t *col5 = &LV_GLCD[(uc - 32) * 5];
++        for (int cc = 0; cc < 5; ++cc) if (col5[cc] >> r & 1) {
++            const int px = x + i * 6 + cc;
++            if (px >= LV_PG_FX_X0 + 2 && px < LV_PG_FX_X0 + LV_PG_FX_S - 2) row[px] = c;
++        }
++    }
++}
++static void lv_ab_flat_face_row(uint16_t *row, int y, const uint8_t *fr)
++{
++    if (fr) memcpy(row + LV_PG_FX_X0, fr, LV_PG_FACE_S * 2);
++}
++static void lv_ab_rim_row(uint16_t *row, int y)
++{
++    const int X0 = LV_PG_FX_X0, ly = y - LV_PG_FX_Y0;
++    if (ly < 2 || ly > LV_PG_FX_S - 3) {
++        for (int x = X0; x < X0 + LV_PG_FX_S; ++x) row[x] = lv_ab_ink((ly == 0 || ly == LV_PG_FX_S - 1) ? C17_T1 : C17_MID, x, y);
++    } else {
++        row[X0] = row[X0 + LV_PG_FX_S - 1] = lv_ab_ink(C17_T1, X0, y);
++        row[X0 + 1] = row[X0 + LV_PG_FX_S - 2] = lv_ab_ink(C17_MID, X0 + 1, y);
++    }
++}
++static void lv_ab_bars_row(uint16_t *row, int y, int x0, int gy, int n, uint16_t on, uint16_t off)
++{
++    /* 4 rising bars, 2 px wide, 1 px gap, heights 2/4/6/8. gy is the baseline (bottom of tallest). */
++    if (y < gy - 8 || y > gy) return;
++    for (int i = 0; i < 4; ++i) {
++        const int h = 2 + i * 2, bx = x0 + i * 3;
++        const int top = gy - h;
++        if (y >= top && y <= gy) {
++            const uint16_t c = (i < n) ? on : off;
++            if (bx >= LV_PG_FX_X0 + 2 && bx < LV_PG_FX_X0 + LV_PG_FX_S - 2) row[bx] = c;
++            if (bx + 1 >= LV_PG_FX_X0 + 2 && bx + 1 < LV_PG_FX_X0 + LV_PG_FX_S - 2) row[bx + 1] = c;
++        }
++    }
++}
++static void lv_ab_list_row(uint16_t *row, int y)
++{
++    const int X0 = LV_PG_FX_X0, ly = y - LV_PG_FX_Y0;
++    const int y0 = 8, pitch = 44;
++    for (int ri = 0; ri < LV_AB_NNET; ++ri) {
++        const int ry0 = y0 + ri * pitch, ry1 = ry0 + pitch - 2;
++        if (ly < ry0 || ly > ry1) continue;
++        if (ly > LV_PG_FX_S - 3) continue;
++        const LvAbNet &n = LV_AB_NET[ri];
++        const int hi = (ri == lv_ab_sel);
++        if (hi) {
++            for (int x = X0 + 3; x <= X0 + LV_PG_FX_S - 4; ++x) row[x] = lv_ab_ink(C17_HOT, x, y);
++        }
++        const uint16_t fg = hi ? lv_hex(0x000000) : lv_ab_ink(C17_LEAD, X0 + 4, y);
++        const uint16_t dim = hi ? lv_hex(0x000000) : lv_ab_ink(C17_TAG, X0 + 4, y);
++        const uint16_t mid = hi ? lv_hex(0x202020) : lv_ab_ink(C17_MID, X0 + 4, y);
++        const int gy1 = LV_PG_FX_Y0 + ry0 + 8;
++        const int gy2 = LV_PG_FX_Y0 + ry0 + 22;
++        lv_ab_text35(row, y, X0 + 5, gy1, n.name, fg);
++        char cnt[8]; snprintf(cnt, sizeof cnt, "%d", n.clients);
++        const int cx = X0 + LV_PG_FX_S - 6 - 4 * (int)strlen(cnt);
++        lv_ab_text35(row, y, cx, gy1, cnt, fg);
++        lv_ab_bars_row(row, y, cx - 16, gy1 + 4, n.bars, fg, mid);
++        lv_ab_text35(row, y, X0 + 5, gy2, n.id, dim);
++        char chs[8]; snprintf(chs, sizeof chs, "CH%d", n.ch);
++        lv_ab_text35(row, y, X0 + LV_PG_FX_S - 6 - 4 * (int)strlen(chs), gy2, chs, dim);
++    }
++}
++static void lv_ab_btn_row(uint16_t *row, int y, const LvRect &R, const char *lab)
++{
++    if (y < R.y0 || y > R.y1) return;
++    const uint16_t ink = lv_ab_ink(C17_LEAD, (R.x0 + R.x1) / 2, y);
++    for (int x = R.x0; x <= R.x1; ++x) {
++        if (x < LV_PG_FX_X0 + 2 || x >= LV_PG_FX_X0 + LV_PG_FX_S - 2) continue;
++        const int e = (x == R.x0 || x == R.x1 || y == R.y0 || y == R.y1);
++        row[x] = e ? lv_ab_ink(C17_HOT, x, y) : lv_rgb(0, 0, 0);
++    }
++    const int lw = (int)strlen(lab) * 6 - 1, cx = (R.x0 + R.x1 - lw) / 2, cy = (R.y0 + R.y1 - 6) / 2;
++    lv_ab_text57(row, y, cx, cy, lab, ink);
++}
++static void lv_ab_confirm_row(uint16_t *row, int y)
++{
++    const int X0 = LV_PG_FX_X0;
++    for (int x = X0 + 2; x < X0 + LV_PG_FX_S - 2; ++x) row[x] = lv_rgb(0, 0, 0);
++    /* inner plate frame */
++    const int ly = y - LV_PG_FX_Y0;
++    if (ly == 6 || ly == LV_PG_FX_S - 7) {
++        for (int x = X0 + 6; x < X0 + LV_PG_FX_S - 6; ++x) row[x] = lv_ab_ink(C17_HOT, x, y);
++    } else if (ly > 6 && ly < LV_PG_FX_S - 7) {
++        row[X0 + 6] = row[X0 + LV_PG_FX_S - 7] = lv_ab_ink(C17_HOT, X0 + 6, y);
++    }
++    const char *l1 = "AUTHORIZED";
++    const char *l2 = "NETWORK ONLY";
++    const int w1 = (int)strlen(l1) * 4 - 1, w2 = (int)strlen(l2) * 4 - 1;
++    lv_ab_text35(row, y, X0 + (LV_PG_FX_S - w1) / 2, LV_PG_FX_Y0 + 16, l1, lv_ab_ink(C17_LEAD, X0 + 20, y));
++    lv_ab_text35(row, y, X0 + (LV_PG_FX_S - w2) / 2, LV_PG_FX_Y0 + 28, l2, lv_ab_ink(C17_LEAD, X0 + 20, y));
++    const char *nm = LV_AB_NET[lv_ab_sel].name;
++    const int wn = (int)strlen(nm) * 4 - 1;
++    lv_ab_text35(row, y, X0 + (LV_PG_FX_S - wn) / 2, LV_PG_FX_Y0 + 42, nm, lv_ab_ink(C17_TAG, X0 + 20, y));
++    lv_ab_text35(row, y, X0 + 34, LV_PG_FX_Y0 + 52, "EX.DATA", lv_ab_ink(C17_MID, X0 + 34, y));
++    lv_ab_btn_row(row, y, LV_AB_YES, "YES");
++    lv_ab_btn_row(row, y, LV_AB_NO,  "NO");
++}
++static void lv_ab_prog_row(uint16_t *row, int y)
++{
++    const int X0 = LV_PG_FX_X0, ly = y - LV_PG_FX_Y0, pct = lv_ab_pct();
++    for (int x = X0 + 2; x < X0 + LV_PG_FX_S - 2; ++x) row[x] = lv_rgb(0, 0, 0);
++    const char *lab = (lv_ab_pending == LV_AB_TESTB) ? "TEST-B" : "TEST-A";
++    const int wl = (int)strlen(lab) * 4 - 1;
++    lv_ab_text35(row, y, X0 + (LV_PG_FX_S - wl) / 2, LV_PG_FX_Y0 + 14, lab, lv_ab_ink(C17_LEAD, X0 + 20, y));
++    const char *nm = LV_AB_NET[lv_ab_sel].name;
++    const int wn = (int)strlen(nm) * 4 - 1;
++    lv_ab_text35(row, y, X0 + (LV_PG_FX_S - wn) / 2, LV_PG_FX_Y0 + 26, nm, lv_ab_ink(C17_TAG, X0 + 20, y));
++    char ps[8]; snprintf(ps, sizeof ps, "%d PCT", pct);
++    const int wp = (int)strlen(ps) * 4 - 1;
++    lv_ab_text35(row, y, X0 + (LV_PG_FX_S - wp) / 2, LV_PG_FX_Y0 + 38, ps, lv_ab_ink(C17_HOT, X0 + 20, y));
++    /* labeled bar, local x 10..99, y 54..66 */
++    const int bx0 = 10, bx1 = 99, by0 = 54, by1 = 66;
++    if (ly >= by0 && ly <= by1) {
++        for (int lx = bx0; lx <= bx1; ++lx) {
++            const int edge = (ly == by0 || ly == by1 || lx == bx0 || lx == bx1);
++            row[X0 + lx] = edge ? lv_ab_ink(C17_MID, X0 + lx, y) : lv_rgb(0, 0, 0);
++        }
++        if (ly > by0 && ly < by1 && pct > 0) {
++            const int fill = bx0 + 1 + (bx1 - bx0 - 2) * pct / 100;
++            for (int lx = bx0 + 1; lx <= fill && lx < bx1; ++lx) row[X0 + lx] = lv_ab_ink(C17_LEAD, X0 + lx, y);
++        }
++    }
++    const char *sv = "SAVED > /SD";
++    const int ws = (int)strlen(sv) * 4 - 1;
++    const uint16_t sc = (lv_ab_view == LV_AB_SAVED) ? lv_ab_ink(C17_LEAD, X0 + 20, y) : lv_ab_ink(C17_MID, X0 + 20, y);
++    lv_ab_text35(row, y, X0 + (LV_PG_FX_S - ws) / 2, LV_PG_FX_Y0 + 78, sv, sc);
++    lv_ab_text35(row, y, X0 + 34, LV_PG_FX_Y0 + 94, "EX.DATA", lv_ab_ink(C17_MID, X0 + 34, y));
++}
++static void lv_ab_fill_row(uint16_t *row, int y)
++{
++    const int X0 = LV_PG_FX_X0;
++    const uint16_t fill = lv_rgb(0, 0, 0);
++    for (int x = X0; x < X0 + LV_PG_FX_S; ++x) row[x] = fill;
++}
++static void lv_ab_mode_row(uint16_t *row, int y)
++{
++    lv_ab_fill_row(row, y);
++    if (lv_ab_view == LV_AB_CONFIRM) lv_ab_confirm_row(row, y);
++    else if (lv_ab_view == LV_AB_PROG || lv_ab_view == LV_AB_SAVED) lv_ab_prog_row(row, y);
++    else lv_ab_list_row(row, y);
++    lv_ab_rim_row(row, y);
++}
++static void lv_ab_face_row(uint16_t *row, int y, const uint8_t *fr)
++{
++    if (lv_ab_active()) lv_ab_mode_row(row, y); else lv_ab_flat_face_row(row, y, fr);
++}
++/* lower-panel chips: same recipe as LOGbot (D-grey frame, black well, theme-ink when selected, 160 ms invert flash).
++ * Labels are 3x5 so TEST-A / TEST-B fit the locked 34 px chip width (5x7 at 6 px advance overflows by 1 px). */
++static void lv_ab_pchar35(int x, int y, char ch, uint16_t c)
++{
++    int uc = (unsigned char)ch; if (uc >= 'a' && uc <= 'z') uc -= 32; if (uc <= 32 || uc > 126) return;
++    const uint16_t g = LV_F35[uc - 32];
++    for (int bb = 0; bb < 5; ++bb) for (int cc = 0; cc < 3; ++cc) if (g >> (14 - (bb * 3 + cc)) & 1) {
++        const int px = x + cc, py = y + bb;
++        const int bx = px - LV_CB_PX0, by = py - LV_CB_PY0;
++        if (bx >= 2 && bx <= LV_CB_PW - 3 && by >= 2 && by <= LV_CB_PH - 3) lv_c17_buf[by][bx] = c;
++    }
++}
++static void lv_ab_btn(int x0, int y0, int x1, int y1, const char *lab, int lit, int flash)
++{
++    const uint16_t fr = lv_rgb(41, 52, 66);
++    for (int y = y0; y <= y1; ++y) for (int x = x0; x <= x1; ++x) {
++        const int o = (x == x0 || x == x1 || y == y0 || y == y1);
++        uint16_t c = o ? fr : lv_rgb(0, 0, 0);
++        if (lit && o) c = lv_ab_ink(C17_HOT, x, y);
++        else if (lit && !o) c = lv_ab_ink(C17_T1, x, y);
++        if (flash) c = lv_hi(c);
++        const int bx = x - LV_CB_PX0, by = y - LV_CB_PY0;
++        if (bx >= 2 && bx <= LV_CB_PW - 3 && by >= 2 && by <= LV_CB_PH - 3) lv_c17_buf[by][bx] = c;
++    }
++    if (!lab) return;
++    const int lw = (int)strlen(lab) * 4 - 1, cx = (x0 + x1 - lw) / 2, cy = (y0 + y1 - 4) / 2;
++    const uint16_t ink = lit ? lv_ab_ink(C17_LEAD, cx, cy) : lv_ab_ink(C17_BODY, cx, cy);
++    for (int i = 0; lab[i]; ++i) lv_ab_pchar35(cx + i * 4, cy, lab[i], ink);
++}
++static void lv_ab_panel_render(void)
++{
++    for (int by = 0; by < LV_CB_PH; ++by) {
++        uint16_t tmp[240]; memset(tmp, 0, sizeof tmp);
++        lv_pg_pan_plate(tmp, LV_CB_PY0 + by, lv_pg_fx_acc(), lv_rgb(0, 0, 0));
++        memcpy(lv_c17_buf[by], tmp + LV_CB_PX0, LV_CB_PW * 2);
++    }
++    const int PX0 = LV_CB_PX0;
++    char st[28] = "";
++    if (lv_ab_view == LV_AB_CONFIRM) snprintf(st, sizeof st, "%s  AUTH", LV_AB_NET[lv_ab_sel].name);
++    else if (lv_ab_view == LV_AB_PROG) snprintf(st, sizeof st, "%s  %d PCT", (lv_ab_pending == LV_AB_TESTB) ? "TEST-B" : "TEST-A", lv_ab_pct());
++    else if (lv_ab_view == LV_AB_SAVED) snprintf(st, sizeof st, "SAVED > /SD");
++    else snprintf(st, sizeof st, "%s  CH%d", LV_AB_NET[lv_ab_sel].name, LV_AB_NET[lv_ab_sel].ch);
++    st[16] = 0;
++    for (int i = 0; st[i]; ++i) lv_c17_char(PX0 + 6 + i * 6, 224, st[i], C17_TAG, C17_T1, C17_NONE);
++    const char *EX = "EX.DATA";
++    for (const char *p = EX; *p; ++p) lv_c17_char(PX0 + 104 + (int)(p - EX) * 6, 224, *p, C17_MID, C17_NONE, C17_NONE);
++    int lit = lv_ab_chip;
++    if (lv_ab_view == LV_AB_CONFIRM || lv_ab_view == LV_AB_PROG || lv_ab_view == LV_AB_SAVED) lit = lv_ab_pending;
++    if (lv_ab_view == LV_AB_LIST) lit = lv_ab_chip;
++    for (int i = 0; i < LV_AB_NCHIP; ++i) {
++        const int flash = (lv_ab_flash_id == i && (int32_t)(lv_ab_flash_t - lv_now) > 0);
++        lv_ab_btn(LV_AB_TAB[i].x0, LV_AB_TAB[i].y0, LV_AB_TAB[i].x1, LV_AB_TAB[i].y1, LV_AB_CLAB[i], lit == i, flash);
++    }
++}
++static void lv_ab_panel_row(uint16_t *row, int y)
++{
++    if (y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH || !lv_c17_bufp) return;
++    if (y == LV_CB_PY0) lv_ab_panel_render();
++    memcpy(row + LV_CB_PX0, lv_c17_buf[y - LV_CB_PY0], LV_CB_PW * 2);
++}
++static const char *lv_ab_tap(int x, int y)
++{
++    if (lv_ab_view == LV_AB_CONFIRM) {
++        if (lv_in(LV_AB_YES, x, y)) {
++            lv_ab_view = LV_AB_PROG; lv_ab_prog_t0 = lv_now; lv_pg_dirty = true; return "ab-yes";
++        }
++        if (lv_in(LV_AB_NO, x, y)) {
++            lv_ab_view = LV_AB_LIST; lv_ab_chip = LV_AB_SCAN; lv_pg_dirty = true; return "ab-no";
++        }
++        return "ab-confirm-none";
++    }
++    for (int i = 0; i < LV_AB_NCHIP; ++i) if (lv_in(LV_AB_TAB[i], x, y)) {
++        lv_ab_flash_id = i; lv_ab_flash_t = lv_now + 160; lv_pg_dirty = true;
++        if (i == LV_AB_SCAN) { lv_ab_view = LV_AB_LIST; lv_ab_chip = LV_AB_SCAN; return "ab-scan"; }
++        if (i == LV_AB_LOG)  { lv_ab_view = LV_AB_LIST; lv_ab_chip = LV_AB_LOG;  return "ab-log"; }
++        lv_ab_pending = i; lv_ab_chip = i; lv_ab_view = LV_AB_CONFIRM; return (i == LV_AB_TESTA) ? "ab-testa" : "ab-testb";
++    }
++    if (lv_ab_view == LV_AB_LIST) {
++        const int ly = y - (LV_PG_FX_Y0 + 8);
++        if (ly >= 0 && ly < LV_AB_NNET * 44 && x >= LV_PG_FX_X0 + 3 && x <= LV_PG_FX_X0 + LV_PG_FX_S - 4) {
++            int ri = ly / 44; if (ri < 0) ri = 0; if (ri >= LV_AB_NNET) ri = LV_AB_NNET - 1;
++            /* only rows that are actually visible in the square (sliver of row 2 is selectable if tapped) */
++            lv_ab_sel = ri; lv_pg_dirty = true; return "ab-sel";
++        }
++    }
++    return "ab-none";
++}
++#else
++#define lv_ab_active() false
++#endif
+diff --git a/src/live/pager/lv_pager_fx.h b/src/live/pager/lv_pager_fx.h
+index a635e9e..387dcc5 100644
+--- a/src/live/pager/lv_pager_fx.h
++++ b/src/live/pager/lv_pager_fx.h
+@@ -32,6 +32,9 @@ static int lv_pg_keep_feat(uint16_t c, int page)
+     if (page == LV_PG_TERMINAL) return c == lv_rgb(40, 24, 8) || c == lv_rgb(41, 24, 8);   /* 7db0c6d gold-face eyes (lv_pg_gold of black) stay on top */
+ #endif
+ #if LV_CYD19_LOGBOT
++#if LV_MOCK_ATTACKBOT
++    if (page == LV_PG_ATTACK) return c == 0;   /* MOCK: stock chip-plate eye sockets stay black (placeholder face) */
++#endif
+     if (page == LV_PG_LOGBOT) return c == 0;   /* house chip-plate sockets (blob 2 / lv_pg_ch_row), same source eyes as TERMINALbot, stay on top */
+ #endif
+     return 0;
+@@ -132,8 +135,15 @@ static inline bool lv_ls_active(void);   /* lv_pager_logsub.h */
+ static void lv_lsb_face_row(uint16_t *row, int y);   /* lv_pager_logsub.h: var B log in the face window */
+ #endif
+ #endif
++#if LV_MOCK_ATTACKBOT
++static inline bool lv_ab_active(void);
++static void lv_ab_face_row(uint16_t *row, int y, const uint8_t *fr);   /* lv_pager_attackbot.h */
++#endif
+ static void lv_pg_face_fx_row(uint16_t *row, int y, int page, const uint8_t *fr)
+ {
++#if LV_MOCK_ATTACKBOT
++    if (page == LV_PG_ATTACK) { if (y >= LV_PG_FX_Y0 && y <= LV_PG_FX_Y1) lv_ab_face_row(row, y, fr); return; }
++#endif
+ #if LV_CYD19_LOGBOT
+     if (page == LV_PG_LOGBOT) {
+ #if LV_CYD27_LOGSUB && LV_CYD27_LOGSUB_B
+@@ -354,11 +364,15 @@ static void lv_pg_pan_terminal(uint16_t *row, int y, uint16_t acc)
+ #include "lv_pager_term17.h"   /* CYD-17 mock: terminal-prompt readout panels (off unless LV_CYD17_PANEL_TERM) */
+ #include "lv_pager_log19.h"   /* CYD-19 mock: LOGbot page (off unless LV_CYD19_LOGBOT) */
+ #include "lv_pager_logsub.h"   /* CYD-27 mock: LOGbot subscreen (off unless LV_CYD27_LOGSUB) */
++#include "lv_pager_attackbot.h"   /* MOCK ONLY: ATTACKbot page + list/confirm/progress (off unless LV_MOCK_ATTACKBOT) */
+ static void lv_pg_panel_fx_row(uint16_t *row, int y, int page)
+ {
+ #if LV_CYD19_LOGBOT
+     if (page == LV_PG_LOGBOT) { if (lv_c17_alloc()) lv_lb_panel_row(row, y); return; }
+ #endif
++#if LV_MOCK_ATTACKBOT
++    if (page == LV_PG_ATTACK && lv_ab_active()) { if (lv_c17_alloc()) lv_ab_panel_row(row, y); return; }
++#endif
+ #if LV_CYD17_PANEL_TERM
+     if (page != LV_PG_CTL && lv_c17_alloc()) { lv_c17_row(row, y, page); return; }   /* alloc fail -> locked panel */
+ #endif
+diff --git a/src/live/pager/lv_pager_term17.h b/src/live/pager/lv_pager_term17.h
+index 092b153..c955239 100644
+--- a/src/live/pager/lv_pager_term17.h
++++ b/src/live/pager/lv_pager_term17.h
+@@ -89,12 +89,13 @@ static void lv_c17_char(int x, int y, char ch, int fg, int g1, int g2)
+ #if LV_CYD17_PANEL_TERM
+ struct LvC17Page { const char *l[LV_C17_NL]; uint8_t kind[LV_C17_NL]; };   /* kind 0 name, 1 role, 2 body, 3 prompt */
+ /* Index = LV_PG_* page id (BOTPHEUS 0, HACKBOT 1, GIBSON 2, TERMINAL 3, CTL 4). Max 23 chars per line. */
+-static const LvC17Page LV_C17_PG[5] = {
++static const LvC17Page LV_C17_PG[6] = {
+     { { "> BOTpheus", "> role: dojo construct", "  10 device pillars", "  tap pillar: 3 folders", "  search bar on top", "> _" },        { 0, 1, 2, 2, 2, 3 } },
+     { { "> HACKbot", "> role: hack game", "  1 file in 5 towers", "  tap file: download", "  trace timer: 90 s", "> _" },          { 0, 1, 2, 2, 2, 3 } },
+     { { "> GIBSONbot", "> role: home radar", "  3D tower scan view", "  tap tower: lock", "  tower height = RSSI", "> _" },               { 0, 1, 2, 2, 2, 3 } },
+     { { "> TERMINALbot", "> role: term", "  sweep 10 device bots", "  scan lock zap purge", "  restart", "> _" },                          { 0, 1, 2, 2, 2, 3 } },
+     { { "> CONTROLbot", "> role: ctl", "  radar sleep bright", "  recal rotate bar", "  exit", "> _" },                                   { 0, 1, 2, 2, 2, 3 } },
++    { { "> ATTACKbot", "> role: [name tbd]", "  own-net audit page", "  tap chip: net list", "  EX.DATA layout only", "> _" },          { 0, 1, 2, 2, 2, 3 } },   /* MOCK ONLY: placeholder name / face TBD */
+ };
+ 
+ /* v1.2.26: LV_C17_PG keeps its BOTpheus, HACKbot, GIBSONbot, TERMINALbot, CONTROLbot rows; map the page id (any home order) */
+@@ -105,6 +106,9 @@ static int lv_c17_ix(int page)
+     if (page == LV_PG_GIBSON) return 2;
+     if (page == LV_PG_TERMINAL) return 3;
+     if (page == LV_PG_CTL) return 4;
++#if LV_MOCK_ATTACKBOT
++    if (page == LV_PG_ATTACK) return 5;
++#endif
+     return -1;
+ }
+ static int lv_c17_settle_ms(int page)

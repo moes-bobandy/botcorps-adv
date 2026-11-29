@@ -1,0 +1,8 @@
+tick 300
+motion 1
+theme 22
+page 6
+pgstate
+tickto 9900
+pgstate
+dump shot

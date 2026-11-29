@@ -1,0 +1,7 @@
+MOGOTCHIbot AWAKE UI mock gate (host sim, real C++ renderer). SIM-ONLY, not a board pass. MOCK ONLY, not in any bin.
+base: v1.2.32 ceae9db, branch backup/cyd-mogo-awake-ui-2026-11-29
+
+@3x PNGs are a pixel-exact 3x nearest-neighbor expansion of @1x (0 px) on all four stills.
+Pet face window (65,88)-(174,197) is 0 px between A, B and C (same t=9900, theme 22, FED UP). S differs (no rain, no breath, no blink) as intended.
+
+Theme 22 VAPOR GRID. SIM_MOG_STATE=0 (FED UP). SCAN is selected on A/B/C so the selected-control treatment is visible.

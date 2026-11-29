@@ -89,12 +89,13 @@ static void lv_c17_char(int x, int y, char ch, int fg, int g1, int g2)
 #if LV_CYD17_PANEL_TERM
 struct LvC17Page { const char *l[LV_C17_NL]; uint8_t kind[LV_C17_NL]; };   /* kind 0 name, 1 role, 2 body, 3 prompt */
 /* Index = LV_PG_* page id (BOTPHEUS 0, HACKBOT 1, GIBSON 2, TERMINAL 3, CTL 4). Max 23 chars per line. */
-static const LvC17Page LV_C17_PG[5] = {
+static const LvC17Page LV_C17_PG[6] = {
     { { "> BOTpheus", "> role: dojo construct", "  10 device pillars", "  tap pillar: 3 folders", "  search bar on top", "> _" },        { 0, 1, 2, 2, 2, 3 } },
     { { "> HACKbot", "> role: hack game", "  1 file in 5 towers", "  tap file: download", "  trace timer: 90 s", "> _" },          { 0, 1, 2, 2, 2, 3 } },
     { { "> GIBSONbot", "> role: home radar", "  3D tower scan view", "  tap tower: lock", "  tower height = RSSI", "> _" },               { 0, 1, 2, 2, 2, 3 } },
     { { "> TERMINALbot", "> role: term", "  sweep 10 device bots", "  scan lock zap purge", "  restart", "> _" },                          { 0, 1, 2, 2, 2, 3 } },
     { { "> CONTROLbot", "> role: ctl", "  radar sleep bright", "  recal rotate bar", "  exit", "> _" },                                   { 0, 1, 2, 2, 2, 3 } },
+    { { "> MOGOTCHIbot", "> role: scan pet", "  feeds on wifi/ble", "  handshakes level it", "  can die, re-hatch", "> _" },            { 0, 1, 2, 2, 2, 3 } },   /* MOCK ONLY */
 };
 
 /* v1.2.26: LV_C17_PG keeps its BOTpheus, HACKbot, GIBSONbot, TERMINALbot, CONTROLbot rows; map the page id (any home order) */
@@ -105,6 +106,9 @@ static int lv_c17_ix(int page)
     if (page == LV_PG_GIBSON) return 2;
     if (page == LV_PG_TERMINAL) return 3;
     if (page == LV_PG_CTL) return 4;
+#if LV_MOCK_MOGOTCHIBOT
+    if (page == LV_PG_MOGOTCHI) return 5;
+#endif
     return -1;
 }
 static int lv_c17_settle_ms(int page)

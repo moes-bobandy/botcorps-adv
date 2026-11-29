@@ -132,8 +132,17 @@ static inline bool lv_ls_active(void);   /* lv_pager_logsub.h */
 static void lv_lsb_face_row(uint16_t *row, int y);   /* lv_pager_logsub.h: var B log in the face window */
 #endif
 #endif
+#if LV_MOCK_MOGOTCHIBOT
+static void lv_mg_tick(void);
+static void lv_mg_face_row(uint16_t *row, int y, const uint8_t *fr);   /* lv_pager_mogotchibot.h */
+static void lv_mg_panel_row(uint16_t *row, int y);
+static const char *lv_mg_tap(int x, int y);
+#endif
 static void lv_pg_face_fx_row(uint16_t *row, int y, int page, const uint8_t *fr)
 {
+#if LV_MOCK_MOGOTCHIBOT
+    if (page == LV_PG_MOGOTCHI) { if (y >= LV_PG_FX_Y0 && y <= LV_PG_FX_Y1) lv_mg_face_row(row, y, fr); return; }
+#endif
 #if LV_CYD19_LOGBOT
     if (page == LV_PG_LOGBOT) {
 #if LV_CYD27_LOGSUB && LV_CYD27_LOGSUB_B
@@ -354,10 +363,14 @@ static void lv_pg_pan_terminal(uint16_t *row, int y, uint16_t acc)
 #include "lv_pager_term17.h"   /* CYD-17 mock: terminal-prompt readout panels (off unless LV_CYD17_PANEL_TERM) */
 #include "lv_pager_log19.h"   /* CYD-19 mock: LOGbot page (off unless LV_CYD19_LOGBOT) */
 #include "lv_pager_logsub.h"   /* CYD-27 mock: LOGbot subscreen (off unless LV_CYD27_LOGSUB) */
+#include "lv_pager_mogotchibot.h"   /* MOCK ONLY: MOGOTCHIbot page (off unless LV_MOCK_MOGOTCHIBOT) */
 static void lv_pg_panel_fx_row(uint16_t *row, int y, int page)
 {
 #if LV_CYD19_LOGBOT
     if (page == LV_PG_LOGBOT) { if (lv_c17_alloc()) lv_lb_panel_row(row, y); return; }
+#endif
+#if LV_MOCK_MOGOTCHIBOT
+    if (page == LV_PG_MOGOTCHI) { if (lv_c17_alloc()) lv_mg_panel_row(row, y); return; }
 #endif
 #if LV_CYD17_PANEL_TERM
     if (page != LV_PG_CTL && lv_c17_alloc()) { lv_c17_row(row, y, page); return; }   /* alloc fail -> locked panel */

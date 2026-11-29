@@ -269,6 +269,9 @@ static bool lv_ls_on = false;
 #else
 #define LV_BANNER_BACK_LS 0
 #endif
+#ifndef LV_MOCK_MOGOTCHIBOT
+#define LV_MOCK_MOGOTCHIBOT 0   /* MOCK ONLY (2026-11-29, MOGOTCHIbot): 7th pager page + pet face (pager/lv_pager_mogotchibot.h). Not in any bin. */
+#endif
 #ifndef LV_BANNER_BACK_ON
 #define LV_BANNER_BACK_ON (     lv_scr == LV_SC_RADAR     || (LV_DL_GAME && lv_scr == LV_SC_DL)     || (LV_MO_INSIDE && lv_scr == LV_SC_MO)     || LV_BANNER_BACK_CT || LV_BANNER_BACK_TR || LV_BANNER_BACK_LS     || (LV_TERM_PS && lv_scr == LV_SC_TPSG2 && !LV_CYD22_G2))
 #endif

@@ -1,0 +1,139 @@
+diff --git a/src/live/lv_core.h b/src/live/lv_core.h
+index 4731a1a..60a9111 100644
+--- a/src/live/lv_core.h
++++ b/src/live/lv_core.h
+@@ -269,6 +269,9 @@ static bool lv_ls_on = false;
+ #else
+ #define LV_BANNER_BACK_LS 0
+ #endif
++#ifndef LV_MOCK_MOGOTCHIBOT
++#define LV_MOCK_MOGOTCHIBOT 0   /* MOCK ONLY (2026-11-29, MOGOTCHIbot): 7th pager page + pet face (pager/lv_pager_mogotchibot.h). Not in any bin. */
++#endif
+ #ifndef LV_BANNER_BACK_ON
+ #define LV_BANNER_BACK_ON (     lv_scr == LV_SC_RADAR     || (LV_DL_GAME && lv_scr == LV_SC_DL)     || (LV_MO_INSIDE && lv_scr == LV_SC_MO)     || LV_BANNER_BACK_CT || LV_BANNER_BACK_TR || LV_BANNER_BACK_LS     || (LV_TERM_PS && lv_scr == LV_SC_TPSG2 && !LV_CYD22_G2))
+ #endif
+diff --git a/src/live/pager/lv_pager.h b/src/live/pager/lv_pager.h
+index e96b7d5..c876cb5 100644
+--- a/src/live/pager/lv_pager.h
++++ b/src/live/pager/lv_pager.h
+@@ -41,6 +41,11 @@
+ #define LV_PG_CTL      3
+ #define LV_PG_TERMINAL 4
+ #define LV_PG_HACKBOT  5
++#if LV_MOCK_MOGOTCHIBOT
++#undef LV_PG_N
++#define LV_PG_N         7
++#define LV_PG_MOGOTCHI  6   /* MOCK ONLY: MOGOTCHIbot, takes the ATTACKbot slot (last; placement otherwise TBD) */
++#endif
+ #elif LV_PG_TERMINAL_PAGE
+ #define LV_PG_N        5
+ #define LV_PG_BOTPHEUS 0
+@@ -117,6 +122,9 @@ static int lv_pg_art(int page)
+     /* blobs 0 BOTpheus, 1 GIBSONbot, 2 chip-plate (HACKbot / LOGbot), 3 TERMINALbot; CONTROLbot has none */
+     int8_t A[LV_PG_N];
+     A[LV_PG_BOTPHEUS] = 0; A[LV_PG_HACKBOT] = 2; A[LV_PG_GIBSON] = 1; A[LV_PG_TERMINAL] = 3; A[LV_PG_LOGBOT] = 2; A[LV_PG_CTL] = -1;
++#if LV_MOCK_MOGOTCHIBOT
++    A[LV_PG_MOGOTCHI] = 2;   /* under-draw only; face_row always paints the pet chip */
++#endif
+ #elif LV_PG_TERMINAL_PAGE
+     /* 7db0c6d: blobs 0 BOTpheus, 1 GIBSONbot, 2 HACKbot, 3 TERMINALbot; compose uses blob 2 + gold for TERMINAL */
+     static const int8_t A[LV_PG_N] = {0, 2, 1, 3, -1};
+@@ -365,7 +373,11 @@ static void lv_pg_pips_row(uint16_t *row, int y, int page)
+     uint8_t on[3], dim[3];
+     lv_pg_pip_ink(on, dim);
+ #if LV_PG_TERMINAL_PAGE && LV_CYD19_LOGBOT
++    #if LV_MOCK_MOGOTCHIBOT
++    const float CX0 = 96.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* MOCK: 7 pips, centred on x=120 */
++#else
+     const float CX0 = 100.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* CYD-19: 6 pips, still centred on x=120 */
++#endif
+ #elif LV_PG_TERMINAL_PAGE
+     const float CX0 = 104.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* 7db0c6d: 5 pips, still centred on x=120 */
+ #else
+@@ -717,6 +729,9 @@ static void lv_pg_frame(bool full)
+     if (slot != seen_slot) { seen_slot = slot; lv_pg_dirty = true; lv_pg_corner_key = -1; lv_pg_rle_slot = -1; }
+ #if LV_CYD27_LOGSUB && LV_CYD27_LOGSUB_B
+     if (lv_ls_active()) lv_lsb_tick();   /* v1.2.26: the SD health read, off the flip-in frame */
++#endif
++#if LV_MOCK_MOGOTCHIBOT
++    if (lv_pg_page == LV_PG_MOGOTCHI) lv_mg_tick();
+ #endif
+     lv_pg_ensure(lv_pg_page);
+     if (lv_pg_anim) {
+@@ -783,6 +798,9 @@ static const char *lv_pg_tap(int x, int y)
+       if (ch == 1) { lv_pg_pill_go(1, -1); return "pager-pin-left"; }
+       if (ch == 2) { lv_pg_pill_go(2, +1); return "pager-pin-right"; } }
+     if (y <= LV_PG_TICK_Y1) return "pager-ticker";   /* banner: not a swipe zone, does not jump to SCAN */
++#if LV_MOCK_MOGOTCHIBOT
++    if (lv_pg_page == LV_PG_MOGOTCHI) { const char *a = lv_mg_tap(x, y); if (a) return a; }
++#endif
+     if (lv_in(LV_PG_COIL, x, y)) return "pager-coil";
+     if (lv_pg_page == LV_PG_CTL) return lv_controlbot_tap(x, y);
+     if (lv_in(LV_CB_FACE, x, y)) {
+diff --git a/src/live/pager/lv_pager_fx.h b/src/live/pager/lv_pager_fx.h
+index a635e9e..0109b0e 100644
+--- a/src/live/pager/lv_pager_fx.h
++++ b/src/live/pager/lv_pager_fx.h
+@@ -132,8 +132,17 @@ static inline bool lv_ls_active(void);   /* lv_pager_logsub.h */
+ static void lv_lsb_face_row(uint16_t *row, int y);   /* lv_pager_logsub.h: var B log in the face window */
+ #endif
+ #endif
++#if LV_MOCK_MOGOTCHIBOT
++static void lv_mg_tick(void);
++static void lv_mg_face_row(uint16_t *row, int y, const uint8_t *fr);   /* lv_pager_mogotchibot.h */
++static void lv_mg_panel_row(uint16_t *row, int y);
++static const char *lv_mg_tap(int x, int y);
++#endif
+ static void lv_pg_face_fx_row(uint16_t *row, int y, int page, const uint8_t *fr)
+ {
++#if LV_MOCK_MOGOTCHIBOT
++    if (page == LV_PG_MOGOTCHI) { if (y >= LV_PG_FX_Y0 && y <= LV_PG_FX_Y1) lv_mg_face_row(row, y, fr); return; }
++#endif
+ #if LV_CYD19_LOGBOT
+     if (page == LV_PG_LOGBOT) {
+ #if LV_CYD27_LOGSUB && LV_CYD27_LOGSUB_B
+@@ -354,11 +363,15 @@ static void lv_pg_pan_terminal(uint16_t *row, int y, uint16_t acc)
+ #include "lv_pager_term17.h"   /* CYD-17 mock: terminal-prompt readout panels (off unless LV_CYD17_PANEL_TERM) */
+ #include "lv_pager_log19.h"   /* CYD-19 mock: LOGbot page (off unless LV_CYD19_LOGBOT) */
+ #include "lv_pager_logsub.h"   /* CYD-27 mock: LOGbot subscreen (off unless LV_CYD27_LOGSUB) */
++#include "lv_pager_mogotchibot.h"   /* MOCK ONLY: MOGOTCHIbot page (off unless LV_MOCK_MOGOTCHIBOT) */
+ static void lv_pg_panel_fx_row(uint16_t *row, int y, int page)
+ {
+ #if LV_CYD19_LOGBOT
+     if (page == LV_PG_LOGBOT) { if (lv_c17_alloc()) lv_lb_panel_row(row, y); return; }
+ #endif
++#if LV_MOCK_MOGOTCHIBOT
++    if (page == LV_PG_MOGOTCHI) { if (lv_c17_alloc()) lv_mg_panel_row(row, y); return; }
++#endif
+ #if LV_CYD17_PANEL_TERM
+     if (page != LV_PG_CTL && lv_c17_alloc()) { lv_c17_row(row, y, page); return; }   /* alloc fail -> locked panel */
+ #endif
+diff --git a/src/live/pager/lv_pager_term17.h b/src/live/pager/lv_pager_term17.h
+index 092b153..8a84ece 100644
+--- a/src/live/pager/lv_pager_term17.h
++++ b/src/live/pager/lv_pager_term17.h
+@@ -89,12 +89,13 @@ static void lv_c17_char(int x, int y, char ch, int fg, int g1, int g2)
+ #if LV_CYD17_PANEL_TERM
+ struct LvC17Page { const char *l[LV_C17_NL]; uint8_t kind[LV_C17_NL]; };   /* kind 0 name, 1 role, 2 body, 3 prompt */
+ /* Index = LV_PG_* page id (BOTPHEUS 0, HACKBOT 1, GIBSON 2, TERMINAL 3, CTL 4). Max 23 chars per line. */
+-static const LvC17Page LV_C17_PG[5] = {
++static const LvC17Page LV_C17_PG[6] = {
+     { { "> BOTpheus", "> role: dojo construct", "  10 device pillars", "  tap pillar: 3 folders", "  search bar on top", "> _" },        { 0, 1, 2, 2, 2, 3 } },
+     { { "> HACKbot", "> role: hack game", "  1 file in 5 towers", "  tap file: download", "  trace timer: 90 s", "> _" },          { 0, 1, 2, 2, 2, 3 } },
+     { { "> GIBSONbot", "> role: home radar", "  3D tower scan view", "  tap tower: lock", "  tower height = RSSI", "> _" },               { 0, 1, 2, 2, 2, 3 } },
+     { { "> TERMINALbot", "> role: term", "  sweep 10 device bots", "  scan lock zap purge", "  restart", "> _" },                          { 0, 1, 2, 2, 2, 3 } },
+     { { "> CONTROLbot", "> role: ctl", "  radar sleep bright", "  recal rotate bar", "  exit", "> _" },                                   { 0, 1, 2, 2, 2, 3 } },
++    { { "> MOGOTCHIbot", "> role: scan pet", "  feeds on wifi/ble", "  handshakes level it", "  can die, re-hatch", "> _" },            { 0, 1, 2, 2, 2, 3 } },   /* MOCK ONLY */
+ };
+ 
+ /* v1.2.26: LV_C17_PG keeps its BOTpheus, HACKbot, GIBSONbot, TERMINALbot, CONTROLbot rows; map the page id (any home order) */
+@@ -105,6 +106,9 @@ static int lv_c17_ix(int page)
+     if (page == LV_PG_GIBSON) return 2;
+     if (page == LV_PG_TERMINAL) return 3;
+     if (page == LV_PG_CTL) return 4;
++#if LV_MOCK_MOGOTCHIBOT
++    if (page == LV_PG_MOGOTCHI) return 5;
++#endif
+     return -1;
+ }
+ static int lv_c17_settle_ms(int page)

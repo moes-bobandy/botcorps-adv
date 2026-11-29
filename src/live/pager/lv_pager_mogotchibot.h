@@ -6,7 +6,14 @@
  * (65,88)-(174,197)). Come-to-life: the same art, theme-accent breathing glow, blinks and
  * reactions in the art's own square sockets, HUN/HS meters layered on the lower plate.
  * Dialogue lives in a special-edition banner (same LV_R_TICK size, distinct look).
- * Lower typist chips: SCAN / STATS / HATCH / LOG. Every figure is EX.DATA. */
+ * Lower typist chips: SCAN / STATS / HATCH / LOG. Every figure is EX.DATA.
+ *
+ * 2026-11-29 AWAKE UI mock (SIM_MOG_UI): only the banner chrome and the four control
+ * stylings change. The locked pet (chip-plate, emotion, HUN+HS meters, centered 5x7-x2
+ * scoreboard pop, no scrolling text) is untouched. A = RADARbot termlist (52b232e).
+ * B = GIBSON scan-board chip panel (lv_rd_panel_buttons). C = home-board chip frames
+ * with metallic faces (drawBotChipK / e_metal_face / hb_gib_face, variant O).
+ * S = still home (pet frozen, terminal readout). MOCK ONLY, no bin. */
 #pragma once
 /* v1.2.32 firmware port: LV_MG_SAMPLE 0 (firmware) = the pet eats REAL Wi-Fi scan results: every AP a Wi-Fi scan returns
  * (any scan: this page's SCAN chip, LOGbot, GIBSON, RADARbot, auto re-scan) adds food; hunger drains with time. FED UP when
@@ -33,6 +40,8 @@ static const char *const LV_MG_CLAB[LV_MG_NCHIP] = { "SCAN", "STATS", "HATCH", "
 static const LvRect LV_MG_TAB[LV_MG_NCHIP] = {
     { 49, 240,  82, 285 }, { 86, 240, 119, 285 }, { 123, 240, 156, 285 }, { 160, 240, 193, 285 }
 };
+static int lv_mg_ui(void);
+static int lv_mg_still(void);
 static void lv_mg_apply_state(int view)
 {
     if (view != lv_mg_view) lv_mg_mat_t0 = lv_now;   /* new scoreboard line: scan-grid reveal */
@@ -74,6 +83,11 @@ static void lv_mg_load(void)
     }
 #endif
     lv_mg_apply_state(view);
+#if LV_MG_SAMPLE
+    if (lv_mg_ui() >= 1 && lv_mg_ui() <= 3 && lv_mg_view != LV_MG_DEAD && lv_mg_chip < 0)
+        lv_mg_chip = LV_MG_SCAN;   /* stills: show the selected-control treatment */
+    lv_mg_mat_t0 = 0;              /* scoreboard already materialized in the stills */
+#endif
 }
 #if !LV_MG_SAMPLE
 /* real: drain + feed from the Wi-Fi scan counters, then pick the emotion. Lazy: also catches up for the time off the page. */
@@ -119,9 +133,23 @@ static bool lv_mg_banner_active(void)
 {
     return lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_MOGOTCHI;
 }
+/* SIM_MOG_UI: A/1 terminal, B/2 GIBSON chip panel, C/3 home chip frames, S/4 still home. Default A. */
+static int lv_mg_ui(void)
+{
+#if LV_MG_SAMPLE
+    if (const char *s = getenv("SIM_MOG_UI")) {
+        if (s[0] == 'B' || s[0] == 'b' || s[0] == '2') return 2;
+        if (s[0] == 'C' || s[0] == 'c' || s[0] == '3') return 3;
+        if (s[0] == 'S' || s[0] == 's' || s[0] == '4') return 4;
+    }
+#endif
+    return 1;
+}
+static int lv_mg_still(void) { return lv_mg_ui() == 4; }
 /* Soft breath lift toward white (variant C). Hungry stays dimmer; dead does not breathe. */
 static int lv_mg_breath(void)
 {
+    if (lv_mg_still()) return 0;
     if (lv_mg_view == LV_MG_DEAD) return 0;
     const uint32_t p = lv_now % LV_MG_BREATH_MS;
     const int half = LV_MG_BREATH_MS / 2;
@@ -132,6 +160,7 @@ static int lv_mg_breath(void)
 }
 static int lv_mg_blinking(void)
 {
+    if (lv_mg_still()) return 0;
     if (lv_mg_view == LV_MG_DEAD) return 0;
     return (int)(lv_now % LV_MG_BLINK_PER) < LV_MG_BLINK_MS;
 }
@@ -217,7 +246,7 @@ static void lv_mg_face_row(uint16_t *row, int y, const uint8_t *fr)
     for (int lx = 0; lx < S; ++lx)
         row[X0 + lx] = lv_mg_face_map(row[X0 + lx], X0 + lx, y);
     /* same black code rain the TERMINALbot / GIBSONbot faces use; skip=1 keeps the sockets on top */
-    if (lv_mg_view != LV_MG_DEAD) {
+    if (lv_mg_view != LV_MG_DEAD && !lv_mg_still()) {
         const uint16_t pal[3] = { lv_hex(0x000000), lv_hex(0x000000), lv_hex(0x000000) };
         lv_pg_rain_row(row, y, pal, 1, LV_PG_MOGOTCHI);
     }
@@ -251,64 +280,6 @@ static void lv_mg_face_row(uint16_t *row, int y, const uint8_t *fr)
 /* Special-edition banner: exact stock ticker rect {1,1,238,23}, distinct held plate, pet dialogue. */
 /* Locked stripe chrome (verbatim stock ticker border), then a centered 5x7-x2
  * scoreboard line that scan-grid materializes in place. Our pixel fonts only. */
-static void lv_mg_banner_draw(LvBand &B)
-{
-    lv_mg_load();
-    lv_tk_alert = false;
-    lv_cb_tint_colors(lv_theme);
-    const int x0 = LV_R_TICK.x0, y0 = LV_R_TICK.y0, x1 = LV_R_TICK.x1, y1 = LV_R_TICK.y1;
-    const uint16_t bg = lv_hex(lv_cb_g_bg), ink = lv_hex(lv_cb_g_ink), sh = lv_hex(lv_cb_g_shadow);
-    const uint16_t sa = lv_hex(lv_cb_g_stripe_a), sb = lv_hex(lv_cb_g_stripe_b);
-    b_fill(B, x0, y0, x1 - x0 + 1, y1 - y0 + 1, bg);
-    const int ph = (int)(lv_now / 40);
-    for (int y = y0; y <= y1; ++y) {
-        if (!(y <= 3 || y >= 21)) continue;
-        for (int x = x0; x <= x1; ++x) {
-            const bool red = (((x + (y <= 3 ? y : -y) + ph) / 5) & 1);
-            b_pix(B, x, y, red ? sa : sb);
-        }
-    }
-    const char *msg = lv_mg_line();
-    const int sc = 2, gw = 6 * sc, gh = 8 * sc;
-    const int w = (int)strlen(msg) * gw;
-    const int tx = x0 + ((x1 - x0 + 1) - w) / 2, ty = 5;
-    uint32_t dt = (uint32_t)(lv_now - lv_mg_mat_t0);
-    if (lv_mg_mat_t0 == 0) dt = LV_MG_MAT_MS;
-    const int mat = (dt < (uint32_t)LV_MG_MAT_MS);
-    const int scan = mat ? (int)(dt * (gh + 2) / LV_MG_MAT_MS) : gh + 2;
-    const int grid_on = mat && dt < (uint32_t)(LV_MG_MAT_MS * 3 / 4);
-    /* faint scan grid in the scoreboard well (theme accent, 6x4 pitch) while it materializes */
-    if (grid_on) {
-        const uint16_t gc = lv_hex(lv_mix3(lv_cb_g_stripe_a, lv_cb_g_bg, 40, 100));
-        for (int y = 5; y <= 19; ++y) for (int x = tx - 4; x < tx + w + 4 && x <= x1; ++x) {
-            if (x < x0) continue;
-            if ((x % 6) == 0 || (y % 4) == 1) b_pix(B, x, y, gc);
-        }
-        const int sy = ty + scan;
-        if (sy >= 5 && sy <= 19) for (int x = tx - 4; x < tx + w + 4 && x <= x1; ++x)
-            if (x >= x0) b_pix(B, x, sy, ink);
-    }
-    /* 5x7 GLCD at scale 2 — the same stock ticker font, centered like a scoreboard. */
-    auto plot = [&](int x, int y, uint16_t c) {
-        const int ly = y - ty;
-        if (ly > scan) return;
-        if (grid_on && ((x + y) & 1) && ly + 2 >= scan) return;   /* lattice on the leading edge */
-        b_pix(B, x + 1, y + 1, sh);
-        b_pix(B, x, y, c);
-    };
-    for (int i = 0; msg[i]; ++i) {
-        int ch = (unsigned char)msg[i]; if (ch < 0x20 || ch > 0x7e) ch = '?';
-        const uint8_t *g = LV_GLCD + (ch - 0x20) * 5;
-        const int gx = tx + i * gw;
-        for (int cx = 0; cx < 5; ++cx) for (int cy = 0; cy < 8; ++cy) if (g[cx] >> cy & 1)
-            for (int dy = 0; dy < sc; ++dy) for (int dx = 0; dx < sc; ++dx)
-                plot(gx + cx * sc + dx, ty + cy * sc + dy, ink);
-    }
-    /* EX.DATA in the 3x5 house font, held on the right — not part of the score. */
-#if LV_MG_SAMPLE
-    b_text35(B, x1 - 30, 9, "EX.DATA", lv_hex(lv_mix3(lv_cb_g_ink, lv_cb_g_bg, 50, 100)));
-#endif
-}
 static void lv_mg_pchar35(int x, int y, char ch, uint16_t c)
 {
     int uc = (unsigned char)ch; if (uc >= 'a' && uc <= 'z') uc -= 32; if (uc <= 32 || uc > 126) return;
@@ -319,8 +290,438 @@ static void lv_mg_pchar35(int x, int y, char ch, uint16_t c)
         if (bx >= 2 && bx <= LV_CB_PW - 3 && by >= 2 && by <= LV_CB_PH - 3) lv_c17_buf[by][bx] = c;
     }
 }
-static void lv_mg_btn(int x0, int y0, int x1, int y1, const char *lab, int lit, int flash)
+
+/* ---- 2026-11-29 AWAKE UI helpers (clone locked painters; banner + controls only) ---- */
+#define LV_MG_GREEN 0x00FF41   /* same terminal green as the RADARbot termlist (LV_RS_GREEN, 52b232e) */
+static void lv_mg_mark(LvBand *B, int x, int y, const char *lab)
 {
+    /* tiny A/B/C/S in the banner well, 3x5, dim, does not sit on the scoreboard */
+    if (!lab || !lab[0]) return;
+    const uint16_t c = lv_rgb(90, 96, 102);
+    if (B) b_text35(*B, x, y, lab, c);
+}
+static const char *lv_mg_ui_lab(void)
+{
+    const int u = lv_mg_ui();
+    return u == 2 ? "B" : u == 3 ? "C" : u == 4 ? "S" : "A";
+}
+/* termlist glyph path, copied from lv_rs_gput / lv_rs_gchar (52b232e lv_pager_radar.h) */
+static void lv_mg_gput(uint16_t c, int px, int py)
+{
+    const int bx = px - LV_CB_PX0, by = py - LV_CB_PY0;
+    if (bx < 2 || bx > LV_CB_PW - 3 || by < 2 || by > LV_CB_PH - 3) return;
+    if (py & 1) c = lv_dim(c, 7, 8);
+    lv_c17_buf[by][bx] = lv_c17_maxc(lv_c17_buf[by][bx], c);
+}
+static void lv_mg_gchar(int x, int y, char ch, uint16_t fg, uint16_t bloom)
+{
+    const unsigned uc = (unsigned char)ch;
+    if (uc <= 32 || uc > 126) return;
+    const uint8_t *col5 = &LV_GLCD[(uc - 32) * 5];
+    for (int pass = 1; pass < 3; ++pass)
+        for (int c = 0; c < 5; ++c) for (int r = 0; r < 7; ++r) if (col5[c] >> r & 1) {
+            const int px = x + c, py = y + r;
+            if (pass == 1) { lv_mg_gput(bloom, px - 1, py); lv_mg_gput(bloom, px + 1, py); lv_mg_gput(bloom, px, py - 1); lv_mg_gput(bloom, px, py + 1); }
+            else lv_mg_gput(fg, px, py);
+        }
+}
+static void lv_mg_termline(int x, int y, const char *s, int sel)
+{
+    const uint16_t G = lv_hex(LV_MG_GREEN), Gb = lv_hex(0x003A12);
+    for (int i = 0; s[i]; ++i) {
+        if (sel) lv_mg_gchar(x + i * 6, y, s[i], G, Gb);
+        else lv_c17_char(x + i * 6, y, s[i], C17_BODY, C17_T1, C17_NONE);
+    }
+}
+/* GIBSON scan-board chip-panel colours, verbatim from lv_rd_panel_buttons (lv_radar.h). */
+static const uint32_t LV_MG_BCOL[4] = { 0x30e8ff, 0xa0a0a8, 0xff2ad4, 0x00fc00 }; /* SCAN cyan, STATS grey, HATCH magenta, LOG lime (WATCH_COLOR ~0xA7E0) */
+static void lv_mg_buf_fill(int x0, int y0, int x1, int y1, uint16_t c)
+{
+    for (int y = y0; y <= y1; ++y) for (int x = x0; x <= x1; ++x) {
+        const int bx = x - LV_CB_PX0, by = y - LV_CB_PY0;
+        if (bx >= 2 && bx <= LV_CB_PW - 3 && by >= 2 && by <= LV_CB_PH - 3) lv_c17_buf[by][bx] = c;
+    }
+}
+static void lv_mg_buf_frame(int x0, int y0, int x1, int y1, uint16_t c)
+{
+    for (int x = x0; x <= x1; ++x) {
+        const int b0 = x - LV_CB_PX0, t0 = y0 - LV_CB_PY0, t1 = y1 - LV_CB_PY0;
+        if (b0 >= 2 && b0 <= LV_CB_PW - 3) {
+            if (t0 >= 2 && t0 <= LV_CB_PH - 3) lv_c17_buf[t0][b0] = c;
+            if (t1 >= 2 && t1 <= LV_CB_PH - 3) lv_c17_buf[t1][b0] = c;
+        }
+    }
+    for (int y = y0; y <= y1; ++y) {
+        const int by = y - LV_CB_PY0, l = x0 - LV_CB_PX0, r = x1 - LV_CB_PX0;
+        if (by >= 2 && by <= LV_CB_PH - 3) {
+            if (l >= 2 && l <= LV_CB_PW - 3) lv_c17_buf[by][l] = c;
+            if (r >= 2 && r <= LV_CB_PW - 3) lv_c17_buf[by][r] = c;
+        }
+    }
+}
+/* B: lv_rd_panel_buttons (fill, 1 px frame, 3x5 label; selected = dim fill + white text). */
+static void lv_mg_btn_gibson(int x0, int y0, int x1, int y1, const char *lab, int lit, int flash, int id)
+{
+    const uint16_t C = lv_hex(LV_MG_BCOL[id < 0 || id > 3 ? 1 : id]);
+    const uint16_t fill = lit ? lv_dim(C, 3, 8) : lv_hex(0x000000);
+    lv_mg_buf_fill(x0, y0, x1, y1, fill);
+    lv_mg_buf_frame(x0, y0, x1, y1, C);
+    if (flash) {
+        const uint16_t h = lv_hi(C);
+        lv_mg_buf_frame(x0, y0, x1, y1, h);
+    }
+    if (!lab) return;
+    const int lw = (int)strlen(lab) * 4 - 1, cx = (x0 + x1 - lw) / 2, cy = (y0 + y1 - 4) / 2;
+    const uint16_t ink = lit ? lv_hex(0xffffff) : C;
+    for (int i = 0; lab[i]; ++i) lv_mg_pchar35(cx + i * 4, cy, lab[i], ink);
+}
+/* C: home-board chip frames (drawBotChipK geometry + e_gold/e_silver/hb_gib/cb_face), scaled k16=6 so
+ * a portrait chip (84x120 @ k16=16) fits the locked typist rects (32x45 in 34x46). Palette RGB is the
+ * documented / sampled home-board metal (edge.inc comments + variant O 1x). Blink is held off in the stills. */
+static int lv_mg_mb_S(int v, int k16) { const int r = (v * k16 + 8) / 16; return r < 1 ? 1 : r; }
+static uint16_t lv_mg_pal(int idx)
+{
+    /* exact RGB for the metal ramps used by e_gold_face / e_silver_face / silk / pins (documented in edge.inc). */
+    switch (idx) {
+    case 41:  return lv_rgb(41, 56, 66);
+    case 73:  return lv_rgb(70, 73, 78);
+    case 104: return lv_rgb(144, 106, 43);
+    case 108: return lv_rgb(100, 73, 30);
+    case 110: return lv_rgb(107, 121, 132);
+    case 140: return lv_rgb(158, 121, 0);
+    case 146: return lv_rgb(140, 154, 165);
+    case 177: return lv_rgb(182, 146, 85);
+    case 178: return lv_rgb(105, 119, 131);
+    case 186: return lv_rgb(198, 207, 214);
+    case 213: return lv_rgb(196, 144, 58);
+    case 223: return lv_rgb(231, 239, 247);
+    case 249: return lv_rgb(188, 155, 95);
+    case 250: return lv_rgb(233, 220, 170);
+    case 255: return lv_rgb(255, 255, 255);
+    default:  return lv_rgb(105, 119, 131);
+    }
+}
+/* pix into typist buf (panel) or a banner band. Clip to the typist inner well when B is null. */
+static void lv_mg_cbf(LvBand *B, int x, int y, int w, int h, uint16_t c)
+{
+    for (int yy = y; yy < y + h; ++yy) for (int xx = x; xx < x + w; ++xx) {
+        if (B) { b_pix(*B, xx, yy, c); continue; }
+        const int bx = xx - LV_CB_PX0, by = yy - LV_CB_PY0;
+        if (bx >= 2 && bx <= LV_CB_PW - 3 && by >= 2 && by <= LV_CB_PH - 3) lv_c17_buf[by][bx] = c;
+    }
+}
+/* e_gold_face (botcorps_cyd_edge.inc) — geometry verbatim, RGB via lv_mg_pal. */
+static void lv_mg_gold_face(LvBand *B, int x, int y, int s)
+{
+    const int RIM = 108, BRZ = 104, LO = 140, BASE = 177, BRT = 213, SHN = 249, PALE = 250;
+    const int bw = s >= 12 ? 2 : 1, sh0 = (s * 70) / 100, shw = s / 6 > 2 ? s / 6 : 2;
+    for (int r = 0; r < s; ++r) for (int i = 0; i < s; ++i) {
+        const int d = i + r; uint8_t c;
+        if (d < (s * 45) / 100) c = BRT;
+        else if (d >= sh0 && d < sh0 + shw) c = (d == sh0 + shw / 2) ? PALE : SHN;
+        else if (d >= (s * 165) / 100) c = BRZ;
+        else if (d >= (s * 135) / 100) c = LO;
+        else c = BASE;
+        lv_mg_cbf(B, x + i, y + r, 1, 1, lv_mg_pal(c));
+    }
+    for (int k = 0; k < bw; ++k) {
+        const uint16_t lit = lv_mg_pal(k == 0 ? PALE : BRT), dk = lv_mg_pal(k == 0 ? RIM : BRZ);
+        lv_mg_cbf(B, x + k, y + k, s - 2 * k, 1, lit);
+        lv_mg_cbf(B, x + k, y + k, 1, s - 2 * k, lit);
+        lv_mg_cbf(B, x + k, y + s - 1 - k, s - 2 * k, 1, dk);
+        lv_mg_cbf(B, x + s - 1 - k, y + k, 1, s - 2 * k, dk);
+    }
+    const int gx = x + s / 5, gy = y + s / 5, gw = s / 4 > 2 ? s / 4 : 2;
+    lv_mg_cbf(B, gx, gy, gw, 1, lv_mg_pal(PALE));
+    lv_mg_cbf(B, gx, gy, 1, gw / 2 > 1 ? gw / 2 : 1, lv_mg_pal(PALE));
+}
+/* e_silver_face (edge.inc) without the >_ prompt (too tight at k16=6); eyes only, blink held off. */
+static void lv_mg_silver_face(LvBand *B, int x, int y, int s)
+{
+    const int RIM = 41, LO = 110, MID = 146, BASE = 186, HI = 223, GL = 255;
+    const int bw = s >= 12 ? 2 : 1, sh0 = (s * 70) / 100, shw = s / 6 > 2 ? s / 6 : 2;
+    for (int r = 0; r < s; ++r) for (int i = 0; i < s; ++i) {
+        const int d = i + r; uint8_t c;
+        if (d < (s * 45) / 100) c = HI;
+        else if (d >= sh0 && d < sh0 + shw) c = HI;
+        else if (d >= (s * 165) / 100) c = LO;
+        else if (d >= (s * 135) / 100) c = MID;
+        else c = BASE;
+        lv_mg_cbf(B, x + i, y + r, 1, 1, lv_mg_pal(c));
+    }
+    for (int k = 0; k < bw; ++k) {
+        const uint16_t lit = lv_mg_pal(k == 0 ? GL : HI), dk = lv_mg_pal(k == 0 ? RIM : LO);
+        lv_mg_cbf(B, x + k, y + k, s - 2 * k, 1, lit);
+        lv_mg_cbf(B, x + k, y + k, 1, s - 2 * k, lit);
+        lv_mg_cbf(B, x + k, y + s - 1 - k, s - 2 * k, 1, dk);
+        lv_mg_cbf(B, x + s - 1 - k, y + k, 1, s - 2 * k, dk);
+    }
+    if (s >= 12) lv_mg_cbf(B, x + bw + 1, y + bw, s / 4, 1, lv_mg_pal(GL));
+}
+/* hb_gib_face (hubbot.inc) + variant O cream tone swap (T_ANCH -> G_TONE, LOCK.md / tap_faceglow_O.py). */
+static uint16_t lv_mg_cream(uint16_t c)
+{
+    /* map silver/ivory midtones onto the locked GIBSON cream ramp */
+    const int r = (c >> 11) << 3, g = ((c >> 5) & 63) << 2, b = (c & 31) << 3;
+    const int luma = (r * 3 + g * 6 + b) / 10;
+    const int cr = 240 + (luma * 15) / 255, cg = 233 + (luma * 21) / 255, cb = 217 + (luma * 33) / 255;
+    const int lo_r = 120 + (cr - 120) * luma / 255, lo_g = 111 + (cg - 111) * luma / 255, lo_b = 98 + (cb - 98) * luma / 255;
+    return lv_rgb((uint8_t)lo_r, (uint8_t)lo_g, (uint8_t)lo_b);
+}
+static void lv_mg_gib_face(LvBand *B, int cx, int cy, int s)
+{
+    const int x = cx - s / 2, y = cy - s / 2, lip = s >= 12 ? 2 : 1;
+    const uint16_t ivory = lv_mg_cream(lv_rgb(240, 233, 217));
+    const uint16_t wh = lv_rgb(255, 254, 250), chin = lv_rgb(176, 165, 147), steel = lv_rgb(139, 153, 165);
+    lv_mg_cbf(B, x, y, s, s, ivory);
+    lv_mg_cbf(B, x, y, s, lip, wh);
+    lv_mg_cbf(B, x, y + s - lip, s, lip, chin);
+    /* a cheap top-left cream ramp so the face is metallic, not a flat fill */
+    for (int r = lip; r < s - lip; ++r) for (int i = lip; i < s - lip; ++i) {
+        const int d = i + r;
+        uint16_t c = ivory;
+        if (d < (s * 45) / 100) c = lv_rgb(252, 248, 238);
+        else if (d >= (s * 135) / 100) c = lv_rgb(208, 197, 178);
+        lv_mg_cbf(B, x + i, y + r, 1, 1, c);
+    }
+    const int ew = s / 5 > 2 ? s / 5 : 2, gap = s / 4 > ew ? s / 4 : ew;
+    const int eyc0 = y + (s * 22) / 100, eyc = eyc0 > y + lip + 1 ? eyc0 : y + lip + 1;
+    const int lx = x + gap, rx = x + s - gap - ew;
+    lv_mg_cbf(B, lx, eyc, ew, ew, steel);
+    lv_mg_cbf(B, rx, eyc, ew, ew, steel);
+    const int pad = s >= 24 ? 2 : 1, lw = ew + pad, l0 = lx - pad, r0 = rx, tl = s >= 24 ? 3 : 1;
+    const int lh = ew * 3 / 4 + pad > 2 ? ew * 3 / 4 + pad : 2, ly = eyc + (ew - lh) / 2;
+    const int rl = l0 - tl >= x ? l0 - tl : x, rr = r0 + lw + tl <= x + s ? r0 + lw + tl : x + s;
+    lv_mg_cbf(B, rl, ly - 1, rr - rl, 1, 0);
+    lv_mg_cbf(B, l0, ly, lw, lh, 0);
+    lv_mg_cbf(B, r0, ly, lw, lh, 0);
+}
+/* cb_face (ctlbot.inc) in the live theme accent — CONTROL chip. */
+static void lv_mg_ctrl_face(LvBand *B, int cx, int cy, int s)
+{
+    const uint32_t T = lv_theme_at(lv_theme, cx, cy);
+    const uint16_t col = lv_hex(T), hi = lv_hex(lv_mix3(T, 0xffffff, 45, 100)), lo = lv_hex(lv_mix3(T, 0x000000, 45, 100));
+    const int x = cx - s / 2, y = cy - s / 2, lip = s >= 12 ? 2 : 1;
+    lv_mg_cbf(B, x, y, s, s, col);
+    lv_mg_cbf(B, x, y, s, lip, hi);
+    lv_mg_cbf(B, x, y + s - lip, s, lip, lo);
+    const int c = s / 5 > 2 ? s / 5 : 2, m = (s - 3 * c) / 2;
+    lv_mg_cbf(B, x + m, y + c, c, c, 0);
+    lv_mg_cbf(B, x + m + 2 * c, y + c, c, c, 0);
+}
+static void lv_mg_eyes_black(LvBand *B, int x, int y, int s)
+{
+    const int c = s / 5 > 2 ? s / 5 : 2, m = (s - 3 * c) / 2;
+    lv_mg_cbf(B, x + m, y + c, c, c, 0);
+    lv_mg_cbf(B, x + m + 2 * c, y + c, c, c, 0);
+}
+/* drawBotChipK body (ctlbot.inc) at k16, portrait, named lab, face kind 0 gold / 1 silver / 2 gib / 3 ctrl. */
+static void lv_mg_home_chip(LvBand *B, int mx, int my, int k16, const char *lab, int kind, int lit)
+{
+    const int mw = lv_mg_mb_S(84, k16), mh = lv_mg_mb_S(120, k16);
+    auto MS = [&](int v) { return lv_mg_mb_S(v, k16); };
+    const uint16_t gold = lv_mg_pal(177), goldd = lv_mg_pal(104), body = lv_rgb(24, 24, 24), silk = lv_mg_pal(178);
+    const uint16_t silk_a = lv_mg_pal(178), silk_b = lv_mg_pal(110), silk_c = lv_mg_pal(73), bevel = lv_mg_pal(186);
+    const uint16_t pin = lv_rgb(160, 160, 168), steel = lv_rgb(139, 153, 165);
+    lv_mg_cbf(B, mx, my, mw, mh, body);
+    const int pstep = MS(6) < 3 ? 3 : MS(6);
+    for (int y = my + MS(22); y < my + mh - MS(4); y += pstep) {
+        lv_mg_cbf(B, mx - MS(2), y, MS(4), MS(3), gold); lv_mg_cbf(B, mx - MS(2), y, 1, MS(3), goldd);
+        lv_mg_cbf(B, mx + mw - MS(2), y, MS(4), MS(3), gold); lv_mg_cbf(B, mx + mw - MS(2) + MS(4) - 1, y, 1, MS(3), goldd);
+    }
+    for (int x = mx + MS(7); x < mx + mw - MS(6); x += pstep) lv_mg_cbf(B, x, my + mh - MS(2), MS(3), MS(4), gold);
+    {   /* power-bar header meanders — verbatim drawBotChipK */
+        const int leg = MS(3) < 2 ? 2 : MS(3), cap = leg + 1, per = cap + leg, hh = MS(11), hy = my + MS(3);
+        const int span = mw - MS(8), n = (span - MS(4)) / per, used = n * per - (per - cap);
+        int ax = mx + (mw - used) / 2;
+        for (int i = 0; i < n; ++i) {
+            lv_mg_cbf(B, ax, hy, 1, hh, gold); lv_mg_cbf(B, ax, hy, cap, 1, gold);
+            lv_mg_cbf(B, ax + leg, hy, 1, hh, gold); lv_mg_cbf(B, ax + leg, hy + hh - 1, cap, 1, gold);
+            ax += per;
+        }
+    }
+    const int sx = mx + MS(3), sy = my + MS(18), sw = mw - 2 * MS(3), sh = mh - MS(22);
+    for (int r = 0; r < sh; ++r) {
+        int a = sw / 3 - r / 3, b = sw + sw / 3 - r / 3;
+        if (a < 0) a = 0; if (b < 0) b = 0; if (b > sw) b = sw;
+        lv_mg_cbf(B, sx, sy + r, a, 1, silk_a);
+        lv_mg_cbf(B, sx + a, sy + r, b - a, 1, silk_b);
+        lv_mg_cbf(B, sx + b, sy + r, sw - b, 1, silk_c);
+    }
+    lv_mg_cbf(B, sx, sy, sw, 1, bevel);
+    lv_mg_cbf(B, sx, sy, 1, sh, bevel);
+    /* die geometry, compact: face sits in the upper silk, label at the bottom of the silk */
+    int d = sw - MS(18); if (d < 6) d = 6;
+    const int pad = MS(3) < 2 ? 2 : MS(3), gap = 2, nh = 5;
+    const int silk_top = MS(18), silk_bot = mh - MS(4);
+    int block = nh;
+    int dmax = silk_bot - pad - block - gap - (silk_top + MS(3));
+    if (d > dmax && dmax >= 6) d = dmax;
+    const int dcx = MS(3) + sw / 2, dcy = silk_top + d / 2 + MS(3);
+    const int cx = mx + dcx, cy = my + dcy, D = d, fs = D - MS(12) >= 6 ? D - MS(12) : (D > 4 ? D - 2 : D);
+    const int tk = MS(2);
+    for (int k = 0; k < 5; ++k) {
+        const int i = (D - 4 * (D / 6) - 1) / 2 + (D / 6) * k;
+        lv_mg_cbf(B, cx - D / 2 - tk, cy - D / 2 + i, tk, 1, pin);
+        lv_mg_cbf(B, cx + D / 2, cy - D / 2 + i, tk, 1, pin);
+        lv_mg_cbf(B, cx - D / 2 + i, cy - D / 2 - tk, 1, tk, pin);
+        lv_mg_cbf(B, cx - D / 2 + i, cy + D / 2, 1, tk, pin);
+    }
+    lv_mg_cbf(B, cx - D / 2, cy - D / 2, D, D, 0);
+    lv_mg_cbf(B, cx - D / 2, cy - D / 2, D, 1, steel);
+    lv_mg_cbf(B, cx - D / 2, cy + D / 2 - 1, D, 1, steel);
+    lv_mg_cbf(B, cx - D / 2, cy - D / 2, 1, D, steel);
+    lv_mg_cbf(B, cx + D / 2 - 1, cy - D / 2, 1, D, steel);
+    const int fx = cx - fs / 2, fy = cy - fs / 2;
+    if (kind == 0) { lv_mg_gold_face(B, fx, fy, fs); lv_mg_eyes_black(B, fx, fy, fs); }
+    else if (kind == 1) { lv_mg_silver_face(B, fx, fy, fs); lv_mg_eyes_black(B, fx, fy, fs); }
+    else if (kind == 2) lv_mg_gib_face(B, cx, cy, fs);
+    else lv_mg_ctrl_face(B, cx, cy, fs);
+    if (lab) {
+        const int lw = (int)strlen(lab) * 4 - 1;
+        const int ty = my + silk_bot - pad - nh;
+        const int tx = mx + (mw - lw) / 2;
+        const uint16_t ink = lv_rgb(16, 18, 24);
+        for (int i = 0; lab[i]; ++i) {
+            if (B) b_text35(*B, tx + i * 4, ty, (char[2]){ lab[i], 0 }, ink);
+            else lv_mg_pchar35(tx + i * 4, ty, lab[i], ink);
+        }
+    }
+    if (lit) {   /* held selection ring (locked code flashes 200 ms; the still holds it so the pick is visible) */
+        const uint16_t acc = lv_hex(lv_theme_at(lv_theme, mx, my)), wh = lv_rgb(255, 255, 255);
+        const int o = k16 >= 16 ? 4 : 3;
+        if (B) { b_frame(*B, mx - o, my - o, mw + 2 * o, mh + 2 * o, wh); b_frame(*B, mx - o + 1, my - o + 1, mw + 2 * o - 2, mh + 2 * o - 2, acc); }
+        else { lv_mg_buf_frame(mx - o, my - o, mx + mw + o - 1, my + mh + o - 1, wh); lv_mg_buf_frame(mx - o + 1, my - o + 1, mx + mw + o - 2, my + mh + o - 2, acc); }
+    }
+    (void)silk;
+}
+
+static void lv_mg_scoreboard(LvBand &B, int x0, int y0, int x1, int y1, uint16_t ink, uint16_t sh, int crt, int ty = 5)
+{
+    const char *msg = lv_mg_line();
+    const int sc = 2, gw = 6 * sc, gh = 8 * sc;
+    const int w = (int)strlen(msg) * gw;
+    const int tx = x0 + ((x1 - x0 + 1) - w) / 2;
+    uint32_t dt = (uint32_t)(lv_now - lv_mg_mat_t0);
+    if (lv_mg_mat_t0 == 0) dt = LV_MG_MAT_MS;
+    const int mat = (dt < (uint32_t)LV_MG_MAT_MS);
+    const int scan = mat ? (int)(dt * (gh + 2) / LV_MG_MAT_MS) : gh + 2;
+    const int grid_on = mat && dt < (uint32_t)(LV_MG_MAT_MS * 3 / 4);
+    if (grid_on) {
+        const uint16_t gc = lv_hex(lv_mix3(lv_cb_g_stripe_a, lv_cb_g_bg, 40, 100));
+        for (int y = 5; y <= 19; ++y) for (int x = tx - 4; x < tx + w + 4 && x <= x1; ++x) {
+            if (x < x0) continue;
+            if ((x % 6) == 0 || (y % 4) == 1) b_pix(B, x, y, gc);
+        }
+        const int sy = ty + scan;
+        if (sy >= 5 && sy <= 19) for (int x = tx - 4; x < tx + w + 4 && x <= x1; ++x)
+            if (x >= x0) b_pix(B, x, sy, ink);
+    }
+    auto plot = [&](int x, int y, uint16_t c) {
+        const int ly = y - ty;
+        if (ly > scan) return;
+        if (grid_on && ((x + y) & 1) && ly + 2 >= scan) return;
+        uint16_t g = c;
+        if (crt && (y & 1)) g = lv_dim(g, 7, 8);   /* termlist CRT odd-scanline */
+        b_pix(B, x + 1, y + 1, sh);
+        b_pix(B, x, y, g);
+    };
+    for (int i = 0; msg[i]; ++i) {
+        int ch = (unsigned char)msg[i]; if (ch < 0x20 || ch > 0x7e) ch = '?';
+        const uint8_t *g = LV_GLCD + (ch - 0x20) * 5;
+        const int gx = tx + i * gw;
+        for (int cx = 0; cx < 5; ++cx) for (int cy = 0; cy < 8; ++cy) if (g[cx] >> cy & 1)
+            for (int dy = 0; dy < sc; ++dy) for (int dx = 0; dx < sc; ++dx)
+                plot(gx + cx * sc + dx, ty + cy * sc + dy, ink);
+    }
+}
+static void lv_mg_banner_draw(LvBand &B)
+{
+    lv_mg_load();
+    lv_tk_alert = false;
+    lv_cb_tint_colors(lv_theme);
+    const int x0 = LV_R_TICK.x0, y0 = LV_R_TICK.y0, x1 = LV_R_TICK.x1, y1 = LV_R_TICK.y1;
+    const int ui = lv_mg_ui();
+    const uint16_t bg = lv_hex(lv_cb_g_bg), ink0 = lv_hex(lv_cb_g_ink), sh = lv_hex(lv_cb_g_shadow);
+    const uint16_t sa = lv_hex(lv_cb_g_stripe_a), acc = lv_hex(lv_theme_at(lv_theme, 8, 8));
+    if (ui == 4) {
+        /* still home: a quiet terminal plate, no scoreboard pop */
+        b_fill(B, x0, y0, x1 - x0 + 1, y1 - y0 + 1, lv_rgb(0, 0, 0));
+        for (int x = x0; x <= x1; ++x) { b_pix(B, x, y0, acc); b_pix(B, x, y1, acc); }
+        for (int y = y0; y <= y1; ++y) { b_pix(B, x0, y, acc); b_pix(B, x1, y, acc); }
+        b_text35(B, x0 + 4, 9, "> MOGOTCHIBOT", lv_hex(LV_MG_GREEN));
+        lv_mg_mark(&B, x0 + 62, 9, "S");
+#if LV_MG_SAMPLE
+        b_text35(B, x1 - 30, 9, "EX.DATA", lv_hex(lv_mix3(lv_cb_g_ink, 0x000000, 50, 100)));
+#endif
+        return;
+    }
+    if (ui == 1) {
+        /* A: typist / termlist plate in the ticker rect (black well, accent frame, CRT glyphs) */
+        b_fill(B, x0, y0, x1 - x0 + 1, y1 - y0 + 1, lv_rgb(0, 0, 0));
+        for (int x = x0; x <= x1; ++x) { b_pix(B, x, y0, acc); b_pix(B, x, y1, acc); }
+        for (int y = y0; y <= y1; ++y) { b_pix(B, x0, y, acc); b_pix(B, x1, y, acc); }
+        if (y0 + 1 < y1) for (int x = x0 + 1; x < x1; ++x) {
+            b_pix(B, x, y0 + 1, lv_mix(acc, lv_rgb(0, 0, 0), 3, 8));
+            b_pix(B, x, y1 - 1, lv_mix(acc, lv_rgb(0, 0, 0), 3, 8));
+        }
+        lv_mg_scoreboard(B, x0, y0, x1, y1, lv_hex(LV_MG_GREEN), lv_hex(0x003A12), 1);
+        lv_mg_mark(&B, x0 + 3, 9, "A");
+#if LV_MG_SAMPLE
+        b_text35(B, x1 - 30, 9, "EX.DATA", lv_hex(lv_mix3(0x00FF41, 0x000000, 50, 100)));
+#endif
+        return;
+    }
+    if (ui == 2) {
+        /* B: GIBSON panel chrome — black well, 1 px accent frame (lv_rd_panel_buttons / radar panel) */
+        b_fill(B, x0, y0, x1 - x0 + 1, y1 - y0 + 1, lv_rgb(0, 0, 0));
+        for (int x = x0; x <= x1; ++x) { b_pix(B, x, y0, acc); b_pix(B, x, y1, acc); }
+        for (int y = y0; y <= y1; ++y) { b_pix(B, x0, y, acc); b_pix(B, x1, y, acc); }
+        lv_mg_scoreboard(B, x0, y0, x1, y1, ink0, sh, 0);
+        lv_mg_mark(&B, x0 + 3, 9, "B");
+#if LV_MG_SAMPLE
+        b_text35(B, x1 - 30, 9, "EX.DATA", lv_hex(lv_mix3(lv_cb_g_ink, lv_cb_g_bg, 50, 100)));
+#endif
+        return;
+    }
+    /* C: home-board chip chrome in the ticker — dark body, gold meander header, silk well, scoreboard on the metal.
+     * Meander is 4 px so the locked 5x7-x2 scoreboard (16 px at ty=8) clears it and the 23 px banner. */
+    {
+        const uint16_t body = lv_rgb(24, 24, 24), gold = lv_mg_pal(177), bevel = lv_mg_pal(186);
+        const uint16_t silk_a = lv_mg_pal(178), silk_b = lv_mg_pal(110), silk_c = lv_mg_pal(73);
+        b_fill(B, x0, y0, x1 - x0 + 1, y1 - y0 + 1, body);
+        const int hy = y0 + 1, hh = 4, leg = 2, cap = 3, per = cap + leg;
+        const int span = (x1 - x0 + 1) - 8, n = (span - 4) / per, used = n * per - (per - cap);
+        int ax = x0 + ((x1 - x0 + 1) - used) / 2;
+        for (int i = 0; i < n; ++i) {
+            for (int yy = hy; yy < hy + hh; ++yy) { b_pix(B, ax, yy, gold); b_pix(B, ax + leg, yy, gold); }
+            for (int xx = 0; xx < cap; ++xx) { b_pix(B, ax + xx, hy, gold); b_pix(B, ax + leg + xx, hy + hh - 1, gold); }
+            ax += per;
+        }
+        const int sx = x0 + 2, sy = y0 + 6, sw = (x1 - x0 + 1) - 4, sh = y1 - sy;
+        for (int r = 0; r < sh; ++r) {
+            int a = sw / 3 - r / 3, b = sw + sw / 3 - r / 3;
+            if (a < 0) a = 0; if (b < 0) b = 0; if (b > sw) b = sw;
+            for (int x = 0; x < a; ++x) b_pix(B, sx + x, sy + r, silk_a);
+            for (int x = a; x < b; ++x) b_pix(B, sx + x, sy + r, silk_b);
+            for (int x = b; x < sw; ++x) b_pix(B, sx + x, sy + r, silk_c);
+        }
+        for (int x = sx; x < sx + sw; ++x) b_pix(B, x, sy, bevel);
+        for (int y = sy; y < sy + sh; ++y) b_pix(B, sx, y, bevel);
+        for (int x = x0; x <= x1; ++x) { b_pix(B, x, y0, gold); b_pix(B, x, y1, gold); }
+        for (int y = y0; y <= y1; ++y) { b_pix(B, x0, y, gold); b_pix(B, x1, y, gold); }
+        lv_mg_scoreboard(B, x0, y0, x1, y1, lv_rgb(16, 18, 24), lv_rgb(80, 84, 90), 0, 8);
+        lv_mg_mark(&B, x0 + 4, 10, "C");
+#if LV_MG_SAMPLE
+        b_text35(B, x1 - 30, 10, "EX.DATA", lv_rgb(16, 18, 24));
+#endif
+        (void)bg; (void)sa;
+        return;
+    }
+}
+static void lv_mg_btn(int x0, int y0, int x1, int y1, const char *lab, int lit, int flash, int id = 0)
+{
+    if (lv_mg_ui() == 2) { lv_mg_btn_gibson(x0, y0, x1, y1, lab, lit, flash, id); return; }
     const uint16_t fr = lv_rgb(41, 52, 66);
     for (int y = y0; y <= y1; ++y) for (int x = x0; x <= x1; ++x) {
         const int o = (x == x0 || x == x1 || y == y0 || y == y1);
@@ -345,6 +746,40 @@ static void lv_mg_panel_render(void)
         memcpy(lv_c17_buf[by], tmp + LV_CB_PX0, LV_CB_PW * 2);
     }
     const int PX0 = LV_CB_PX0;
+    const int ui = lv_mg_ui();
+    if (ui == 4) {
+        /* still home: terminal readout, no awake controls */
+        char l1[28], l2[28], l3[28];
+        snprintf(l1, sizeof l1, "> MOGOTCHIBOT");
+        snprintf(l2, sizeof l2, "  HUN %d  HS %d", lv_mg_hun, lv_mg_hs);
+        snprintf(l3, sizeof l3, "  L%d", lv_mg_lvl);
+        lv_mg_termline(LV_C17_X, 226, l1, 1);
+        lv_mg_termline(LV_C17_X, 236, l2, 0);
+        lv_mg_termline(LV_C17_X, 246, l3, 0);
+        lv_mg_termline(LV_C17_X, 256, "  TAP TO WAKE", 0);
+#if LV_MG_SAMPLE
+        const char *EX = "EX.DATA";
+        for (const char *p = EX; *p; ++p) lv_c17_char(PX0 + 104 + (int)(p - EX) * 6, 276, *p, C17_MID, C17_NONE, C17_NONE);
+#endif
+        return;
+    }
+    if (ui == 1) {
+        /* A: terminal list of the four controls, selected row green with '>' (52b232e termlist) */
+        char st[28];
+        snprintf(st, sizeof st, "L%d HS%d", lv_mg_lvl, lv_mg_hs);
+        for (int i = 0; st[i]; ++i) lv_c17_char(LV_C17_X + i * 6, 224, st[i], C17_TAG, C17_T1, C17_NONE);
+#if LV_MG_SAMPLE
+        const char *EX = "EX.DATA";
+        for (const char *p = EX; *p; ++p) lv_c17_char(PX0 + 104 + (int)(p - EX) * 6, 224, *p, C17_MID, C17_NONE, C17_NONE);
+#endif
+        for (int i = 0; i < LV_MG_NCHIP; ++i) {
+            const int sel = (lv_mg_chip == i);
+            char line[20];
+            snprintf(line, sizeof line, "%c %s", sel ? '>' : ' ', LV_MG_CLAB[i]);
+            lv_mg_termline(LV_C17_X, 234 + i * 10, line, sel);
+        }
+        return;
+    }
     char st[28];
     snprintf(st, sizeof st, "L%d HS%d", lv_mg_lvl, lv_mg_hs);
     st[16] = 0;
@@ -353,9 +788,22 @@ static void lv_mg_panel_render(void)
     const char *EX = "EX.DATA";
     for (const char *p = EX; *p; ++p) lv_c17_char(PX0 + 104 + (int)(p - EX) * 6, 224, *p, C17_MID, C17_NONE, C17_NONE);
 #endif
+    if (ui == 3) {
+        /* C: four home-board chips in the typist well (k16=6 -> 32x45), SCAN gold / STATS silver / HATCH cream / LOG accent */
+        static const int KIND[4] = { 0, 1, 2, 3 };
+        const int cw = lv_mg_mb_S(84, 6), ch = lv_mg_mb_S(120, 6);
+        const int gap = 4, span = 4 * cw + 3 * gap;
+        const int x0 = LV_CB_PX0 + (LV_CB_PW - span) / 2;
+        const int y0 = 238;
+        for (int i = 0; i < LV_MG_NCHIP; ++i) {
+            const int lit = (lv_mg_chip == i);
+            lv_mg_home_chip(nullptr, x0 + i * (cw + gap), y0, 6, LV_MG_CLAB[i], KIND[i], lit);
+        }
+        return;
+    }
     for (int i = 0; i < LV_MG_NCHIP; ++i) {
         const int flash = (lv_mg_flash_id == i && (int32_t)(lv_mg_flash_t - lv_now) > 0);
-        lv_mg_btn(LV_MG_TAB[i].x0, LV_MG_TAB[i].y0, LV_MG_TAB[i].x1, LV_MG_TAB[i].y1, LV_MG_CLAB[i], lv_mg_chip == i, flash);
+        lv_mg_btn(LV_MG_TAB[i].x0, LV_MG_TAB[i].y0, LV_MG_TAB[i].x1, LV_MG_TAB[i].y1, LV_MG_CLAB[i], lv_mg_chip == i, flash, i);
     }
 }
 static void lv_mg_panel_row(uint16_t *row, int y)

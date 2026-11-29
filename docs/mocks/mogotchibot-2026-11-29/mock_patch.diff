@@ -141,10 +141,10 @@ index a635e9e..2adda42 100644
  #endif
 diff --git a/src/live/pager/lv_pager_mogotchibot.h b/src/live/pager/lv_pager_mogotchibot.h
 new file mode 100644
-index 0000000..5468d02
+index 0000000..f31f573
 --- /dev/null
 +++ b/src/live/pager/lv_pager_mogotchibot.h
-@@ -0,0 +1,287 @@
+@@ -0,0 +1,334 @@
 +/* MOCK ONLY (2026-11-29, MOGOTCHIbot, sim-only, NOT in any bin): CYD pet page.
 + * Off by default: LV_MOCK_MOGOTCHIBOT is 0, so v1.2.31 renders stay byte-identical (every hook compiles away).
 + * This file only DRAWS plates, labels and EX.DATA sample figures. It does not implement any radio path.
@@ -160,8 +160,9 @@ index 0000000..5468d02
 +enum { LV_MG_SCAN = 0, LV_MG_STATS, LV_MG_HATCH, LV_MG_LOG, LV_MG_NCHIP };
 +static int lv_mg_view = LV_MG_FED, lv_mg_chip = -1, lv_mg_flash_id = -1;
 +static int lv_mg_hun = 86, lv_mg_hs = 14, lv_mg_lvl = 3, lv_mg_ready = 0, lv_mg_onpg = 0, lv_mg_tour = 0;
-+static uint32_t lv_mg_flash_t = 0, lv_mg_last_glow = 0xFFFFFFFFu, lv_mg_t0 = 0;
++static uint32_t lv_mg_flash_t = 0, lv_mg_last_glow = 0xFFFFFFFFu, lv_mg_t0 = 0, lv_mg_mat_t0 = 0;
 +#define LV_MG_BREATH_MS 1800
++#define LV_MG_MAT_MS    540   /* scan-grid materialize of the scoreboard line */
 +#define LV_MG_BLINK_PER 2400
 +#define LV_MG_BLINK_MS  120
 +static const char *const LV_MG_CLAB[LV_MG_NCHIP] = { "SCAN", "STATS", "HATCH", "LOG" };
@@ -170,6 +171,7 @@ index 0000000..5468d02
 +};
 +static void lv_mg_apply_state(int view)
 +{
++    if (view != lv_mg_view) lv_mg_mat_t0 = lv_now;   /* new scoreboard line: scan-grid reveal */
 +    lv_mg_view = view;
 +    lv_mg_lvl = 3;
 +    lv_mg_flash_id = -1;
@@ -180,10 +182,11 @@ index 0000000..5468d02
 +}
 +static const char *lv_mg_line(void)
 +{
-+    if (lv_mg_view == LV_MG_FED)     return "FED";
-+    if (lv_mg_view == LV_MG_HUNGRY)  return "HUNGRY";
-+    if (lv_mg_view == LV_MG_FEED)    return "HS +1";
-+    return "RE-HATCH";
++    /* Short scoreboard phrases (5x7-x2, 12 px/char; 11 glyphs = 132 px, fits the 238 px banner). */
++    if (lv_mg_view == LV_MG_FED)     return "FED UP";
++    if (lv_mg_view == LV_MG_HUNGRY)  return "NEED SCAN";
++    if (lv_mg_view == LV_MG_FEED)    return "CAUGHT HS";
++    return "RE-HATCH ME";
 +}
 +static void lv_mg_load(void)
 +{
@@ -206,7 +209,7 @@ index 0000000..5468d02
 +{
 +    lv_mg_load();
 +    if (lv_scr != LV_SC_HOME || lv_pg_page != LV_PG_MOGOTCHI) { lv_mg_onpg = 0; return; }
-+    if (!lv_mg_onpg) { lv_mg_onpg = 1; lv_mg_t0 = lv_now; }
++    if (!lv_mg_onpg) { lv_mg_onpg = 1; lv_mg_t0 = lv_now; lv_mg_mat_t0 = lv_now; }
 +    if (lv_mg_tour) {
 +        const uint32_t dt = (uint32_t)(lv_now - lv_mg_t0);
 +        int v = LV_MG_FED;
@@ -229,8 +232,8 @@ index 0000000..5468d02
 +    const uint32_t p = lv_now % LV_MG_BREATH_MS;
 +    const int half = LV_MG_BREATH_MS / 2;
 +    const int t = (int)((p < (uint32_t)half) ? p : (LV_MG_BREATH_MS - p));
-+    const int lo = (lv_mg_view == LV_MG_HUNGRY) ? 2 : 6;
-+    const int hi = (lv_mg_view == LV_MG_HUNGRY) ? 10 : (lv_mg_view == LV_MG_FEED ? 24 : 20);
++    const int lo = (lv_mg_view == LV_MG_HUNGRY) ? 1 : (lv_mg_view == LV_MG_FEED ? 10 : 6);
++    const int hi = (lv_mg_view == LV_MG_HUNGRY) ? 6 : (lv_mg_view == LV_MG_FEED ? 28 : 20);
 +    return lo + (hi - lo) * t / half;
 +}
 +static int lv_mg_blinking(void)
@@ -245,7 +248,7 @@ index 0000000..5468d02
 +    const int r = (c >> 11) << 3, g = ((c >> 5) & 63) << 2, b = (c & 31) << 3;
 +    const int luma = (r * 3 + g * 6 + b) / 10;
 +    uint32_t T = lv_theme_at(lv_theme, x, y);
-+    if (lv_mg_view == LV_MG_HUNGRY) T = lv_mix3(T, 0x000000, 42, 100);
++    if (lv_mg_view == LV_MG_HUNGRY) T = lv_mix3(T, 0x000000, 58, 100);   /* starving: dimmer, no scan to eat */
 +    if (lv_mg_view == LV_MG_DEAD)   T = lv_mix3(T, 0x141414, 90, 100);
 +    uint32_t shaded = lv_mix3(0x000000, T, luma, 255);
 +    int lift = lv_mg_breath();
@@ -279,26 +282,33 @@ index 0000000..5468d02
 +        else row[x] = off;
 +    }
 +}
-+/* Lid a locked eye socket (blink = full close with a 2 px slit; hungry = top-half squint). */
++/* Emotion in the locked sockets only (no new eye art).
++ * Blink: full close with a 2 px slit. Starving/no Wi-Fi: heavy droop, a thin sad
++ * opening left at the bottom of each socket. Feeding/Wi-Fi in: a 1 px theme gleam
++ * on the lower inner edge (energized, still the same square sockets). */
 +static void lv_mg_lids(uint16_t *row, int y, int X0)
 +{
 +    const int ly = y - LV_PG_FX_Y0;
 +    const int blink = lv_mg_blinking();
-+    const int squint = (lv_mg_view == LV_MG_HUNGRY);
-+    if (!blink && !squint) return;
-+    /* mid-luma stand-in for a closed lid, mapped through the same face glow */
++    const int sad = (lv_mg_view == LV_MG_HUNGRY);
++    const int gleam = (lv_mg_view == LV_MG_FEED);
++    if (!blink && !sad && !gleam) return;
 +    const uint16_t lid = lv_mg_face_map(lv_rgb(200, 200, 200), X0 + 55, y);
++    const uint16_t gl = lv_mg_ink(C17_LEAD, X0 + 55, y);
 +    for (int e = 0; e < 2; ++e) {
 +        const int x0 = LV_PG_EYE[e][0], y0 = LV_PG_EYE[e][1], x1 = LV_PG_EYE[e][2], y1 = LV_PG_EYE[e][3];
 +        if (ly < y0 || ly > y1) continue;
 +        const int mid = (y0 + y1) / 2;
 +        const int slit = (ly == mid || ly == mid + 1);
-+        const int top = (ly <= mid);
++        const int open = (ly >= y1 - 4);          /* starving: only the bottom 5 px stay open */
++        const int gleam_row = (ly == y1 - 2 || ly == y1 - 1);
 +        for (int lx = x0; lx <= x1; ++lx) {
 +            if (blink) {
 +                if (!slit) row[X0 + lx] = lid;
-+            } else if (squint && top) {
++            } else if (sad && !open) {
 +                row[X0 + lx] = lid;
++            } else if (gleam && gleam_row && lx > x0 + 2 && lx < x1 - 2) {
++                row[X0 + lx] = gl;
 +            }
 +        }
 +    }
@@ -343,26 +353,63 @@ index 0000000..5468d02
 +    lv_mg_text35(row, y, X0 + 34, LV_PG_FX_Y0 + 82, "EX.DATA", lv_rgb(90, 96, 102));
 +}
 +/* Special-edition banner: exact stock ticker rect {1,1,238,23}, distinct held plate, pet dialogue. */
++/* Locked stripe chrome (verbatim stock ticker border), then a centered 5x7-x2
++ * scoreboard line that scan-grid materializes in place. Our pixel fonts only. */
 +static void lv_mg_banner_draw(LvBand &B)
 +{
 +    lv_mg_load();
++    lv_tk_alert = false;
++    lv_cb_tint_colors(lv_theme);
 +    const int x0 = LV_R_TICK.x0, y0 = LV_R_TICK.y0, x1 = LV_R_TICK.x1, y1 = LV_R_TICK.y1;
-+    const uint32_t acc = lv_theme_at(lv_theme, (x0 + x1) / 2, (y0 + y1) / 2);
-+    const uint16_t bg  = lv_hex(lv_mix3(acc, 0x000000, 22, 100));
-+    const uint16_t fr  = lv_hex(lv_mix3(acc, 0xffffff, 2, 5));
-+    const uint16_t ink = lv_hex(lv_mix3(acc, 0xffffff, 4, 5));
-+    const uint16_t dim = lv_hex(lv_mix3(acc, 0xffffff, 1, 5));
++    const uint16_t bg = lv_hex(lv_cb_g_bg), ink = lv_hex(lv_cb_g_ink), sh = lv_hex(lv_cb_g_shadow);
++    const uint16_t sa = lv_hex(lv_cb_g_stripe_a), sb = lv_hex(lv_cb_g_stripe_b);
 +    b_fill(B, x0, y0, x1 - x0 + 1, y1 - y0 + 1, bg);
-+    for (int x = x0; x <= x1; ++x) { b_pix(B, x, y0, fr); b_pix(B, x, y1, fr); }
-+    for (int y = y0; y <= y1; ++y) { b_pix(B, x0, y, fr); b_pix(B, x1, y, fr); }
-+    /* a single hairline accent under the top edge — not the stock 3 px checker stripe */
-+    for (int x = x0 + 2; x <= x1 - 2; ++x) b_pix(B, x, y0 + 2, lv_hex(lv_mix3(acc, 0x000000, 55, 100)));
++    const int ph = (int)(lv_now / 40);
++    for (int y = y0; y <= y1; ++y) {
++        if (!(y <= 3 || y >= 21)) continue;
++        for (int x = x0; x <= x1; ++x) {
++            const bool red = (((x + (y <= 3 ? y : -y) + ph) / 5) & 1);
++            b_pix(B, x, y, red ? sa : sb);
++        }
++    }
 +    const char *msg = lv_mg_line();
-+    const int sc = 2, w = (int)strlen(msg) * 6 * sc;
-+    const int tx = x0 + ((x1 - x0 + 1) - w) / 2;
-+    b_text(B, tx + 1, 6, msg, lv_hex(0x100000), sc);
-+    b_text(B, tx, 5, msg, ink, sc);
-+    b_text(B, x1 - 50, 8, "EX.DATA", dim, 1);
++    const int sc = 2, gw = 6 * sc, gh = 8 * sc;
++    const int w = (int)strlen(msg) * gw;
++    const int tx = x0 + ((x1 - x0 + 1) - w) / 2, ty = 5;
++    uint32_t dt = (uint32_t)(lv_now - lv_mg_mat_t0);
++    if (lv_mg_mat_t0 == 0) dt = LV_MG_MAT_MS;
++    const int mat = (dt < (uint32_t)LV_MG_MAT_MS);
++    const int scan = mat ? (int)(dt * (gh + 2) / LV_MG_MAT_MS) : gh + 2;
++    const int grid_on = mat && dt < (uint32_t)(LV_MG_MAT_MS * 3 / 4);
++    /* faint scan grid in the scoreboard well (theme accent, 6x4 pitch) while it materializes */
++    if (grid_on) {
++        const uint16_t gc = lv_hex(lv_mix3(lv_cb_g_stripe_a, lv_cb_g_bg, 40, 100));
++        for (int y = 5; y <= 19; ++y) for (int x = tx - 4; x < tx + w + 4 && x <= x1; ++x) {
++            if (x < x0) continue;
++            if ((x % 6) == 0 || (y % 4) == 1) b_pix(B, x, y, gc);
++        }
++        const int sy = ty + scan;
++        if (sy >= 5 && sy <= 19) for (int x = tx - 4; x < tx + w + 4 && x <= x1; ++x)
++            if (x >= x0) b_pix(B, x, sy, ink);
++    }
++    /* 5x7 GLCD at scale 2 — the same stock ticker font, centered like a scoreboard. */
++    auto plot = [&](int x, int y, uint16_t c) {
++        const int ly = y - ty;
++        if (ly > scan) return;
++        if (grid_on && ((x + y) & 1) && ly + 2 >= scan) return;   /* lattice on the leading edge */
++        b_pix(B, x + 1, y + 1, sh);
++        b_pix(B, x, y, c);
++    };
++    for (int i = 0; msg[i]; ++i) {
++        int ch = (unsigned char)msg[i]; if (ch < 0x20 || ch > 0x7e) ch = '?';
++        const uint8_t *g = LV_GLCD + (ch - 0x20) * 5;
++        const int gx = tx + i * gw;
++        for (int cx = 0; cx < 5; ++cx) for (int cy = 0; cy < 8; ++cy) if (g[cx] >> cy & 1)
++            for (int dy = 0; dy < sc; ++dy) for (int dx = 0; dx < sc; ++dx)
++                plot(gx + cx * sc + dx, ty + cy * sc + dy, ink);
++    }
++    /* EX.DATA in the 3x5 house font, held on the right — not part of the score. */
++    b_text35(B, x1 - 30, 9, "EX.DATA", lv_hex(lv_mix3(lv_cb_g_ink, lv_cb_g_bg, 50, 100)));
 +}
 +static void lv_mg_pchar35(int x, int y, char ch, uint16_t c)
 +{

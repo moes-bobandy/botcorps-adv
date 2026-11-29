@@ -2,12 +2,12 @@ MOGOTCHIbot MOCK gate (host sim, real C++ renderer). SIM-ONLY, not a board pass.
 base: v1.2.31 code bcd9c72 (branch backup/cyd-mogotchibot-mock-2026-11-29)
 
 @3x PNGs are a pixel-exact 3x nearest-neighbor expansion of @1x (0 px).
-mp4: mogotchibot_walkthrough@3x.mp4, h264 yuv420p 720x960 @ 30 fps, 400 frames, 13.3 s, scale flags=neighbor. Live sim_live recording (not a PNG slideshow). Tour: FED (breath + blink of the locked sockets) -> HUNGRY (dim, half-lid) -> HS +1 feeding (SCAN lit) -> RE-HATCH (dead, HATCH lit). Dialogue is in the special-edition banner.
+mp4: mogotchibot_walkthrough@3x.mp4, h264 yuv420p 720x960 @ 30 fps, 400 frames, 13.3 s, scale flags=neighbor. Live sim_live recording (not a PNG slideshow). Tour: FED UP (well-fed, open sockets) -> NEED SCAN (starving/no Wi-Fi, drooped lids) -> CAUGHT HS (scan coming in, energized gleam, SCAN lit) -> RE-HATCH ME (dead, HATCH lit). Banner is the locked stripe ticker with a centered 5x7-x2 scoreboard line that scan-grid materializes in place (does not scroll).
 
 1) flag OFF vs unmodified bcd9c72: pages 0-5 0 px; gib_scan 0 px; logsub 0 px.
 2) flag ON vs bcd9c72: only the pager pip band y=25..29 (7 pips vs 6): p0 186 px, p1-p5 180 px each, rest of those pages 0 px. gib_scan 0 px, logsub 0 px.
 
 Memory (paper only, not measured on the board):
 - v1.2.31 Launcher bin BOTcorps-CYD-v1.2.31.bin is 1,776,368 bytes. Slot 2,741,824. Headroom 965,456 bytes (~0.92 MB).
-- This mock is estimated +8-16 KB flash (one pager page + theme remap/lids/meters + special banner, hooks compile away when the flag is 0).
-- RAM: a few hundred bytes static (view, hunger, handshake count, level, chip/flash/tour state). The typist panel buffer is reused (lv_c17_buf). No scan, handshake, or capture buffers are allocated; if a later firmware pass needs any, keep them heap-only while the page is active, off .bss and off IRAM. Runtime heap is the real constraint (~25-41 KB free at HOME).
+- This mock is estimated +8-16 KB flash (one pager page + theme remap/lids/meters + stripe scoreboard banner, hooks compile away when the flag is 0).
+- RAM: a few hundred bytes static (view, hunger, handshake count, level, chip/flash/tour/materialize state). The typist panel buffer is reused (lv_c17_buf). No scan, handshake, or capture buffers are allocated; if a later firmware pass needs any, keep them heap-only while the page is active, off .bss and off IRAM. Runtime heap is the real constraint (~25-41 KB free at HOME).

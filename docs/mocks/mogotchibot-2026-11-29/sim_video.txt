@@ -1,0 +1,7 @@
+tick 300
+motion 1
+theme 22
+page 6
+recstart mog_walk
+tick 400
+recstop

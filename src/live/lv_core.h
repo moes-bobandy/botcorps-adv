@@ -714,6 +714,10 @@ static bool lv_cb_tint_active(void) { return !lv_hunt_bar_on() && !LV_BANNER_BAC
 #ifndef LV_RD_SEL_BANNER_HOOK
 #define LV_RD_SEL_BANNER_HOOK 1   /* mock/v1220 item 3 (lv_radar.h LV_RD_SEL_BANNER) */
 #endif
+#if LV_MOCK_MOGOTCHIBOT
+static bool lv_mg_banner_active(void);   /* pager/lv_pager_mogotchibot.h, defined later in this TU */
+static void lv_mg_banner_draw(LvBand &B);
+#endif
 #if LV_RD_SEL_BANNER_HOOK
 static bool lv_rd_sel_banner(char *name, int n, uint16_t *col);   /* lv_radar.h */
 #endif
@@ -724,6 +728,9 @@ static void lv_scene_ticker(LvBand &B, void *vctx)
     if (lv_scr == LV_SC_RADAR && lv_rd_info_on()) { lv_rd_info_draw(B); return; }   /* MOCK 1111 INFO: the file-drop chrome owns the top bar */
 #endif
     if (lv_hunt_bar_on()) { lv_hunt_bar(B); return; }   /* hunting: the banner stops scrolling and becomes the hunt bar */
+#if LV_MOCK_MOGOTCHIBOT
+    if (lv_mg_banner_active()) { lv_mg_banner_draw(B); return; }   /* MOCK: special-edition pet banner, same LV_R_TICK size */
+#endif
 #if LV_CB
     if (lv_cb_tint_active()) { lv_cb_tint_colors(lv_theme); lv_scene_ticker_tint(B, c->span1); return; }   /* fw-3locks-1116 */
 #endif

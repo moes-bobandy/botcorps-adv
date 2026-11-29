@@ -34,6 +34,9 @@ static int lv_pg_keep_feat(uint16_t c, int page)
 #if LV_CYD19_LOGBOT
     if (page == LV_PG_LOGBOT) return c == 0;   /* house chip-plate sockets (blob 2 / lv_pg_ch_row), same source eyes as TERMINALbot, stay on top */
 #endif
+#if LV_MOCK_MOGOTCHIBOT
+    if (page == LV_PG_MOGOTCHI) return c == 0;   /* same locked chip-plate sockets stay on top of the rain */
+#endif
     return 0;
 }
 /* Metallic gold (not flat yellow): bronze shadow, rich mid, champagne highlight. */

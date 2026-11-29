@@ -1,0 +1,284 @@
+tick 300
+motion 0
+go 2
+tick 10
+theme 0
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t00_logsub
+tap 20 100
+tick 60
+theme 1
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t01_logsub
+tap 20 100
+tick 60
+theme 2
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t02_logsub
+tap 20 100
+tick 60
+theme 3
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t03_logsub
+tap 20 100
+tick 60
+theme 4
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t04_logsub
+tap 20 100
+tick 60
+theme 5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t05_logsub
+tap 20 100
+tick 60
+theme 6
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t06_logsub
+tap 20 100
+tick 60
+theme 7
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t07_logsub
+tap 20 100
+tick 60
+theme 8
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t08_logsub
+tap 20 100
+tick 60
+theme 9
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t09_logsub
+tap 20 100
+tick 60
+theme 10
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t10_logsub
+tap 20 100
+tick 60
+theme 11
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t11_logsub
+tap 20 100
+tick 60
+theme 12
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t12_logsub
+tap 20 100
+tick 60
+theme 13
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t13_logsub
+tap 20 100
+tick 60
+theme 14
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t14_logsub
+tap 20 100
+tick 60
+theme 15
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t15_logsub
+tap 20 100
+tick 60
+theme 16
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t16_logsub
+tap 20 100
+tick 60
+theme 17
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t17_logsub
+tap 20 100
+tick 60
+theme 18
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t18_logsub
+tap 20 100
+tick 60
+theme 19
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t19_logsub
+tap 20 100
+tick 60
+theme 20
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t20_logsub
+tap 20 100
+tick 60
+theme 21
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t21_logsub
+tap 20 100
+tick 60
+theme 22
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t22_logsub
+tap 20 100
+tick 60
+theme 23
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t23_logsub
+tap 20 100
+tick 60
+theme 24
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t24_logsub
+tap 20 100
+tick 60
+theme 25
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t25_logsub
+tap 20 100
+tick 60
+theme 26
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t26_logsub
+tap 20 100
+tick 60
+theme 27
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t27_logsub
+tap 20 100
+tick 60
+theme 28
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t28_logsub
+tap 20 100
+tick 60
+theme 29
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t29_logsub
+tap 20 100
+tick 60
+theme 30
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t30_logsub
+tap 20 100
+tick 60
+theme 31
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t31_logsub
+tap 20 100
+tick 60
+theme 32
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t32_logsub
+tap 20 100
+tick 60
+theme 33
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t33_logsub
+tap 20 100
+tick 60
+theme 34
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t34_logsub
+tap 20 100
+tick 60

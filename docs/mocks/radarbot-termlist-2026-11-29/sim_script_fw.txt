@@ -1,0 +1,14 @@
+tick 300
+motion 1
+theme 22
+page 7
+tick 150
+tap 120 140
+tick 400
+dump f1_none
+tap 120 251
+tick 20
+dump f2_sel
+sig 2 -55
+tick 400
+dump f3_trend

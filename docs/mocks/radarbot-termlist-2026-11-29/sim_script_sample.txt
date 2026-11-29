@@ -1,0 +1,17 @@
+tick 300
+motion 1
+theme 22
+page 7
+tick 150
+tap 120 140
+tick 400
+dump s1_none
+tap 120 243
+tick 100
+dump s2_sel
+tap 225 250
+tick 40
+dump s3_pin_down
+tap 225 100
+tick 40
+dump s3b_pin_up

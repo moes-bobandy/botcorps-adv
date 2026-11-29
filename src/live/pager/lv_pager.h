@@ -799,7 +799,17 @@ static const char *lv_pg_tap(int x, int y)
     if (lv_ls_active() || lv_rs_active()) for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_L[i], x, y)) return lv_back();
 #endif
 #if LV_MOCK_RADARBOT
-    if (lv_rs_active()) { lv_rs_tapx = x; lv_rs_tapy = y; lv_rs_tap_t = lv_now; const char *a = lv_rs_tap(x, y); return a ? a : "radarsub-none"; }
+    if (lv_rs_active()) {
+        lv_rs_tapx = x; lv_rs_tapy = y; lv_rs_tap_t = lv_now;
+        /* termlist (Mobandy 2026-11-29 3:31 PM ET): the RIGHT pin strip steps the ping list, top half up / bottom half down.
+         * Same 3 hit zones and the same 280 ms guard as the pager's pin-strip scroll; no glow, no new button. */
+        for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_R[i], x, y)) {
+            if (lv_pg_pill_guard && (int32_t)(lv_now - lv_pg_pill_guard) < LV_PG_PILL_DEBOUNCE) return "pager-chip-debounce";
+            lv_pg_pill_guard = lv_now;
+            return lv_rs_step(y < (LV_PG_PIN_R.y0 + LV_PG_PIN_R.y1 + 1) / 2 ? -1 : +1);
+        }
+        const char *a = lv_rs_tap(x, y); return a ? a : "radarsub-none";
+    }
 #endif
 #if LV_CYD27_LOGSUB
     if (lv_ls_active()) {   /* CYD-27 mock: LOGbot subscreen. Every tap is the "last tap" the TOUCH cell reports. */

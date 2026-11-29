@@ -1,0 +1,2314 @@
+tick 300
+motion 0
+go 2
+tick 10
+theme 0
+page 0
+tick 20
+dump t00_p0
+page 1
+tick 20
+dump t00_p1
+page 2
+tick 20
+dump t00_p2
+page 3
+tick 20
+dump t00_p3
+page 4
+tick 20
+dump t00_p4
+page 5
+tick 20
+dump t00_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t00_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t00_g2
+go 8
+tick 150
+dump t00_gib
+tap 110 150
+tick 20
+dump t00_gibdeck
+go 12
+tick 80
+dump t00_dl
+tap 120 280
+tick 30
+dump t00_dlplay
+go 13
+tick 40
+dump t00_mo
+go 2
+tick 10
+theme 1
+page 0
+tick 20
+dump t01_p0
+page 1
+tick 20
+dump t01_p1
+page 2
+tick 20
+dump t01_p2
+page 3
+tick 20
+dump t01_p3
+page 4
+tick 20
+dump t01_p4
+page 5
+tick 20
+dump t01_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t01_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t01_g2
+go 8
+tick 150
+dump t01_gib
+tap 110 150
+tick 20
+dump t01_gibdeck
+go 12
+tick 80
+dump t01_dl
+tap 120 280
+tick 30
+dump t01_dlplay
+go 13
+tick 40
+dump t01_mo
+go 2
+tick 10
+theme 2
+page 0
+tick 20
+dump t02_p0
+page 1
+tick 20
+dump t02_p1
+page 2
+tick 20
+dump t02_p2
+page 3
+tick 20
+dump t02_p3
+page 4
+tick 20
+dump t02_p4
+page 5
+tick 20
+dump t02_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t02_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t02_g2
+go 8
+tick 150
+dump t02_gib
+tap 110 150
+tick 20
+dump t02_gibdeck
+go 12
+tick 80
+dump t02_dl
+tap 120 280
+tick 30
+dump t02_dlplay
+go 13
+tick 40
+dump t02_mo
+go 2
+tick 10
+theme 3
+page 0
+tick 20
+dump t03_p0
+page 1
+tick 20
+dump t03_p1
+page 2
+tick 20
+dump t03_p2
+page 3
+tick 20
+dump t03_p3
+page 4
+tick 20
+dump t03_p4
+page 5
+tick 20
+dump t03_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t03_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t03_g2
+go 8
+tick 150
+dump t03_gib
+tap 110 150
+tick 20
+dump t03_gibdeck
+go 12
+tick 80
+dump t03_dl
+tap 120 280
+tick 30
+dump t03_dlplay
+go 13
+tick 40
+dump t03_mo
+go 2
+tick 10
+theme 4
+page 0
+tick 20
+dump t04_p0
+page 1
+tick 20
+dump t04_p1
+page 2
+tick 20
+dump t04_p2
+page 3
+tick 20
+dump t04_p3
+page 4
+tick 20
+dump t04_p4
+page 5
+tick 20
+dump t04_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t04_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t04_g2
+go 8
+tick 150
+dump t04_gib
+tap 110 150
+tick 20
+dump t04_gibdeck
+go 12
+tick 80
+dump t04_dl
+tap 120 280
+tick 30
+dump t04_dlplay
+go 13
+tick 40
+dump t04_mo
+go 2
+tick 10
+theme 5
+page 0
+tick 20
+dump t05_p0
+page 1
+tick 20
+dump t05_p1
+page 2
+tick 20
+dump t05_p2
+page 3
+tick 20
+dump t05_p3
+page 4
+tick 20
+dump t05_p4
+page 5
+tick 20
+dump t05_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t05_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t05_g2
+go 8
+tick 150
+dump t05_gib
+tap 110 150
+tick 20
+dump t05_gibdeck
+go 12
+tick 80
+dump t05_dl
+tap 120 280
+tick 30
+dump t05_dlplay
+go 13
+tick 40
+dump t05_mo
+go 2
+tick 10
+theme 6
+page 0
+tick 20
+dump t06_p0
+page 1
+tick 20
+dump t06_p1
+page 2
+tick 20
+dump t06_p2
+page 3
+tick 20
+dump t06_p3
+page 4
+tick 20
+dump t06_p4
+page 5
+tick 20
+dump t06_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t06_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t06_g2
+go 8
+tick 150
+dump t06_gib
+tap 110 150
+tick 20
+dump t06_gibdeck
+go 12
+tick 80
+dump t06_dl
+tap 120 280
+tick 30
+dump t06_dlplay
+go 13
+tick 40
+dump t06_mo
+go 2
+tick 10
+theme 7
+page 0
+tick 20
+dump t07_p0
+page 1
+tick 20
+dump t07_p1
+page 2
+tick 20
+dump t07_p2
+page 3
+tick 20
+dump t07_p3
+page 4
+tick 20
+dump t07_p4
+page 5
+tick 20
+dump t07_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t07_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t07_g2
+go 8
+tick 150
+dump t07_gib
+tap 110 150
+tick 20
+dump t07_gibdeck
+go 12
+tick 80
+dump t07_dl
+tap 120 280
+tick 30
+dump t07_dlplay
+go 13
+tick 40
+dump t07_mo
+go 2
+tick 10
+theme 8
+page 0
+tick 20
+dump t08_p0
+page 1
+tick 20
+dump t08_p1
+page 2
+tick 20
+dump t08_p2
+page 3
+tick 20
+dump t08_p3
+page 4
+tick 20
+dump t08_p4
+page 5
+tick 20
+dump t08_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t08_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t08_g2
+go 8
+tick 150
+dump t08_gib
+tap 110 150
+tick 20
+dump t08_gibdeck
+go 12
+tick 80
+dump t08_dl
+tap 120 280
+tick 30
+dump t08_dlplay
+go 13
+tick 40
+dump t08_mo
+go 2
+tick 10
+theme 9
+page 0
+tick 20
+dump t09_p0
+page 1
+tick 20
+dump t09_p1
+page 2
+tick 20
+dump t09_p2
+page 3
+tick 20
+dump t09_p3
+page 4
+tick 20
+dump t09_p4
+page 5
+tick 20
+dump t09_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t09_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t09_g2
+go 8
+tick 150
+dump t09_gib
+tap 110 150
+tick 20
+dump t09_gibdeck
+go 12
+tick 80
+dump t09_dl
+tap 120 280
+tick 30
+dump t09_dlplay
+go 13
+tick 40
+dump t09_mo
+go 2
+tick 10
+theme 10
+page 0
+tick 20
+dump t10_p0
+page 1
+tick 20
+dump t10_p1
+page 2
+tick 20
+dump t10_p2
+page 3
+tick 20
+dump t10_p3
+page 4
+tick 20
+dump t10_p4
+page 5
+tick 20
+dump t10_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t10_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t10_g2
+go 8
+tick 150
+dump t10_gib
+tap 110 150
+tick 20
+dump t10_gibdeck
+go 12
+tick 80
+dump t10_dl
+tap 120 280
+tick 30
+dump t10_dlplay
+go 13
+tick 40
+dump t10_mo
+go 2
+tick 10
+theme 11
+page 0
+tick 20
+dump t11_p0
+page 1
+tick 20
+dump t11_p1
+page 2
+tick 20
+dump t11_p2
+page 3
+tick 20
+dump t11_p3
+page 4
+tick 20
+dump t11_p4
+page 5
+tick 20
+dump t11_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t11_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t11_g2
+go 8
+tick 150
+dump t11_gib
+tap 110 150
+tick 20
+dump t11_gibdeck
+go 12
+tick 80
+dump t11_dl
+tap 120 280
+tick 30
+dump t11_dlplay
+go 13
+tick 40
+dump t11_mo
+go 2
+tick 10
+theme 12
+page 0
+tick 20
+dump t12_p0
+page 1
+tick 20
+dump t12_p1
+page 2
+tick 20
+dump t12_p2
+page 3
+tick 20
+dump t12_p3
+page 4
+tick 20
+dump t12_p4
+page 5
+tick 20
+dump t12_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t12_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t12_g2
+go 8
+tick 150
+dump t12_gib
+tap 110 150
+tick 20
+dump t12_gibdeck
+go 12
+tick 80
+dump t12_dl
+tap 120 280
+tick 30
+dump t12_dlplay
+go 13
+tick 40
+dump t12_mo
+go 2
+tick 10
+theme 13
+page 0
+tick 20
+dump t13_p0
+page 1
+tick 20
+dump t13_p1
+page 2
+tick 20
+dump t13_p2
+page 3
+tick 20
+dump t13_p3
+page 4
+tick 20
+dump t13_p4
+page 5
+tick 20
+dump t13_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t13_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t13_g2
+go 8
+tick 150
+dump t13_gib
+tap 110 150
+tick 20
+dump t13_gibdeck
+go 12
+tick 80
+dump t13_dl
+tap 120 280
+tick 30
+dump t13_dlplay
+go 13
+tick 40
+dump t13_mo
+go 2
+tick 10
+theme 14
+page 0
+tick 20
+dump t14_p0
+page 1
+tick 20
+dump t14_p1
+page 2
+tick 20
+dump t14_p2
+page 3
+tick 20
+dump t14_p3
+page 4
+tick 20
+dump t14_p4
+page 5
+tick 20
+dump t14_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t14_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t14_g2
+go 8
+tick 150
+dump t14_gib
+tap 110 150
+tick 20
+dump t14_gibdeck
+go 12
+tick 80
+dump t14_dl
+tap 120 280
+tick 30
+dump t14_dlplay
+go 13
+tick 40
+dump t14_mo
+go 2
+tick 10
+theme 15
+page 0
+tick 20
+dump t15_p0
+page 1
+tick 20
+dump t15_p1
+page 2
+tick 20
+dump t15_p2
+page 3
+tick 20
+dump t15_p3
+page 4
+tick 20
+dump t15_p4
+page 5
+tick 20
+dump t15_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t15_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t15_g2
+go 8
+tick 150
+dump t15_gib
+tap 110 150
+tick 20
+dump t15_gibdeck
+go 12
+tick 80
+dump t15_dl
+tap 120 280
+tick 30
+dump t15_dlplay
+go 13
+tick 40
+dump t15_mo
+go 2
+tick 10
+theme 16
+page 0
+tick 20
+dump t16_p0
+page 1
+tick 20
+dump t16_p1
+page 2
+tick 20
+dump t16_p2
+page 3
+tick 20
+dump t16_p3
+page 4
+tick 20
+dump t16_p4
+page 5
+tick 20
+dump t16_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t16_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t16_g2
+go 8
+tick 150
+dump t16_gib
+tap 110 150
+tick 20
+dump t16_gibdeck
+go 12
+tick 80
+dump t16_dl
+tap 120 280
+tick 30
+dump t16_dlplay
+go 13
+tick 40
+dump t16_mo
+go 2
+tick 10
+theme 17
+page 0
+tick 20
+dump t17_p0
+page 1
+tick 20
+dump t17_p1
+page 2
+tick 20
+dump t17_p2
+page 3
+tick 20
+dump t17_p3
+page 4
+tick 20
+dump t17_p4
+page 5
+tick 20
+dump t17_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t17_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t17_g2
+go 8
+tick 150
+dump t17_gib
+tap 110 150
+tick 20
+dump t17_gibdeck
+go 12
+tick 80
+dump t17_dl
+tap 120 280
+tick 30
+dump t17_dlplay
+go 13
+tick 40
+dump t17_mo
+go 2
+tick 10
+theme 18
+page 0
+tick 20
+dump t18_p0
+page 1
+tick 20
+dump t18_p1
+page 2
+tick 20
+dump t18_p2
+page 3
+tick 20
+dump t18_p3
+page 4
+tick 20
+dump t18_p4
+page 5
+tick 20
+dump t18_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t18_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t18_g2
+go 8
+tick 150
+dump t18_gib
+tap 110 150
+tick 20
+dump t18_gibdeck
+go 12
+tick 80
+dump t18_dl
+tap 120 280
+tick 30
+dump t18_dlplay
+go 13
+tick 40
+dump t18_mo
+go 2
+tick 10
+theme 19
+page 0
+tick 20
+dump t19_p0
+page 1
+tick 20
+dump t19_p1
+page 2
+tick 20
+dump t19_p2
+page 3
+tick 20
+dump t19_p3
+page 4
+tick 20
+dump t19_p4
+page 5
+tick 20
+dump t19_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t19_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t19_g2
+go 8
+tick 150
+dump t19_gib
+tap 110 150
+tick 20
+dump t19_gibdeck
+go 12
+tick 80
+dump t19_dl
+tap 120 280
+tick 30
+dump t19_dlplay
+go 13
+tick 40
+dump t19_mo
+go 2
+tick 10
+theme 20
+page 0
+tick 20
+dump t20_p0
+page 1
+tick 20
+dump t20_p1
+page 2
+tick 20
+dump t20_p2
+page 3
+tick 20
+dump t20_p3
+page 4
+tick 20
+dump t20_p4
+page 5
+tick 20
+dump t20_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t20_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t20_g2
+go 8
+tick 150
+dump t20_gib
+tap 110 150
+tick 20
+dump t20_gibdeck
+go 12
+tick 80
+dump t20_dl
+tap 120 280
+tick 30
+dump t20_dlplay
+go 13
+tick 40
+dump t20_mo
+go 2
+tick 10
+theme 21
+page 0
+tick 20
+dump t21_p0
+page 1
+tick 20
+dump t21_p1
+page 2
+tick 20
+dump t21_p2
+page 3
+tick 20
+dump t21_p3
+page 4
+tick 20
+dump t21_p4
+page 5
+tick 20
+dump t21_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t21_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t21_g2
+go 8
+tick 150
+dump t21_gib
+tap 110 150
+tick 20
+dump t21_gibdeck
+go 12
+tick 80
+dump t21_dl
+tap 120 280
+tick 30
+dump t21_dlplay
+go 13
+tick 40
+dump t21_mo
+go 2
+tick 10
+theme 22
+page 0
+tick 20
+dump t22_p0
+page 1
+tick 20
+dump t22_p1
+page 2
+tick 20
+dump t22_p2
+page 3
+tick 20
+dump t22_p3
+page 4
+tick 20
+dump t22_p4
+page 5
+tick 20
+dump t22_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t22_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t22_g2
+go 8
+tick 150
+dump t22_gib
+tap 110 150
+tick 20
+dump t22_gibdeck
+go 12
+tick 80
+dump t22_dl
+tap 120 280
+tick 30
+dump t22_dlplay
+go 13
+tick 40
+dump t22_mo
+go 2
+tick 10
+theme 23
+page 0
+tick 20
+dump t23_p0
+page 1
+tick 20
+dump t23_p1
+page 2
+tick 20
+dump t23_p2
+page 3
+tick 20
+dump t23_p3
+page 4
+tick 20
+dump t23_p4
+page 5
+tick 20
+dump t23_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t23_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t23_g2
+go 8
+tick 150
+dump t23_gib
+tap 110 150
+tick 20
+dump t23_gibdeck
+go 12
+tick 80
+dump t23_dl
+tap 120 280
+tick 30
+dump t23_dlplay
+go 13
+tick 40
+dump t23_mo
+go 2
+tick 10
+theme 24
+page 0
+tick 20
+dump t24_p0
+page 1
+tick 20
+dump t24_p1
+page 2
+tick 20
+dump t24_p2
+page 3
+tick 20
+dump t24_p3
+page 4
+tick 20
+dump t24_p4
+page 5
+tick 20
+dump t24_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t24_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t24_g2
+go 8
+tick 150
+dump t24_gib
+tap 110 150
+tick 20
+dump t24_gibdeck
+go 12
+tick 80
+dump t24_dl
+tap 120 280
+tick 30
+dump t24_dlplay
+go 13
+tick 40
+dump t24_mo
+go 2
+tick 10
+theme 25
+page 0
+tick 20
+dump t25_p0
+page 1
+tick 20
+dump t25_p1
+page 2
+tick 20
+dump t25_p2
+page 3
+tick 20
+dump t25_p3
+page 4
+tick 20
+dump t25_p4
+page 5
+tick 20
+dump t25_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t25_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t25_g2
+go 8
+tick 150
+dump t25_gib
+tap 110 150
+tick 20
+dump t25_gibdeck
+go 12
+tick 80
+dump t25_dl
+tap 120 280
+tick 30
+dump t25_dlplay
+go 13
+tick 40
+dump t25_mo
+go 2
+tick 10
+theme 26
+page 0
+tick 20
+dump t26_p0
+page 1
+tick 20
+dump t26_p1
+page 2
+tick 20
+dump t26_p2
+page 3
+tick 20
+dump t26_p3
+page 4
+tick 20
+dump t26_p4
+page 5
+tick 20
+dump t26_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t26_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t26_g2
+go 8
+tick 150
+dump t26_gib
+tap 110 150
+tick 20
+dump t26_gibdeck
+go 12
+tick 80
+dump t26_dl
+tap 120 280
+tick 30
+dump t26_dlplay
+go 13
+tick 40
+dump t26_mo
+go 2
+tick 10
+theme 27
+page 0
+tick 20
+dump t27_p0
+page 1
+tick 20
+dump t27_p1
+page 2
+tick 20
+dump t27_p2
+page 3
+tick 20
+dump t27_p3
+page 4
+tick 20
+dump t27_p4
+page 5
+tick 20
+dump t27_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t27_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t27_g2
+go 8
+tick 150
+dump t27_gib
+tap 110 150
+tick 20
+dump t27_gibdeck
+go 12
+tick 80
+dump t27_dl
+tap 120 280
+tick 30
+dump t27_dlplay
+go 13
+tick 40
+dump t27_mo
+go 2
+tick 10
+theme 28
+page 0
+tick 20
+dump t28_p0
+page 1
+tick 20
+dump t28_p1
+page 2
+tick 20
+dump t28_p2
+page 3
+tick 20
+dump t28_p3
+page 4
+tick 20
+dump t28_p4
+page 5
+tick 20
+dump t28_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t28_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t28_g2
+go 8
+tick 150
+dump t28_gib
+tap 110 150
+tick 20
+dump t28_gibdeck
+go 12
+tick 80
+dump t28_dl
+tap 120 280
+tick 30
+dump t28_dlplay
+go 13
+tick 40
+dump t28_mo
+go 2
+tick 10
+theme 29
+page 0
+tick 20
+dump t29_p0
+page 1
+tick 20
+dump t29_p1
+page 2
+tick 20
+dump t29_p2
+page 3
+tick 20
+dump t29_p3
+page 4
+tick 20
+dump t29_p4
+page 5
+tick 20
+dump t29_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t29_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t29_g2
+go 8
+tick 150
+dump t29_gib
+tap 110 150
+tick 20
+dump t29_gibdeck
+go 12
+tick 80
+dump t29_dl
+tap 120 280
+tick 30
+dump t29_dlplay
+go 13
+tick 40
+dump t29_mo
+go 2
+tick 10
+theme 30
+page 0
+tick 20
+dump t30_p0
+page 1
+tick 20
+dump t30_p1
+page 2
+tick 20
+dump t30_p2
+page 3
+tick 20
+dump t30_p3
+page 4
+tick 20
+dump t30_p4
+page 5
+tick 20
+dump t30_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t30_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t30_g2
+go 8
+tick 150
+dump t30_gib
+tap 110 150
+tick 20
+dump t30_gibdeck
+go 12
+tick 80
+dump t30_dl
+tap 120 280
+tick 30
+dump t30_dlplay
+go 13
+tick 40
+dump t30_mo
+go 2
+tick 10
+theme 31
+page 0
+tick 20
+dump t31_p0
+page 1
+tick 20
+dump t31_p1
+page 2
+tick 20
+dump t31_p2
+page 3
+tick 20
+dump t31_p3
+page 4
+tick 20
+dump t31_p4
+page 5
+tick 20
+dump t31_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t31_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t31_g2
+go 8
+tick 150
+dump t31_gib
+tap 110 150
+tick 20
+dump t31_gibdeck
+go 12
+tick 80
+dump t31_dl
+tap 120 280
+tick 30
+dump t31_dlplay
+go 13
+tick 40
+dump t31_mo
+go 2
+tick 10
+theme 32
+page 0
+tick 20
+dump t32_p0
+page 1
+tick 20
+dump t32_p1
+page 2
+tick 20
+dump t32_p2
+page 3
+tick 20
+dump t32_p3
+page 4
+tick 20
+dump t32_p4
+page 5
+tick 20
+dump t32_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t32_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t32_g2
+go 8
+tick 150
+dump t32_gib
+tap 110 150
+tick 20
+dump t32_gibdeck
+go 12
+tick 80
+dump t32_dl
+tap 120 280
+tick 30
+dump t32_dlplay
+go 13
+tick 40
+dump t32_mo
+go 2
+tick 10
+theme 33
+page 0
+tick 20
+dump t33_p0
+page 1
+tick 20
+dump t33_p1
+page 2
+tick 20
+dump t33_p2
+page 3
+tick 20
+dump t33_p3
+page 4
+tick 20
+dump t33_p4
+page 5
+tick 20
+dump t33_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t33_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t33_g2
+go 8
+tick 150
+dump t33_gib
+tap 110 150
+tick 20
+dump t33_gibdeck
+go 12
+tick 80
+dump t33_dl
+tap 120 280
+tick 30
+dump t33_dlplay
+go 13
+tick 40
+dump t33_mo
+go 2
+tick 10
+theme 34
+page 0
+tick 20
+dump t34_p0
+page 1
+tick 20
+dump t34_p1
+page 2
+tick 20
+dump t34_p2
+page 3
+tick 20
+dump t34_p3
+page 4
+tick 20
+dump t34_p4
+page 5
+tick 20
+dump t34_p5
+page 0
+tick 10
+tap 120 140
+tick 60
+dump t34_logsub
+page 0
+tick 10
+page 4
+tick 10
+tap 120 140
+tick 90
+dump t34_g2
+go 8
+tick 150
+dump t34_gib
+tap 110 150
+tick 20
+dump t34_gibdeck
+go 12
+tick 80
+dump t34_dl
+tap 120 280
+tick 30
+dump t34_dlplay
+go 13
+tick 40
+dump t34_mo
+go 2
+tick 10
+theme 0
+page 7
+tick 30
+dump t00_rsmain
+tap 120 140
+tick 400
+dump t00_rsradar
+tap 103 262
+tick 40
+dump t00_rsfind
+tap 140 262
+tick 40
+dump t00_rslist
+tap 177 262
+tick 40
+dump t00_rstrack
+tap 20 100
+tick 60
+theme 1
+page 7
+tick 30
+dump t01_rsmain
+tap 120 140
+tick 400
+dump t01_rsradar
+tap 103 262
+tick 40
+dump t01_rsfind
+tap 140 262
+tick 40
+dump t01_rslist
+tap 177 262
+tick 40
+dump t01_rstrack
+tap 20 100
+tick 60
+theme 2
+page 7
+tick 30
+dump t02_rsmain
+tap 120 140
+tick 400
+dump t02_rsradar
+tap 103 262
+tick 40
+dump t02_rsfind
+tap 140 262
+tick 40
+dump t02_rslist
+tap 177 262
+tick 40
+dump t02_rstrack
+tap 20 100
+tick 60
+theme 3
+page 7
+tick 30
+dump t03_rsmain
+tap 120 140
+tick 400
+dump t03_rsradar
+tap 103 262
+tick 40
+dump t03_rsfind
+tap 140 262
+tick 40
+dump t03_rslist
+tap 177 262
+tick 40
+dump t03_rstrack
+tap 20 100
+tick 60
+theme 4
+page 7
+tick 30
+dump t04_rsmain
+tap 120 140
+tick 400
+dump t04_rsradar
+tap 103 262
+tick 40
+dump t04_rsfind
+tap 140 262
+tick 40
+dump t04_rslist
+tap 177 262
+tick 40
+dump t04_rstrack
+tap 20 100
+tick 60
+theme 5
+page 7
+tick 30
+dump t05_rsmain
+tap 120 140
+tick 400
+dump t05_rsradar
+tap 103 262
+tick 40
+dump t05_rsfind
+tap 140 262
+tick 40
+dump t05_rslist
+tap 177 262
+tick 40
+dump t05_rstrack
+tap 20 100
+tick 60
+theme 6
+page 7
+tick 30
+dump t06_rsmain
+tap 120 140
+tick 400
+dump t06_rsradar
+tap 103 262
+tick 40
+dump t06_rsfind
+tap 140 262
+tick 40
+dump t06_rslist
+tap 177 262
+tick 40
+dump t06_rstrack
+tap 20 100
+tick 60
+theme 7
+page 7
+tick 30
+dump t07_rsmain
+tap 120 140
+tick 400
+dump t07_rsradar
+tap 103 262
+tick 40
+dump t07_rsfind
+tap 140 262
+tick 40
+dump t07_rslist
+tap 177 262
+tick 40
+dump t07_rstrack
+tap 20 100
+tick 60
+theme 8
+page 7
+tick 30
+dump t08_rsmain
+tap 120 140
+tick 400
+dump t08_rsradar
+tap 103 262
+tick 40
+dump t08_rsfind
+tap 140 262
+tick 40
+dump t08_rslist
+tap 177 262
+tick 40
+dump t08_rstrack
+tap 20 100
+tick 60
+theme 9
+page 7
+tick 30
+dump t09_rsmain
+tap 120 140
+tick 400
+dump t09_rsradar
+tap 103 262
+tick 40
+dump t09_rsfind
+tap 140 262
+tick 40
+dump t09_rslist
+tap 177 262
+tick 40
+dump t09_rstrack
+tap 20 100
+tick 60
+theme 10
+page 7
+tick 30
+dump t10_rsmain
+tap 120 140
+tick 400
+dump t10_rsradar
+tap 103 262
+tick 40
+dump t10_rsfind
+tap 140 262
+tick 40
+dump t10_rslist
+tap 177 262
+tick 40
+dump t10_rstrack
+tap 20 100
+tick 60
+theme 11
+page 7
+tick 30
+dump t11_rsmain
+tap 120 140
+tick 400
+dump t11_rsradar
+tap 103 262
+tick 40
+dump t11_rsfind
+tap 140 262
+tick 40
+dump t11_rslist
+tap 177 262
+tick 40
+dump t11_rstrack
+tap 20 100
+tick 60
+theme 12
+page 7
+tick 30
+dump t12_rsmain
+tap 120 140
+tick 400
+dump t12_rsradar
+tap 103 262
+tick 40
+dump t12_rsfind
+tap 140 262
+tick 40
+dump t12_rslist
+tap 177 262
+tick 40
+dump t12_rstrack
+tap 20 100
+tick 60
+theme 13
+page 7
+tick 30
+dump t13_rsmain
+tap 120 140
+tick 400
+dump t13_rsradar
+tap 103 262
+tick 40
+dump t13_rsfind
+tap 140 262
+tick 40
+dump t13_rslist
+tap 177 262
+tick 40
+dump t13_rstrack
+tap 20 100
+tick 60
+theme 14
+page 7
+tick 30
+dump t14_rsmain
+tap 120 140
+tick 400
+dump t14_rsradar
+tap 103 262
+tick 40
+dump t14_rsfind
+tap 140 262
+tick 40
+dump t14_rslist
+tap 177 262
+tick 40
+dump t14_rstrack
+tap 20 100
+tick 60
+theme 15
+page 7
+tick 30
+dump t15_rsmain
+tap 120 140
+tick 400
+dump t15_rsradar
+tap 103 262
+tick 40
+dump t15_rsfind
+tap 140 262
+tick 40
+dump t15_rslist
+tap 177 262
+tick 40
+dump t15_rstrack
+tap 20 100
+tick 60
+theme 16
+page 7
+tick 30
+dump t16_rsmain
+tap 120 140
+tick 400
+dump t16_rsradar
+tap 103 262
+tick 40
+dump t16_rsfind
+tap 140 262
+tick 40
+dump t16_rslist
+tap 177 262
+tick 40
+dump t16_rstrack
+tap 20 100
+tick 60
+theme 17
+page 7
+tick 30
+dump t17_rsmain
+tap 120 140
+tick 400
+dump t17_rsradar
+tap 103 262
+tick 40
+dump t17_rsfind
+tap 140 262
+tick 40
+dump t17_rslist
+tap 177 262
+tick 40
+dump t17_rstrack
+tap 20 100
+tick 60
+theme 18
+page 7
+tick 30
+dump t18_rsmain
+tap 120 140
+tick 400
+dump t18_rsradar
+tap 103 262
+tick 40
+dump t18_rsfind
+tap 140 262
+tick 40
+dump t18_rslist
+tap 177 262
+tick 40
+dump t18_rstrack
+tap 20 100
+tick 60
+theme 19
+page 7
+tick 30
+dump t19_rsmain
+tap 120 140
+tick 400
+dump t19_rsradar
+tap 103 262
+tick 40
+dump t19_rsfind
+tap 140 262
+tick 40
+dump t19_rslist
+tap 177 262
+tick 40
+dump t19_rstrack
+tap 20 100
+tick 60
+theme 20
+page 7
+tick 30
+dump t20_rsmain
+tap 120 140
+tick 400
+dump t20_rsradar
+tap 103 262
+tick 40
+dump t20_rsfind
+tap 140 262
+tick 40
+dump t20_rslist
+tap 177 262
+tick 40
+dump t20_rstrack
+tap 20 100
+tick 60
+theme 21
+page 7
+tick 30
+dump t21_rsmain
+tap 120 140
+tick 400
+dump t21_rsradar
+tap 103 262
+tick 40
+dump t21_rsfind
+tap 140 262
+tick 40
+dump t21_rslist
+tap 177 262
+tick 40
+dump t21_rstrack
+tap 20 100
+tick 60
+theme 22
+page 7
+tick 30
+dump t22_rsmain
+tap 120 140
+tick 400
+dump t22_rsradar
+tap 103 262
+tick 40
+dump t22_rsfind
+tap 140 262
+tick 40
+dump t22_rslist
+tap 177 262
+tick 40
+dump t22_rstrack
+tap 20 100
+tick 60
+theme 23
+page 7
+tick 30
+dump t23_rsmain
+tap 120 140
+tick 400
+dump t23_rsradar
+tap 103 262
+tick 40
+dump t23_rsfind
+tap 140 262
+tick 40
+dump t23_rslist
+tap 177 262
+tick 40
+dump t23_rstrack
+tap 20 100
+tick 60
+theme 24
+page 7
+tick 30
+dump t24_rsmain
+tap 120 140
+tick 400
+dump t24_rsradar
+tap 103 262
+tick 40
+dump t24_rsfind
+tap 140 262
+tick 40
+dump t24_rslist
+tap 177 262
+tick 40
+dump t24_rstrack
+tap 20 100
+tick 60
+theme 25
+page 7
+tick 30
+dump t25_rsmain
+tap 120 140
+tick 400
+dump t25_rsradar
+tap 103 262
+tick 40
+dump t25_rsfind
+tap 140 262
+tick 40
+dump t25_rslist
+tap 177 262
+tick 40
+dump t25_rstrack
+tap 20 100
+tick 60
+theme 26
+page 7
+tick 30
+dump t26_rsmain
+tap 120 140
+tick 400
+dump t26_rsradar
+tap 103 262
+tick 40
+dump t26_rsfind
+tap 140 262
+tick 40
+dump t26_rslist
+tap 177 262
+tick 40
+dump t26_rstrack
+tap 20 100
+tick 60
+theme 27
+page 7
+tick 30
+dump t27_rsmain
+tap 120 140
+tick 400
+dump t27_rsradar
+tap 103 262
+tick 40
+dump t27_rsfind
+tap 140 262
+tick 40
+dump t27_rslist
+tap 177 262
+tick 40
+dump t27_rstrack
+tap 20 100
+tick 60
+theme 28
+page 7
+tick 30
+dump t28_rsmain
+tap 120 140
+tick 400
+dump t28_rsradar
+tap 103 262
+tick 40
+dump t28_rsfind
+tap 140 262
+tick 40
+dump t28_rslist
+tap 177 262
+tick 40
+dump t28_rstrack
+tap 20 100
+tick 60
+theme 29
+page 7
+tick 30
+dump t29_rsmain
+tap 120 140
+tick 400
+dump t29_rsradar
+tap 103 262
+tick 40
+dump t29_rsfind
+tap 140 262
+tick 40
+dump t29_rslist
+tap 177 262
+tick 40
+dump t29_rstrack
+tap 20 100
+tick 60
+theme 30
+page 7
+tick 30
+dump t30_rsmain
+tap 120 140
+tick 400
+dump t30_rsradar
+tap 103 262
+tick 40
+dump t30_rsfind
+tap 140 262
+tick 40
+dump t30_rslist
+tap 177 262
+tick 40
+dump t30_rstrack
+tap 20 100
+tick 60
+theme 31
+page 7
+tick 30
+dump t31_rsmain
+tap 120 140
+tick 400
+dump t31_rsradar
+tap 103 262
+tick 40
+dump t31_rsfind
+tap 140 262
+tick 40
+dump t31_rslist
+tap 177 262
+tick 40
+dump t31_rstrack
+tap 20 100
+tick 60
+theme 32
+page 7
+tick 30
+dump t32_rsmain
+tap 120 140
+tick 400
+dump t32_rsradar
+tap 103 262
+tick 40
+dump t32_rsfind
+tap 140 262
+tick 40
+dump t32_rslist
+tap 177 262
+tick 40
+dump t32_rstrack
+tap 20 100
+tick 60
+theme 33
+page 7
+tick 30
+dump t33_rsmain
+tap 120 140
+tick 400
+dump t33_rsradar
+tap 103 262
+tick 40
+dump t33_rsfind
+tap 140 262
+tick 40
+dump t33_rslist
+tap 177 262
+tick 40
+dump t33_rstrack
+tap 20 100
+tick 60
+theme 34
+page 7
+tick 30
+dump t34_rsmain
+tap 120 140
+tick 400
+dump t34_rsradar
+tap 103 262
+tick 40
+dump t34_rsfind
+tap 140 262
+tick 40
+dump t34_rslist
+tap 177 262
+tick 40
+dump t34_rstrack
+tap 20 100
+tick 60

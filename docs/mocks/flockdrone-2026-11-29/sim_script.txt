@@ -1,0 +1,20 @@
+tick 300
+motion 1
+page 6
+theme 22
+tick 20
+tap 120 140
+tick 50
+dump fd_1_empty_sky
+tick 77
+dump fd_2_drone_flyby
+tap 120 240
+tick 4
+dump fd_4_drone_info
+tap 120 260
+tick 2
+tick 114
+dump fd_3_flock_flyby
+tap 120 232
+tick 4
+dump fd_5_flock_info

@@ -1,0 +1,13 @@
+FLOCKdrone MOCK gate (host sim, real C++ renderer). SIM-ONLY, not a board pass. MOCK ONLY, not in any bin.
+base: v1.2.31 code bcd9c72 (branch fw/cyd-v1.2.31-2026-11-28)
+
+@3x PNGs are a pixel-exact 3x nearest-neighbor expansion of @1x (0 px).
+mp4: h264 yuv420p 720x960 @ 30 fps, 110 frames, scale flags=neighbor.
+
+1) flag OFF vs unmodified bcd9c72: pages 0-5 0 px; gib_scan 0 px; logsub 0 px.
+2) flag ON vs bcd9c72: only the pager pip band y=25..29 (7 pips vs 6): p0 186 px, p1-p5 180 px each, rest of those pages 0 px. gib_scan 0 px, logsub 0 px.
+
+Memory (paper only, not measured on the board):
+- v1.2.31 Launcher bin BOTcorps-CYD-v1.2.31.bin is 1,776,368 bytes. Slot 2,741,824. Headroom 965,456 bytes (~0.92 MB).
+- This mock is estimated +8-16 KB flash (one pager page + hunt/list/info draw, hooks compile away when the flag is 0).
+- RAM: about 0.6 KB static (6-slot capture table + fly state). The typist panel buffer is reused. No radio buffers.

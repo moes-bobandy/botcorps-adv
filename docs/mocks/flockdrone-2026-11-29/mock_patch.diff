@@ -1,0 +1,651 @@
+diff --git a/src/live/lv_core.h b/src/live/lv_core.h
+index 4731a1a..f9741d5 100644
+--- a/src/live/lv_core.h
++++ b/src/live/lv_core.h
+@@ -269,8 +269,17 @@ static bool lv_ls_on = false;
+ #else
+ #define LV_BANNER_BACK_LS 0
+ #endif
++#ifndef LV_MOCK_FLOCKDRONE
++#define LV_MOCK_FLOCKDRONE 0   /* MOCK ONLY (2026-11-29, FLOCKdrone): 7th pager page + duck-hunt subscreen (pager/lv_pager_flockdrone.h). Not in any bin. */
++#endif
++#if LV_MOCK_FLOCKDRONE
++static bool lv_fd_on = false;
++#define LV_BANNER_BACK_FD (lv_scr == LV_SC_HOME && lv_fd_on)   /* MOCK: back-arrow on the hunt sub; does NOT disable the theme-tinted banner (LOGbot's LS path still does) */
++#else
++#define LV_BANNER_BACK_FD 0
++#endif
+ #ifndef LV_BANNER_BACK_ON
+-#define LV_BANNER_BACK_ON (     lv_scr == LV_SC_RADAR     || (LV_DL_GAME && lv_scr == LV_SC_DL)     || (LV_MO_INSIDE && lv_scr == LV_SC_MO)     || LV_BANNER_BACK_CT || LV_BANNER_BACK_TR || LV_BANNER_BACK_LS     || (LV_TERM_PS && lv_scr == LV_SC_TPSG2 && !LV_CYD22_G2))
++#define LV_BANNER_BACK_ON (     lv_scr == LV_SC_RADAR     || (LV_DL_GAME && lv_scr == LV_SC_DL)     || (LV_MO_INSIDE && lv_scr == LV_SC_MO)     || LV_BANNER_BACK_CT || LV_BANNER_BACK_TR || LV_BANNER_BACK_LS || LV_BANNER_BACK_FD     || (LV_TERM_PS && lv_scr == LV_SC_TPSG2 && !LV_CYD22_G2))
+ #endif
+ 
+ /* ---------- state ---------- */
+@@ -708,6 +717,41 @@ struct LvTickCtx { int span0, span1; };
+ #if LV_CB
+ static bool lv_cb_tint_active(void) { return !lv_hunt_bar_on() && !LV_BANNER_BACK_LS && (LV_CB_TICKER_ALL || lv_scr == LV_SC_CONTROLBOT || lv_scr == LV_SC_HOME); }   /* pager home uses the same tinted ticker */
+ #endif
++#if LV_MOCK_FLOCKDRONE
++/* MOCK only: the same Stripe-Slot back geometry as lv_banner_back_draw, but every colour comes from the live
++ * Color UI tint (lv_cb_tint_colors: LV_ACC / LV_HDR of the current theme). The locked red/gold
++ * lv_banner_back_draw is left untouched so LOGbot, GIBSON radar, and the games stay pixel-identical. */
++static void lv_fd_banner_back_draw(LvBand &B)
++{
++    if (!lv_fd_on) return;
++    const int x0 = LV_R_BANNER_BACK.x0, y0 = LV_R_BANNER_BACK.y0;
++    const int x1 = LV_R_BANNER_BACK.x1, y1 = LV_R_BANNER_BACK.y1;
++    const uint16_t acc = lv_hex(lv_cb_g_stripe_a), brt = lv_hex(lv_cb_g_stripe_b);
++    const uint16_t ink = lv_hex(lv_cb_g_ink), bg = lv_hex(lv_cb_g_bg);
++    const uint16_t hi = lv_hex(lv_mix3(lv_cb_g_ink, 0xffffff, 4, 5));
++    const int ph = (int)(lv_now / 40);
++    auto stripe = [&](int x, int y) -> uint16_t {
++        return (((x + (y <= 3 ? y : -y) + ph) / 5) & 1) ? acc : brt;
++    };
++    auto in_stripes = [&](int y) { return y <= 3 || y >= 21; };
++    for (int y = y0; y <= y1; ++y) for (int x = x0; x <= x1; ++x) {
++        uint16_t c = bg;
++        if (in_stripes(y)) c = stripe(x, y);
++        b_pix(B, x, y, c);
++    }
++    for (int y = y0; y <= y1; ++y) b_pix(B, x1, y, in_stripes(y) ? stripe(x1, y) : brt);
++    const int sx = 4, sy = 6, sw = 25, sh = 12;
++    for (int y = 0; y < sh; ++y) for (int x = 0; x < sw; ++x) {
++        const int cap = (y < 2 || y >= sh - 2) ? (2 - ((y < 2) ? y : (sh - 1 - y))) : 0;
++        if (x < cap || x >= sw - cap) continue;
++        uint16_t c = bg;
++        if (y == 0 || x == cap) c = lv_dim(brt, 4, 8);
++        else if (y == sh - 1 || x == sw - cap - 1) c = brt;
++        b_pix(B, sx + x, sy + y, c);
++    }
++    lv_banner_back_chevron(B, 15, 12, ink, hi);
++}
++#endif
+ #ifndef LV_RD_SEL_BANNER_HOOK
+ #define LV_RD_SEL_BANNER_HOOK 1   /* mock/v1220 item 3 (lv_radar.h LV_RD_SEL_BANNER) */
+ #endif
+@@ -722,7 +766,11 @@ static void lv_scene_ticker(LvBand &B, void *vctx)
+ #endif
+     if (lv_hunt_bar_on()) { lv_hunt_bar(B); return; }   /* hunting: the banner stops scrolling and becomes the hunt bar */
+ #if LV_CB
+-    if (lv_cb_tint_active()) { lv_cb_tint_colors(lv_theme); lv_scene_ticker_tint(B, c->span1); return; }   /* fw-3locks-1116 */
++    if (lv_cb_tint_active()) { lv_cb_tint_colors(lv_theme); lv_scene_ticker_tint(B, c->span1);
++#if LV_MOCK_FLOCKDRONE
++        lv_fd_banner_back_draw(B);   /* MOCK: theme-ink Stripe Slot on the hunt sub; no-op on every other HOME page */
++#endif
++        return; }   /* fw-3locks-1116 */
+ #endif
+ #if LV_RD_SEL_BANNER_HOOK
+     { char nm[34]; uint16_t dc;   /* mock/v1220 item 3: GIBSON selected tower -> its name, held, in its colour */
+@@ -1366,6 +1414,9 @@ static const char *lv_back(void)
+ #if LV_CYD27_LOGSUB
+     if (lv_scr == LV_SC_HOME && lv_ls_on) { lv_ls_leave(); return "backbot-logsub"; }   /* CYD-27 mock: LOGbot subscreen -> LOGbot pager page */
+ #endif
++#if LV_MOCK_FLOCKDRONE
++    if (lv_scr == LV_SC_HOME && lv_fd_on) { lv_fd_leave(); return "backbot-fdsub"; }   /* MOCK: hunt subscreen -> F/D page */
++#endif
+ #if LV_RD_INFO
+     if (lv_scr == LV_SC_RADAR && lv_rd_info) { lv_rd_info_close(); return "backbot-radar-info"; }   /* MOCK 1111: INFO -> radar, same tower */
+ #endif
+diff --git a/src/live/pager/lv_pager.h b/src/live/pager/lv_pager.h
+index e96b7d5..c0a978d 100644
+--- a/src/live/pager/lv_pager.h
++++ b/src/live/pager/lv_pager.h
+@@ -41,6 +41,11 @@
+ #define LV_PG_CTL      3
+ #define LV_PG_TERMINAL 4
+ #define LV_PG_HACKBOT  5
++#if LV_MOCK_FLOCKDRONE
++#undef LV_PG_N
++#define LV_PG_N        7
++#define LV_PG_FLOCKDRONE 6   /* MOCK ONLY: FLOCKdrone mashup, placed last (placement is not decided) */
++#endif
+ #elif LV_PG_TERMINAL_PAGE
+ #define LV_PG_N        5
+ #define LV_PG_BOTPHEUS 0
+@@ -117,6 +122,9 @@ static int lv_pg_art(int page)
+     /* blobs 0 BOTpheus, 1 GIBSONbot, 2 chip-plate (HACKbot / LOGbot), 3 TERMINALbot; CONTROLbot has none */
+     int8_t A[LV_PG_N];
+     A[LV_PG_BOTPHEUS] = 0; A[LV_PG_HACKBOT] = 2; A[LV_PG_GIBSON] = 1; A[LV_PG_TERMINAL] = 3; A[LV_PG_LOGBOT] = 2; A[LV_PG_CTL] = -1;
++#if LV_MOCK_FLOCKDRONE
++    A[LV_PG_FLOCKDRONE] = 2;   /* stock chip-plate; no new bot face (placeholder) */
++#endif
+ #elif LV_PG_TERMINAL_PAGE
+     /* 7db0c6d: blobs 0 BOTpheus, 1 GIBSONbot, 2 HACKbot, 3 TERMINALbot; compose uses blob 2 + gold for TERMINAL */
+     static const int8_t A[LV_PG_N] = {0, 2, 1, 3, -1};
+@@ -365,7 +373,11 @@ static void lv_pg_pips_row(uint16_t *row, int y, int page)
+     uint8_t on[3], dim[3];
+     lv_pg_pip_ink(on, dim);
+ #if LV_PG_TERMINAL_PAGE && LV_CYD19_LOGBOT
++    #if LV_MOCK_FLOCKDRONE
++    const float CX0 = 96.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* MOCK: 7 pips, centred on x=120 */
++#else
+     const float CX0 = 100.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* CYD-19: 6 pips, still centred on x=120 */
++#endif
+ #elif LV_PG_TERMINAL_PAGE
+     const float CX0 = 104.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* 7db0c6d: 5 pips, still centred on x=120 */
+ #else
+@@ -449,10 +461,11 @@ static void lv_pg_compose_row(uint16_t *row, int y, int page, LvPgSet &S)
+     if (lv_cb_blk_on && page == LV_PG_CTL && y >= lv_cb_blk.y0 && y <= lv_cb_blk.y1)
+         for (int x = lv_cb_blk.x0; x <= lv_cb_blk.x1; ++x) row[x] = lv_cb_invert(row[x], x, y);
+ 
+-    if (!lv_ls_active()) lv_pg_pips_row(row, y, page);
+ #if LV_CYD27_LOGSUB
+-    else lv_ls_strip_row(row, y);
++    if (lv_ls_active()) lv_ls_strip_row(row, y);
++    else
+ #endif
++    if (!lv_fd_active()) lv_pg_pips_row(row, y, page);
+ }
+ 
+ /* ---- v1.2.31 pin-scroll (Mobandy 2026-11-28): arrow chips are gone.
+@@ -488,7 +501,7 @@ static uint32_t lv_pg_pill_guard = 0;   /* v1.2.5: ignore further rail taps unti
+ #define LV_PG_PILL_DEBOUNCE 280
+ static int lv_pg_chip_at(int x, int y)   /* 1 left, 2 right, 0 none; pin-rail wins over the coil when the point is near both */
+ {
+-    if (lv_ls_active()) return 0;
++    if (lv_ls_active() || lv_fd_active()) return 0;
+     for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_L[i], x, y)) return 1;
+     for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_R[i], x, y)) return 2;
+     return 0;   /* always hittable inside the strip: start_slide bounces at an end */
+@@ -537,7 +550,7 @@ static void lv_pg_chip_row(uint16_t *row, int y, const LvRect &P, int dir, bool
+ 
+ static void lv_pg_pills_row(uint16_t *row, int y)
+ {
+-    if (lv_ls_active()) return;   /* CYD-27 mock: no pager chrome on the LOGbot subscreen */
++    if (lv_ls_active() || lv_fd_active()) return;   /* CYD-27 / MOCK: no pager chrome on the subscreen */
+     (void)row; (void)y;   /* v1.2.31: nothing painted over the pins (no chips, no press glow) */
+ }
+ 
+@@ -763,6 +776,9 @@ static const char *lv_pg_tap(int x, int y)
+ {
+     if (lv_pg_swiped) { lv_pg_swiped = false; return "pager-swipe"; }
+     if (lv_pg_anim) return "pager-busy";
++#if LV_MOCK_FLOCKDRONE
++    if (lv_fd_active()) { const char *a = lv_fd_tap(x, y); return a ? a : "fdsub-none"; }
++#endif
+ #if LV_CYD27_LOGSUB
+     if (lv_ls_active()) {   /* CYD-27 mock: LOGbot subscreen. Every tap is the "last tap" the TOUCH cell reports. */
+         lv_ls_tx = x; lv_ls_ty = y;
+@@ -803,6 +819,9 @@ static const char *lv_pg_tap(int x, int y)
+         lv_go_soon(LV_SC_TPSG2, 0); return "pager-terminal-g2-panel";
+     }
+ #endif
++#if LV_MOCK_FLOCKDRONE
++    if (lv_pg_page == LV_PG_FLOCKDRONE && lv_in(LV_CB_FACE, x, y)) { lv_fd_enter(); return "pager-fd-sub"; }   /* MOCK: the F/D chip opens the hunt subscreen */
++#endif
+ #if LV_CYD19_LOGBOT
+     if (lv_pg_page == LV_PG_LOGBOT && (lv_in(LV_CB_FACE, x, y) || (x >= LV_CB_PX0 && x < LV_CB_PX0 + LV_CB_PW && y >= LV_CB_PY0 && y < LV_CB_PY0 + LV_CB_PH))) {
+ #if LV_CYD27_LOGSUB
+@@ -817,7 +836,7 @@ static const char *lv_pg_tap(int x, int y)
+ static void lv_pg_touch(bool down, int x, int y)
+ {
+     if (lv_pg_anim) return;
+-    if (lv_ls_active()) return;   /* CYD-27 mock: no coil swipe on the subscreen */
++    if (lv_ls_active() || lv_fd_active()) return;   /* CYD-27 / MOCK: no coil swipe on the subscreen */
+     if (down) {
+         if (!lv_pg_dragging) {
+             if (lv_pg_chip_at(x, y)) return;   /* v1.2.5: a chip press is not a coil swipe; wait for the release tap */
+@@ -858,4 +877,7 @@ static void lv_pg_set_page(int p)
+ #if LV_CYD27_LOGSUB
+     lv_ls_on = false;   /* CYD-27 mock: a sim page jump leaves the subscreen */
+ #endif
++#if LV_MOCK_FLOCKDRONE
++    lv_fd_on = false;
++#endif
+ }
+diff --git a/src/live/pager/lv_pager_flockdrone.h b/src/live/pager/lv_pager_flockdrone.h
+new file mode 100644
+index 0000000..af185df
+--- /dev/null
++++ b/src/live/pager/lv_pager_flockdrone.h
+@@ -0,0 +1,370 @@
++/* MOCK ONLY (2026-11-29, FLOCKdrone mashup, sim-only, NOT in any bin, no radio code):
++ * 7th pager page + hunt subscreen. Off by default: LV_MOCK_FLOCKDRONE is 0, so firmware and
++ * v1.2.31 renders are byte-identical (every hook compiles away).
++ *
++ * PASSIVE detect only. This file only DRAWS: every flyer, serial, RSSI, match and coordinate
++ * below is generated SAMPLE art (EX.DATA). Nothing here reads, transmits, jams, spoofs or
++ * drives a radio. Capture means "the newest detection is added to the list." A target is
++ * captured automatically the moment it is visible in the square. There is no crosshair and
++ * no tap-to-capture.
++ *
++ * MAIN page: locked pager board + stock chip-plate face (blob 2, no new bot face) + typed
++ * panel (name is a placeholder). Placement is last in the pager (not decided).
++ * SUBSCREEN (tap the chip; theme-tinted Stripe-Slot back, same idea as RADARbot):
++ *   Upper square (65,88)-(174,197) never moves or resizes: duck-hunt sky. Drones use the
++ *   firmware LV_IC_DRONE 16x16 art at 2x nearest-neighbor; Flock cams use LV_IC_CCTV
++ *   (the same camera sprite the firmware already maps FLOCK to), also 2x.
++ *   Lower panel: list of captured devices (newest first). Tapping a list line expands that
++ *   device's info in the bottom panel; tapping the panel again collapses back to the list.
++ *   The hunt sky always stays on top. Mode chips ALL / DRONE / FLOCK / LOG (LOGbot style).
++ *   Ink follows the live Color UI accent (lv_theme_at). */
++#pragma once
++#if LV_MOCK_FLOCKDRONE
++#include <math.h>
++#include <stdio.h>
++static uint32_t lv_fd_t0 = 0;
++static int lv_fd_flash_id = -1; static uint32_t lv_fd_flash_t = 0;
++enum { LV_FD_ALL = 0, LV_FD_DRONE, LV_FD_FLOCK, LV_FD_LOG, LV_FD_NMODE };
++static int lv_fd_mode = LV_FD_ALL;
++static int lv_fd_expand = -1;   /* -1 = list in the bottom panel; >=0 = that capture's info expanded */
++enum { LV_FD_KIND_DRONE = 0, LV_FD_KIND_FLOCK = 1 };
++enum { LV_FD_MAXCAP = 6 };
++struct LvFdCap {
++    int kind;
++    int rssi;
++    uint32_t first_ms, last_ms;
++    const char *shortn, *rid, *maker, *model, *ssid, *ble, *lat, *lon;
++    const char *ftype, *match;
++};
++static LvFdCap lv_fd_cap[LV_FD_MAXCAP];
++static int lv_fd_ncap = 0;
++static const char *const LV_FD_MLAB[LV_FD_NMODE] = { "ALL", "DRONE", "FLOCK", "LOG" };
++/* mode chips: same x as LOGbot / RADARbot 4-chip row, 36 px tall so the list can sit above them. */
++static const LvRect LV_FD_TAB[LV_FD_NMODE] = {
++    { 49, 254,  82, 289 }, { 86, 254, 119, 289 }, { 123, 254, 156, 289 }, { 160, 254, 193, 289 }
++};
++/* list area above the chips, inside the plate */
++#define LV_FD_LIST_Y0 222
++#define LV_FD_LIST_Y1 253
++static inline bool lv_fd_active(void) { return lv_fd_on && lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_FLOCKDRONE; }
++static void lv_fd_enter(void)
++{
++    lv_fd_on = true; lv_fd_t0 = lv_now; lv_fd_mode = LV_FD_ALL; lv_fd_expand = -1;
++    lv_fd_ncap = 0; lv_fd_flash_id = -1; lv_c17_key = 0xFFFFFFFFu; lv_pg_dirty = true;
++}
++static void lv_fd_leave(void) { lv_fd_on = false; lv_fd_expand = -1; lv_c17_key = 0xFFFFFFFFu; lv_pg_dirty = true; }
++
++/* Scripted SAMPLE flybys (EX.DATA). Times are ms after entering the hunt sub. */
++struct LvFdFly { int kind; int t0, dur; float y0, bob, ph; int dir; int rssi;
++    const char *shortn, *rid, *maker, *model, *ssid, *ble, *lat, *lon, *ftype, *match; };
++static const LvFdFly LV_FD_FLY[2] = {
++    { LV_FD_KIND_DRONE, 2400, 2800, 36.f, 3.2f, 0.4f, +1, -47,
++      "DJI-MINI3", "1581F6Q8C241E00E", "DJI", "MINI 3", "MINI3-RID", "RID-B",
++      "40.7128 N", "74.0060 W", "", "" },
++    { LV_FD_KIND_FLOCK, 6000, 2800, 58.f, 2.4f, 1.7f, -1, -62,
++      "FLOCK ALPR", "", "", "", "FLOCK_CAM", "FS-BATT",
++      "", "", "FLOCK ALPR", "OUI" },
++};
++#define LV_FD_NFLY 2
++
++struct LvFdVis { int on; int cx, cy; int icon; };
++static LvFdVis lv_fd_vis[LV_FD_NFLY];
++static uint32_t lv_fd_fkey = 0xFFFFFFFFu;
++static uint32_t lv_fd_elapsed(void) { return lv_fd_active() ? (uint32_t)(lv_now - lv_fd_t0) : 0; }
++static int lv_fd_icon_of(int kind) { return kind == LV_FD_KIND_DRONE ? LV_IC_DRONE : LV_IC_CCTV; }
++static bool lv_fd_mode_shows(int kind)
++{
++    if (lv_fd_mode == LV_FD_DRONE) return kind == LV_FD_KIND_DRONE;
++    if (lv_fd_mode == LV_FD_FLOCK) return kind == LV_FD_KIND_FLOCK;
++    return true;   /* ALL and LOG */
++}
++static void lv_fd_capture(const LvFdFly &f, uint32_t t)
++{
++    for (int i = 0; i < lv_fd_ncap; ++i) {
++        if (lv_fd_cap[i].shortn == f.shortn) { lv_fd_cap[i].last_ms = t; lv_fd_cap[i].rssi = f.rssi; return; }
++    }
++    if (lv_fd_ncap >= LV_FD_MAXCAP) return;
++    LvFdCap &c = lv_fd_cap[lv_fd_ncap++];
++    c.kind = f.kind; c.rssi = f.rssi; c.first_ms = t; c.last_ms = t;
++    c.shortn = f.shortn; c.rid = f.rid; c.maker = f.maker; c.model = f.model;
++    c.ssid = f.ssid; c.ble = f.ble; c.lat = f.lat; c.lon = f.lon; c.ftype = f.ftype; c.match = f.match;
++}
++static void lv_fd_calc(void)
++{
++    const uint32_t t = lv_fd_elapsed();
++    if (lv_fd_fkey == t + 1u) return;
++    lv_fd_fkey = t + 1u;
++    for (int i = 0; i < LV_FD_NFLY; ++i) {
++        const LvFdFly &f = LV_FD_FLY[i];
++        LvFdVis &v = lv_fd_vis[i];
++        v.on = 0;
++        if (!lv_fd_mode_shows(f.kind)) continue;
++        if ((int)t < f.t0 || (int)t > f.t0 + f.dur) continue;
++        const float u = (float)((int)t - f.t0) / (float)f.dur;
++        const float span = (float)(LV_PG_FX_S + 32);
++        const float cx = (f.dir > 0) ? (-16.f + span * u) : ((float)LV_PG_FX_S + 16.f - span * u);
++        const float cy = f.y0 + f.bob * sinf(u * 6.2831853f * 1.2f + f.ph);
++        v.cx = (int)lroundf(cx); v.cy = (int)lroundf(cy);
++        v.icon = lv_fd_icon_of(f.kind);
++        /* visible if the 32x32 sprite overlaps the square */
++        if (v.cx + 16 > 0 && v.cx - 16 < LV_PG_FX_S && v.cy + 16 > 0 && v.cy - 16 < LV_PG_FX_S) {
++            v.on = 1;
++            lv_fd_capture(f, t);   /* auto-capture the moment it is detected */
++        }
++    }
++}
++static inline uint16_t lv_fd_ink(int role, int x, int y)
++{
++    return lv_c17_role_px(role, lv_theme_at(lv_theme, x, y));
++}
++/* stock chip-plate on the MAIN page (no new face colour, no invented bot). */
++static void lv_fd_flat_face_row(uint16_t *row, int y, const uint8_t *fr)
++{
++    if (fr) memcpy(row + LV_PG_FX_X0, fr, LV_PG_FACE_S * 2);
++}
++static void lv_fd_icon2x_row(uint16_t *row, int y, int id, int x0, int y0)
++{
++    if (y < y0 || y >= y0 + 32 || id < 0 || id >= LV_IC_N) return;
++    const int r = (y - y0) / 2;
++    const int X0 = LV_PG_FX_X0, xlo = X0 + 2, xhi = X0 + LV_PG_FX_S - 3;
++    for (int k = 0; k < 16; ++k) {
++        const char ch = LV_ICON_ART[id][r][k];
++        if (ch == '.') continue;
++        const uint16_t c = lv_icon_ink(id, ch);
++        for (int s = 0; s < 2; ++s) {
++            const int x = x0 + k * 2 + s;
++            if (x >= xlo && x <= xhi) row[x] = c;
++        }
++    }
++}
++static void lv_fd_sky_row(uint16_t *row, int y)
++{
++    const int X0 = LV_PG_FX_X0, ly = y - LV_PG_FX_Y0;
++    const uint32_t t = lv_fd_elapsed();
++    /* duck-hunt sky: deep navy falling to a low horizon, faint ground. Theme ink on the horizon and a slow scan. */
++    for (int lx = 0; lx < LV_PG_FX_S; ++lx) {
++        const int x = X0 + lx;
++        uint16_t c;
++        if (ly >= 98) {
++            const int g = 8 + (ly - 98) * 2 + ((lx + ly) & 1);
++            c = lv_rgb((uint8_t)(g + 4), (uint8_t)(g + 10), (uint8_t)(g + 2));
++        } else {
++            const int k = ly;
++            const int r = 2 + k / 12, g = 6 + k / 8, b = 14 + k / 5;
++            c = lv_rgb((uint8_t)r, (uint8_t)g, (uint8_t)(b > 40 ? 40 : b));
++            /* sparse stars */
++            const uint32_t h = (uint32_t)(lx * 73 + ly * 191 + (t / 400));
++            if (ly < 90 && (h & 0x7F) == 0) c = lv_mix(c, lv_hex(0xC8D0E0), 10, 16);
++        }
++        row[x] = c;
++    }
++    if (ly == 96 || ly == 97) {
++        const uint16_t hz = lv_fd_ink(C17_MID, X0, y);
++        for (int lx = 2; lx < LV_PG_FX_S - 2; ++lx) row[X0 + lx] = lv_mix(row[X0 + lx], hz, ly == 96 ? 12 : 6, 16);
++    }
++    /* slow descending scan line (theme accent) so an empty sky still has motion */
++    {
++        const int sy = (int)((t / 40u) % (uint32_t)(96));
++        if (ly == sy || ly == sy + 1) {
++            const uint16_t sc = lv_fd_ink(C17_HOT, X0, y);
++            for (int lx = 2; lx < LV_PG_FX_S - 2; ++lx)
++                row[X0 + lx] = lv_mix(row[X0 + lx], sc, ly == sy ? 7 : 3, 16);
++        }
++    }
++}
++static void lv_fd_rim_row(uint16_t *row, int y)
++{
++    const int X0 = LV_PG_FX_X0, ly = y - LV_PG_FX_Y0;
++    if (ly < 2 || ly > LV_PG_FX_S - 3) {
++        for (int x = X0; x < X0 + LV_PG_FX_S; ++x) row[x] = lv_fd_ink((ly == 0 || ly == LV_PG_FX_S - 1) ? C17_T1 : C17_MID, x, y);
++    } else {
++        row[X0] = row[X0 + LV_PG_FX_S - 1] = lv_fd_ink(C17_T1, X0, y);
++        row[X0 + 1] = row[X0 + LV_PG_FX_S - 2] = lv_fd_ink(C17_MID, X0 + 1, y);
++    }
++}
++static void lv_fd_hunt_row(uint16_t *row, int y)
++{
++    lv_fd_calc();
++    lv_fd_sky_row(row, y);
++    for (int i = 0; i < LV_FD_NFLY; ++i) if (lv_fd_vis[i].on) {
++        const int x0 = LV_PG_FX_X0 + lv_fd_vis[i].cx - 16;
++        const int y0 = LV_PG_FX_Y0 + lv_fd_vis[i].cy - 16;
++        lv_fd_icon2x_row(row, y, lv_fd_vis[i].icon, x0, y0);
++    }
++    lv_fd_rim_row(row, y);
++}
++static void lv_fd_face_row(uint16_t *row, int y, const uint8_t *fr)
++{
++    if (lv_fd_active()) lv_fd_hunt_row(row, y); else lv_fd_flat_face_row(row, y, fr);
++}
++/* lower-panel chips: same recipe as LOGbot / RADARbot (D-grey frame, black well, theme-ink when selected, flash). */
++static void lv_fd_btn(int x0, int y0, int x1, int y1, const char *lab, int lit, int flash)
++{
++    const uint16_t fr = lv_rgb(41, 52, 66);
++    for (int y = y0; y <= y1; ++y) for (int x = x0; x <= x1; ++x) {
++        const int o = (x == x0 || x == x1 || y == y0 || y == y1);
++        uint16_t c = o ? fr : lv_rgb(0, 0, 0);
++        if (lit && o) c = lv_fd_ink(C17_HOT, x, y);
++        else if (lit && !o) c = lv_fd_ink(C17_T1, x, y);
++        if (flash) c = lv_hi(c);
++        const int bx = x - LV_CB_PX0, by = y - LV_CB_PY0;
++        if (bx >= 2 && bx <= LV_CB_PW - 3 && by >= 2 && by <= LV_CB_PH - 3) lv_c17_buf[by][bx] = c;
++    }
++    if (!lab) return;
++    const int lw = (int)strlen(lab) * 6 - 1, cx = (x0 + x1 - lw) / 2, cy = (y0 + y1 - 6) / 2;
++    for (const char *p = lab; *p; ++p) lv_c17_char(cx + (int)(p - lab) * 6, cy, *p, lit ? C17_LEAD : C17_BODY, lit ? C17_T1 : C17_NONE, C17_NONE);
++}
++static int lv_fd_list_n(void)
++{
++    int n = 0;
++    for (int i = 0; i < lv_fd_ncap; ++i) if (lv_fd_mode_shows(lv_fd_cap[i].kind)) ++n;
++    return n;
++}
++/* visible list rows, newest first. Returns capture index for visual row r, or -1. */
++static int lv_fd_list_ix(int r)
++{
++    int k = 0;
++    for (int i = lv_fd_ncap - 1; i >= 0; --i) {
++        if (!lv_fd_mode_shows(lv_fd_cap[i].kind)) continue;
++        if (k == r) return i;
++        ++k;
++    }
++    return -1;
++}
++static int lv_fd_list_rows_vis(void)
++{
++    int n = lv_fd_list_n();
++    if (n > 2) n = 2;
++    return n;
++}
++/* status strip uses 222-228; list rows live in 229-253 so they never cover EX.DATA */
++#define LV_FD_ROW_Y0 229
++static void lv_fd_list_geom(int nvis, int r, int *y0, int *y1)
++{
++    if (nvis <= 1) { *y0 = LV_FD_ROW_Y0; *y1 = LV_FD_LIST_Y1; return; }
++    const int mid = (LV_FD_ROW_Y0 + LV_FD_LIST_Y1) / 2;
++    if (r == 0) { *y0 = LV_FD_ROW_Y0; *y1 = mid; }
++    else { *y0 = mid + 1; *y1 = LV_FD_LIST_Y1; }
++}
++static void lv_fd_text_line(int x, int y, const char *s, int fg, int g1)
++{
++    for (int i = 0; s[i]; ++i) lv_c17_char(x + i * 6, y, s[i], fg, g1, C17_NONE);
++}
++static void lv_fd_ms_mmss(char *out, int n, uint32_t ms)
++{
++    uint32_t s = ms / 1000u;
++    snprintf(out, (size_t)n, "%02u:%02u", (unsigned)((s / 60u) % 100u), (unsigned)(s % 60u));
++}
++static void lv_fd_panel_list(void)
++{
++    const int PX0 = LV_CB_PX0;
++    char st[24];
++    const int n = lv_fd_list_n();
++    if (n <= 0) snprintf(st, sizeof st, "SCAN  0 CAP");
++    else snprintf(st, sizeof st, "%d CAP", n);
++    /* EX.DATA starts at PX0+104, same as RADARbot; status left of it. */
++    st[16] = 0;
++    lv_fd_text_line(PX0 + 6, 223, st, C17_TAG, C17_T1);
++    const char *EX = "EX.DATA";
++    lv_fd_text_line(PX0 + 104, 223, EX, C17_MID, C17_NONE);
++    const int nvis = lv_fd_list_rows_vis();
++    if (nvis <= 0) {
++        lv_fd_text_line(PX0 + 6, 236, "NO TGT", C17_BODY, C17_NONE);
++        return;
++    }
++    /* when there is at least one capture, the status line shares the first row's top; names go under it if 1 row, or split if 2. */
++    for (int r = 0; r < nvis; ++r) {
++        const int ix = lv_fd_list_ix(r);
++        if (ix < 0) continue;
++        const LvFdCap &c = lv_fd_cap[ix];
++        int y0, y1; lv_fd_list_geom(nvis, r, &y0, &y1);
++        /* one-row layout: status already at 223; name at 236. two-row: each row is a name, status stays on top of row 0. */
++        const int ty = (y0 + y1 - 6) / 2;
++        char line[24];
++        const char tag = (c.kind == LV_FD_KIND_DRONE) ? 'D' : 'F';
++        snprintf(line, sizeof line, "%c %s  %d", tag, c.shortn, c.rssi);
++        line[22] = 0;
++        lv_fd_text_line(PX0 + 6, ty, line, C17_LEAD, C17_T1);
++    }
++}
++static void lv_fd_panel_info(void)
++{
++    if (lv_fd_expand < 0 || lv_fd_expand >= lv_fd_ncap) return;
++    const LvFdCap &c = lv_fd_cap[lv_fd_expand];
++    const int PX0 = LV_CB_PX0;
++    const char *EX = "EX.DATA";
++    lv_fd_text_line(PX0 + 104, 222, EX, C17_MID, C17_NONE);
++    char line[24];
++    int y = 222;
++    if (c.kind == LV_FD_KIND_DRONE) {
++        lv_fd_text_line(PX0 + 6, y, "DRONE", C17_LEAD, C17_T1); y += 8;
++        snprintf(line, sizeof line, "RID %s", c.rid); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_BODY, C17_NONE); y += 8;
++        snprintf(line, sizeof line, "%s  %s", c.maker, c.model); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_TAG, C17_T1); y += 8;
++        snprintf(line, sizeof line, "RSSI %d", c.rssi); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_BODY, C17_NONE); y += 8;
++        snprintf(line, sizeof line, "SSID %s", c.ssid); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_BODY, C17_NONE); y += 8;
++        snprintf(line, sizeof line, "BLE %s", c.ble); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_BODY, C17_NONE); y += 8;
++        snprintf(line, sizeof line, "LAT %s", c.lat); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_BODY, C17_NONE); y += 8;
++        snprintf(line, sizeof line, "LON %s", c.lon); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_BODY, C17_NONE);
++    } else {
++        lv_fd_text_line(PX0 + 6, y, "FLOCK", C17_LEAD, C17_T1); y += 8;
++        snprintf(line, sizeof line, "TYPE %s", c.ftype); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_TAG, C17_T1); y += 8;
++        snprintf(line, sizeof line, "MATCH %s", c.match); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_BODY, C17_NONE); y += 8;
++        snprintf(line, sizeof line, "RSSI %d", c.rssi); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_BODY, C17_NONE); y += 8;
++        char a[8], b[8]; lv_fd_ms_mmss(a, 8, c.first_ms); lv_fd_ms_mmss(b, 8, c.last_ms);
++        snprintf(line, sizeof line, "FIRST %s", a); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_BODY, C17_NONE); y += 8;
++        snprintf(line, sizeof line, "LAST %s", b); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_BODY, C17_NONE); y += 8;
++        if (c.ssid && c.ssid[0]) { snprintf(line, sizeof line, "SSID %s", c.ssid); line[22] = 0; lv_fd_text_line(PX0 + 6, y, line, C17_BODY, C17_NONE); y += 8; }
++        lv_fd_text_line(PX0 + 6, y, "TAP: LIST", C17_MID, C17_NONE);
++    }
++}
++static void lv_fd_panel_render(void)
++{
++    lv_fd_calc();
++    for (int by = 0; by < LV_CB_PH; ++by) {
++        uint16_t tmp[240]; memset(tmp, 0, sizeof tmp);
++        lv_pg_pan_plate(tmp, LV_CB_PY0 + by, lv_pg_fx_acc(), lv_rgb(0, 0, 0));
++        memcpy(lv_c17_buf[by], tmp + LV_CB_PX0, LV_CB_PW * 2);
++    }
++    if (lv_fd_expand >= 0) {
++        lv_fd_panel_info();
++        return;
++    }
++    lv_fd_panel_list();
++    for (int i = 0; i < LV_FD_NMODE; ++i) {
++        const int flash = (lv_fd_flash_id == i && (int32_t)(lv_fd_flash_t - lv_now) > 0);
++        lv_fd_btn(LV_FD_TAB[i].x0, LV_FD_TAB[i].y0, LV_FD_TAB[i].x1, LV_FD_TAB[i].y1, LV_FD_MLAB[i], lv_fd_mode == i, flash);
++    }
++}
++static void lv_fd_panel_row(uint16_t *row, int y)
++{
++    if (y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH || !lv_c17_bufp) return;
++    if (y == LV_CB_PY0) lv_fd_panel_render();
++    memcpy(row + LV_CB_PX0, lv_c17_buf[y - LV_CB_PY0], LV_CB_PW * 2);
++}
++static const char *lv_fd_tap(int x, int y)
++{
++    if (lv_fd_expand >= 0) {
++        if (x >= LV_CB_PX0 && x < LV_CB_PX0 + LV_CB_PW && y >= LV_CB_PY0 && y < LV_CB_PY0 + LV_CB_PH) {
++            lv_fd_expand = -1; lv_pg_dirty = true; return "fdsub-collapse";
++        }
++        return "fdsub-none";   /* hunt stays on top; a tap in the sky does not open an upper info view */
++    }
++    for (int i = 0; i < LV_FD_NMODE; ++i) if (lv_in(LV_FD_TAB[i], x, y)) {
++        lv_fd_mode = i; lv_fd_flash_id = i; lv_fd_flash_t = lv_now + 160; lv_pg_dirty = true;
++        return i == 0 ? "fdsub-all" : i == 1 ? "fdsub-drone" : i == 2 ? "fdsub-flock" : "fdsub-log";
++    }
++    const int nvis = lv_fd_list_rows_vis();
++    if (nvis > 0 && x >= LV_CB_PX0 + 4 && x <= LV_CB_PX0 + LV_CB_PW - 5 && y >= LV_FD_LIST_Y0 && y <= LV_FD_LIST_Y1) {
++        for (int r = 0; r < nvis; ++r) {
++            int y0, y1; lv_fd_list_geom(nvis, r, &y0, &y1);
++            if (y >= y0 && y <= y1) {
++                const int ix = lv_fd_list_ix(r);
++                if (ix >= 0) { lv_fd_expand = ix; lv_pg_dirty = true; return "fdsub-expand"; }
++            }
++        }
++    }
++    return "fdsub-none";
++}
++#else
++#define lv_fd_active() false
++#endif
+diff --git a/src/live/pager/lv_pager_fx.h b/src/live/pager/lv_pager_fx.h
+index a635e9e..386bd31 100644
+--- a/src/live/pager/lv_pager_fx.h
++++ b/src/live/pager/lv_pager_fx.h
+@@ -32,6 +32,9 @@ static int lv_pg_keep_feat(uint16_t c, int page)
+     if (page == LV_PG_TERMINAL) return c == lv_rgb(40, 24, 8) || c == lv_rgb(41, 24, 8);   /* 7db0c6d gold-face eyes (lv_pg_gold of black) stay on top */
+ #endif
+ #if LV_CYD19_LOGBOT
++#if LV_MOCK_FLOCKDRONE
++    if (page == LV_PG_FLOCKDRONE) return c == 0;   /* MOCK: stock chip-plate eye sockets stay black (placeholder face, no new bot) */
++#endif
+     if (page == LV_PG_LOGBOT) return c == 0;   /* house chip-plate sockets (blob 2 / lv_pg_ch_row), same source eyes as TERMINALbot, stay on top */
+ #endif
+     return 0;
+@@ -126,6 +129,10 @@ static void lv_lb_face_row(uint16_t *row, int y, const uint8_t *fr);   /* lv_pag
+ static void lv_lb_panel_row(uint16_t *row, int y);
+ static int lv_lb_tab = 0;   /* 0 = SCAN LOG, 1 = SYSTEM LOG */
+ #endif
++#if LV_MOCK_FLOCKDRONE
++static inline bool lv_fd_active(void);
++static void lv_fd_face_row(uint16_t *row, int y, const uint8_t *fr);   /* lv_pager_flockdrone.h */
++#endif
+ #if LV_CYD27_LOGSUB
+ static inline bool lv_ls_active(void);   /* lv_pager_logsub.h */
+ #if LV_CYD27_LOGSUB_B
+@@ -134,6 +141,9 @@ static void lv_lsb_face_row(uint16_t *row, int y);   /* lv_pager_logsub.h: var B
+ #endif
+ static void lv_pg_face_fx_row(uint16_t *row, int y, int page, const uint8_t *fr)
+ {
++#if LV_MOCK_FLOCKDRONE
++    if (page == LV_PG_FLOCKDRONE) { if (y >= LV_PG_FX_Y0 && y <= LV_PG_FX_Y1) lv_fd_face_row(row, y, fr); return; }
++#endif
+ #if LV_CYD19_LOGBOT
+     if (page == LV_PG_LOGBOT) {
+ #if LV_CYD27_LOGSUB && LV_CYD27_LOGSUB_B
+@@ -354,11 +364,15 @@ static void lv_pg_pan_terminal(uint16_t *row, int y, uint16_t acc)
+ #include "lv_pager_term17.h"   /* CYD-17 mock: terminal-prompt readout panels (off unless LV_CYD17_PANEL_TERM) */
+ #include "lv_pager_log19.h"   /* CYD-19 mock: LOGbot page (off unless LV_CYD19_LOGBOT) */
+ #include "lv_pager_logsub.h"   /* CYD-27 mock: LOGbot subscreen (off unless LV_CYD27_LOGSUB) */
++#include "lv_pager_flockdrone.h"   /* MOCK ONLY: FLOCKdrone hunt page + list/info panel (off unless LV_MOCK_FLOCKDRONE) */
+ static void lv_pg_panel_fx_row(uint16_t *row, int y, int page)
+ {
+ #if LV_CYD19_LOGBOT
+     if (page == LV_PG_LOGBOT) { if (lv_c17_alloc()) lv_lb_panel_row(row, y); return; }
+ #endif
++#if LV_MOCK_FLOCKDRONE
++    if (page == LV_PG_FLOCKDRONE && lv_fd_active()) { if (lv_c17_alloc()) lv_fd_panel_row(row, y); return; }
++#endif
+ #if LV_CYD17_PANEL_TERM
+     if (page != LV_PG_CTL && lv_c17_alloc()) { lv_c17_row(row, y, page); return; }   /* alloc fail -> locked panel */
+ #endif
+diff --git a/src/live/pager/lv_pager_term17.h b/src/live/pager/lv_pager_term17.h
+index 092b153..3889c59 100644
+--- a/src/live/pager/lv_pager_term17.h
++++ b/src/live/pager/lv_pager_term17.h
+@@ -89,12 +89,13 @@ static void lv_c17_char(int x, int y, char ch, int fg, int g1, int g2)
+ #if LV_CYD17_PANEL_TERM
+ struct LvC17Page { const char *l[LV_C17_NL]; uint8_t kind[LV_C17_NL]; };   /* kind 0 name, 1 role, 2 body, 3 prompt */
+ /* Index = LV_PG_* page id (BOTPHEUS 0, HACKBOT 1, GIBSON 2, TERMINAL 3, CTL 4). Max 23 chars per line. */
+-static const LvC17Page LV_C17_PG[5] = {
++static const LvC17Page LV_C17_PG[6] = {
+     { { "> BOTpheus", "> role: dojo construct", "  10 device pillars", "  tap pillar: 3 folders", "  search bar on top", "> _" },        { 0, 1, 2, 2, 2, 3 } },
+     { { "> HACKbot", "> role: hack game", "  1 file in 5 towers", "  tap file: download", "  trace timer: 90 s", "> _" },          { 0, 1, 2, 2, 2, 3 } },
+     { { "> GIBSONbot", "> role: home radar", "  3D tower scan view", "  tap tower: lock", "  tower height = RSSI", "> _" },               { 0, 1, 2, 2, 2, 3 } },
+     { { "> TERMINALbot", "> role: term", "  sweep 10 device bots", "  scan lock zap purge", "  restart", "> _" },                          { 0, 1, 2, 2, 2, 3 } },
+     { { "> CONTROLbot", "> role: ctl", "  radar sleep bright", "  recal rotate bar", "  exit", "> _" },                                   { 0, 1, 2, 2, 2, 3 } },
++    { { "> F/D bot", "> role: [name tbd]", "  passive detect only", "  drone + flock cam", "  tap chip: hunt view", "> _" },              { 0, 1, 2, 2, 2, 3 } },   /* MOCK ONLY: placeholder name / face TBD */
+ };
+ 
+ /* v1.2.26: LV_C17_PG keeps its BOTpheus, HACKbot, GIBSONbot, TERMINALbot, CONTROLbot rows; map the page id (any home order) */
+@@ -105,6 +106,9 @@ static int lv_c17_ix(int page)
+     if (page == LV_PG_GIBSON) return 2;
+     if (page == LV_PG_TERMINAL) return 3;
+     if (page == LV_PG_CTL) return 4;
++#if LV_MOCK_FLOCKDRONE
++    if (page == LV_PG_FLOCKDRONE) return 5;
++#endif
+     return -1;
+ }
+ static int lv_c17_settle_ms(int page)

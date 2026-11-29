@@ -1,0 +1,8 @@
+tick 300
+motion 1
+page 6
+theme 22
+tick 20
+tap 120 140
+tick 60
+rec 110 fd_flyby

@@ -793,6 +793,10 @@ static const char *lv_pg_tap(int x, int y)
 {
     if (lv_pg_swiped) { lv_pg_swiped = false; return "pager-swipe"; }
     if (lv_pg_anim) return "pager-busy";
+#if LV_NO_BANNER_BACK
+    /* v1.2.32 (Mobandy 2026-11-29): on a pager sub-screen the LEFT pin strip (same 3 zones that cycle pages on the pager) is Back. */
+    if (lv_ls_active() || lv_rs_active()) for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_L[i], x, y)) return lv_back();
+#endif
 #if LV_MOCK_RADARBOT
     if (lv_rs_active()) { lv_rs_tapx = x; lv_rs_tapy = y; lv_rs_tap_t = lv_now; const char *a = lv_rs_tap(x, y); return a ? a : "radarsub-none"; }
 #endif

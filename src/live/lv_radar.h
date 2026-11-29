@@ -1265,7 +1265,7 @@ static void lv_hunt_bar(LvBand &B)
     const LvFind &f = lv_rd_tgt; char m[18], t[24], l[26]; lv_macstr(f.mac, m);
     if (f.name[0]) snprintf(l, sizeof l, "%.13s", f.name); else snprintf(l, sizeof l, "%s %.8s", f.kind == LV_K_WIFI ? "WIFI" : "BLE", LV_ICON_NAME[f.icon]);   /* no name: kind + type, the MAC tail is on the line above */
     snprintf(t, sizeof t, "HUNT ..%s", m + 9);
-    const int hx = LV_BANNER_BACK_ON ? (LV_R_BANNER_BACK.x1 + 3) : 3;
+    const int hx = (LV_BANNER_BACK_ON && !LV_NO_BANNER_BACK) ? (LV_R_BANNER_BACK.x1 + 3) : 3;   /* v1.2.32: no slot -> text starts at the left (hunt bar is off) */
     b_text35(B, hx, 5, t, MAG); b_text(B, hx, 12, l, lv_hex(0xffffff));
     const int miss = lv_rd_nosig(), hold = lv_rd_miss > 0 && !miss;   /* hold: bars stay, number greys */
     /* item 6 (Mobandy 2026-11-06, "keep the meter for hunter on the top also ... the boarder alert ... both places"):

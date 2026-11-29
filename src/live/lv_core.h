@@ -27,9 +27,9 @@ struct LkIo {
 #include "lv_build_3locks.h"   /* fw-3locks-1116: CONTROLbot v6 + BOTpheus EB3 + HACKbot game switches */
 
 #ifdef BOTCORPS_BUILD_ID
-#define LV_VERSION "cyd-livescan v1.2.31 " BOTCORPS_BUILD_ID   /* v1.2.31: pin strips scroll the pager (arrow chips removed) + GIBSON tower-forward typed tower list + HUNT folder thermometer meter, hunt bar off the banner. v1.2.30: GIBSON radar frame cost (lock fly-in / folders) + touch read per band on the radar. v1.2.29: CONTROLbot is the post-CALbot start page (LV_PG_DEFAULT). v1.2.28: v1.2.27 with the unreachable screens physically removed (no clip blob, no TTY / glossary / HOT COLD HUNT / old TERM / old SCAN). v1.2.27: v1.2.26 + lossless flash packs (glossary layers, TERMINALbot no-rain colours). v1.2.26: LOGbot log subscreen, home order, CONTROLbot panel + EXIT, GIBSONbot size, LOGbot lag. v1.2.22: v1.2.21 + theme refresh (CYBER TEAL / VAPOR GRID / AMBER CRT in place of NEON GRAPE / CIRCUIT / SONAR, + SUNSET / TRON / ACID GRID, VAPOR GRID default, pager pips follow the theme) */
+#define LV_VERSION "cyd-livescan v1.2.32 " BOTCORPS_BUILD_ID   /* v1.2.32: RADARbot page (real RSSI) + MOGOTCHIbot pet page (real Wi-Fi food) in the ATTACKbot slot, banner Stripe Slot back removed everywhere (left pin strip is Back on the pager sub-screens). v1.2.31: pin strips scroll the pager (arrow chips removed) + GIBSON tower-forward typed tower list + HUNT folder thermometer meter, hunt bar off the banner. v1.2.30: GIBSON radar frame cost (lock fly-in / folders) + touch read per band on the radar. v1.2.29: CONTROLbot is the post-CALbot start page (LV_PG_DEFAULT). v1.2.28: v1.2.27 with the unreachable screens physically removed (no clip blob, no TTY / glossary / HOT COLD HUNT / old TERM / old SCAN). v1.2.27: v1.2.26 + lossless flash packs (glossary layers, TERMINALbot no-rain colours). v1.2.26: LOGbot log subscreen, home order, CONTROLbot panel + EXIT, GIBSONbot size, LOGbot lag. v1.2.22: v1.2.21 + theme refresh (CYBER TEAL / VAPOR GRID / AMBER CRT in place of NEON GRAPE / CIRCUIT / SONAR, + SUNSET / TRON / ACID GRID, VAPOR GRID default, pager pips follow the theme) */
 #else
-#define LV_VERSION "cyd-livescan v1.2.31"
+#define LV_VERSION "cyd-livescan v1.2.32"
 #endif
 
 /* ---------- finds ---------- */
@@ -247,6 +247,10 @@ static const LvRect LV_R_TICK = {1, 1, 238, 23};
  * The bottom-right corner BACKbot is removed. */
 static const LvRect LV_R_BANNER_BACK = {1, 1, 32, 23};
 static const LvRect LV_R_BANNER_BACK_HIT = {0, 0, 39, 39};
+#ifndef LV_NO_BANNER_BACK
+#define LV_NO_BANNER_BACK 0   /* v1.2.32 (Mobandy 2026-11-29): 1 = no Stripe Slot back in the top-left of the banner on any screen (not drawn, no 40x40 hit);
+                               * on the pager sub-screens (LOGbot / RADARbot) the LEFT pin strip is Back. 0 = v1.2.31 behaviour. */
+#endif
 #if LV_CT_INSIDE
 #define LV_BANNER_BACK_CT (lv_scr == LV_SC_CT)
 #else
@@ -305,6 +309,7 @@ static uint32_t lv_now, lv_clip_t, lv_boot_ms;
  * lv_heap_free_req and lv_heap_hold; the UI core frees at the top of its next lv_tick, and while lv_heap_hold is set the pager
  * does not take those buffers back (slide cache / panel buffer fall back to their no-heap paths) until the radio stack is up. */
 static volatile bool lv_heap_free_req = false, lv_heap_hold = false;
+static uint32_t lv_scan_seq = 0, lv_wifi_seq = 0, lv_wifi_eaten = 0;   /* v1.2.32: +1 per stored scan result set / per Wi-Fi set; total APs returned by Wi-Fi scans (RADARbot trend, MOGOTCHIbot food) */
 static bool lv_scan_failed = false;   /* v1.2.28: the last scan failed (cleared by the next good one) -> LOGbot / G2 retry slower, G2 says so */
 
 static LvFind lv_f[LV_MAXF];
@@ -509,6 +514,8 @@ static void lv_store(int kind, const LvFind *src, int n)
         f.alert = (lv_hunt >= 0 && lv_hunt_match(lv_hunt, f)) ? 1 : 0;
         lv_f[lv_nf++] = f;
     }
+    ++lv_scan_seq;   /* v1.2.32 */
+    if (kind == LV_K_WIFI) { ++lv_wifi_seq; lv_wifi_eaten += (uint32_t)n; }
     lv_sort();
     lv_page = 0; lv_sel = -1; lv_detail = false; lv_tk_item = 0;
 }
@@ -680,7 +687,7 @@ static void lv_banner_back_chevron(LvBand &B, int cx, int cy, uint16_t c, uint16
  * overpainted so it never shows through. */
 static void lv_banner_back_draw(LvBand &B)
 {
-    if (!LV_BANNER_BACK_ON) return;
+    if (LV_NO_BANNER_BACK || !LV_BANNER_BACK_ON) return;   /* v1.2.32: the Stripe Slot back is gone when LV_NO_BANNER_BACK */
     const int x0 = LV_R_BANNER_BACK.x0, y0 = LV_R_BANNER_BACK.y0;
     const int x1 = LV_R_BANNER_BACK.x1, y1 = LV_R_BANNER_BACK.y1;
     const bool flash = lv_tk_alert && ((lv_now / 350) & 1);
@@ -728,7 +735,7 @@ static bool lv_cb_tint_active(void) { return !lv_hunt_bar_on() && !LV_BANNER_BAC
  * lv_banner_back_draw is left untouched so LOGbot, GIBSON radar, and the games stay pixel-identical. */
 static void lv_rs_banner_back_draw(LvBand &B)
 {
-    if (!lv_rs_on) return;
+    if (LV_NO_BANNER_BACK || !lv_rs_on) return;   /* v1.2.32: no banner back; the left pin strip is Back on the RADARbot sub */
     const int x0 = LV_R_BANNER_BACK.x0, y0 = LV_R_BANNER_BACK.y0;
     const int x1 = LV_R_BANNER_BACK.x1, y1 = LV_R_BANNER_BACK.y1;
     const uint16_t acc = lv_hex(lv_cb_g_stripe_a), brt = lv_hex(lv_cb_g_stripe_b);
@@ -1352,7 +1359,10 @@ static void lv_tick(const LkIo &io, uint32_t now)
      * then another 8 s after each start (20 s while the last pass failed, so a broken radio is retried, logged, not hammered). */
     {
         static uint32_t lb_scan_t = 0; static bool lb_was = false;
-        const bool on = lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_LOGBOT && !lv_pg_anim && !lv_pg_dragging;
+        bool on = lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_LOGBOT && !lv_pg_anim && !lv_pg_dragging;
+#if LV_MOCK_RADARBOT && !LV_RS_SAMPLE
+        if (lv_rs_active() && !lv_pg_anim) on = true;   /* v1.2.32: the RADARbot sub is fed by the same scan law (real RSSI) */
+#endif
         if (on && lv_job == LV_J_NONE && (!lb_was || (uint32_t)(now - lb_scan_t) >= (lv_scan_failed ? 20000u : 8000u))) {
             lb_scan_t = now;
             lv_job_start(lv_scanmix == 1 ? LV_J_WIFI : lv_scanmix == 2 ? LV_J_BLE : LV_J_ALL, -1);
@@ -1490,9 +1500,9 @@ static const char *lv_tap(int x, int y)
     /* v1.2.5: tapping the top banner returns to the big-bot pager from any sub screen.
      * Existing corner BACK pads are unchanged. */
     if (lv_scr == LV_SC_MO || lv_scr == LV_SC_RADAR || lv_scr == LV_SC_DL) {
-        if (y <= 23 || lv_in(LV_R_BANNER_BACK_HIT, x, y)) { lv_go_soon(LV_SC_HOME, 0); return "banner-home"; }
+        if (y <= 23 || (!LV_NO_BANNER_BACK && lv_in(LV_R_BANNER_BACK_HIT, x, y))) { lv_go_soon(LV_SC_HOME, 0); return "banner-home"; }   /* v1.2.32: banner tap stays; the 40x40 corner hit below the banner is gone with the button */
     }
-    if (LV_BANNER_BACK_ON && lv_in(LV_R_BANNER_BACK_HIT, x, y)) return lv_back();
+    if (!LV_NO_BANNER_BACK && LV_BANNER_BACK_ON && lv_in(LV_R_BANNER_BACK_HIT, x, y)) return lv_back();
 #if LV_DL_GAME
     if (lv_scr == LV_SC_DL) return lv_dl_tap(x, y);    /* MOCK 1112: SCANbot DOWNLOAD */
 #endif

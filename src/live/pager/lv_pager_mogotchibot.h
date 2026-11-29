@@ -8,7 +8,18 @@
  * Dialogue lives in a special-edition banner (same LV_R_TICK size, distinct look).
  * Lower typist chips: SCAN / STATS / HATCH / LOG. Every figure is EX.DATA. */
 #pragma once
+/* v1.2.32 firmware port: LV_MG_SAMPLE 0 (firmware) = the pet eats REAL Wi-Fi scan results: every AP a Wi-Fi scan returns
+ * (any scan: this page's SCAN chip, LOGbot, GIBSON, RADARbot, auto re-scan) adds food; hunger drains with time. FED UP when
+ * fed, NEED SCAN when starving (< 30), RE-HATCH ME when it reaches 0 (HATCH brings it back). No handshake capture exists in this
+ * firmware (no offensive radio), so HS stays 0 and the CAUGHT HS state is not reachable. No EX.DATA tags on real data.
+ * LV_MG_SAMPLE 1 (host sim gate only) = the locked mock's EX.DATA states, pixel-for-pixel. */
 #if LV_MOCK_MOGOTCHIBOT
+#ifndef LV_MG_SAMPLE
+#define LV_MG_SAMPLE 0
+#endif
+#define LV_MG_DRAIN_MS  6000u   /* real: -1 hunger every 6 s (full -> dead in 10 min without Wi-Fi) */
+#define LV_MG_FOOD_AP   4       /* real: +4 hunger per AP a Wi-Fi scan returned */
+static uint32_t lv_mg_eaten_seen = 0, lv_mg_drain_t = 0, lv_mg_life_eaten = 0;
 enum { LV_MG_FED = 0, LV_MG_HUNGRY, LV_MG_FEED, LV_MG_DEAD };
 enum { LV_MG_SCAN = 0, LV_MG_STATS, LV_MG_HATCH, LV_MG_LOG, LV_MG_NCHIP };
 static int lv_mg_view = LV_MG_FED, lv_mg_chip = -1, lv_mg_flash_id = -1;
@@ -45,8 +56,14 @@ static void lv_mg_load(void)
 {
     if (lv_mg_ready) return;
     lv_mg_ready = 1;
+#if !LV_MG_SAMPLE
+    lv_mg_hun = 60; lv_mg_hs = 0; lv_mg_lvl = 1; lv_mg_chip = -1;   /* real: a fresh hatch at power-on (RAM only) */
+    lv_mg_eaten_seen = lv_wifi_eaten; lv_mg_drain_t = lv_now;
+    lv_mg_view = LV_MG_FED;
+    return;
+#endif
     int view = LV_MG_FED;
-#ifdef BOTCORPS_CYD_LIVESCAN
+#if LV_MG_SAMPLE
     if (getenv("SIM_MOG_TOUR") && getenv("SIM_MOG_TOUR")[0] && getenv("SIM_MOG_TOUR")[0] != '0')
         lv_mg_tour = 1;
     if (const char *s = getenv("SIM_MOG_STATE")) {
@@ -58,9 +75,33 @@ static void lv_mg_load(void)
 #endif
     lv_mg_apply_state(view);
 }
+#if !LV_MG_SAMPLE
+/* real: drain + feed from the Wi-Fi scan counters, then pick the emotion. Lazy: also catches up for the time off the page. */
+static void lv_mg_live(void)
+{
+    const int was_view = lv_mg_view, was_hun = lv_mg_hun, was_chip = lv_mg_chip, was_lvl = lv_mg_lvl;
+    if (lv_mg_view != LV_MG_DEAD) {
+        const uint32_t dt = (uint32_t)(lv_now - lv_mg_drain_t);
+        if (dt >= LV_MG_DRAIN_MS) { const int k = (int)(dt / LV_MG_DRAIN_MS); lv_mg_drain_t += (uint32_t)k * LV_MG_DRAIN_MS; lv_mg_hun -= k; }
+        const uint32_t food = lv_wifi_eaten - lv_mg_eaten_seen;
+        if (food) { lv_mg_hun += (int)(food > 25u ? 25u : food) * LV_MG_FOOD_AP; lv_mg_life_eaten += food; }
+        if (lv_mg_hun > 100) lv_mg_hun = 100;
+        if (lv_mg_hun <= 0) { lv_mg_hun = 0; lv_mg_view = LV_MG_DEAD; lv_mg_chip = LV_MG_HATCH; }
+        else lv_mg_view = lv_mg_hun < 30 ? LV_MG_HUNGRY : LV_MG_FED;
+        lv_mg_lvl = 1 + (int)(lv_mg_life_eaten / 25u); if (lv_mg_lvl > 9) lv_mg_lvl = 9;
+        if (lv_mg_view != LV_MG_DEAD) lv_mg_chip = (lv_job != LV_J_NONE && lv_mg_chip == LV_MG_SCAN) ? LV_MG_SCAN : (lv_mg_chip == LV_MG_SCAN ? -1 : lv_mg_chip);
+    } else lv_mg_drain_t = lv_now;
+    lv_mg_eaten_seen = lv_wifi_eaten;   /* a dead pet does not eat */
+    if (lv_mg_view != was_view) lv_mg_mat_t0 = lv_now;   /* new scoreboard line: scan-grid reveal */
+    if (lv_mg_view != was_view || lv_mg_hun != was_hun || lv_mg_chip != was_chip || lv_mg_lvl != was_lvl) lv_pg_dirty = true;
+}
+#endif
 static void lv_mg_tick(void)
 {
     lv_mg_load();
+#if !LV_MG_SAMPLE
+    lv_mg_live();
+#endif
     if (lv_scr != LV_SC_HOME || lv_pg_page != LV_PG_MOGOTCHI) { lv_mg_onpg = 0; return; }
     if (!lv_mg_onpg) { lv_mg_onpg = 1; lv_mg_t0 = lv_now; lv_mg_mat_t0 = lv_now; }
     if (lv_mg_tour) {
@@ -203,7 +244,9 @@ static void lv_mg_face_row(uint16_t *row, int y, const uint8_t *fr)
         if (ly == 12 || ly == 13) { row[X0 + 51] = row[X0 + 52] = row[X0 + 53] = row[X0 + 54] = lv_mg_ink(C17_HOT, X0 + 52, y); }
         if (ly == 14 || ly == 15) { row[X0 + 52] = row[X0 + 53] = lv_mg_ink(C17_LEAD, X0 + 52, y); }
     }
+#if LV_MG_SAMPLE
     lv_mg_text35(row, y, X0 + 34, LV_PG_FX_Y0 + 82, "EX.DATA", lv_rgb(90, 96, 102));
+#endif
 }
 /* Special-edition banner: exact stock ticker rect {1,1,238,23}, distinct held plate, pet dialogue. */
 /* Locked stripe chrome (verbatim stock ticker border), then a centered 5x7-x2
@@ -262,7 +305,9 @@ static void lv_mg_banner_draw(LvBand &B)
                 plot(gx + cx * sc + dx, ty + cy * sc + dy, ink);
     }
     /* EX.DATA in the 3x5 house font, held on the right — not part of the score. */
+#if LV_MG_SAMPLE
     b_text35(B, x1 - 30, 9, "EX.DATA", lv_hex(lv_mix3(lv_cb_g_ink, lv_cb_g_bg, 50, 100)));
+#endif
 }
 static void lv_mg_pchar35(int x, int y, char ch, uint16_t c)
 {
@@ -304,8 +349,10 @@ static void lv_mg_panel_render(void)
     snprintf(st, sizeof st, "L%d HS%d", lv_mg_lvl, lv_mg_hs);
     st[16] = 0;
     for (int i = 0; st[i]; ++i) lv_c17_char(PX0 + 6 + i * 6, 224, st[i], C17_TAG, C17_T1, C17_NONE);
+#if LV_MG_SAMPLE
     const char *EX = "EX.DATA";
     for (const char *p = EX; *p; ++p) lv_c17_char(PX0 + 104 + (int)(p - EX) * 6, 224, *p, C17_MID, C17_NONE, C17_NONE);
+#endif
     for (int i = 0; i < LV_MG_NCHIP; ++i) {
         const int flash = (lv_mg_flash_id == i && (int32_t)(lv_mg_flash_t - lv_now) > 0);
         lv_mg_btn(LV_MG_TAB[i].x0, LV_MG_TAB[i].y0, LV_MG_TAB[i].x1, LV_MG_TAB[i].y1, LV_MG_CLAB[i], lv_mg_chip == i, flash);
@@ -323,6 +370,15 @@ static const char *lv_mg_tap(int x, int y)
     for (int i = 0; i < LV_MG_NCHIP; ++i) if (lv_in(LV_MG_TAB[i], x, y)) {
         lv_mg_flash_id = i; lv_mg_flash_t = lv_now + 160; lv_pg_dirty = true;
         lv_mg_chip = i;
+#if !LV_MG_SAMPLE
+        /* real: SCAN starts a normal Wi-Fi scan (the meal); HATCH brings a dead pet back; STATS / LOG only flash (as the mock) */
+        if (i == LV_MG_SCAN)  { if (lv_mg_view == LV_MG_DEAD) { lv_mg_chip = LV_MG_HATCH; return "mg-scan-dead"; }
+                                if (lv_job == LV_J_NONE) lv_job_start(LV_J_WIFI, -1); return "mg-scan"; }
+        if (i == LV_MG_HATCH) { if (lv_mg_view == LV_MG_DEAD) { lv_mg_view = LV_MG_FED; lv_mg_hun = 60; lv_mg_life_eaten = 0; lv_mg_lvl = 1; lv_mg_drain_t = lv_now; lv_mg_eaten_seen = lv_wifi_eaten; lv_mg_mat_t0 = lv_now; }
+                                lv_mg_chip = -1; return "mg-hatch"; }
+        if (lv_mg_view == LV_MG_DEAD) lv_mg_chip = LV_MG_HATCH; else lv_mg_chip = -1;
+        return i == LV_MG_STATS ? "mg-stats" : "mg-log";
+#endif
         if (i == LV_MG_SCAN)  { if (lv_mg_view != LV_MG_DEAD) lv_mg_apply_state(LV_MG_FEED); return "mg-scan"; }
         if (i == LV_MG_HATCH) { lv_mg_apply_state(LV_MG_DEAD); return "mg-hatch"; }
         if (i == LV_MG_STATS) { if (lv_mg_view == LV_MG_DEAD) lv_mg_chip = LV_MG_HATCH; return "mg-stats"; }

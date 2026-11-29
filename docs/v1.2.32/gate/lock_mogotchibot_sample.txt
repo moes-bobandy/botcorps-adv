@@ -1,0 +1,4 @@
+mogotchibot_1_fed diff_px 204 (90, 25, 149, 29)
+mogotchibot_2_hungry diff_px 204 (90, 25, 149, 29)
+mogotchibot_3_feeding diff_px 204 (90, 25, 149, 29)
+mogotchibot_4_dead diff_px 204 (90, 25, 149, 29)

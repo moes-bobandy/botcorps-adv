@@ -1,0 +1,26 @@
+DUMP rs_main scr=2 seg=-1 clipframe=-1 t=12000
+t=12000 tap 120,140 -> pager-radarbot-sub (scr=2 seg=-1)
+DUMP rs_sub_t0 scr=2 seg=-1 clipframe=-1 t=12600
+DUMP rs_radar scr=2 seg=-1 clipframe=-1 t=21600
+t=21600 tap 103,262 -> radarsub-find (scr=2 seg=-1)
+DUMP rs_find scr=2 seg=-1 clipframe=-1 t=23400
+t=23400 tap 140,262 -> radarsub-list (scr=2 seg=-1)
+DUMP rs_list scr=2 seg=-1 clipframe=-1 t=25200
+t=25200 tap 120,120 -> radarsub-lock (scr=2 seg=-1)
+t=26100 tap 177,262 -> radarsub-track (scr=2 seg=-1)
+DUMP rs_track scr=2 seg=-1 clipframe=-1 t=35100
+t=35100 tap 20,100 -> backbot-radarsub (scr=2 seg=-1)
+DUMP rs_after_leftpin scr=2 seg=-1 clipframe=-1 t=36000
+t=36000 tap 20,100 -> pager-pin-left (scr=2 seg=-1)
+DUMP pager_leftpin_cycle scr=2 seg=-1 clipframe=-1 t=37800
+t=38400 tap 120,140 -> pager-logbot-sub (scr=2 seg=-1)
+DUMP logsub scr=2 seg=-1 clipframe=-1 t=40200
+t=40200 tap 20,100 -> backbot-logsub (scr=2 seg=-1)
+DUMP logsub_after_leftpin scr=2 seg=-1 clipframe=-1 t=42000
+DUMP mg_start scr=2 seg=-1 clipframe=-1 t=45000
+t=45000 tap 65,262 -> mg-scan (scr=2 seg=-1)
+DUMP mg_scan scr=2 seg=-1 clipframe=-1 t=51000
+DUMP mg_hungry scr=2 seg=-1 clipframe=-1 t=261000
+DUMP mg_dead scr=2 seg=-1 clipframe=-1 t=681000
+t=681000 tap 139,262 -> mg-hatch (scr=2 seg=-1)
+DUMP mg_hatch scr=2 seg=-1 clipframe=-1 t=682800

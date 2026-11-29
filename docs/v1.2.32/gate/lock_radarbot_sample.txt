@@ -1,0 +1,8 @@
+radarbot_1_main diff_px 210 boxes(x0,y0,x1,y1,px) [(90, 25, 151, 29, 210)]
+radarbot_2_sweep diff_px 110 boxes(x0,y0,x1,y1,px) [(4, 4, 32, 20, 110)]
+radarbot_2_sweep_acid diff_px 212 boxes(x0,y0,x1,y1,px) [(4, 4, 32, 20, 212)]
+radarbot_2_sweep_amber diff_px 110 boxes(x0,y0,x1,y1,px) [(4, 4, 32, 20, 110)]
+radarbot_2_sweep_prism diff_px 264 boxes(x0,y0,x1,y1,px) [(1, 4, 32, 20, 264)]
+radarbot_3_finder diff_px 110 boxes(x0,y0,x1,y1,px) [(4, 4, 32, 20, 110)]
+radarbot_4_nearest diff_px 277 boxes(x0,y0,x1,y1,px) [(1, 4, 32, 20, 277)]
+radarbot_5_track diff_px 110 boxes(x0,y0,x1,y1,px) [(4, 4, 32, 20, 110)]

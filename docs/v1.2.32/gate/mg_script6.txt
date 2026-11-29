@@ -1,0 +1,6 @@
+tick 300
+motion 1
+page 6
+theme 22
+tickto 9900
+dump shot

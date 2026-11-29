@@ -1,0 +1,49 @@
+tick 300
+motion 1
+theme 22
+page 7
+tick 100
+dump rs_main
+tap 120 140
+tick 20
+dump rs_sub_t0
+tick 300
+dump rs_radar
+tap 103 262
+tick 60
+dump rs_find
+tap 140 262
+tick 60
+dump rs_list
+tap 120 120
+tick 30
+tap 177 262
+tick 300
+dump rs_track
+tap 20 100
+tick 30
+dump rs_after_leftpin
+tap 20 100
+tick 60
+dump pager_leftpin_cycle
+page 0
+tick 20
+tap 120 140
+tick 60
+dump logsub
+tap 20 100
+tick 60
+dump logsub_after_leftpin
+page 6
+tick 100
+dump mg_start
+tap 65 262
+tick 200
+dump mg_scan
+tick 7000
+dump mg_hungry
+tick 14000
+dump mg_dead
+tap 139 262
+tick 60
+dump mg_hatch

@@ -1,0 +1,9 @@
+tick 300
+motion 1
+theme 22
+page 6
+tick 100
+tap 65 262
+tick 200
+tick 16000
+dump mg_hungry2

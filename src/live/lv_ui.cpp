@@ -605,15 +605,17 @@ static int r_log_save(int filt, uint32_t from, uint32_t to, char *path, int n)
         if (k < 1000) {
             File f = SD.open(path, FILE_WRITE);
             if (f) {
-                f.printf("# BOTcorps CYD %s LOGbot log, filter %s, saved at uptime %lus\n", LV_VERSION, filt == 0 ? "ALL" : K[filt - 1], (unsigned long)(millis() / 1000));
+                /* v1.2.32 fix: count the bytes printf really wrote. f.size() on a file still open for write is stat() of the
+                 * FAT dir entry, which FatFs only updates on sync/close, so it read 0 and every SAVE showed SD ERR. */
+                size_t wrote = f.printf("# BOTcorps CYD %s LOGbot log, filter %s, saved at uptime %lus\n", LV_VERSION, filt == 0 ? "ALL" : K[filt - 1], (unsigned long)(millis() / 1000));
                 for (uint32_t q = from; q < to; ++q) {
                     const LvLogE *e = lv_log_at(q); if (!e) continue;
                     if (filt != 0 && (int)e->kind != filt - 1) continue;
                     const uint32_t s = e->ms / 1000;
-                    f.printf("[%lu:%02lu:%02lu] %-4s %s\n", (unsigned long)(s / 3600), (unsigned long)(s / 60 % 60), (unsigned long)(s % 60), K[e->kind % 3], e->t);
+                    wrote += f.printf("[%lu:%02lu:%02lu] %-4s %s\n", (unsigned long)(s / 3600), (unsigned long)(s / 60 % 60), (unsigned long)(s % 60), K[e->kind % 3], e->t);
                     ++lines;
                 }
-                const size_t wrote = f.size(); f.close();
+                f.close();
                 File g = SD.open(path, FILE_READ); ok = g && (size_t)g.size() == wrote && wrote > 0; if (g) g.close();   /* read back */
             }
         }

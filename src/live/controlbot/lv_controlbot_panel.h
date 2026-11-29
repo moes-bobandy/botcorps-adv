@@ -36,6 +36,14 @@ static void (*lv_cb_exit_hook)(void) = nullptr;  /* lv_ui.cpp: Launcher, else de
 static uint32_t lv_cb_exit_t = 0;                /* EXIT tapped: run the hook 250 ms later, after the press flash showed */
 static void lv_cb_recal_go(void);                /* lv_core.h: open CALbot (saves c0..c7 + cv on success) */
 static void lv_cb_rotate_go(void);               /* lv_core.h: flip 180 deg, persisted (lkrot), touch follows */
+/* v1.2.32 (Mobandy 2026-11-29 2:23 PM ET, mocks out/cyd-controlbot-contrast, -exit-wide, -exit-confirm):
+ *  - CONTRST OFF/ON chip in the top-left bar (was RADAR RAIN). A mode flag on this chip only: the panel is not restyled
+ *    (as mocked). RADAR (cbscan) stays in NVS and keeps driving lv_rain / lv_rainmode at its saved value.
+ *  - BAR chip gone; EXIT is one wide 80 x 34 chip over both old slots (BAR stays in NVS, unused on the panel).
+ *  - EXIT tap opens ARE YOU SURE? [OFF] [LAUNCHER]; a tap anywhere else closes it. */
+static uint8_t lv_cb_contrast = 0;               /* CONTRST chip: 0 OFF, 1 ON (RAM only, like the mock) */
+static bool lv_cb_confirm = false;               /* the EXIT ARE YOU SURE? box is up */
+static int lv_cb_exit_mode = 0;                  /* the choice in that box: 0 OFF (power off), 1 LAUNCHER; read by lv_cb_exit_hook */
 
 /* ---- re-ink, copied from controlbot_colorui_reink.cpp (v6-cyd-matrix4/sim), g_t -> lv_cb_g_t ---- */
 static int lv_cb_g_t;
@@ -76,9 +84,10 @@ static LvCbRect lv_cb_r7[5]; static int lv_cb_n7 = 0;   /* badge / value-box rec
  * c17 panel buffer + slide set1 + radio stacks), and then the locked v6 still's OLD SCAN/VOL/CHIME/TIME/TONE panel
  * showed. Fallback: paint the live panel straight into one 240 px scanline (no heap). */
 static uint16_t *lv_cb_rowout = nullptr; static int lv_cb_rowy = -1;
+static LvCbRect lv_cb_clip = {LV_CB_PX0, LV_CB_PY0, LV_CB_PX0 + LV_CB_PW, LV_CB_PY0 + LV_CB_PH};   /* v1.2.32: the EXIT confirm box draws outside the panel */
 static void lv_cb_put(int x, int y, uint32_t rgb, bool txt)
 {
-    if (x < LV_CB_PX0 || x >= LV_CB_PX0 + LV_CB_PW || y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH) return;
+    if (x < lv_cb_clip.x0 || x >= lv_cb_clip.x1 || y < lv_cb_clip.y0 || y >= lv_cb_clip.y1) return;
     if (lv_cb_rowout && y != lv_cb_rowy) return;
     const uint16_t c = lv_hex(rgb); int role = 0, sx = x, sy = y;
     if (txt && rgb == CB_WHITE) role = 6;                         /* TXT sentinel (v2 base_and_roles) */
@@ -122,9 +131,9 @@ static void lv_cb_bar(int x, int y, const char *label, const char *value, int li
     else lv_cb_text(vx, ty, value, CB_VALUE);
     lv_cb_meter(x + 3, y + 12, w - 6, 5, lit);
 }
-static void lv_cb_btn(int x, int y, const char *label, const char *value, bool on)
+static void lv_cb_btn(int x, int y, const char *label, const char *value, bool on, int w = 39)   /* v1.2.32: w 80 = wide EXIT */
 {
-    const int w = 39, h = 34;
+    const int h = 34;
     lv_cb_r7[lv_cb_n7++] = {x + 3, y + 12, x + w - 3, y + h - 3};
     lv_cb_fill(x, y, w, h, CB_PLATE); lv_cb_frame(x, y, w, h, CB_KEY);
     lv_cb_text(x + (w - lv_cb_tw(label)) / 2, y + 3, label, CB_KEY);
@@ -138,13 +147,35 @@ static void lv_cb_panel_draw(int slot)
     lv_cb_g_t = LV_CB_REINK_T[slot]; lv_cb_n7 = 0;
     const LvCbSet &s = lv_cb_set; char b[8];
     lv_cb_fill(LV_CB_PX0, LV_CB_PY0, LV_CB_PW, LV_CB_PH, CB_PLATE); lv_cb_frame(LV_CB_PX0, LV_CB_PY0, LV_CB_PW, LV_CB_PH, CB_KEY);
-    lv_cb_bar(46, 221, LV_CB_SCAN_LABEL, LV_CB_SCAN_NAME[s.scan], s.scan + 1, true);
+    lv_cb_bar(46, 221, "CONTRST", lv_cb_contrast ? "ON" : "OFF", lv_cb_contrast ? 8 : 1, true);   /* v1.2.32: was RADAR */
     lv_cb_bar(46, 244, "SLEEP", LV_CB_SLEEP_NAME[s.sleep], s.sleep ? s.sleep * 2 + 1 : 1, false);
     snprintf(b, sizeof b, "%d%%", s.bri); lv_cb_bar(46, 267, "BRIGHT", b, lv_cb_lit(s.bri), false);
     lv_cb_btn(116, 221, "RECAL", "TOUCH", true);                    /* was CHIME */
     lv_cb_btn(157, 221, "ROTATE", LV_FLIP_NAME[lv_flip ? 1 : 0], true);   /* was TIME */
-    lv_cb_btn(116, 256, "BAR", LV_CB_BAR_NAME[s.bar], true);
-    lv_cb_btn(157, 256, "EXIT", lv_cb_has_launcher ? "LNCHR" : "OFF", true);   /* was TONE */
+    lv_cb_btn(116, 256, "EXIT", lv_cb_has_launcher ? "LNCHR" : "OFF", true, 80);   /* v1.2.32: wide, over the old BAR + EXIT slots */
+}
+/* v1.2.32 EXIT confirm box (out/cyd-controlbot-exit-confirm): 184 x 66 over the face, same plate / key frame / value-box style */
+static const LvRect LV_CB_CONF = {28, 110, 211, 175};
+static const LvRect LV_CB_CONF_BTN[2] = {{36, 129, 115, 168}, {124, 129, 203, 168}};   /* OFF, LAUNCHER */
+static void lv_cb_confirm_row(uint16_t *row, int y, int slot)   /* one scanline of the box into row[0..239] (scanline path, no heap) */
+{
+    if (y < LV_CB_CONF.y0 || y > LV_CB_CONF.y1) return;
+    lv_cb_g_t = LV_CB_REINK_T[slot]; lv_cb_n7 = 0;
+    const LvCbRect pc = lv_cb_clip; lv_cb_clip = {LV_CB_CONF.x0, LV_CB_CONF.y0, LV_CB_CONF.x1 + 1, LV_CB_CONF.y1 + 1};
+    lv_cb_rowout = row; lv_cb_rowy = y;
+    const int x = LV_CB_CONF.x0, w = LV_CB_CONF.x1 - x + 1;
+    lv_cb_fill(x, LV_CB_CONF.y0, w, LV_CB_CONF.y1 - LV_CB_CONF.y0 + 1, CB_PLATE); lv_cb_frame(x, LV_CB_CONF.y0, w, LV_CB_CONF.y1 - LV_CB_CONF.y0 + 1, CB_KEY);
+    lv_cb_text(x + (w - lv_cb_tw("ARE YOU SURE?")) / 2, LV_CB_CONF.y0 + 5, "ARE YOU SURE?", CB_KEY);
+    static const char *const nm[2] = {"OFF", "LAUNCHER"};
+    for (int k = 0; k < 2; ++k) {
+        const LvRect &R = LV_CB_CONF_BTN[k]; const int bw = R.x1 - R.x0 + 1, bh = R.y1 - R.y0 + 1;
+        lv_cb_fill(R.x0, R.y0, bw, bh, CB_PLATE); lv_cb_frame(R.x0, R.y0, bw, bh, CB_KEY);
+        const int ix = R.x0 + 3, iy = R.y0 + 3, iw = bw - 6, ih = bh - 6;
+        lv_cb_r7[lv_cb_n7++] = {ix, iy, ix + iw, iy + ih};
+        lv_cb_fill(ix, iy, iw, ih, CB_VALUE); lv_cb_frame(ix, iy, iw, ih, CB_WHITE);
+        lv_cb_text(ix + (iw - lv_cb_tw(nm[k])) / 2, iy + (ih - 7) / 2, nm[k], CB_WHITE);
+    }
+    lv_cb_rowout = nullptr; lv_cb_rowy = -1; lv_cb_clip = pc;
 }
 static int lv_cb_pan_fails = 0;
 static bool lv_cb_panel_build(int slot)
@@ -214,7 +245,7 @@ static void lv_cb_idle_tick(uint32_t now)
 {
     if (lv_cb_exit_t && (int32_t)(now - lv_cb_exit_t) >= 250) {
         lv_cb_exit_t = 0;
-        if (lv_cb_exit_hook) lv_cb_exit_hook(); else lv_print("CONTROLbot EXIT -> %s (SIM: no hardware)", lv_cb_has_launcher ? "LAUNCHER" : "POWER OFF");
+        if (lv_cb_exit_hook) lv_cb_exit_hook(); else lv_print("CONTROLbot EXIT -> %s (SIM: no hardware)", lv_cb_exit_mode && lv_cb_has_launcher ? "LAUNCHER" : "POWER OFF");
     }
     if (!lv_cb_idle_t) { lv_cb_idle_t = now ? now : 1; return; }
     const uint32_t ms = LV_CB_SLEEP_MS[lv_cb_set.sleep];

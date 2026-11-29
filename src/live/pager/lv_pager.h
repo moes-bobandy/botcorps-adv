@@ -475,6 +475,7 @@ static void lv_pg_compose_row(uint16_t *row, int y, int page, LvPgSet &S)
         for (int x = LV_CB_BOT.x0; x <= LV_CB_BOT.x1; ++x) row[x] = lv_hi(row[x]);
     if (lv_cb_blk_on && page == LV_PG_CTL && y >= lv_cb_blk.y0 && y <= lv_cb_blk.y1)
         for (int x = lv_cb_blk.x0; x <= lv_cb_blk.x1; ++x) row[x] = lv_cb_invert(row[x], x, y);
+    if (lv_cb_confirm && page == LV_PG_CTL) lv_cb_confirm_row(row, y, slot);   /* v1.2.32: EXIT ARE YOU SURE? box */
 
     if (!lv_ls_active() && !lv_rs_active()) lv_pg_pips_row(row, y, page);
 #if LV_CYD27_LOGSUB
@@ -751,7 +752,7 @@ static void lv_pg_frame(bool full)
     lv_pg_ensure(lv_pg_page);
     if (lv_pg_anim) {
         if ((int32_t)(lv_now - lv_pg_t0) >= LV_PG_MS) {
-            if (lv_pg_anim == 1) lv_pg_page = lv_pg_to;
+            if (lv_pg_anim == 1) { lv_pg_page = lv_pg_to; lv_cb_confirm = false; }   /* v1.2.32: leaving CONTROLbot closes the EXIT box */
             lv_pg_anim = 0; lv_pg_drag = 0; full = true;
 #if LV_PG_PROF
             if (lv_pg_prof) { lv_pg_flip_log("slide"); lv_pg_prof = false; }
@@ -815,6 +816,7 @@ static const char *lv_pg_tap(int x, int y)
 #endif
     }
 #endif
+    if (lv_cb_confirm && lv_pg_page == LV_PG_CTL) return lv_controlbot_tap(x, y);   /* v1.2.32: the EXIT box is modal (pins / ticker too) */
     if (lv_pg_pill_guard && (int32_t)(lv_now - lv_pg_pill_guard) < LV_PG_PILL_DEBOUNCE) return "pager-chip-debounce";
     { const int ch = lv_pg_chip_at(x, y);
       if (ch == 1) { lv_pg_pill_go(1, -1); return "pager-pin-left"; }
@@ -897,7 +899,7 @@ static void lv_pg_touch(bool down, int x, int y)
 static void lv_pg_set_page(int p)
 {
     if (p < 0) p = 0; if (p >= LV_PG_N) p = LV_PG_N - 1;
-    lv_pg_page = p; lv_pg_anim = 0; lv_pg_dirty = true;
+    lv_pg_page = p; lv_pg_anim = 0; lv_pg_dirty = true; lv_cb_confirm = false;
 #if LV_CYD27_LOGSUB
     lv_ls_on = false;   /* CYD-27 mock: a sim page jump leaves the subscreen */
 #endif

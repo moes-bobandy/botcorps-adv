@@ -39,8 +39,9 @@ static bool lv_cb_flash_on = false; static uint32_t lv_cb_flash_t = 0;
  * inverted for LV_CB_BLK_MS - its dark plate takes the theme's value ink (re-ink role 4 at that pixel, so multi-colour themes stay
  * themselves) and its light ink goes to the plate colour - then shows its new value. Only that block's rect is touched. */
 #define LV_CB_BLK_MS 200
-static const LvRect LV_CB_BLK[7] = {{46, 221, 113, 242}, {46, 244, 113, 265}, {46, 267, 113, 288},     /* SCAN, VOL, BRIGHT (68 x 22 bars) */
-                                    {116, 221, 154, 254}, {157, 221, 195, 254}, {116, 256, 154, 289}, {157, 256, 195, 289}};   /* CHIME, TIME, BAR, TONE */
+#define LV_CB_NBLK 6
+static const LvRect LV_CB_BLK[LV_CB_NBLK] = {{46, 221, 113, 242}, {46, 244, 113, 265}, {46, 267, 113, 288},     /* CONTRST, SLEEP, BRIGHT (68 x 22 bars) */
+                                    {116, 221, 154, 254}, {157, 221, 195, 254}, {116, 256, 195, 289}};   /* RECAL, ROTATE, wide EXIT (v1.2.32: BAR gone) */
 static bool lv_cb_blk_on = false; static uint32_t lv_cb_blk_t = 0; static LvRect lv_cb_blk = {0, 0, -1, -1};
 static uint16_t lv_cb_invert(uint16_t c, int x, int y)
 {
@@ -66,6 +67,12 @@ static void lv_cb_scene(LvBand &B, void *)
                 for (int x = B.x0; x < B.x0 + B.w; ++x) o[x - B.x0] = t[x];
             }
         }
+        if (lv_cb_confirm && y >= LV_CB_CONF.y0 && y <= LV_CB_CONF.y1) {   /* v1.2.32: EXIT ARE YOU SURE? box over the face */
+            uint16_t t[240];
+            for (int x = B.x0; x < B.x0 + B.w; ++x) t[x] = o[x - B.x0];
+            lv_cb_confirm_row(t, y, slot);
+            for (int x = B.x0; x < B.x0 + B.w; ++x) o[x - B.x0] = t[x];
+        }
         if (lv_cb_blk_on && y >= lv_cb_blk.y0 && y <= lv_cb_blk.y1)   /* v1.1 tap feedback: the tapped control block inverts in the theme ink */
             for (int x = B.x0 > lv_cb_blk.x0 ? B.x0 : lv_cb_blk.x0; x < B.x0 + B.w && x <= lv_cb_blk.x1; ++x) o[x - B.x0] = lv_cb_invert(o[x - B.x0], x, y);
         if (lv_cb_flash_on && y >= LV_CB_BOT.y0 && y <= LV_CB_BOT.y1)   /* tap flash: the square bot only */
@@ -77,7 +84,7 @@ static void lv_cb_scene(LvBand &B, void *)
  * (sim LV_SIM_CB_NOHEAP: 557 ms vs 40 ms), so the screen looked frozen. Now the panel is only rebuilt and pushed when what it
  * shows changed (setting / theme slot / tap flash on-off / full repaint); the pixels on the panel are the same. */
 static int lv_cb_shown_slot = -1; static bool lv_cb_shown_blk = false;
-static void lv_cb_enter(void) { lv_cb_dirty = true; lv_cb_cached = -1; lv_cb_shown_slot = -1; }
+static void lv_cb_enter(void) { lv_cb_confirm = false; lv_cb_dirty = true; lv_cb_cached = -1; lv_cb_shown_slot = -1; }
 static void lv_cb_frame(bool full)   /* the locked frames are final colours: lv_blit_hw (no sentinel re-ink) */
 {
     const int slot = lv_cb_slot();
@@ -105,6 +112,14 @@ static void lv_cb_frame(bool full)   /* the locked frames are final colours: lv_
 static const LvRect LV_CB_FACE = {53, 78, 187, 212};   /* the big chip face in the locked frame (135 x 135 finger target) */
 static const char *lv_controlbot_tap(int x, int y)
 {
+    if (lv_cb_confirm) {   /* v1.2.32: the EXIT box takes the tap: OFF / LAUNCHER run the exit, anything else closes it */
+        lv_cb_confirm = false; lv_cb_dirty = true; lv_cb_panel_dirty = true;
+        for (int k = 0; k < 2; ++k) if (lv_in(LV_CB_CONF_BTN[k], x, y)) {
+            lv_cb_exit_mode = k; if (!lv_cb_exit_t) lv_cb_exit_t = lv_now ? lv_now : 1;
+            lv_print("CONTROLbot EXIT -> %s", k ? "LAUNCHER" : "POWER OFF"); return k ? "cb-exit-launcher" : "cb-exit-off";
+        }
+        lv_print("CONTROLbot EXIT cancelled"); return "cb-exit-cancel";
+    }
     if (lv_scr != LV_SC_HOME && lv_in(LV_R_BACKBOT_HIT, x, y)) return lv_back();  /* pager home has no BACKbot */
     if (lv_in(LV_CB_FACE, x, y)) {
         if (lv_theme_bounce()) return "theme-debounce";   /* same 250 ms guard as the CONTROLbot face */
@@ -115,22 +130,21 @@ static const char *lv_controlbot_tap(int x, int y)
         return "controlbot-theme";
     }
     /* snap like every other screen (LV_TAP_PAD); 150 ms guard against a bouncy double-step. */
-    lv_pad_snap(LV_CB_BLK, 7, x, y);
+    lv_pad_snap(LV_CB_BLK, LV_CB_NBLK, x, y);
     static uint32_t tap_t = 0;
-    int blk = -1; for (int k = 0; k < 7; ++k) if (lv_in(LV_CB_BLK[k], x, y)) { blk = k; break; }
+    int blk = -1; for (int k = 0; k < LV_CB_NBLK; ++k) if (lv_in(LV_CB_BLK[k], x, y)) { blk = k; break; }
     if (blk < 0) return "none";
     if (tap_t && (int32_t)(lv_now - tap_t) < 150) return "panel-debounce";
     tap_t = lv_now;
     lv_cb_blk = LV_CB_BLK[blk]; lv_cb_blk_on = true; lv_cb_blk_t = lv_now;
     LvCbSet &s = lv_cb_set; const char *r = "none";
     switch (blk) {
-    case 0: s.scan = (s.scan + 1) % LV_CB_NSCAN; lv_print("CONTROLbot RADAR %s", LV_CB_SCAN_NAME[s.scan]); r = "cb-scan"; break;
+    case 0: lv_cb_contrast ^= 1; lv_print("CONTROLbot CONTRST %s", lv_cb_contrast ? "ON" : "OFF"); lv_cb_panel_dirty = true; return "cb-contrast";   /* v1.2.32: was RADAR */
     case 1: s.sleep = (s.sleep + 1) % LV_CB_NSLEEP; lv_print("CONTROLbot SLEEP %s", LV_CB_SLEEP_NAME[s.sleep]); r = "cb-sleep"; break;
     case 2: { const int d = x < 80 ? -10 : 10, v = s.bri + d; s.bri = v < 10 ? 10 : v > 100 ? 100 : v; lv_print("CONTROLbot BRIGHT %d%%", s.bri); r = d < 0 ? "cb-bright-" : "cb-bright+"; break; }
     case 3: lv_print("CONTROLbot RECAL TOUCH"); lv_cb_blk_on = false; lv_cb_recal_go(); return "cb-recal";   /* v1.2.12: was CHIME */
     case 4: lv_cb_rotate_go(); lv_print("CONTROLbot ROTATE %s", LV_FLIP_NAME[lv_flip ? 1 : 0]); lv_cb_panel_dirty = true; return "cb-rotate";   /* v1.2.12: was TIME */
-    case 5: s.bar = (s.bar + 1) % LV_CB_NBAR; lv_print("CONTROLbot BAR %s", LV_CB_BAR_NAME[s.bar]); r = "cb-bar"; break;
-    case 6: if (!lv_cb_exit_t) lv_cb_exit_t = lv_now ? lv_now : 1; lv_print("CONTROLbot EXIT -> %s", lv_cb_has_launcher ? "LAUNCHER" : "POWER OFF"); return "cb-exit";   /* v1.2.12: was TONE */
+    case 5: lv_cb_blk_on = false; lv_cb_confirm = true; lv_cb_dirty = true; lv_cb_panel_dirty = true; lv_print("CONTROLbot EXIT: ARE YOU SURE?"); return "cb-exit-ask";   /* v1.2.32: wide EXIT -> confirm box */
     }
     lv_cb_changed(); return r;
 }

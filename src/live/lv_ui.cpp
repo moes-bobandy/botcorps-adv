@@ -670,7 +670,7 @@ static const esp_partition_t *r_launcher_part(void)
 }
 static void r_cb_exit(void)
 {
-    const esp_partition_t *L = r_launcher_part();
+    const esp_partition_t *L = lv_cb_exit_mode ? r_launcher_part() : nullptr;   /* v1.2.32: the ARE YOU SURE? choice (OFF = power off even with a Launcher) */
     ui_dma_flush(); g_cyd.waitDisplay(); g_cyd.waitDMA();
     r_stop();   /* radio task idle before sleep */
     /* A level-triggered wake would immediately wake on the EXIT finger. Wait for IRQ high before arming it. */

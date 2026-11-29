@@ -370,6 +370,9 @@ static void lv_pg_panel_fx_row(uint16_t *row, int y, int page)
 #if LV_CYD19_LOGBOT
     if (page == LV_PG_LOGBOT) { if (lv_c17_alloc()) lv_lb_panel_row(row, y); return; }
 #endif
+#if LV_MOCK_RADARBOT
+    if (page == LV_PG_RADAR && lv_rs_active()) { if (lv_c17_alloc()) lv_rs_panel_row(row, y); return; }
+#endif
 #if LV_CYD17_PANEL_TERM
     if (page != LV_PG_CTL && lv_c17_alloc()) { lv_c17_row(row, y, page); return; }   /* alloc fail -> locked panel */
 #endif

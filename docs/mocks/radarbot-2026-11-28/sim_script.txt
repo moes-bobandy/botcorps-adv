@@ -5,9 +5,9 @@ tick 150
 rec 60 rm_main
 tap 120 140
 rec 90 rm_sweep
-tap 106 190
+tap 103 262
 rec 90 rm_find
-tap 132 190
+tap 140 262
 rec 60 rm_list
-tap 158 190
+tap 177 262
 rec 90 rm_track

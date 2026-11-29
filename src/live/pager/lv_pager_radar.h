@@ -7,11 +7,11 @@
  *   The chip face is the SAME 110x110 chip-plate art (blob 2) every bot uses, painted ONE flat solid Blaze Pink #FF1F8E
  *   (no shading, gradient or shine), the art's black eye sockets kept, with the same pager code rain (lv_pg_rain_row) in purple.
  *   Bezel / pins / ring stay grey.
- * SUBSCREEN (tap the chip; the banner Stripe-Slot back returns, same as LOGbot's subscreen): identical board, identical lower
- *   typed panel; ONLY the content inside the centre square (65,88)-(174,197) changes. The square never moves or resizes.
- *   A 4-tab chip strip (RADAR / FIND / LIST / TRACK) sits on the bottom of that square. The rest of the square is the
- *   selected mode: live radar sweep, Finder hot/cold meter, nearest-device list, or BLE tag track. Purple rain stays behind
- *   every mode. Ink is the live theme (lv_theme_at). Host float trig (a firmware port would use the existing LUTs). */
+ * SUBSCREEN (tap the chip; the banner Stripe-Slot back returns, same as LOGbot's subscreen): identical board; the centre
+ *   square (65,88)-(174,197) never moves or resizes and shows the selected mode (sweep / Finder / nearest list / BLE track)
+ *   with purple rain behind it. The lower typed home panel is replaced by LOGbot-style control chips (RADAR / FIND / LIST /
+ *   TRACK) plus a short per-mode status line and an EX.DATA tag. Tapping a chip switches the mode; only the square content
+ *   changes. Ink is the live theme (lv_theme_at). Host float trig (a firmware port would use the existing LUTs). */
 #pragma once
 #if LV_MOCK_RADARBOT
 #include <math.h>
@@ -23,12 +23,12 @@ static int lv_rs_lock = 5;   /* SAMPLE: default tracked tag = JBL-FLIP */
 #define LV_RS_HIST 48
 static int8_t lv_rs_hist[LV_RS_HIST]; static int lv_rs_hist_i = 0, lv_rs_hist_n = 0; static uint32_t lv_rs_hist_t = 0;
 static inline bool lv_rs_active(void) { return lv_rs_on && lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_RADAR; }
-static void lv_rs_enter(void) { lv_rs_on = true; lv_rs_t0 = lv_now; lv_rs_mode = LV_RS_RADAR; lv_rs_flash_id = -1; lv_pg_dirty = true; }
-static void lv_rs_leave(void) { lv_rs_on = false; lv_pg_dirty = true; }
+static void lv_rs_enter(void) { lv_rs_on = true; lv_rs_t0 = lv_now; lv_rs_mode = LV_RS_RADAR; lv_rs_flash_id = -1; lv_c17_key = 0xFFFFFFFFu; lv_pg_dirty = true; }
+static void lv_rs_leave(void) { lv_rs_on = false; lv_c17_key = 0xFFFFFFFFu; lv_pg_dirty = true; }
 
 #define LV_RS_BLAZE_PINK 0xFF1F8E   /* "Blaze Pink": one flat solid face colour (hot pink, the pink sibling of BLAZE ORANGE #FF6D00) */
 #define LV_RS_SWEEP_MS 2600
-#define LV_RS_R 42.f                /* slightly smaller than the first mock so the tab strip at the bottom of the square fits */
+#define LV_RS_R 50.f                /* full face: the mode chips now live in the lower panel, so the square can use all 110 px */
 #define LV_RS_NB 8
 struct LvRsBlip { float a0, r0, w, rv, rk, ph; };
 static const LvRsBlip LV_RS_B[LV_RS_NB] = {
@@ -40,9 +40,9 @@ static const LvRsBlip LV_RS_B[LV_RS_NB] = {
 static const char *const LV_RS_NM[LV_RS_NB] = { "CAFE-5G", "XFINITY", "LOBBY-AP", "HP-PRINT", "NETGEAR", "JBL-FLIP", "ATT-X2", "SAMSUNG" };
 static const int LV_RS_BLE[LV_RS_NB] = { 0, 0, 0, 0, 0, 1, 0, 1 };   /* SAMPLE kinds */
 static const char *const LV_RS_MLAB[LV_RS_NMODE] = { "RADAR", "FIND", "LIST", "TRACK" };
-/* tab chips live INSIDE the centre square, bottom 13 px, inside the 2 px rim. Screen space. Square stays (65,88)-(174,197). */
+/* mode chips live in the LOWER panel, same x as LOGbot's 4 filter chips, taller. Drawn rects == tap rects. */
 static const LvRect LV_RS_TAB[LV_RS_NMODE] = {
-    { 68, 183,  92, 195 }, { 94, 183, 118, 195 }, { 120, 183, 144, 195 }, { 146, 183, 170, 195 }
+    { 49, 240,  82, 285 }, { 86, 240, 119, 285 }, { 123, 240, 156, 285 }, { 160, 240, 193, 285 }
 };
 static const float LV_RS_2PI = 6.2831853f;
 struct LvRsFrame { uint32_t key; float sw; float bx[LV_RS_NB], by[LV_RS_NB], ba[LV_RS_NB], br[LV_RS_NB]; float since[LV_RS_NB]; int dbm[LV_RS_NB]; int near; int ord[LV_RS_NB]; int walk; };
@@ -65,7 +65,7 @@ static void lv_rs_calc(void)
         float a = fmodf(b.a0 + b.w * ts + 40.f * LV_RS_2PI, LV_RS_2PI);
         float r = b.r0 + b.rv * sinf(ts * b.rk + b.ph); if (r < 0.08f) r = 0.08f; if (r > 0.96f) r = 0.96f;
         lv_rs_f.ba[i] = a; lv_rs_f.br[i] = r;
-        lv_rs_f.bx[i] = 54.5f + LV_RS_R * r * sinf(a); lv_rs_f.by[i] = 46.0f - LV_RS_R * r * cosf(a);   /* radar centre sits above the tabs */
+        lv_rs_f.bx[i] = 54.5f + LV_RS_R * r * sinf(a); lv_rs_f.by[i] = 54.5f - LV_RS_R * r * cosf(a);
         float d = lv_rs_f.sw - a; d = fmodf(d + 4.f * LV_RS_2PI, LV_RS_2PI);
         lv_rs_f.since[i] = d;
         lv_rs_f.dbm[i] = -(35 + (int)(r / 0.92f * 58.f));
@@ -146,32 +146,64 @@ static void lv_rs_rim_row(uint16_t *row, int y)
         row[X0 + 1] = row[X0 + LV_PG_FX_S - 2] = lv_rs_ink(C17_MID, X0 + 1, y);
     }
 }
-/* 4 mode chips at the bottom of the square — LOGbot-chip recipe (D-grey frame, black well, theme-ink when selected). */
-static void lv_rs_tabs_row(uint16_t *row, int y)
+/* lower-panel chips: same recipe as LOGbot (D-grey frame, black well, theme-ink when selected, 160 ms invert flash). */
+static void lv_rs_btn(int x0, int y0, int x1, int y1, const char *lab, int lit, int flash)
 {
     const uint16_t fr = lv_rgb(41, 52, 66);
-    for (int i = 0; i < LV_RS_NMODE; ++i) {
-        const LvRect &T = LV_RS_TAB[i];
-        if (y < T.y0 || y > T.y1) continue;
-        const int lit = (lv_rs_mode == i);
-        const int flash = (lv_rs_flash_id == i && (int32_t)(lv_rs_flash_t - lv_now) > 0);
-        for (int x = T.x0; x <= T.x1; ++x) {
-            const int o = (x == T.x0 || x == T.x1 || y == T.y0 || y == T.y1);
-            uint16_t c = o ? fr : lv_rgb(0, 0, 0);
-            if (lit && o) c = lv_rs_ink(C17_HOT, x, y);
-            else if (lit && !o) c = lv_rs_ink(C17_T1, x, y);
-            if (flash) c = lv_hi(c);
-            row[x] = c;
-        }
-        const char *lab = LV_RS_MLAB[i];
-        const int lw = (int)strlen(lab) * 4 - 1, cx = (T.x0 + T.x1 - lw) / 2, cy = (T.y0 + T.y1 - 4) / 2;
-        lv_rs_text35(row, y, cx, cy, lab, lit ? lv_rs_ink(C17_LEAD, cx, y) : lv_rs_ink(C17_BODY, cx, y));
+    for (int y = y0; y <= y1; ++y) for (int x = x0; x <= x1; ++x) {
+        const int o = (x == x0 || x == x1 || y == y0 || y == y1);
+        uint16_t c = o ? fr : lv_rgb(0, 0, 0);
+        if (lit && o) c = lv_rs_ink(C17_HOT, x, y);
+        else if (lit && !o) c = lv_rs_ink(C17_T1, x, y);
+        if (flash) c = lv_hi(c);
+        const int bx = x - LV_CB_PX0, by = y - LV_CB_PY0;
+        if (bx >= 2 && bx <= LV_CB_PW - 3 && by >= 2 && by <= LV_CB_PH - 3) lv_c17_buf[by][bx] = c;
     }
+    if (!lab) return;
+    const int lw = (int)strlen(lab) * 6 - 1, cx = (x0 + x1 - lw) / 2, cy = (y0 + y1 - 6) / 2;
+    for (const char *p = lab; *p; ++p) lv_c17_char(cx + (int)(p - lab) * 6, cy, *p, lit ? C17_LEAD : C17_BODY, lit ? C17_T1 : C17_NONE, C17_NONE);
+}
+static int lv_rs_track_dbm(void)
+{
+    const uint32_t t = lv_rs_active() ? (uint32_t)(lv_now - lv_rs_t0) : lv_now;
+    const float ts = (float)t * 0.001f;
+    int dbm = lv_rs_f.dbm[lv_rs_lock] + (int)lroundf(6.f * sinf(ts * 0.9f) + 2.5f * sinf(ts * 2.3f));
+    if (dbm > -30) dbm = -30; if (dbm < -95) dbm = -95; return dbm;
+}
+static void lv_rs_panel_render(void)
+{
+    lv_rs_calc();
+    for (int by = 0; by < LV_CB_PH; ++by) {   /* same accent plate frame the typist panel uses, so the chrome stays */
+        uint16_t tmp[240]; memset(tmp, 0, sizeof tmp);
+        lv_pg_pan_plate(tmp, LV_CB_PY0 + by, lv_pg_fx_acc(), lv_rgb(0, 0, 0));
+        memcpy(lv_c17_buf[by], tmp + LV_CB_PX0, LV_CB_PW * 2);
+    }
+    const int PX0 = LV_CB_PX0;
+    char st[28] = "";
+    /* 16 glyphs max: EX.DATA starts at PX0+104, status at PX0+6, 6 px advance. Mode name is already on the lit chip. */
+    if (lv_rs_mode == LV_RS_FIND) snprintf(st, sizeof st, "%s  %d", LV_RS_NM[lv_rs_lock], lv_rs_f.walk);
+    else if (lv_rs_mode == LV_RS_LIST) { const int id = lv_rs_f.ord[0]; snprintf(st, sizeof st, "%s  %d", LV_RS_NM[id], lv_rs_f.dbm[id]); }
+    else if (lv_rs_mode == LV_RS_TRACK) snprintf(st, sizeof st, "%s  %d", LV_RS_NM[lv_rs_lock], lv_rs_track_dbm());
+    else snprintf(st, sizeof st, "%d DEV  %d DBM", LV_RS_NB, lv_rs_f.dbm[lv_rs_f.near]);
+    st[16] = 0;
+    for (int i = 0; st[i]; ++i) lv_c17_char(PX0 + 6 + i * 6, 224, st[i], C17_TAG, C17_T1, C17_NONE);
+    const char *EX = "EX.DATA";
+    for (const char *p = EX; *p; ++p) lv_c17_char(PX0 + 104 + (int)(p - EX) * 6, 224, *p, C17_MID, C17_NONE, C17_NONE);
+    for (int i = 0; i < LV_RS_NMODE; ++i) {
+        const int flash = (lv_rs_flash_id == i && (int32_t)(lv_rs_flash_t - lv_now) > 0);
+        lv_rs_btn(LV_RS_TAB[i].x0, LV_RS_TAB[i].y0, LV_RS_TAB[i].x1, LV_RS_TAB[i].y1, LV_RS_MLAB[i], lv_rs_mode == i, flash);
+    }
+}
+static void lv_rs_panel_row(uint16_t *row, int y)
+{
+    if (y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH || !lv_c17_bufp) return;
+    if (y == LV_CB_PY0) lv_rs_panel_render();   /* rebuild once per frame, on the first panel row */
+    memcpy(row + LV_CB_PX0, lv_c17_buf[y - LV_CB_PY0], LV_CB_PW * 2);
 }
 static void lv_rs_radar_row(uint16_t *row, int y)
 {
     const int X0 = LV_PG_FX_X0, ly = y - LV_PG_FX_Y0;
-    const float cy = 46.0f, sw = lv_rs_f.sw;
+    const float cy = 54.5f, sw = lv_rs_f.sw;
     for (int lx = 2; lx < LV_PG_FX_S - 2; ++lx) {
         const int x = X0 + lx;
         const float dx = (float)lx - 54.5f, dy = (float)ly - cy, d = sqrtf(dx * dx + dy * dy);
@@ -186,9 +218,9 @@ static void lv_rs_radar_row(uint16_t *row, int y)
         if (dl < 0.045f + 0.5f / (d + 6.f) && d < LV_RS_R) row[x] = lv_hex(0xFFFFFF);
         else if (dl > 6.283f - 0.02f) row[x] = lv_hex(0xFFFFFF);
         const int rd = (int)(d + 0.5f);
-        if (rd == 42) row[x] = lv_mix(row[x], inkH, 15, 16);
-        else if ((rd == 28 || rd == 14) && ((lx + ly) & 1) == 0) row[x] = lv_mix(row[x], inkH, 14, 16);
-        if ((lx == 54 || lx == 55 || ly == 46 || ly == 47) && ((lx + ly) & 3) < 2 && d < 41.5f && dl > 0.06f) row[x] = lv_mix(row[x], inkM, 10, 16);
+        if (rd == 50) row[x] = lv_mix(row[x], inkH, 15, 16);
+        else if ((rd == 34 || rd == 17) && ((lx + ly) & 1) == 0) row[x] = lv_mix(row[x], inkH, 14, 16);
+        if ((lx == 54 || lx == 55 || ly == 54 || ly == 55) && ((lx + ly) & 3) < 2 && d < 49.5f && dl > 0.06f) row[x] = lv_mix(row[x], inkM, 10, 16);
     }
     for (int i = 0; i < LV_RS_NB; ++i) {
         const float bx = lv_rs_f.bx[i], by = lv_rs_f.by[i], since = lv_rs_f.since[i];
@@ -214,9 +246,9 @@ static void lv_rs_radar_row(uint16_t *row, int y)
     }
     char t[16]; const int dbm = lv_rs_f.dbm[lv_rs_f.near];
     snprintf(t, sizeof t, "%d DBM", dbm);
-    lv_rs_text35(row, y, X0 + 4, LV_PG_FX_Y0 + 82, t, lv_rs_ink(C17_LEAD, X0 + 4, y));
+    lv_rs_text35(row, y, X0 + 4, LV_PG_FX_Y0 + 98, t, lv_rs_ink(C17_LEAD, X0 + 4, y));
     snprintf(t, sizeof t, "%d M", lv_rs_dist_m(dbm));
-    lv_rs_text35(row, y, X0 + LV_PG_FX_S - 4 - 4 * (int)strlen(t), LV_PG_FX_Y0 + 82, t, lv_rs_ink(C17_LEAD, X0 + 90, y));
+    lv_rs_text35(row, y, X0 + LV_PG_FX_S - 4 - 4 * (int)strlen(t), LV_PG_FX_Y0 + 98, t, lv_rs_ink(C17_LEAD, X0 + 90, y));
     snprintf(t, sizeof t, "%d DEV", LV_RS_NB);
     lv_rs_text35(row, y, X0 + 4, LV_PG_FX_Y0 + 4, t, lv_rs_ink(C17_TAG, X0 + 4, y));
 }
@@ -236,11 +268,11 @@ static void lv_rs_find_row(uint16_t *row, int y)
     {
         const uint32_t tt = lv_rs_active() ? (uint32_t)(lv_now - lv_rs_t0) : lv_now;
         const int up = ((tt / 1000u) % 8u) < 4u;
-        lv_rs_text35(row, y, X0 + 46, LV_PG_FX_Y0 + 70, up ? "CLOSER" : "FARTHER", up ? lv_rs_ink(C17_LEAD, X0 + 46, y) : lv_rs_ink(C17_MID, X0 + 46, y));
+        lv_rs_text35(row, y, X0 + 46, LV_PG_FX_Y0 + 86, up ? "CLOSER" : "FARTHER", up ? lv_rs_ink(C17_LEAD, X0 + 46, y) : lv_rs_ink(C17_MID, X0 + 46, y));
     }
     /* 14-band thermometer, left of the readout. Band 13 (top) = HOT. No labels on the bar (they collided with the header). */
     const int nfill = (int)lroundf(((float)(dbm + 95) / 63.f) * 14.f);  /* -95..-32 -> 0..14 */
-    const int bx0 = 8, bx1 = 38, by0 = 16, cell = 5;
+    const int bx0 = 8, bx1 = 38, by0 = 16, cell = 6;
     if (ly >= by0 && ly < by0 + 14 * cell) {
         const int bi = 13 - (ly - by0) / cell;
         const int in_gap = ((ly - by0) % cell) == (cell - 1);
@@ -262,7 +294,7 @@ static void lv_rs_list_row(uint16_t *row, int y)
     const int X0 = LV_PG_FX_X0, ly = y - LV_PG_FX_Y0;
     lv_rs_text35(row, y, X0 + 4, LV_PG_FX_Y0 + 5, "NEAREST", lv_rs_ink(C17_TAG, X0 + 4, y));
     lv_rs_text35(row, y, X0 + 76, LV_PG_FX_Y0 + 5, "RSSI", lv_rs_ink(C17_MID, X0 + 76, y));
-    const int y0 = 16, pitch = 9;
+    const int y0 = 16, pitch = 10;
     if (ly < y0 || ly >= y0 + LV_RS_NB * pitch) return;
     const int ri = (ly - y0) / pitch;
     const int gy = LV_PG_FX_Y0 + y0 + ri * pitch + 1;
@@ -296,7 +328,7 @@ static void lv_rs_track_row(uint16_t *row, int y)
     lv_rs_text35(row, y, X0 + 4, LV_PG_FX_Y0 + 44, t, lv_rs_ink(C17_LEAD, X0 + 4, y));
     lv_rs_text35(row, y, X0 + 70, LV_PG_FX_Y0 + 44, "BLE TAG", lv_rs_ink(C17_MID, X0 + 70, y));
     /* sparkline, ly 54..78, x 8..101, dbm -30 (top) .. -95 (bottom) */
-    const int sy0 = 54, sy1 = 78, sx0 = 8, sx1 = 101;
+    const int sy0 = 60, sy1 = 90, sx0 = 8, sx1 = 101;
     if (ly >= sy0 && ly <= sy1) {
         for (int lx = sx0; lx <= sx1; ++lx) {
             if (ly == sy0 || ly == sy1 || lx == sx0 || lx == sx1) row[X0 + lx] = lv_rs_ink(C17_MID, X0 + lx, y);
@@ -319,10 +351,10 @@ static void lv_rs_track_row(uint16_t *row, int y)
             }
         }
     }
-    /* pulsing lock pip under the sparkline, just above the tabs, at local (54, 86) */
+    /* pulsing lock pip under the sparkline, at local (54, 100) */
     {
         const float pulse = 0.5f + 0.5f * sinf((float)(lv_now % 1200u) * (LV_RS_2PI / 1200.f));
-        const int pr = 2 + (int)(pulse * 3.f), cx = 54, cy = 86;
+        const int pr = 2 + (int)(pulse * 3.f), cx = 54, cy = 100;
         for (int lx = cx - 6; lx <= cx + 6; ++lx) {
             if (lx < 3 || lx > LV_PG_FX_S - 4) continue;
             const float d = sqrtf((float)((lx - cx) * (lx - cx) + (ly - cy) * (ly - cy)));
@@ -341,7 +373,6 @@ static void lv_rs_mode_row(uint16_t *row, int y)
     case LV_RS_TRACK: lv_rs_track_row(row, y); break;
     default:          lv_rs_radar_row(row, y); break;
     }
-    lv_rs_tabs_row(row, y);
     lv_rs_rim_row(row, y);   /* rim last: the square's edge is identical in every mode */
 }
 static void lv_rs_face_row(uint16_t *row, int y, const uint8_t *fr)
@@ -357,8 +388,8 @@ static const char *lv_rs_tap(int x, int y)
     /* LIST: tap a row to lock that device (TRACK then follows it). FIND / TRACK keep the same lock. */
     if (lv_rs_mode == LV_RS_LIST) {
         const int ly = y - (LV_PG_FX_Y0 + 16);
-        if (ly >= 0 && ly < LV_RS_NB * 9 && x >= LV_PG_FX_X0 + 3 && x <= LV_PG_FX_X0 + LV_PG_FX_S - 4) {
-            lv_rs_lock = lv_rs_f.ord[ly / 9]; lv_pg_dirty = true; return "radarsub-lock";
+        if (ly >= 0 && ly < LV_RS_NB * 10 && x >= LV_PG_FX_X0 + 3 && x <= LV_PG_FX_X0 + LV_PG_FX_S - 4) {
+            lv_rs_lock = lv_rs_f.ord[ly / 10]; lv_pg_dirty = true; return "radarsub-lock";
         }
     }
     return "radarsub-none";

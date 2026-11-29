@@ -1,23 +1,27 @@
 RADARbot MOCK gate (host sim, real C++ renderer). SIM-ONLY, not a board pass. MOCK ONLY, not in any bin.
 base: v1.2.31 code bcd9c72 (branch fw/cyd-v1.2.31-2026-11-28)
-modes: RADAR sweep, FIND (hot/cold), LIST (nearest), TRACK (BLE tag) — tabs live INSIDE the centre square
-       (65,88)-(174,197). The square never moves or resizes. Lower typed panel, board, pins, coil stay as the main page.
+modes: RADAR sweep, FIND (hot/cold), LIST (nearest), TRACK (BLE tag).
+       Mode chips (RADAR / FIND / LIST / TRACK) live in the LOWER panel, LOGbot-chip recipe, plus a short
+       status line and EX.DATA. The centre square (65,88)-(174,197) never moves or resizes; tapping a chip
+       changes only the square content (and the lit chip / status in the panel).
 
-1) flag OFF (LV_MOCK_RADARBOT=0), current tree vs unmodified bcd9c72 sim, pages 0-5 + LOGbot subscreen + GIBSON scan:
+1) flag OFF (LV_MOCK_RADARBOT=0), current tree vs unmodified bcd9c72 sim:
    pages 0-5: 0 px
    gib_scan: 0 px
-   logsub: 0 px on a back-to-back rerun (an earlier-in-the-day baseline differed by 16 px in the health strip
-           at x59-63,y47-53 — live uptime digits, not caused by this change).
+   logsub: 0 px back-to-back (orig vs flag-off) and 0 px flag-off vs flag-on, same session.
 
 2) flag ON vs bcd9c72, same screens (y=25..29 is the pager pip band: 7 pips instead of 6):
    pg0: total 186 px, pip band 186, outside pip band 0
    pg1..pg5: total 180 px, pip band 180, outside pip band 0
-   logsub: 0 px (flag-off vs flag-on, same session)
+   logsub: 0 px
    gib_scan: 0 px
 
-3) RADARbot main page vs each subscreen mode (LOGbot-subscreen pattern: only the centre square + banner change):
-   sweep:  outside square+banner 0 px; square 12100 px (full 110x110); banner (back arrow + ticker) 5586 px
-   finder: outside square+banner 0 px; square 11982 px (full 110x110); banner 5572 px
-   list:   outside square+banner 0 px; square 11951 px (full 110x110); banner 5572 px
-   track:  outside square+banner 0 px; square 12087 px (full 110x110); banner 5586 px
-   every mode dirties rows 0-109 and cols 0-109 of the 110x110 square and nothing outside it plus the banner.
+3) RADARbot main page vs each subscreen mode (board / pins / coil stay; square + banner back-arrow + lower panel change):
+   sweep:  outside square+banner+panel 0 px; square 12100 px (full 110x110); banner 5586 px; panel 4162 px
+   finder: outside square+banner+panel 0 px; square 11984 px (full 110x110); banner 5579 px; panel 4093 px
+   list:   outside square+banner+panel 0 px; square 11962 px (full 110x110); banner 5572 px; panel 4013 px
+   track:  outside square+banner+panel 0 px; square 12088 px (full 110x110); banner 5586 px; panel 4278 px
+   every mode dirties rows 0-109 and cols 0-109 of the 110x110 square.
+
+4) mode vs mode (switching chips): board / pins / coil stay; only the square, the panel (lit chip + status) and the live banner ticker differ:
+   sweep vs finder / list / track: outside square+banner+panel 0 px.

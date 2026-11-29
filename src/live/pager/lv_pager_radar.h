@@ -9,7 +9,8 @@
  *   Bezel / pins / ring stay grey.
  * SUBSCREEN (tap the chip; the banner Stripe-Slot back returns, same as LOGbot's subscreen): identical board; the centre
  *   square (65,88)-(174,197) never moves or resizes and shows the selected mode (sweep / Finder / nearest list / BLE track)
- *   with purple rain behind it. The lower typed home panel is replaced by LOGbot-style control chips (RADAR / FIND / LIST /
+ *   with purple rain behind it. The sweep beam, range rings and blips use the live Color UI accent
+ *   (lv_theme_at / lv_rs_ink) and recolour on every theme, including multi-colour ones; nothing in the sweep is hardcoded. The lower typed home panel is replaced by LOGbot-style control chips (RADAR / FIND / LIST /
  *   TRACK) plus a short per-mode status line and an EX.DATA tag. Tapping a chip switches the mode; only the square content
  *   changes. Ink is the live theme (lv_theme_at). Host float trig (a firmware port would use the existing LUTs). */
 #pragma once
@@ -215,8 +216,8 @@ static void lv_rs_radar_row(uint16_t *row, int y)
             const float k = 1.f - dl / 2.2f; const int a = (int)(k * k * 9.f);
             if (a > 0) row[x] = lv_mix(row[x], inkM, a, 16);
         }
-        if (dl < 0.045f + 0.5f / (d + 6.f) && d < LV_RS_R) row[x] = lv_hex(0xFFFFFF);
-        else if (dl > 6.283f - 0.02f) row[x] = lv_hex(0xFFFFFF);
+        if (dl < 0.045f + 0.5f / (d + 6.f) && d < LV_RS_R) row[x] = lv_rs_ink(C17_LEAD, x, y);   /* beam: live theme, never a hardcoded colour */
+        else if (dl > 6.283f - 0.02f) row[x] = lv_rs_ink(C17_LEAD, x, y);
         const int rd = (int)(d + 0.5f);
         if (rd == 50) row[x] = lv_mix(row[x], inkH, 15, 16);
         else if ((rd == 34 || rd == 17) && ((lx + ly) & 1) == 0) row[x] = lv_mix(row[x], inkH, 14, 16);
@@ -234,7 +235,7 @@ static void lv_rs_radar_row(uint16_t *row, int y)
             const float dx = (float)lx - bx, d = sqrtf(dx * dx + dyb * dyb);
             const int x = X0 + lx;
             const float cr = sqrtf((lx - 54.5f) * (lx - 54.5f) + (ly - cy) * (ly - cy)); if (cr > LV_RS_R + 0.5f) continue;
-            if (d <= rb) row[x] = lv_mix(row[x], lv_hex(0xFFFFFF), a < 5 ? 5 : a, 16);
+            if (d <= rb) row[x] = lv_mix(row[x], lv_rs_ink(C17_LEAD, x, y), a < 5 ? 5 : a, 16);
             else if (d <= rb + 1.f) row[x] = lv_mix(row[x], lv_rs_ink(C17_HOT, x, y), a < 4 ? 4 : (a * 3) / 4, 16);
             else if (ringr > 0.f && fabsf(d - ringr - rb) < 0.6f) row[x] = lv_mix(row[x], lv_rs_ink(C17_LEAD, x, y), (int)((1.f - since) * 14.f), 16);
         }

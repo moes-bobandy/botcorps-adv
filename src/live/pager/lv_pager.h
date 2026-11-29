@@ -776,7 +776,7 @@ static const char *lv_pg_tap(int x, int y)
     if (lv_pg_swiped) { lv_pg_swiped = false; return "pager-swipe"; }
     if (lv_pg_anim) return "pager-busy";
 #if LV_MOCK_RADARBOT
-    if (lv_rs_active()) { lv_rs_tapx = x; lv_rs_tapy = y; lv_rs_tap_t = lv_now; return "radarsub-none"; }   /* MOCK: every tap is only a ping marker */
+    if (lv_rs_active()) { lv_rs_tapx = x; lv_rs_tapy = y; lv_rs_tap_t = lv_now; const char *a = lv_rs_tap(x, y); return a ? a : "radarsub-none"; }
 #endif
 #if LV_CYD27_LOGSUB
     if (lv_ls_active()) {   /* CYD-27 mock: LOGbot subscreen. Every tap is the "last tap" the TOUCH cell reports. */

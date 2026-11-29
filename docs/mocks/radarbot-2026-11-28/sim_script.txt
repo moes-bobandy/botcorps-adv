@@ -2,6 +2,12 @@ tick 300
 motion 1
 page 6
 tick 150
-rec 75 rm_main
+rec 60 rm_main
 tap 120 140
-rec 270 rm_sub
+rec 90 rm_sweep
+tap 106 190
+rec 90 rm_find
+tap 132 190
+rec 60 rm_list
+tap 158 190
+rec 90 rm_track

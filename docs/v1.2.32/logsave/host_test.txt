@@ -1,0 +1,74 @@
+=== ceae9db ===
+tools/logsave/fakefs_test.cpp: In member function ‘size_t File::printf(const char*, ...)’:
+tools/logsave/fakefs_test.cpp:26:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   26 |         if (!open || !w || n <= 0 || D.full) return 0; D.data[p].append(b, n); return (size_t)n; }
+      |         ^~
+tools/logsave/fakefs_test.cpp:26:56: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   26 |         if (!open || !w || n <= 0 || D.full) return 0; D.data[p].append(b, n); return (size_t)n; }
+      |                                                        ^
+[1] fresh card, no /logs, filter ALL, 8 lines
+[live] LOGbot SAVE /logs/logbot_1.txt: 8 lines FAILED
+  FAIL: returns 8 lines (got -1) -> chip shows SAVED
+  ok: path /logs/logbot_1.txt
+  ok: /logs created
+  ok: file on card 312 B
+[2] second save, filter WIFI -> next free name, 3 lines
+[live] LOGbot SAVE /logs/logbot_2.txt: 3 lines FAILED
+  FAIL: returns -1, path /logs/logbot_2.txt
+[3] nothing under the filter (from==to) -> header only, 0 lines -> EMPTY
+[live] LOGbot SAVE /logs/logbot_3.txt: 0 lines FAILED
+  FAIL: returns -1
+[4] no card -> -1 (SD ERR)
+[live] LOGbot SAVE /logs/logbot_3.txt: 0 lines FAILED
+  ok: returns -1
+[5] card full (writes return 0) -> -1 (SD ERR)
+[live] LOGbot SAVE /logs/logbot_4.txt: 8 lines FAILED
+  ok: returns -1
+--- logbot_1.txt ---
+# BOTcorps CYD v1.2.32 LOGbot log, filter ALL, saved at uptime 754s
+[0:00:01] SYS  BOOT v1.2.32 heap 141K
+[0:00:02] SYS  TOUCH cal saved
+[0:00:09] WIFI SCAN 14 APs
+[0:00:09] WIFI AP HomeNet -48
+[0:00:09] BLE  BLE 6 devs
+[0:01:00] SYS  SD mounted 29.7G free
+[0:01:01] WIFI AP Guest -71
+[0:01:02] BLE  BLE tag -60
+RESULT FAIL (3 fail)
+=== fix ===
+tools/logsave/fakefs_test.cpp: In member function ‘size_t File::printf(const char*, ...)’:
+tools/logsave/fakefs_test.cpp:26:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   26 |         if (!open || !w || n <= 0 || D.full) return 0; D.data[p].append(b, n); return (size_t)n; }
+      |         ^~
+tools/logsave/fakefs_test.cpp:26:56: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   26 |         if (!open || !w || n <= 0 || D.full) return 0; D.data[p].append(b, n); return (size_t)n; }
+      |                                                        ^
+[1] fresh card, no /logs, filter ALL, 8 lines
+[live] LOGbot SAVE /logs/logbot_1.txt: 8 lines OK
+  ok: returns 8 lines (got 8) -> chip shows SAVED
+  ok: path /logs/logbot_1.txt
+  ok: /logs created
+  ok: file on card 312 B
+[2] second save, filter WIFI -> next free name, 3 lines
+[live] LOGbot SAVE /logs/logbot_2.txt: 3 lines OK
+  ok: returns 3, path /logs/logbot_2.txt
+[3] nothing under the filter (from==to) -> header only, 0 lines -> EMPTY
+[live] LOGbot SAVE /logs/logbot_3.txt: 0 lines OK
+  ok: returns 0
+[4] no card -> -1 (SD ERR)
+[live] LOGbot SAVE /logs/logbot_3.txt: 0 lines FAILED
+  ok: returns -1
+[5] card full (writes return 0) -> -1 (SD ERR)
+[live] LOGbot SAVE /logs/logbot_4.txt: 8 lines FAILED
+  ok: returns -1
+--- logbot_1.txt ---
+# BOTcorps CYD v1.2.32 LOGbot log, filter ALL, saved at uptime 754s
+[0:00:01] SYS  BOOT v1.2.32 heap 141K
+[0:00:02] SYS  TOUCH cal saved
+[0:00:09] WIFI SCAN 14 APs
+[0:00:09] WIFI AP HomeNet -48
+[0:00:09] BLE  BLE 6 devs
+[0:01:00] SYS  SD mounted 29.7G free
+[0:01:01] WIFI AP Guest -71
+[0:01:02] BLE  BLE tag -60
+RESULT PASS (0 fail)

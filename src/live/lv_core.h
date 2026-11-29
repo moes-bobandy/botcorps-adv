@@ -263,9 +263,19 @@ static const LvRect LV_R_BANNER_BACK_HIT = {0, 0, 39, 39};
 #ifndef LV_CYD27_LOGSUB_B
 #define LV_CYD27_LOGSUB_B 0   /* CYD-27 variant B (v1.2.26: ON in env cyd_livescan): live log fills the face window; bottom plate is uniform filter/action chips. Needs LV_CYD27_LOGSUB. */
 #endif
+#ifndef LV_MOCK_RADARBOT
+#define LV_MOCK_RADARBOT 0   /* MOCK ONLY (2026-11-28, RADARbot): 7th pager page + radar-blip subscreen (pager/lv_pager_radar.h). Not in any bin. */
+#endif
+#if LV_MOCK_RADARBOT
+static bool lv_rs_on = false;
+#endif
 #if LV_CYD27_LOGSUB
 static bool lv_ls_on = false;
+#if LV_MOCK_RADARBOT
+#define LV_BANNER_BACK_LS (lv_scr == LV_SC_HOME && (lv_ls_on || lv_rs_on))
+#else
 #define LV_BANNER_BACK_LS (lv_scr == LV_SC_HOME && lv_ls_on)
+#endif
 #else
 #define LV_BANNER_BACK_LS 0
 #endif
@@ -1363,6 +1373,9 @@ static void lv_tick(const LkIo &io, uint32_t now)
  * opened from it, else the pager; everything else -> the pager */
 static const char *lv_back(void)
 {
+#if LV_MOCK_RADARBOT
+    if (lv_scr == LV_SC_HOME && lv_rs_on) { lv_rs_leave(); return "backbot-radarsub"; }   /* MOCK: RADARbot subscreen -> RADARbot page */
+#endif
 #if LV_CYD27_LOGSUB
     if (lv_scr == LV_SC_HOME && lv_ls_on) { lv_ls_leave(); return "backbot-logsub"; }   /* CYD-27 mock: LOGbot subscreen -> LOGbot pager page */
 #endif

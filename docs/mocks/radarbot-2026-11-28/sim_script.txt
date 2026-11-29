@@ -1,0 +1,7 @@
+tick 300
+motion 1
+page 6
+tick 150
+rec 75 rm_main
+tap 120 140
+rec 270 rm_sub

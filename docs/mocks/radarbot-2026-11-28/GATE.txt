@@ -1,0 +1,25 @@
+RADARbot MOCK gate (host sim, real C++ renderer). SIM-ONLY, not a board pass. MOCK ONLY, not in any bin.
+base: v1.2.31 code bcd9c72 (branch fw/cyd-v1.2.31-2026-11-28)
+1) flag OFF (LV_MOCK_RADARBOT=0), modified tree vs unmodified bcd9c72 sim, pages 0-5 + LOGbot subscreen + GIBSON scan:
+   pg0: 0 px
+   pg1: 0 px
+   pg2: 0 px
+   pg3: 0 px
+   pg4: 0 px
+   pg5: 0 px
+   logsub: 0 px
+   gib_scan: 0 px
+2) flag ON vs bcd9c72, same screens (y=25..29 is the pager pip band: 7 pips instead of 6):
+   pg0: total 186 px, pip band 186, outside pip band 0
+   pg1: total 180 px, pip band 180, outside pip band 0
+   pg2: total 180 px, pip band 180, outside pip band 0
+   pg3: total 180 px, pip band 180, outside pip band 0
+   pg4: total 180 px, pip band 180, outside pip band 0
+   pg5: total 180 px, pip band 180, outside pip band 0
+   logsub: total 0 px, pip band 0, outside pip band 0
+   gib_scan: total 0 px, pip band 0, outside pip band 0
+3) RADARbot main page vs RADARbot subscreen (the LOGbot-subscreen pattern):
+   sub frame 60: outside centre square + banner = 0 px; centre square 12100 px; banner (back arrow + ticker) 5586 px
+   sub frame 150: outside centre square + banner = 0 px; centre square 12100 px; banner (back arrow + ticker) 5578 px
+   sub frame 269: outside centre square + banner = 0 px; centre square 12100 px; banner (back arrow + ticker) 5586 px
+note: one earlier run showed 16 px in the LOGbot subscreen health strip (x59-63,y47-53); a base-vs-base rerun and the clean rerun above are 0 px (live health cell, wall-clock dependent), not caused by this change.

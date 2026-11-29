@@ -1,0 +1,373 @@
+diff --git a/src/live/lv_core.h b/src/live/lv_core.h
+index 4731a1a..9e85cf3 100644
+--- a/src/live/lv_core.h
++++ b/src/live/lv_core.h
+@@ -263,9 +263,19 @@ static const LvRect LV_R_BANNER_BACK_HIT = {0, 0, 39, 39};
+ #ifndef LV_CYD27_LOGSUB_B
+ #define LV_CYD27_LOGSUB_B 0   /* CYD-27 variant B (v1.2.26: ON in env cyd_livescan): live log fills the face window; bottom plate is uniform filter/action chips. Needs LV_CYD27_LOGSUB. */
+ #endif
++#ifndef LV_MOCK_RADARBOT
++#define LV_MOCK_RADARBOT 0   /* MOCK ONLY (2026-11-28, RADARbot): 7th pager page + radar-blip subscreen (pager/lv_pager_radar.h). Not in any bin. */
++#endif
++#if LV_MOCK_RADARBOT
++static bool lv_rs_on = false;
++#endif
+ #if LV_CYD27_LOGSUB
+ static bool lv_ls_on = false;
++#if LV_MOCK_RADARBOT
++#define LV_BANNER_BACK_LS (lv_scr == LV_SC_HOME && (lv_ls_on || lv_rs_on))
++#else
+ #define LV_BANNER_BACK_LS (lv_scr == LV_SC_HOME && lv_ls_on)
++#endif
+ #else
+ #define LV_BANNER_BACK_LS 0
+ #endif
+@@ -1363,6 +1373,9 @@ static void lv_tick(const LkIo &io, uint32_t now)
+  * opened from it, else the pager; everything else -> the pager */
+ static const char *lv_back(void)
+ {
++#if LV_MOCK_RADARBOT
++    if (lv_scr == LV_SC_HOME && lv_rs_on) { lv_rs_leave(); return "backbot-radarsub"; }   /* MOCK: RADARbot subscreen -> RADARbot page */
++#endif
+ #if LV_CYD27_LOGSUB
+     if (lv_scr == LV_SC_HOME && lv_ls_on) { lv_ls_leave(); return "backbot-logsub"; }   /* CYD-27 mock: LOGbot subscreen -> LOGbot pager page */
+ #endif
+diff --git a/src/live/pager/lv_pager.h b/src/live/pager/lv_pager.h
+index e96b7d5..963aefa 100644
+--- a/src/live/pager/lv_pager.h
++++ b/src/live/pager/lv_pager.h
+@@ -41,6 +41,11 @@
+ #define LV_PG_CTL      3
+ #define LV_PG_TERMINAL 4
+ #define LV_PG_HACKBOT  5
++#if LV_MOCK_RADARBOT
++#undef LV_PG_N
++#define LV_PG_N        7
++#define LV_PG_RADAR    6   /* MOCK ONLY: RADARbot, placed last (placement is not decided) */
++#endif
+ #elif LV_PG_TERMINAL_PAGE
+ #define LV_PG_N        5
+ #define LV_PG_BOTPHEUS 0
+@@ -117,6 +122,9 @@ static int lv_pg_art(int page)
+     /* blobs 0 BOTpheus, 1 GIBSONbot, 2 chip-plate (HACKbot / LOGbot), 3 TERMINALbot; CONTROLbot has none */
+     int8_t A[LV_PG_N];
+     A[LV_PG_BOTPHEUS] = 0; A[LV_PG_HACKBOT] = 2; A[LV_PG_GIBSON] = 1; A[LV_PG_TERMINAL] = 3; A[LV_PG_LOGBOT] = 2; A[LV_PG_CTL] = -1;
++#if LV_MOCK_RADARBOT
++    A[LV_PG_RADAR] = 2;
++#endif
+ #elif LV_PG_TERMINAL_PAGE
+     /* 7db0c6d: blobs 0 BOTpheus, 1 GIBSONbot, 2 HACKbot, 3 TERMINALbot; compose uses blob 2 + gold for TERMINAL */
+     static const int8_t A[LV_PG_N] = {0, 2, 1, 3, -1};
+@@ -365,7 +373,11 @@ static void lv_pg_pips_row(uint16_t *row, int y, int page)
+     uint8_t on[3], dim[3];
+     lv_pg_pip_ink(on, dim);
+ #if LV_PG_TERMINAL_PAGE && LV_CYD19_LOGBOT
++    #if LV_MOCK_RADARBOT
++    const float CX0 = 96.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* MOCK: 7 pips, centred on x=120 */
++#else
+     const float CX0 = 100.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* CYD-19: 6 pips, still centred on x=120 */
++#endif
+ #elif LV_PG_TERMINAL_PAGE
+     const float CX0 = 104.f, PITCH = 8.f, CY = 27.f, R_OFF = 1.35f, R_ON = 1.75f;   /* 7db0c6d: 5 pips, still centred on x=120 */
+ #else
+@@ -449,9 +461,9 @@ static void lv_pg_compose_row(uint16_t *row, int y, int page, LvPgSet &S)
+     if (lv_cb_blk_on && page == LV_PG_CTL && y >= lv_cb_blk.y0 && y <= lv_cb_blk.y1)
+         for (int x = lv_cb_blk.x0; x <= lv_cb_blk.x1; ++x) row[x] = lv_cb_invert(row[x], x, y);
+ 
+-    if (!lv_ls_active()) lv_pg_pips_row(row, y, page);
++    if (!lv_ls_active() && !lv_rs_active()) lv_pg_pips_row(row, y, page);
+ #if LV_CYD27_LOGSUB
+-    else lv_ls_strip_row(row, y);
++    else if (lv_ls_active()) lv_ls_strip_row(row, y);
+ #endif
+ }
+ 
+@@ -488,7 +500,7 @@ static uint32_t lv_pg_pill_guard = 0;   /* v1.2.5: ignore further rail taps unti
+ #define LV_PG_PILL_DEBOUNCE 280
+ static int lv_pg_chip_at(int x, int y)   /* 1 left, 2 right, 0 none; pin-rail wins over the coil when the point is near both */
+ {
+-    if (lv_ls_active()) return 0;
++    if (lv_ls_active() || lv_rs_active()) return 0;
+     for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_L[i], x, y)) return 1;
+     for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_R[i], x, y)) return 2;
+     return 0;   /* always hittable inside the strip: start_slide bounces at an end */
+@@ -537,7 +549,7 @@ static void lv_pg_chip_row(uint16_t *row, int y, const LvRect &P, int dir, bool
+ 
+ static void lv_pg_pills_row(uint16_t *row, int y)
+ {
+-    if (lv_ls_active()) return;   /* CYD-27 mock: no pager chrome on the LOGbot subscreen */
++    if (lv_ls_active() || lv_rs_active()) return;   /* CYD-27 mock: no pager chrome on the LOGbot subscreen */
+     (void)row; (void)y;   /* v1.2.31: nothing painted over the pins (no chips, no press glow) */
+ }
+ 
+@@ -763,6 +775,9 @@ static const char *lv_pg_tap(int x, int y)
+ {
+     if (lv_pg_swiped) { lv_pg_swiped = false; return "pager-swipe"; }
+     if (lv_pg_anim) return "pager-busy";
++#if LV_MOCK_RADARBOT
++    if (lv_rs_active()) { lv_rs_tapx = x; lv_rs_tapy = y; lv_rs_tap_t = lv_now; return "radarsub-none"; }   /* MOCK: every tap is only a ping marker */
++#endif
+ #if LV_CYD27_LOGSUB
+     if (lv_ls_active()) {   /* CYD-27 mock: LOGbot subscreen. Every tap is the "last tap" the TOUCH cell reports. */
+         lv_ls_tx = x; lv_ls_ty = y;
+@@ -803,6 +818,9 @@ static const char *lv_pg_tap(int x, int y)
+         lv_go_soon(LV_SC_TPSG2, 0); return "pager-terminal-g2-panel";
+     }
+ #endif
++#if LV_MOCK_RADARBOT
++    if (lv_pg_page == LV_PG_RADAR && lv_in(LV_CB_FACE, x, y)) { lv_rs_enter(); return "pager-radarbot-sub"; }   /* MOCK: the RADARbot chip opens its radar subscreen */
++#endif
+ #if LV_CYD19_LOGBOT
+     if (lv_pg_page == LV_PG_LOGBOT && (lv_in(LV_CB_FACE, x, y) || (x >= LV_CB_PX0 && x < LV_CB_PX0 + LV_CB_PW && y >= LV_CB_PY0 && y < LV_CB_PY0 + LV_CB_PH))) {
+ #if LV_CYD27_LOGSUB
+@@ -817,7 +835,7 @@ static const char *lv_pg_tap(int x, int y)
+ static void lv_pg_touch(bool down, int x, int y)
+ {
+     if (lv_pg_anim) return;
+-    if (lv_ls_active()) return;   /* CYD-27 mock: no coil swipe on the subscreen */
++    if (lv_ls_active() || lv_rs_active()) return;   /* CYD-27 mock: no coil swipe on the subscreen */
+     if (down) {
+         if (!lv_pg_dragging) {
+             if (lv_pg_chip_at(x, y)) return;   /* v1.2.5: a chip press is not a coil swipe; wait for the release tap */
+@@ -858,4 +876,7 @@ static void lv_pg_set_page(int p)
+ #if LV_CYD27_LOGSUB
+     lv_ls_on = false;   /* CYD-27 mock: a sim page jump leaves the subscreen */
+ #endif
++#if LV_MOCK_RADARBOT
++    lv_rs_on = false;
++#endif
+ }
+diff --git a/src/live/pager/lv_pager_fx.h b/src/live/pager/lv_pager_fx.h
+index a635e9e..41211d4 100644
+--- a/src/live/pager/lv_pager_fx.h
++++ b/src/live/pager/lv_pager_fx.h
+@@ -32,6 +32,9 @@ static int lv_pg_keep_feat(uint16_t c, int page)
+     if (page == LV_PG_TERMINAL) return c == lv_rgb(40, 24, 8) || c == lv_rgb(41, 24, 8);   /* 7db0c6d gold-face eyes (lv_pg_gold of black) stay on top */
+ #endif
+ #if LV_CYD19_LOGBOT
++#if LV_MOCK_RADARBOT
++    if (page == LV_PG_RADAR) return c == 0;   /* MOCK: the chip-plate eye sockets stay black under the rain */
++#endif
+     if (page == LV_PG_LOGBOT) return c == 0;   /* house chip-plate sockets (blob 2 / lv_pg_ch_row), same source eyes as TERMINALbot, stay on top */
+ #endif
+     return 0;
+@@ -132,8 +135,15 @@ static inline bool lv_ls_active(void);   /* lv_pager_logsub.h */
+ static void lv_lsb_face_row(uint16_t *row, int y);   /* lv_pager_logsub.h: var B log in the face window */
+ #endif
+ #endif
++#if LV_MOCK_RADARBOT
++static inline bool lv_rs_active(void);
++static void lv_rs_face_row(uint16_t *row, int y, const uint8_t *fr);   /* lv_pager_radar.h */
++#endif
+ static void lv_pg_face_fx_row(uint16_t *row, int y, int page, const uint8_t *fr)
+ {
++#if LV_MOCK_RADARBOT
++    if (page == LV_PG_RADAR) { if (y >= LV_PG_FX_Y0 && y <= LV_PG_FX_Y1) lv_rs_face_row(row, y, fr); return; }
++#endif
+ #if LV_CYD19_LOGBOT
+     if (page == LV_PG_LOGBOT) {
+ #if LV_CYD27_LOGSUB && LV_CYD27_LOGSUB_B
+@@ -354,6 +364,7 @@ static void lv_pg_pan_terminal(uint16_t *row, int y, uint16_t acc)
+ #include "lv_pager_term17.h"   /* CYD-17 mock: terminal-prompt readout panels (off unless LV_CYD17_PANEL_TERM) */
+ #include "lv_pager_log19.h"   /* CYD-19 mock: LOGbot page (off unless LV_CYD19_LOGBOT) */
+ #include "lv_pager_logsub.h"   /* CYD-27 mock: LOGbot subscreen (off unless LV_CYD27_LOGSUB) */
++#include "lv_pager_radar.h"    /* MOCK ONLY: RADARbot page + radar-blip subscreen (off unless LV_MOCK_RADARBOT) */
+ static void lv_pg_panel_fx_row(uint16_t *row, int y, int page)
+ {
+ #if LV_CYD19_LOGBOT
+diff --git a/src/live/pager/lv_pager_radar.h b/src/live/pager/lv_pager_radar.h
+new file mode 100644
+index 0000000..69b589c
+--- /dev/null
++++ b/src/live/pager/lv_pager_radar.h
+@@ -0,0 +1,161 @@
++/* MOCK ONLY (2026-11-28, RADARbot, sim-only, NOT in any bin, no radio code): 7th pager page + radar-blip subscreen.
++ * Off by default: LV_MOCK_RADARBOT is 0, so firmware and v1.2.31 renders are byte-identical (every hook compiles away).
++ * RADARbot is a PASSIVE, receive-only signal-strength monitor. This file only DRAWS: every blip, dBm figure and distance below is
++ * generated SAMPLE art (EX.DATA); nothing here reads or drives a radio.
++ *
++ * MAIN page: the locked pager board (pins, coil, bezel, banner, pips) + the standard CYD-17 typed panel ("> RADARbot ...").
++ *   The chip face is the SAME 110x110 chip-plate art (blob 2) every bot uses, painted ONE flat solid Blaze Pink (no shading, gradient or
++ *   shine), the art's black eye sockets kept, with the same pager code rain (lv_pg_rain_row) in purple. Bezel / pins / ring stay grey.
++ * SUBSCREEN (tap the chip; the banner Stripe-Slot back returns, same as LOGbot's subscreen): identical board; ONLY the centre square
++ *   (65,88)-(174,197) changes into the radar-blip screen: same purple rain behind, 3 range rings, crosshair, a sweeping beam with a
++ *   fading trail, device blips that drift at different distances, bright when the beam passes, an expanding ping ring, and a
++ *   pixel-font dBm / distance readout. Ink is the live theme (lv_theme_at), the blips use fixed white-hot cores. Host float trig
++ *   (a firmware port would use the existing LUTs). */
++#pragma once
++#if LV_MOCK_RADARBOT
++#include <math.h>
++static uint32_t lv_rs_t0 = 0, lv_rs_tap_t = 0; static int lv_rs_tapx = -1, lv_rs_tapy = -1;
++static inline bool lv_rs_active(void) { return lv_rs_on && lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_RADAR; }
++static void lv_rs_enter(void) { lv_rs_on = true; lv_rs_t0 = lv_now; lv_pg_dirty = true; }
++static void lv_rs_leave(void) { lv_rs_on = false; lv_pg_dirty = true; }
++
++#define LV_RS_BLAZE_PINK 0xFF1F8E   /* "Blaze Pink": one flat solid face colour (hot pink, the pink sibling of BLAZE ORANGE #FF6D00) */
++#define LV_RS_SWEEP_MS 2600
++#define LV_RS_R 50.f
++#define LV_RS_NB 8
++struct LvRsBlip { float a0, r0, w, rv, rk, ph; };   /* start angle (rad, cw from up), dist 0..1, angular speed rad/s, radial wobble amp, wobble rate, phase */
++static const LvRsBlip LV_RS_B[LV_RS_NB] = {
++    { 0.55f, 0.30f,  0.030f, 0.030f, 0.9f, 0.0f }, { 1.70f, 0.52f, -0.045f, 0.040f, 0.7f, 1.3f },
++    { 2.60f, 0.78f,  0.020f, 0.050f, 0.5f, 2.1f }, { 3.55f, 0.40f,  0.060f, 0.030f, 1.1f, 0.7f },
++    { 4.30f, 0.66f, -0.025f, 0.045f, 0.8f, 3.0f }, { 5.20f, 0.22f, -0.070f, 0.020f, 1.3f, 4.1f },
++    { 5.95f, 0.88f,  0.015f, 0.040f, 0.6f, 5.0f }, { 1.05f, 0.92f, -0.020f, 0.030f, 0.4f, 2.7f },
++};
++static const float LV_RS_2PI = 6.2831853f;
++struct LvRsFrame { uint32_t key; float sw; float bx[LV_RS_NB], by[LV_RS_NB], ba[LV_RS_NB], br[LV_RS_NB]; float since[LV_RS_NB]; int dbm[LV_RS_NB]; int near; };
++static LvRsFrame lv_rs_f = { 0xFFFFFFFFu };
++static void lv_rs_calc(void)
++{
++    const uint32_t t = lv_rs_active() ? (uint32_t)(lv_now - lv_rs_t0) : lv_now;
++    if (lv_rs_f.key == t + 1u) return;
++    lv_rs_f.key = t + 1u;
++    const float ts = (float)t * 0.001f;
++    lv_rs_f.sw = fmodf((float)(t % LV_RS_SWEEP_MS) * (LV_RS_2PI / (float)LV_RS_SWEEP_MS), LV_RS_2PI);
++    int best = 0, bestd = -999;
++    for (int i = 0; i < LV_RS_NB; ++i) {
++        const LvRsBlip &b = LV_RS_B[i];
++        float a = fmodf(b.a0 + b.w * ts + 40.f * LV_RS_2PI, LV_RS_2PI);
++        float r = b.r0 + b.rv * sinf(ts * b.rk + b.ph); if (r < 0.08f) r = 0.08f; if (r > 0.96f) r = 0.96f;
++        lv_rs_f.ba[i] = a; lv_rs_f.br[i] = r;
++        lv_rs_f.bx[i] = 54.5f + LV_RS_R * r * sinf(a); lv_rs_f.by[i] = 54.5f - LV_RS_R * r * cosf(a);
++        float d = lv_rs_f.sw - a; d = fmodf(d + 4.f * LV_RS_2PI, LV_RS_2PI);   /* radians since the beam passed (0 = now) */
++        lv_rs_f.since[i] = d;
++        lv_rs_f.dbm[i] = -(35 + (int)(r / 0.92f * 58.f));   /* sample map: closer = stronger */
++        if (lv_rs_f.dbm[i] > bestd) { bestd = lv_rs_f.dbm[i]; best = i; }
++    }
++    lv_rs_f.near = best;
++}
++static inline uint16_t lv_rs_ink(int role, int x, int y)
++{
++    return lv_c17_role_px(role, lv_theme_at(lv_theme, x, y));
++}
++static void lv_rs_text35(uint16_t *row, int y, int x, int gy, const char *s, uint16_t c)
++{
++    if (y < gy - 1 || y > gy + 5) return;
++    for (int pass = 0; pass < 2; ++pass)   /* pass 0: black keyline (every lit pixel grown by 1 px), pass 1: ink */
++        for (int i = 0; s[i]; ++i) {
++            int uc = (unsigned char)s[i]; if (uc >= 'a' && uc <= 'z') uc -= 32; if (uc <= 32 || uc > 126) continue;
++            const uint16_t g = LV_F35[uc - 32];
++            for (int bb = 0; bb < 5; ++bb) for (int cc = 0; cc < 3; ++cc) if (g >> (14 - (bb * 3 + cc)) & 1) {
++                const int px = x + i * 4 + cc, py = gy + bb;
++                if (pass == 0) { if (y >= py - 1 && y <= py + 1) { for (int ox = -1; ox <= 1; ++ox) { const int qx = px + ox; if (qx >= LV_PG_FX_X0 + 2 && qx < LV_PG_FX_X0 + LV_PG_FX_S - 2 && (ox == 0 || y == py)) row[qx] = 0; } } }
++                else if (y == py) row[px] = c;
++            }
++        }
++}
++static void lv_rs_flat_face_row(uint16_t *row, int y, const uint8_t *fr)
++{
++    const int X0 = LV_PG_FX_X0;
++    if (fr) memcpy(row + X0, fr, LV_PG_FACE_S * 2);
++    const uint16_t pink = lv_hex(LV_RS_BLAZE_PINK);
++    for (int lx = 0; lx < LV_PG_FACE_S; ++lx) if (row[X0 + lx] != 0) row[X0 + lx] = pink;   /* the art's black eye sockets stay black */
++    const uint16_t pal[3] = { lv_hex(0xE9C6FF), lv_hex(0xA24BFF), lv_hex(0x3B0C78) };   /* the home-board rain pattern, in purple */
++    lv_pg_rain_row(row, y, pal, 1, LV_PG_RADAR);
++}
++static void lv_rs_radar_row(uint16_t *row, int y)
++{
++    lv_rs_calc();
++    const int X0 = LV_PG_FX_X0, ly = y - LV_PG_FX_Y0;
++    const uint16_t fill = lv_rgb(3, 5, 9);
++    for (int x = X0; x < X0 + LV_PG_FX_S; ++x) row[x] = fill;
++    const uint16_t pal[3] = { lv_hex(0xE9C6FF), lv_hex(0xA24BFF), lv_hex(0x3B0C78) };
++    lv_pg_rain_row(row, y, pal, 0, LV_PG_RADAR);   /* same purple rain, behind the radar */
++    /* darken the rain a touch under the radar plane so rings / blips / text read (rain stays visible) */
++    for (int x = X0; x < X0 + LV_PG_FX_S; ++x) if (row[x] != fill) row[x] = lv_mix(fill, row[x], 8, 16);
++    const float cy = 54.5f;
++    const float sw = lv_rs_f.sw;
++    for (int lx = 2; lx < LV_PG_FX_S - 2; ++lx) {
++        const int x = X0 + lx;
++        const float dx = (float)lx - 54.5f, dy = (float)ly - cy, d = sqrtf(dx * dx + dy * dy);
++        if (d > LV_RS_R + 0.5f) continue;
++        const uint16_t inkH = lv_rs_ink(C17_HOT, x, y), inkM = lv_rs_ink(C17_MID, x, y);
++        /* sweep trail + beam */
++        float ang = atan2f(dx, -dy); if (ang < 0.f) ang += LV_RS_2PI;
++        float dl = sw - ang; dl = fmodf(dl + 4.f * LV_RS_2PI, LV_RS_2PI);   /* radians behind the beam */
++        if (dl < 2.2f && d < LV_RS_R) {
++            const float k = 1.f - dl / 2.2f; const int a = (int)(k * k * 9.f);
++            if (a > 0) row[x] = lv_mix(row[x], inkM, a, 16);
++        }
++        if (dl < 0.045f + 0.5f / (d + 6.f) && d < LV_RS_R) row[x] = lv_hex(0xFFFFFF);   /* beam line: white-hot, ~1 px wide at any range */
++        else if (dl > 6.283f - 0.02f) row[x] = lv_hex(0xFFFFFF);
++        /* rings (outer solid, inner two dotted), crosshair + ticks */
++        const int rd = (int)(d + 0.5f);
++        if (rd == 50) row[x] = lv_mix(row[x], inkH, 15, 16);
++        else if ((rd == 34 || rd == 17) && ((lx + ly) & 1) == 0) row[x] = lv_mix(row[x], inkH, 14, 16);
++        if ((lx == 54 || lx == 55 || ly == 54 || ly == 55) && ((lx + ly) & 3) < 2 && d < 49.5f && dl > 0.06f) row[x] = lv_mix(row[x], inkM, 10, 16);
++    }
++    /* blips */
++    for (int i = 0; i < LV_RS_NB; ++i) {
++        const float bx = lv_rs_f.bx[i], by = lv_rs_f.by[i], since = lv_rs_f.since[i];
++        const float dyb = (float)ly - by; if (dyb < -7.f || dyb > 7.f) continue;
++        const int near = lv_rs_f.dbm[i] > -52;
++        const float rb = near ? 2.6f : (lv_rs_f.dbm[i] > -68 ? 1.9f : 1.3f);
++        const float fade = 1.f - since / LV_RS_2PI * 0.88f;   /* phosphor: brightest just after the beam, dimmer by the next pass */
++        const int a = (int)(fade * 16.f + 0.5f);
++        const float ringr = since < 1.0f ? 2.f + since * 9.f : -1.f;   /* expanding ping ring while it is fresh */
++        for (int lx = (int)bx - 8; lx <= (int)bx + 8; ++lx) {
++            if (lx < 2 || lx >= LV_PG_FX_S - 2) continue;
++            const float dx = (float)lx - bx, d = sqrtf(dx * dx + dyb * dyb);
++            const int x = X0 + lx;
++            const float cr = sqrtf((lx - 54.5f) * (lx - 54.5f) + (ly - cy) * (ly - cy)); if (cr > LV_RS_R + 0.5f) continue;
++            if (d <= rb) row[x] = lv_mix(row[x], lv_hex(0xFFFFFF), a < 5 ? 5 : a, 16);
++            else if (d <= rb + 1.f) row[x] = lv_mix(row[x], lv_rs_ink(C17_HOT, x, y), a < 4 ? 4 : (a * 3) / 4, 16);
++            else if (ringr > 0.f && fabsf(d - ringr - rb) < 0.6f) row[x] = lv_mix(row[x], lv_rs_ink(C17_LEAD, x, y), (int)((1.f - since) * 14.f), 16);
++        }
++        if (i == lv_rs_f.near) {   /* strongest device: four corner brackets */
++            const int ix = (int)(bx + 0.5f), iy = (int)(by + 0.5f), h = 5;
++            const int ry = ly - iy;
++            if (ry == -h || ry == h) { for (int k = 0; k < 3; ++k) { const int xs[2] = { ix - h + k, ix + h - k }; for (int s = 0; s < 2; ++s) if (xs[s] >= 2 && xs[s] < LV_PG_FX_S - 2) row[X0 + xs[s]] = lv_rs_ink(C17_LEAD, X0 + xs[s], y); } }
++            else if (ry > -h && ry < h && (ry <= -h + 2 || ry >= h - 2)) { const int xs[2] = { ix - h, ix + h }; for (int s = 0; s < 2; ++s) if (xs[s] >= 2 && xs[s] < LV_PG_FX_S - 2) row[X0 + xs[s]] = lv_rs_ink(C17_LEAD, X0 + xs[s], y); }
++        }
++    }
++    /* readout (pixel font): strongest device dBm + rough distance, device count, label */
++    char t[16]; const int dbm = lv_rs_f.dbm[lv_rs_f.near];
++    const int m = (int)(powf(10.f, (float)(-40 - dbm) / 25.f) + 0.5f);
++    snprintf(t, sizeof t, "%d DBM", dbm);
++    lv_rs_text35(row, y, X0 + 4, LV_PG_FX_Y0 + 98, t, lv_rs_ink(C17_LEAD, X0 + 4, y));
++    snprintf(t, sizeof t, "%d M", m);
++    lv_rs_text35(row, y, X0 + LV_PG_FX_S - 4 - 4 * (int)strlen(t), LV_PG_FX_Y0 + 98, t, lv_rs_ink(C17_LEAD, X0 + 90, y));
++    lv_rs_text35(row, y, X0 + 4, LV_PG_FX_Y0 + 5, "RADAR", lv_rs_ink(C17_TAG, X0 + 4, y));
++    snprintf(t, sizeof t, "%d DEV", LV_RS_NB);
++    lv_rs_text35(row, y, X0 + LV_PG_FX_S - 4 - 4 * (int)strlen(t), LV_PG_FX_Y0 + 5, t, lv_rs_ink(C17_TAG, X0 + 90, y));
++    /* 1 px theme-ink inner rim, like the LOGbot window, so the black chip bezel stays and the square reads as a plate */
++    if (ly < 2 || ly > LV_PG_FX_S - 3) { for (int x = X0; x < X0 + LV_PG_FX_S; ++x) row[x] = lv_rs_ink((ly == 0 || ly == LV_PG_FX_S - 1) ? C17_T1 : C17_MID, x, y); }
++    else { row[X0] = row[X0 + LV_PG_FX_S - 1] = lv_rs_ink(C17_T1, X0, y); row[X0 + 1] = row[X0 + LV_PG_FX_S - 2] = lv_rs_ink(C17_MID, X0 + 1, y); }
++}
++static void lv_rs_face_row(uint16_t *row, int y, const uint8_t *fr)
++{
++    if (lv_rs_active()) lv_rs_radar_row(row, y); else lv_rs_flat_face_row(row, y, fr);
++}
++#else
++#define lv_rs_active() false
++#endif
+diff --git a/src/live/pager/lv_pager_term17.h b/src/live/pager/lv_pager_term17.h
+index 092b153..6425f38 100644
+--- a/src/live/pager/lv_pager_term17.h
++++ b/src/live/pager/lv_pager_term17.h
+@@ -89,12 +89,13 @@ static void lv_c17_char(int x, int y, char ch, int fg, int g1, int g2)
+ #if LV_CYD17_PANEL_TERM
+ struct LvC17Page { const char *l[LV_C17_NL]; uint8_t kind[LV_C17_NL]; };   /* kind 0 name, 1 role, 2 body, 3 prompt */
+ /* Index = LV_PG_* page id (BOTPHEUS 0, HACKBOT 1, GIBSON 2, TERMINAL 3, CTL 4). Max 23 chars per line. */
+-static const LvC17Page LV_C17_PG[5] = {
++static const LvC17Page LV_C17_PG[6] = {
+     { { "> BOTpheus", "> role: dojo construct", "  10 device pillars", "  tap pillar: 3 folders", "  search bar on top", "> _" },        { 0, 1, 2, 2, 2, 3 } },
+     { { "> HACKbot", "> role: hack game", "  1 file in 5 towers", "  tap file: download", "  trace timer: 90 s", "> _" },          { 0, 1, 2, 2, 2, 3 } },
+     { { "> GIBSONbot", "> role: home radar", "  3D tower scan view", "  tap tower: lock", "  tower height = RSSI", "> _" },               { 0, 1, 2, 2, 2, 3 } },
+     { { "> TERMINALbot", "> role: term", "  sweep 10 device bots", "  scan lock zap purge", "  restart", "> _" },                          { 0, 1, 2, 2, 2, 3 } },
+     { { "> CONTROLbot", "> role: ctl", "  radar sleep bright", "  recal rotate bar", "  exit", "> _" },                                   { 0, 1, 2, 2, 2, 3 } },
++    { { "> RADARbot", "> role: signal radar", "  passive listen only", "  tap chip: radar view", "  blip = device, dBm", "> _" },            { 0, 1, 2, 2, 2, 3 } },   /* MOCK ONLY: RADARbot panel text */
+ };
+ 
+ /* v1.2.26: LV_C17_PG keeps its BOTpheus, HACKbot, GIBSONbot, TERMINALbot, CONTROLbot rows; map the page id (any home order) */
+@@ -105,6 +106,9 @@ static int lv_c17_ix(int page)
+     if (page == LV_PG_GIBSON) return 2;
+     if (page == LV_PG_TERMINAL) return 3;
+     if (page == LV_PG_CTL) return 4;
++#if LV_MOCK_RADARBOT
++    if (page == LV_PG_RADAR) return 5;
++#endif
+     return -1;
+ }
+ static int lv_c17_settle_ms(int page)

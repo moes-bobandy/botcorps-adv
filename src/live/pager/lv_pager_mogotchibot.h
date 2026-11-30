@@ -17,7 +17,9 @@
  * D/E = Tamagotchi-styled banners in the SAME LV_R_TICK {1,1,238,23} strip: the phrase
  * pops in, then slides across and exits (no-scroll override for D/E only). D = P1
  * printed icon-row + monochrome LCD well; E = Hungry/Happy meter (4 hearts + discipline
- * bar) on a cooler LCD well. Controls stay the locked typist chips. MOCK ONLY, no bin. */
+ * bar) on a cooler LCD well. Controls stay the locked typist chips.
+ * F = Mobandy pick: A's termlist controls (52b232e) + E's Tamagotchi LCD banner,
+ * both paths verbatim. MOCK ONLY, no bin. */
 #pragma once
 /* v1.2.32 firmware port: LV_MG_SAMPLE 0 (firmware) = the pet eats REAL Wi-Fi scan results: every AP a Wi-Fi scan returns
  * (any scan: this page's SCAN chip, LOGbot, GIBSON, RADARbot, auto re-scan) adds food; hunger drains with time. FED UP when
@@ -145,7 +147,8 @@ static bool lv_mg_banner_active(void)
     return true;
 }
 /* SIM_MOG_UI: A/1 terminal, B/2 GIBSON chip panel, C/3 home chip frames, S/4 still home,
- * D/5 Tamagotchi icon-row LCD banner, E/6 Tamagotchi meter LCD banner. Default A. */
+ * D/5 Tamagotchi icon-row LCD banner, E/6 Tamagotchi meter LCD banner,
+ * F/7 = A termlist controls + E banner (verbatim). Default A. */
 static int lv_mg_ui(void)
 {
 #if LV_MG_SAMPLE
@@ -155,6 +158,7 @@ static int lv_mg_ui(void)
         if (s[0] == 'S' || s[0] == 's' || s[0] == '4') return 4;
         if (s[0] == 'D' || s[0] == 'd' || s[0] == '5') return 5;
         if (s[0] == 'E' || s[0] == 'e' || s[0] == '6') return 6;
+        if (s[0] == 'F' || s[0] == 'f' || s[0] == '7') return 7;
     }
 #endif
     return 1;
@@ -187,10 +191,17 @@ static uint16_t lv_mg_face_map(uint16_t c, int x, int y)
     uint32_t T = lv_theme_at(lv_theme, x, y);
     if (lv_mg_view == LV_MG_HUNGRY) T = lv_mix3(T, 0x000000, 58, 100);   /* starving: dimmer, no scan to eat */
     if (lv_mg_view == LV_MG_DEAD)   T = lv_mix3(T, 0x141414, 90, 100);
-    uint32_t shaded = lv_mix3(0x000000, T, luma, 255);
+    /* Source chip-plate luma is mid-grey; mixing from black crushed the remapped
+     * face vs CONTROLbot's full-brightness baked chip. Expand luma so midtones
+     * reach more of T. Still (S): no blink/breath/rain, but a constant peak lift
+     * so the freeze is not a grey-out. */
+    int lu = luma;
+    if (lu > 0) { lu = lu * 200 / 100; if (lu > 255) lu = 255; }
+    uint32_t shaded = lv_mix3(0x000000, T, lu, 255);
     int lift = lv_mg_breath();
+    if (lv_mg_still()) lift = 20;   /* peak FED breath as a held value, not a cycle */
     if (lift > 32) lift = 32;
-    shaded = lv_mix3(shaded, 0xffffff, (lift * luma) / 255, 100);
+    shaded = lv_mix3(shaded, 0xffffff, (lift * lu) / 255, 100);
     return lv_hex(shaded);
 }
 static uint16_t lv_mg_ink(int role, int x, int y) { return lv_c17_role_px(role, lv_theme_at(lv_theme, x, y)); }
@@ -317,7 +328,7 @@ static void lv_mg_mark(LvBand *B, int x, int y, const char *lab)
 static const char *lv_mg_ui_lab(void)
 {
     const int u = lv_mg_ui();
-    return u == 2 ? "B" : u == 3 ? "C" : u == 4 ? "S" : u == 5 ? "D" : u == 6 ? "E" : "A";
+    return u == 2 ? "B" : u == 3 ? "C" : u == 4 ? "S" : u == 5 ? "D" : u == 6 ? "E" : u == 7 ? "F" : "A";
 }
 /* termlist glyph path, copied from lv_rs_gput / lv_rs_gchar (52b232e lv_pager_radar.h) */
 static void lv_mg_gput(uint16_t c, int px, int py)
@@ -884,7 +895,9 @@ static void lv_mg_banner_draw(LvBand &B)
 #endif
         return;
     }
+    /* F uses E's banner path verbatim (which==6), so the banner is 0 px vs E. */
     if (ui == 5 || ui == 6) { lv_mg_banner_de(B, x0, y0, x1, y1, ui); return; }
+    if (ui == 7) { lv_mg_banner_de(B, x0, y0, x1, y1, 6); return; }
     /* C: home-board chip chrome in the ticker — dark body, gold meander header, silk well, scoreboard on the metal.
      * Meander is 4 px so the locked 5x7-x2 scoreboard (16 px at ty=8) clears it and the 23 px banner. */
     {
@@ -964,8 +977,8 @@ static void lv_mg_panel_render(void)
 #endif
         return;
     }
-    if (ui == 1) {
-        /* A: terminal list of the four controls, selected row green with '>' (52b232e termlist) */
+    if (ui == 1 || ui == 7) {
+        /* A (and F): terminal list of the four controls, selected row green with '>' (52b232e termlist) */
         char st[28];
         snprintf(st, sizeof st, "L%d HS%d", lv_mg_lvl, lv_mg_hs);
         for (int i = 0; st[i]; ++i) lv_c17_char(LV_C17_X + i * 6, 224, st[i], C17_TAG, C17_T1, C17_NONE);

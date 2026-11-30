@@ -1,14 +1,22 @@
 MOGOTCHIbot AWAKE UI mock gate (host sim, real C++ renderer). SIM-ONLY, not a board pass. MOCK ONLY, not in any bin.
 base: v1.2.32 ceae9db, branch backup/cyd-mogo-awake-ui-2026-11-29
 
-@3x PNGs are a pixel-exact 3x nearest-neighbor expansion of @1x (0 px) on A, B, C, S, D and E.
-Pet face window (65,88)-(174,197) is 0 px between A, B, C, D and E (same t=9900, theme 22, FED UP). S differs (no rain, no breath, no blink) as intended.
-D typist plate is 0 px vs E (both use the locked awake-base chips). D/E banners differ from each other and from A (every banner pixel).
+@3x PNGs are a pixel-exact 3x nearest-neighbor expansion of @1x (0 px) on A, B, C, S, D, E, F, and the LOGbot before/after stills.
 
-D/E motion (portrait @3x MP4, 720x960, h264 yuv420p, 30 fps, flags=neighbor): 84 frames / 2.8 s, one appear → hold → slide-right-exit cycle plus the next pop-in. Banner strip only; icon-row / hearts stay put.
+F (Mobandy pick: A controls + E banner): banner region LV_R_TICK 0 px vs E; typist/controls region 0 px vs A; pet window 0 px vs A–E. Same theme 22, t=9900, FED UP. F@3x.mp4 is 84 frames / 2.8 s / 30 fps / 720x960 / h264 yuv420p, neighbor, one appear-slide-exit cycle plus the next pop (same script as E).
 
-Theme 22 VAPOR GRID. SIM_MOG_STATE=0 (FED UP). SCAN is selected on A/B/C/D/E so the selected-control treatment is visible.
+S banner rows y=1..23 remain 0 px vs CONTROLbot (and RADARbot) home at theme 22, t=9900. Still pet: no blink, no breath cycle, no rain. Typist terminal readout unchanged.
 
-S fix (Mobandy: home banner must not change; new banner only after tap): S_still_home banner rows y=1..23 are 0 px vs RADARbot home (page 7) and vs CONTROLbot (page 3) at theme 22, t=9900. Still pet + typist terminal readout are 0 px vs the previous S still (only the banner changed). A–E hashes unchanged.
+Pet brightness (face/chip window (65,88)-(174,197), firmware luma (R*3+G*6+B)/10):
+  CONTROLbot home          full=101.64  vis(non-black)=108.83
+  MOGOTCHIbot S still      full=122.45  vis=139.48   (>= CONTROLbot)
+  MOGOTCHIbot F (awake)    full=102.65  vis=137.61   (>= CONTROLbot)
+  LOGbot home BEFORE       full= 64.23  vis= 83.37   (darker than CONTROLbot — oil-slick val on a near-black substrate + black rain)
+  LOGbot home AFTER        full= 83.57  vis=108.47   (vis matches CONTROLbot; full is lower only because of the unchanged black rain)
+vis = mean luma of pixels with R+G+B > 24 (excludes eye sockets and rain holes).
 
-ceae9db firmware/mock code: LV_MOCK_MOGOTCHIBOT is 0 in stock bins, so the hook is compiled out. In the ceae9db mock source, lv_mg_banner_active() was true for the entire MOGOTCHIbot pager page — that home page did NOT use the standard ticker (it always drew the special scoreboard banner). This fix leaves the stock ticker in place on the home still (S) and keeps A–E on the awake screen.
+LOGbot lift is face-row only (16% mix toward white after lv_lb_metal). typist metal frame is untouched. After vs before (ceae9db-identical log19 path): 9320 px inside the chip, 0 px outside the chip.
+
+A–E stills were re-rendered because the pet face_map lift is shared (otherwise F could not be both 0 px vs A–E and at least as bright as CONTROLbot). A–E banners and typist plates are 0 px vs the previous stills; only the pet window changed.
+
+Theme 22 VAPOR GRID. SIM_MOG_STATE=0 (FED UP). SCAN selected on A/B/C/D/E/F.

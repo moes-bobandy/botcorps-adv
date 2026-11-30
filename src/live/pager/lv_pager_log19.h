@@ -114,7 +114,16 @@ static void lv_lb_face_row(uint16_t *row, int y, const uint8_t *fr)
         const uint16_t c = row[X0 + lx];
         if (c == 0) continue;   /* the art's black eye sockets stay black */
         const int r = (c >> 11) << 3, g = ((c >> 5) & 63) << 2, b = (c & 31) << 3;
-        row[X0 + lx] = lv_lb_metal((r * 3 + g * 6 + b) / 10, lx, ly);
+        /* Face/chip only: oil-slick val curve sits on a near-black substrate, so the
+         * home chip reads darker than CONTROLbot. Same metal finish, then a small
+         * lift toward white. typist frame still calls lv_lb_metal raw. */
+        uint16_t m = lv_lb_metal((r * 3 + g * 6 + b) / 10, lx, ly);
+        if (m) {
+            const int mr = (m >> 11) << 3, mg = ((m >> 5) & 63) << 2, mb = (m & 31) << 3;
+            const uint32_t rgb = ((uint32_t)mr << 16) | ((uint32_t)mg << 8) | (uint32_t)mb;
+            m = lv_hex(lv_mix3(rgb, 0xffffff, 16, 100));
+        }
+        row[X0 + lx] = m;
     }
     { const uint16_t pal[3] = { 0, 0, 0 }; lv_pg_rain_row(row, y, pal, 1, LV_PG_LOGBOT); }   /* same black code rain as the gold TERMINALbot face; skip=1 keeps the art's eye sockets on top */
 }

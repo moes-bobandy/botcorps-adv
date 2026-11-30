@@ -305,21 +305,19 @@ static void mo11_tatami(LvBand &B, int y, float Z, float ph)   /* per floor row,
     if (LV_MO_BG) { (void)Z; (void)ph; return; }   /* dojo-white-bg: no mats; the solid white floor keeps only Gibson's grid rows + lanes */
     const int fade = Z > 7 ? 0 : Z > 4 ? (int)(256 * (7 - Z) / 3) : 256; if (!fade) return;
     const float zs = Z + ph; const int zr = (int)floorf(zs); const float zf = zs - zr;
-    const uint16_t a = lv_hex(MO11_MAT_A), b = lv_hex(MO11_MAT_B);
-    if (B.x0 != 0 || B.w < 240) { for (int x = 0; x < 240; ++x) {   /* not a full-width band: the original per-pixel path */
+    const uint16_t a = lv_hex(MO11_MAT_A), b = lv_hex(MO11_MAT_B); (void)a;
+    /* v1.2.34 dojo-lag: same xc / k / fade law, but only the band's columns, and same-k runs go through mo11_hrow (0 px). */
+    const int x0 = B.x0 > 0 ? B.x0 : 0, x1 = B.x0 + B.w - 1 < 239 ? B.x0 + B.w - 1 : 239;
+    const bool weave = (Z < 4 && (((int)(zf * 16)) & 1));
+    int run = x0, rk = -1;
+    for (int x = x0; x <= x1; ++x) {
         const float X = (x - 120) * Z / LV_RD_F + lv_rd_camx; const int xc = lv_ifloor(X * 2.0f);
         const bool alt = ((xc + zr) & 1) != 0; int k = alt ? 256 : 0;
-        if (Z < 4 && (((int)(zf * 16)) & 1)) k = alt ? 200 : 90;
-        if (k) mo11_bl(B, x, y, b, k * fade / 256); } (void)a; return; }
-    uint16_t *row = B.px + (y - B.y0) * B.w, tk = 0, tv = 0; int ta = -1;
-    for (int x = 0; x < 240; ++x) {
-        const float X = (x - 120) * Z / LV_RD_F + lv_rd_camx; const int xc = lv_ifloor(X * 2.0f);
-        const bool alt = ((xc + zr) & 1) != 0;
-        int k = alt ? 256 : 0;
-        if (Z < 4 && (((int)(zf * 16)) & 1)) k = alt ? 200 : 90;   /* rush weave across the mat */
-        if (k) { const int al = k * fade / 256; if (al <= 0) continue; uint16_t &p = row[x - B.x0];   /* perf-all r2: mo11_bl inlined on the row (x is always inside: the band is full width) */
-            if (al >= 256) p = b; else { if (p != tk || al != ta) { tk = p; ta = al; tv = lv_mix(p, b, al, 256); } p = tv; } }
+        if (weave) k = alt ? 200 : 90;
+        if (rk < 0) { run = x; rk = k; }
+        else if (k != rk) { if (rk) { const int al = rk * fade / 256; if (al > 0) mo11_hrow(B, y, run, x - 1, b, al); } run = x; rk = k; }
     }
+    if (rk > 0) { const int al = rk * fade / 256; if (al > 0) mo11_hrow(B, y, run, x1, b, al); }
 }
 static void mo11_horizon(LvBand &B, int shift)   /* Gibson's skyline, transformed: the dojo's far shoji wall + timber posts + ceiling rafters */
 {
@@ -331,6 +329,7 @@ static void mo11_horizon(LvBand &B, int shift)   /* Gibson's skyline, transforme
          * ceiling rafters and cross beams at their existing positions / perspective */
         const uint16_t G = LV_MO_BG == 2 ? lv_hex(0x000000) : seam; (void)dark; (void)paper;
         for (int k = -12; k < 36; ++k) { const int x0 = k * 11 - 6 - shift; if (x0 < -11 || x0 > 240) continue;
+            if (x0 < B.x0 || x0 >= B.x0 + B.w) continue;   /* v1.2.34 dojo-lag: post is outside this band (mo11_bl already clipped) */
             for (int y = b_ylo(B, top); y < LV_RD_HOR && y < B.y0 + B.h; ++y) mo11_bl(B, x0, y, G, 256); }
         if (b_yhit(B, top, top)) mo11_hrow(B, top, 0, 239, G, 256);
         if (b_yhit(B, beam, beam)) mo11_hrow(B, beam, 0, 239, G, 256);
@@ -346,6 +345,7 @@ static void mo11_horizon(LvBand &B, int shift)   /* Gibson's skyline, transforme
     for (int y = b_ylo(B, top); y < LV_RD_HOR && y < B.y0 + B.h; ++y) mo11_hrow(B, y, 0, 239, paper, 200);   /* backlit paper band */
     for (int k = -12; k < 36; ++k) {   /* Gibson's skyline slots (x = k*11 - 6 - shift) become shoji panels; extended past 24 so a far-pillar pan never leaves a gap */
         const int x0 = k * 11 - 6 - shift, w = 9; if (x0 < -11 || x0 > 240) continue;
+        if (x0 + w < B.x0 || x0 >= B.x0 + B.w) continue;   /* v1.2.34 dojo-lag: this panel misses the band (row/pixel writes already clipped) */
         for (int yy = top + 4; yy < LV_RD_HOR - 2; yy += 6) mo11_hrow(B, yy, x0 + 1, x0 + w - 1, seam, 90);   /* kumiko lattice (perf-all: band rows only) */
         for (int y = b_ylo(B, top); y < LV_RD_HOR && y < B.y0 + B.h; ++y) { mo11_bl(B, x0 + 4, y, seam, 70); mo11_bl(B, x0, y, dark, ((k + 36) % 3) == 0 ? 230 : 120); }
         if (((k + 36) % 3) == 0) for (int y = b_ylo(B, top); y < LV_RD_HOR && y < B.y0 + B.h; ++y) mo11_bl(B, x0 + 1, y, dark, 160);   /* heavy timber post every 3 panels */
@@ -820,8 +820,11 @@ static void mo_strip(LvBand &B)
       lv_rd_speed = ks; lv_rd_pad_held = keep; }
     /* white version: HSL lightness inversion of the strip rows in this band */
     const int y0 = B.y0 > PAD_Y0 ? B.y0 : PAD_Y0, y1 = B.y0 + B.h - 1 < PAD_Y1 ? B.y0 + B.h - 1 : PAD_Y1;
-    for (int y = y0; y <= y1; ++y) for (int x = PAD_X0 > B.x0 ? PAD_X0 : B.x0; x <= PAD_X1 && x < B.x0 + B.w; ++x) {
-        uint16_t &p = B.px[(y - B.y0) * B.w + (x - B.x0)]; p = mo_inv(p); }
+    /* v1.2.34 dojo-lag: same mo_inv per pixel, but a one-entry memo (the pad is long runs of one colour). 0 px. */
+    { const int xa = PAD_X0 > B.x0 ? PAD_X0 : B.x0, xb = PAD_X1 < B.x0 + B.w - 1 ? PAD_X1 : B.x0 + B.w - 1;
+      uint16_t lk = 0, lv = 0; bool have = false;
+      for (int y = y0; y <= y1; ++y) { uint16_t *q = B.px + (y - B.y0) * B.w + (xa - B.x0);
+        for (int x = xa; x <= xb; ++x, ++q) { if (!have || *q != lk) { have = true; lk = *q; lv = mo_inv(lk); } *q = lv; } } }
 }
 static int mo_strip_id(int x, int y)
 {

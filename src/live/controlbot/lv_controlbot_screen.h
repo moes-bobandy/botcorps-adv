@@ -124,7 +124,8 @@ static const char *lv_controlbot_tap(int x, int y)
     if (lv_scr != LV_SC_HOME && lv_in(LV_R_BACKBOT_HIT, x, y)) return lv_back();  /* pager home has no BACKbot */
     if (lv_in(LV_CB_FACE, x, y)) {
         if (lv_theme_bounce()) return "theme-debounce";   /* same 250 ms guard as the CONTROLbot face */
-        const int k = (lv_cb_slot() + 1) % LV_CB_N;
+        int k = (lv_cb_slot() + 1) % LV_CB_N;
+        if (LV_CB_FW[k] == LV_THEME_GONE) k = (k + 1) % LV_CB_N;   /* v1.2.33: NV WHITE PHOSPHOR (slot 3) is out of the cycle */
         lv_set_theme_any(LV_CB_FW[k]); lv_cb_dirty = true;   /* no ticker event: the banner keeps the firmware text (LOCK.md) */
         lv_cb_flash_on = true; lv_cb_flash_t = lv_now;       /* flash the square bot only (LV_CB_BOT) */
         lv_print("CONTROLbot THEME %s", LV_CB_NAME[k]);

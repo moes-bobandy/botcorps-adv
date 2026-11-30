@@ -516,7 +516,7 @@ static uint32_t lv_pg_pill_guard = 0;   /* v1.2.5: ignore further rail taps unti
 #define LV_PG_PILL_DEBOUNCE 280
 static int lv_pg_chip_at(int x, int y)   /* 1 left, 2 right, 0 none; pin-rail wins over the coil when the point is near both */
 {
-    if (lv_ls_active() || lv_rs_active()) return 0;
+    if (lv_ls_active() || lv_rs_active() || lv_mg_active()) return 0;
     for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_L[i], x, y)) return 1;
     for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_R[i], x, y)) return 2;
     return 0;   /* always hittable inside the strip: start_slide bounces at an end */
@@ -796,7 +796,19 @@ static const char *lv_pg_tap(int x, int y)
     if (lv_pg_anim) return "pager-busy";
 #if LV_NO_BANNER_BACK
     /* v1.2.32 (Mobandy 2026-11-29): on a pager sub-screen the LEFT pin strip (same 3 zones that cycle pages on the pager) is Back. */
-    if (lv_ls_active() || lv_rs_active()) for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_L[i], x, y)) return lv_back();
+    if (lv_ls_active() || lv_rs_active() || lv_mg_active()) for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_L[i], x, y)) return lv_back();
+#endif
+#if LV_MOCK_MOGOTCHIBOT
+    if (lv_mg_active()) {
+        /* v1.2.33 MOGOTCHIbot awake screen: the RIGHT pin strip steps the control list, top half up / bottom half down.
+         * Same 3 hit zones and the same 280 ms guard as the RADARbot termlist; no glow, no new button. */
+        for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_R[i], x, y)) {
+            if (lv_pg_pill_guard && (int32_t)(lv_now - lv_pg_pill_guard) < LV_PG_PILL_DEBOUNCE) return "pager-chip-debounce";
+            lv_pg_pill_guard = lv_now;
+            return lv_mg_step(y < (LV_PG_PIN_R.y0 + LV_PG_PIN_R.y1 + 1) / 2 ? -1 : +1);
+        }
+        const char *a = lv_mg_tap(x, y); return a ? a : "mogosub-none";
+    }
 #endif
 #if LV_MOCK_RADARBOT
     if (lv_rs_active()) {
@@ -872,7 +884,7 @@ static const char *lv_pg_tap(int x, int y)
 static void lv_pg_touch(bool down, int x, int y)
 {
     if (lv_pg_anim) return;
-    if (lv_ls_active() || lv_rs_active()) return;   /* CYD-27 mock: no coil swipe on the subscreen */
+    if (lv_ls_active() || lv_rs_active() || lv_mg_active()) return;   /* CYD-27 mock: no coil swipe on the subscreen (v1.2.33: + MOGOTCHIbot awake) */
     if (down) {
         if (!lv_pg_dragging) {
             if (lv_pg_chip_at(x, y)) return;   /* v1.2.5: a chip press is not a coil swipe; wait for the release tap */
@@ -915,5 +927,8 @@ static void lv_pg_set_page(int p)
 #endif
 #if LV_MOCK_RADARBOT
     lv_rs_on = false;
+#endif
+#if LV_MOCK_MOGOTCHIBOT
+    lv_mg_awake = false;   /* v1.2.33: a page jump leaves the MOGOTCHIbot awake screen */
 #endif
 }

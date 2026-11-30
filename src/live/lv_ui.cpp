@@ -797,6 +797,14 @@ void lv_ui_begin(void)
         }
     }
     if (th < 0 || th >= LV_NTHEME_ALL) th = LV_THEME_DEFAULT;   /* 0..28 (CONTROLbot themes) */
+#if LV_CB
+    /* v1.2.33: NV WHITE PHOSPHOR (14) is removed. A saved 14 boots IR WHITE-HOT (17), the one grey theme left, and is written back
+     * so the NVS holds a valid theme. No other index moved, so no other saved theme changes. */
+    if (th == LV_THEME_GONE) {
+        th = LV_THEME_GONE_TO;
+        if (prefs.begin("botcorps", false)) { prefs.putUChar("lktheme", (uint8_t)th); prefs.end(); }
+    }
+#endif
     ui_live_init(); // NVS/display startup allocations are now included in the heap budget.
     Serial.printf("[live] theme=%d %dx%d\n", th, (int)g_cyd.width(), (int)g_cyd.height());
     heap_log("begin");
@@ -809,7 +817,7 @@ void lv_ui_begin(void)
     lv_begin(&s_radio, ui_blit, th, millis(), cal_ok);
 #if LV_CYD27_LOGSUB
     lv_log_sd_hook = r_log_sd; lv_log_heap_hook = r_log_heap; lv_log_save_hook = r_log_save;
-    lv_log_pushf(LV_LOG_SYS, "BOOT v1.2.32 heap %uK", (unsigned)(ESP.getFreeHeap() / 1024));
+    lv_log_pushf(LV_LOG_SYS, "BOOT v1.2.33 heap %uK", (unsigned)(ESP.getFreeHeap() / 1024));
     lv_log_pushf(LV_LOG_SYS, "TOUCH cal %s", cal_ok ? "saved" : "missing");
 #endif
 #if LV_MO_INSIDE

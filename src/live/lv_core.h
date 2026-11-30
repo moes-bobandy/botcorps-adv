@@ -29,7 +29,7 @@ struct LkIo {
 #ifdef BOTCORPS_BUILD_ID
 #define LV_VERSION "cyd-livescan v1.2.32 " BOTCORPS_BUILD_ID   /* v1.2.32: RADARbot page (real RSSI) + MOGOTCHIbot pet page (real Wi-Fi food) in the ATTACKbot slot, banner Stripe Slot back removed everywhere (left pin strip is Back on the pager sub-screens). v1.2.31: pin strips scroll the pager (arrow chips removed) + GIBSON tower-forward typed tower list + HUNT folder thermometer meter, hunt bar off the banner. v1.2.30: GIBSON radar frame cost (lock fly-in / folders) + touch read per band on the radar. v1.2.29: CONTROLbot is the post-CALbot start page (LV_PG_DEFAULT). v1.2.28: v1.2.27 with the unreachable screens physically removed (no clip blob, no TTY / glossary / HOT COLD HUNT / old TERM / old SCAN). v1.2.27: v1.2.26 + lossless flash packs (glossary layers, TERMINALbot no-rain colours). v1.2.26: LOGbot log subscreen, home order, CONTROLbot panel + EXIT, GIBSONbot size, LOGbot lag. v1.2.22: v1.2.21 + theme refresh (CYBER TEAL / VAPOR GRID / AMBER CRT in place of NEON GRAPE / CIRCUIT / SONAR, + SUNSET / TRON / ACID GRID, VAPOR GRID default, pager pips follow the theme) */
 #else
-#define LV_VERSION "cyd-livescan v1.2.32"
+#define LV_VERSION "cyd-livescan v1.2.33"
 #endif
 
 /* ---------- finds ---------- */
@@ -170,6 +170,15 @@ enum LvScr { LV_SC_HOME = 2, LV_SC_CAL = 7, LV_SC_RADAR = 8
 /* v1.2.22 theme refresh (Mobandy 2026-11-25 9:00 PM ET): 0 = CYBER TEAL (was NEON GRAPE), 22 = VAPOR GRID (was CIRCUIT),
  * 23 = AMBER CRT (was SONAR), 26..28 = SUNSET / TRON / ACID GRID. Theme 0 has no clip of its own any more: it plays the ICE
  * clip re-inked like 6..11, so no purple T0 frame shows. 1..5 keep their LOCKED native clips. Boot / NVS default = VAPOR GRID. */
+#if LV_CB
+/* v1.2.33 (Mobandy 2026-11-29): NV WHITE PHOSPHOR (14, CONTROLbot slot 3) is removed; IR WHITE-HOT (17) is the only grey theme.
+ * Indexes do NOT shift (every other theme keeps its NVS number). A saved / requested 14 maps to IR WHITE-HOT. */
+#define LV_THEME_GONE    14
+#define LV_THEME_GONE_TO 17
+static inline int lv_theme_live(int t) { return t == LV_THEME_GONE ? LV_THEME_GONE_TO : t; }
+#else
+static inline int lv_theme_live(int t) { return t; }
+#endif
 #if LV_CB
 #define LV_THEME_DEFAULT 22
 #else
@@ -621,7 +630,7 @@ static void lv_go(int s);
 #if LV_CB
 static void lv_set_theme_any(int t)   /* fw-3locks-1116: CONTROLbot v6 themes 0..25, same NVS key (lktheme) and repaint flags */
 {
-    lv_theme = ((t % LV_NTHEME_ALL) + LV_NTHEME_ALL) % LV_NTHEME_ALL;
+    lv_theme = lv_theme_live(((t % LV_NTHEME_ALL) + LV_NTHEME_ALL) % LV_NTHEME_ALL);   /* v1.2.33: never NV WHITE PHOSPHOR */
     if (lv_radio->save_theme) lv_radio->save_theme(lv_theme);
 }
 #endif
@@ -1318,7 +1327,7 @@ static void lv_begin(const LvRadio *radio, lv_blit_fn blit, int theme, uint32_t 
 {
     lv_radio = radio; lv_blit_panel = blit; lv_blit_hw = lv_hw_tracked; lv_blit = lv_blit_theme; lv_dr_inval_all();
     if (!lv_dr_h) lv_dr_h = (uint32_t *)calloc(320, sizeof(uint32_t));   /* v1.2.17 build: 1,280 B heap, was BSS */   /* v1.2.17: tracked panel writes */
-    lv_theme = (theme >= 0 && theme < LV_NTHEME_ALL) ? theme : LV_THEME_DEFAULT;   /* fw-3locks-1116: the boot NVS theme may be a CONTROLbot v6 theme (12..25) */
+    lv_theme = lv_theme_live((theme >= 0 && theme < LV_NTHEME_ALL) ? theme : LV_THEME_DEFAULT);   /* v1.2.33: 14 -> 17; fw-3locks-1116: the boot NVS theme may be a CONTROLbot v6 theme (12..25) */
     lv_now = lv_boot_ms = now; lv_clip_t = now; lv_auto_t = now;
     lv_print("BOTCORPS %s", LV_VERSION);
     lv_print("live log: radios scan on LOGbot, GIBSON, Dojo, G2");   /* v1.2.28: the TTY ('help', 'scan') is gone */
@@ -1437,6 +1446,9 @@ static void lv_tick(const LkIo &io, uint32_t now)
  * opened from it, else the pager; everything else -> the pager */
 static const char *lv_back(void)
 {
+#if LV_MOCK_MOGOTCHIBOT
+    if (lv_mg_active()) { lv_mg_sleep(); return "backbot-mogosub"; }   /* v1.2.33: MOGOTCHIbot awake -> still home page */
+#endif
 #if LV_MOCK_RADARBOT
     if (lv_scr == LV_SC_HOME && lv_rs_on) { lv_rs_leave(); return "backbot-radarsub"; }   /* MOCK: RADARbot subscreen -> RADARbot page */
 #endif

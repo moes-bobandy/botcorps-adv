@@ -3,7 +3,7 @@
 Not in any bin, not on the SD, not flashed. Sim-only, not yet tested on the CYD.
 
 Base: v1.2.32 (`ceae9db`). Tree `/workspace/cyd-mogo-awake-wt`, branch `backup/cyd-mogo-awake-ui-2026-11-29` (never merge to `fw/*`).
-Real C++ renderer (`sim_live`), firmware flags plus `-DLV_MG_SAMPLE=1`. Pick a look with `SIM_MOG_UI=A|B|C|S|D|E`.
+Real C++ renderer (`sim_live`), firmware flags plus `-DLV_MG_SAMPLE=1`. Pick a look with `SIM_MOG_UI=A|B|C|S|D|E|F`.
 
 On the home screen he sits still with a terminal readout (still S). Tapping him goes to the awake screen. A/B/C are three banner+control looks for that awake screen. D and E are two more awake-screen banner looks (Tamagotchi-styled), still in the same ticker strip. The locked pet is unchanged: same chip-plate, FED UP / NEED SCAN / CAUGHT HS / RE-HATCH ME, HUN+HS meters, theme-following colors, no baby-blue plate. A/B/C keep the centered 5x7-x2 scoreboard pop (no scrolling text). D/E override no-scroll for the banner phrase only: the font pops in, then slides across the banner and exits.
 
@@ -14,7 +14,9 @@ Only the banner chrome and the four controls (SCAN / STATS / HATCH / LOG) change
 - **A terminal** — RADARbot termlist look from `52b232e` (`lv_pager_radar.h`): typist plate, 5x7 GLCD, CRT odd-scanline, selected row `>` in terminal green `#00FF41`.
 - **B chip panel** — GIBSON scan-board chip panel (`lv_rd_panel_buttons` in `lv_radar.h`): 1 px colored frame, black fill, 3x5 label; selected = dim fill + white text. Palette: SCAN cyan, STATS grey, HATCH magenta, LOG lime.
 - **C home chip frames** — locked home portrait board (variant O) chips via `drawBotChipK` at k16=6 (32×45, fits the typist well): gold meander header, silk body, side/bottom gold pins, metallic faces (`e_gold_face` SCAN, `e_silver_face` STATS, `hb_gib_face` + variant O cream ramp HATCH, `cb_face` in the live theme LOG). The selected chip holds a white+accent ring on the still (the locked painter only flashes that ring for 200 ms).
-- **S still home** — pet frozen (no rain, no breath, no blink), terminal readout (`> MOGOTCHIBOT`, HUN/HS/L, `TAP TO WAKE`). The banner is the exact standard home ticker every other home pager page uses (cloned by leaving `lv_scene_ticker` in place, not redrawn). The special A–E banners appear only after tap, on the awake screen. (S fix: the previous still had a custom `> MOGOTCHIBOT` banner; that was wrong.)
+- **S still home** — pet frozen (no rain, no breath cycle, no blink), terminal readout (`> MOGOTCHIBOT`, HUN/HS/L, `TAP TO WAKE`). The banner is the exact standard home ticker every other home pager page uses (cloned by leaving `lv_scene_ticker` in place, not redrawn). The special A–F banners appear only after tap, on the awake screen. The frozen pet is full brightness (held peak lift + expanded source luma), not a greyed-out freeze — at least as bright as CONTROLbot on its home page.
+
+- **F ctrl A + banner E** (Mobandy pick) — A's termlist controls verbatim (52b232e: rows, selected `> SCAN` in terminal green) plus E's Tamagotchi LCD banner verbatim (HUN hearts, DIS bar, pop-slide-exit). No new styling. The banner still carries E's in-strip mark so it stays 0 px vs E.
 
 ## D / E — Tamagotchi banners (same strip)
 
@@ -47,4 +49,6 @@ Stills are VAPOR GRID (theme 22) at FED UP, with SCAN selected on A/B/C/D/E so t
 Still script (`sim_script.txt`): `tick 300; motion 1; theme 22; page 6; tickto 9900; dump shot`.
 Video script (`sim_script_de_video.txt`): same setup, then `tickto 11130; recstart cycle; tickto 13630; recstop` (one 2100 ms cycle after the page slide has settled, plus the next pop).
 
-Files: `A_terminal`, `B_chip_panel`, `C_home_chip_frames`, `S_still_home`, `D_tamagotchi_a`, `E_tamagotchi_b` (`@1x` + `@3x` PNG); `D_tamagotchi_a@3x.mp4`, `E_tamagotchi_b@3x.mp4`; `sim_script.txt`, `sim_script_de_video.txt`, `GATE.txt`, `SHA256SUMS`.
+Files: `A_terminal`, `B_chip_panel`, `C_home_chip_frames`, `S_still_home`, `D_tamagotchi_a`, `E_tamagotchi_b`, `F_ctrlA_bannerE` (`@1x` + `@3x` PNG); `D_tamagotchi_a@3x.mp4`, `E_tamagotchi_b@3x.mp4`, `F_ctrlA_bannerE@3x.mp4`; `LOGbot_home_before` / `LOGbot_home_after` (`@1x` + `@3x`); `sim_script.txt`, `sim_script_de_video.txt`, `GATE.txt`, `SHA256SUMS`.
+
+A–E stills and the D/E videos were re-rendered with the brighter pet face (banner and typist 0 px vs the previous stills). LOGbot home brightness is a face-only lift on the oil-slick chip; everything outside that chip is 0 px vs the ceae9db look (before still).

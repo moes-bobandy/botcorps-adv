@@ -1,0 +1,132 @@
+RADARbot clear + prompt mock gate (sim-only, mock only, not in any bin)
+stills 19  videos 3
+PASS  00_before_radar@1x native 240x320 got (320, 240, 3)
+PASS  00_before_radar@3x is 720x960 got (960, 720, 3)
+PASS  00_before_radar@1x matches rgb24 dump
+PASS  00_before_radar@3x is exact nearest-neighbor 3x of @1x
+PASS  A_after_radar@1x native 240x320 got (320, 240, 3)
+PASS  A_after_radar@3x is 720x960 got (960, 720, 3)
+PASS  A_after_radar@1x matches rgb24 dump
+PASS  A_after_radar@3x is exact nearest-neighbor 3x of @1x
+PASS  A_prompt@1x native 240x320 got (320, 240, 3)
+PASS  A_prompt@3x is 720x960 got (960, 720, 3)
+PASS  A_prompt@1x matches rgb24 dump
+PASS  A_prompt@3x is exact nearest-neighbor 3x of @1x
+PASS  A_style_classic@1x native 240x320 got (320, 240, 3)
+PASS  A_style_classic@3x is 720x960 got (960, 720, 3)
+PASS  A_style_classic@1x matches rgb24 dump
+PASS  A_style_classic@3x is exact nearest-neighbor 3x of @1x
+PASS  A_style_sonar@1x native 240x320 got (320, 240, 3)
+PASS  A_style_sonar@3x is 720x960 got (960, 720, 3)
+PASS  A_style_sonar@1x matches rgb24 dump
+PASS  A_style_sonar@3x is exact nearest-neighbor 3x of @1x
+PASS  A_style_grid@1x native 240x320 got (320, 240, 3)
+PASS  A_style_grid@3x is 720x960 got (960, 720, 3)
+PASS  A_style_grid@1x matches rgb24 dump
+PASS  A_style_grid@3x is exact nearest-neighbor 3x of @1x
+PASS  A_pinglist@1x native 240x320 got (320, 240, 3)
+PASS  A_pinglist@3x is 720x960 got (960, 720, 3)
+PASS  A_pinglist@1x matches rgb24 dump
+PASS  A_pinglist@3x is exact nearest-neighbor 3x of @1x
+PASS  B_after_radar@1x native 240x320 got (320, 240, 3)
+PASS  B_after_radar@3x is 720x960 got (960, 720, 3)
+PASS  B_after_radar@1x matches rgb24 dump
+PASS  B_after_radar@3x is exact nearest-neighbor 3x of @1x
+PASS  B_prompt@1x native 240x320 got (320, 240, 3)
+PASS  B_prompt@3x is 720x960 got (960, 720, 3)
+PASS  B_prompt@1x matches rgb24 dump
+PASS  B_prompt@3x is exact nearest-neighbor 3x of @1x
+PASS  B_style_classic@1x native 240x320 got (320, 240, 3)
+PASS  B_style_classic@3x is 720x960 got (960, 720, 3)
+PASS  B_style_classic@1x matches rgb24 dump
+PASS  B_style_classic@3x is exact nearest-neighbor 3x of @1x
+PASS  B_style_sonar@1x native 240x320 got (320, 240, 3)
+PASS  B_style_sonar@3x is 720x960 got (960, 720, 3)
+PASS  B_style_sonar@1x matches rgb24 dump
+PASS  B_style_sonar@3x is exact nearest-neighbor 3x of @1x
+PASS  B_style_grid@1x native 240x320 got (320, 240, 3)
+PASS  B_style_grid@3x is 720x960 got (960, 720, 3)
+PASS  B_style_grid@1x matches rgb24 dump
+PASS  B_style_grid@3x is exact nearest-neighbor 3x of @1x
+PASS  B_pinglist@1x native 240x320 got (320, 240, 3)
+PASS  B_pinglist@3x is 720x960 got (960, 720, 3)
+PASS  B_pinglist@1x matches rgb24 dump
+PASS  B_pinglist@3x is exact nearest-neighbor 3x of @1x
+PASS  C_after_radar@1x native 240x320 got (320, 240, 3)
+PASS  C_after_radar@3x is 720x960 got (960, 720, 3)
+PASS  C_after_radar@1x matches rgb24 dump
+PASS  C_after_radar@3x is exact nearest-neighbor 3x of @1x
+PASS  C_prompt@1x native 240x320 got (320, 240, 3)
+PASS  C_prompt@3x is 720x960 got (960, 720, 3)
+PASS  C_prompt@1x matches rgb24 dump
+PASS  C_prompt@3x is exact nearest-neighbor 3x of @1x
+PASS  C_style_classic@1x native 240x320 got (320, 240, 3)
+PASS  C_style_classic@3x is 720x960 got (960, 720, 3)
+PASS  C_style_classic@1x matches rgb24 dump
+PASS  C_style_classic@3x is exact nearest-neighbor 3x of @1x
+PASS  C_style_sonar@1x native 240x320 got (320, 240, 3)
+PASS  C_style_sonar@3x is 720x960 got (960, 720, 3)
+PASS  C_style_sonar@1x matches rgb24 dump
+PASS  C_style_sonar@3x is exact nearest-neighbor 3x of @1x
+PASS  C_style_grid@1x native 240x320 got (320, 240, 3)
+PASS  C_style_grid@3x is 720x960 got (960, 720, 3)
+PASS  C_style_grid@1x matches rgb24 dump
+PASS  C_style_grid@3x is exact nearest-neighbor 3x of @1x
+PASS  C_pinglist@1x native 240x320 got (320, 240, 3)
+PASS  C_pinglist@3x is 720x960 got (960, 720, 3)
+PASS  C_pinglist@1x matches rgb24 dump
+PASS  C_pinglist@3x is exact nearest-neighbor 3x of @1x
+PASS  RADARbot home page 0 px vs stock (theme 22, t=9000, no sub)
+PASS  A after differs from stock sub (8988 px)
+PASS  A after 0 px outside face+typist (outside=0)
+PASS  B after differs from stock sub (14385 px)
+PASS  B after 0 px outside face+typist (outside=0)
+PASS  C after differs from stock sub (9308 px)
+PASS  C after 0 px outside face+typist (outside=0)
+PASS  A prompt differs from stock sub (8748 px)
+PASS  A prompt 0 px outside face+typist (outside=0)
+PASS  A pinglist differs from stock sub (5730 px)
+PASS  A pinglist 0 px outside face+typist (outside=0)
+PASS  B prompt differs from stock sub (14197 px)
+PASS  B prompt 0 px outside face+typist (outside=0)
+PASS  C prompt differs from stock sub (9162 px)
+PASS  C prompt 0 px outside face+typist (outside=0)
+PASS  A CLASSIC != SONAR
+PASS  A CLASSIC != GRID
+PASS  A SONAR != GRID
+PASS  A after == default style
+PASS  B CLASSIC != SONAR
+PASS  B CLASSIC != GRID
+PASS  B SONAR != GRID
+PASS  B after == default style
+PASS  C CLASSIC != SONAR
+PASS  C CLASSIC != GRID
+PASS  C SONAR != GRID
+PASS  C after == default style
+PASS  A_interact@3x.mp4 exists
+PASS  A codec h264 (codec_name=h264)
+PASS  A pix_fmt yuv420p
+PASS  A 720x960
+PASS  A rgb frames 202 (>=150, ~6s @30fps)
+PASS  A video has real motion (max interframe 4500 px, mean 1776.8)
+PASS  A first frame != last frame
+PASS  B_interact@3x.mp4 exists
+PASS  B codec h264 (codec_name=h264)
+PASS  B pix_fmt yuv420p
+PASS  B 720x960
+PASS  B rgb frames 202 (>=150, ~6s @30fps)
+PASS  B video has real motion (max interframe 5120 px, mean 1882.6)
+PASS  B first frame != last frame
+PASS  C_interact@3x.mp4 exists
+PASS  C codec h264 (codec_name=h264)
+PASS  C pix_fmt yuv420p
+PASS  C 720x960
+PASS  C rgb frames 202 (>=150, ~6s @30fps)
+PASS  C video has real motion (max interframe 3917 px, mean 1734.0)
+PASS  C first frame != last frame
+PASS  prompt row 0 hit 152x36 (y 220-255) meets 36 px floor
+PASS  prompt row 1 hit 152x35 (y 256-290) in locked 71 px typist (1 px under 36; max split of the plate)
+PASS  RIGHT/LEFT pin strips unchanged (locked 3-zone hits, 280 ms guard, top/bottom half step)
+PASS  CLEAR bg_row paints a clean disc (no lv_pg_rain_row); stock rain stays in the #else path. Theme MID/HOT ink on the sweep can look magenta on VAPOR GRID and is not rain. Visual read of A/B/C after stills: no code-rain glyphs.
+
+RESULT: PASS  128/128 checks, 0 failed

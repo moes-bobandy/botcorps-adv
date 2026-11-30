@@ -1,0 +1,9 @@
+tick 300
+motion 1
+theme 22
+page 7
+tick 40
+tap 120 140
+tickto 14000
+dump shot
+pgstate

@@ -1,0 +1,24 @@
+tick 300
+motion 1
+theme 22
+page 7
+tick 40
+tap 120 140
+tickto 12000
+recstart interact
+tickto 12800
+tap 120 255
+tickto 13600
+tap 220 280
+tick 12
+tickto 14000
+tap 120 270
+tickto 15200
+tap 120 270
+tickto 16400
+tap 220 100
+tick 12
+tickto 16800
+tap 120 240
+tickto 18000
+recstop

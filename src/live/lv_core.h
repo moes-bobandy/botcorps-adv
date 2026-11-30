@@ -972,6 +972,9 @@ static inline bool lv_band_touch_scr(void) { return lv_scr == LV_SC_RADAR
 #if LV_MO_INSIDE
     || lv_scr == LV_SC_MO
 #endif
+#if LV_MOCK_MOGOTCHIBOT
+    || lv_mg_active()   /* v1.2.33 field: awake pet page can run past one touch sample (rain + LCD banner + termlist) */
+#endif
     ; }
 /* ---------- flow ---------- */
 static uint32_t lv_flash_t = 0;

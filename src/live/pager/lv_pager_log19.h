@@ -253,6 +253,7 @@ static uint32_t lv_lb_key = 0xFFFFFFFFu; static int lv_lb_keytab = -1, lv_lb_key
 static void lv_lb_panel_row(uint16_t *row, int y)
 {
     if (y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH) return;
+    if (!lv_c17_bind(LV_PG_LOGBOT)) return;
     /* Rebuild only when the tab or theme slot changes, not every lv_now tick. */
 #if LV_CYD27_LOGSUB
     if (lv_ls_active() && lv_ls_stale()) lv_lb_key = 0xFFFFFFFFu;

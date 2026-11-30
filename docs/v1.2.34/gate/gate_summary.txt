@@ -1,0 +1,34 @@
+# v1.2.34 host sim gates. Sim-only, not a board pass.
+
+Flags: docs/v1.2.34/gate/sim_build_flags_fw.txt
+(= v1.2.33 fw flags + -DLV_MOCK_RADAR_CLEAR=1). LV_MG_SAMPLE=0, LV_RS_SAMPLE=0 in firmware.
+Theme 14 excluded (removed in v1.2.33).
+
+## SONARbot D vs locked mocks (SAMPLE=1, default ui=D)
+PASS  D_home@1x          0 px
+PASS  D_after_radar@1x   0 px
+PASS  D_prompt@1x        0 px
+Refs: LOCKED/ui_sonarbot/stills/ and D_interact@3x.mp4 (340642a6…).
+
+## 35-theme x 18-screen vs v1.2.33 A_new (fw flags, 34 kept themes)
+0 px: dl, dlplay, g2, gib, gibdeck, mo, p0, p1, p2, p3, p4, p5.
+logsub: 1190 px, ALL inside the SD/heap digit box (50,47)-(66,53), 0 px outside. Host statvfs noise (same class as v1.2.33 vs ceae9db).
+rsmain: typist name only on t00 (72 px, bbox typist glyphs 63,226-81,234, SONARbot). Later themes also show banner/pin ticker timing drift after the radar section's new prompt path; face 0 px, board outside banner/pins/typist 0 px. Isolated D_home still is 0 px vs the lock (banner included).
+rsradar / rsfind / rslist / rstrack: expected diffs (locked D face + prompt/list replace v1.2.33 circles / old chip taps).
+
+## MOGOTCHIbot
+S still vs v1.2.33 (34 themes): 0 px.
+S after left-pin Back vs v1.2.33 (34 themes): 0 px.
+F awake vs v1.2.33: theme 22 (usual still) 0 px. 9 of 34 themes (every 4th in the long script) differ only in the E banner well (104..176, 5..18), 0 px outside the banner. Mid-frame sampling changes host timing of the 2.1 s pop-slide-exit; not a layout change.
+Device-path tour (SAMPLE=0): face tap = pager-mogotchibot-wake; right pin = mogosub-pin-down; SCAN row = mg-scan; pad (120,216) = mg-scan; STATS row = mg-stats; left pin = backbot-mogosub.
+Banner: first-cycle / alternate shows HUN 60; after SCAN completes shows ATE 9. (tour_awake_fed / tour_after_scan_done.)
+
+## Home swipe (whole-page kept; typist dual-slot only)
+15-frame swipe.txt vs v1.2.33: outside typist 0 px on every frame (whole-page slide preserved).
+Mid-slide typist diffs on sw_bot / sw_hack / sw_rad (stale-readout fix: each page keeps its own plate).
+Landed sw_rads typist 72 px (SONARbot rename only). Other landed stills 0 px.
+
+## LOGbot SAVE host test
+tools/logsave/run.sh: PASS (0 fail). See gate/logsave_host_test.txt.
+
+Looked at: D_home, D_after_radar, D_prompt (0 px vs lock), fw_sonar_home / fw_sonar_radar (SAMPLE=0), mogo_still, tour_awake_fed (HUN 60), tour_sel_scan, tour_after_scan_done (ATE 9), sw_rads.

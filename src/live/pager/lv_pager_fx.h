@@ -386,16 +386,16 @@ static void lv_pg_pan_terminal(uint16_t *row, int y, uint16_t acc)
 static void lv_pg_panel_fx_row(uint16_t *row, int y, int page)
 {
 #if LV_CYD19_LOGBOT
-    if (page == LV_PG_LOGBOT) { if (lv_c17_alloc()) lv_lb_panel_row(row, y); return; }
+    if (page == LV_PG_LOGBOT) { if (lv_c17_bind(page)) lv_lb_panel_row(row, y); return; }
 #endif
 #if LV_MOCK_RADARBOT
-    if (page == LV_PG_RADAR && lv_rs_active()) { if (lv_c17_alloc()) lv_rs_panel_row(row, y); return; }
+    if (page == LV_PG_RADAR && lv_rs_active()) { if (lv_c17_bind(page)) lv_rs_panel_row(row, y); return; }
 #endif
 #if LV_MOCK_MOGOTCHIBOT
-    if (page == LV_PG_MOGOTCHI) { if (lv_c17_alloc()) lv_mg_panel_row(row, y); return; }
+    if (page == LV_PG_MOGOTCHI) { if (lv_c17_bind(page)) lv_mg_panel_row(row, y); return; }
 #endif
 #if LV_CYD17_PANEL_TERM
-    if (page != LV_PG_CTL && lv_c17_alloc()) { lv_c17_row(row, y, page); return; }   /* alloc fail -> locked panel */
+    if (page != LV_PG_CTL && lv_c17_bind(page)) { lv_c17_row(row, y, page); return; }   /* alloc fail -> locked panel */
 #endif
     if (page == LV_PG_CTL || y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH) return;
     const uint16_t acc = lv_pg_fx_acc();

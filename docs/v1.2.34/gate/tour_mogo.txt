@@ -1,0 +1,28 @@
+t=0 BACKLIGHT 80% (duty 204/255) (SIM)
+t=0 CONTROLbot boot settings scan=0 vol=40 bri=80 chime=1 time=0 bar=3 tone=0 rain=1 rainmode=0
+t=9000 NVS lktheme=22 (SIM)
+DUMP still scr=2 seg=-1 clipframe=-1 t=10200
+OVL still
+t=10200 tap 120,140 -> pager-mogotchibot-wake (scr=2 seg=-1)
+DUMP awake_fed scr=2 seg=-1 clipframe=-1 t=12900
+OVL awake_fed
+DUMP awake_hun scr=2 seg=-1 clipframe=-1 t=15000
+OVL awake_hun
+t=15000 tap 220,280 -> mogosub-pin-down (scr=2 seg=-1)
+DUMP sel_scan scr=2 seg=-1 clipframe=-1 t=15450
+OVL sel_scan
+t=15450 tap 120,236 -> mg-scan (scr=2 seg=-1)
+DUMP after_scan_tap scr=2 seg=-1 clipframe=-1 t=15600
+OVL after_scan_tap
+t=15600 tap 120,216 -> mg-scan (scr=2 seg=-1)
+t=15750 tap 120,247 -> mg-stats (scr=2 seg=-1)
+DUMP sel_stats scr=2 seg=-1 clipframe=-1 t=15900
+OVL sel_stats
+t=15900 tap 120,236 -> mg-scan (scr=2 seg=-1)
+DUMP after_scan_done scr=2 seg=-1 clipframe=-1 t=17700
+OVL after_scan_done
+t=17700 tap 10,250 -> backbot-mogosub (scr=2 seg=-1)
+DUMP back scr=2 seg=-1 clipframe=-1 t=18000
+OVL back
+px pushed by overlays: 10185184
+MOUI tot=0 part=0

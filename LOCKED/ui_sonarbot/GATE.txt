@@ -1,0 +1,44 @@
+RADARbot/SONARbot D (full square grid + sonar pulse) gate — mock only, not in any bin
+PASS  D_after_radar@1x 240x320 (320, 240, 3)
+PASS  D_after_radar@3x 720x960 (960, 720, 3)
+PASS  D_after_radar@1x matches rgb
+PASS  D_after_radar@3x exact neighbor 3x
+PASS  D_prompt@1x 240x320 (320, 240, 3)
+PASS  D_prompt@3x 720x960 (960, 720, 3)
+PASS  D_prompt@1x matches rgb
+PASS  D_prompt@3x exact neighbor 3x
+PASS  D_home@1x 240x320 (320, 240, 3)
+PASS  D_home@3x 720x960 (960, 720, 3)
+PASS  D_home@1x matches rgb
+PASS  D_home@3x exact neighbor 3x
+PASS  D face corner is painted (full square grid), max=239
+PASS  A/stock home 0 px (D rename does not touch A)
+PASS  D home 0 px outside typist (outside=0)
+PASS  D home name changed (72 px, bbox typist only)
+PASS  D home diffs in name glyphs only bbox 63,226-81,234
+PASS  D after vs C after 0 px outside face+typist (out=0)
+PASS  D prompt vs after 0 px outside typist (face identical, out=0)
+PASS  D prompt typist changed (1664 px)
+PASS  D_interact@3x.mp4 exists
+PASS  D codec h264
+PASS  D pix_fmt yuv420p
+PASS  D 720x960
+PASS  D rgb frames 161 (~5.4s @30fps, covers one 2.2s sonar pulse)
+PASS  D video sonar motion in opening hold (max interframe 3996 px, mean 2749.6)
+PASS  D pulse frame 0 != frame 50 (pulse has moved)
+PASS  D first != last
+PASS  A/B/C stills remain in the out dir
+
+RESULT: PASS  29/29 checks, 0 failed
+
+## v1.2.34 firmware sim (2026-11-30)
+
+sim_rs_sample = cyd_livescan flags + LV_RS_SAMPLE=1, default ui=D.
+Scripts: sim_script_home.txt, sim_script_still.txt (SIM_RADAR_SEL=0), prompt via SIM_RADAR_VIEW=1.
+
+PASS  D_home_fw@1x vs stills/D_home@1x.png        0 px
+PASS  D_after_radar_fw@1x vs stills/D_after_radar@1x.png  0 px
+PASS  D_prompt_fw@1x vs stills/D_prompt@1x.png    0 px
+
+Firmware-path stills (LV_RS_SAMPLE=0, canned radio, no EX.DATA) are in docs/v1.2.34/renders/fw_sonar_*.png.
+Sim-only, not a board pass.

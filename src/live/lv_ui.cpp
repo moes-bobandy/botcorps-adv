@@ -817,7 +817,7 @@ void lv_ui_begin(void)
     lv_begin(&s_radio, ui_blit, th, millis(), cal_ok);
 #if LV_CYD27_LOGSUB
     lv_log_sd_hook = r_log_sd; lv_log_heap_hook = r_log_heap; lv_log_save_hook = r_log_save;
-    lv_log_pushf(LV_LOG_SYS, "BOOT v1.2.33 heap %uK", (unsigned)(ESP.getFreeHeap() / 1024));
+    lv_log_pushf(LV_LOG_SYS, "BOOT v1.2.34 heap %uK", (unsigned)(ESP.getFreeHeap() / 1024));
     lv_log_pushf(LV_LOG_SYS, "TOUCH cal %s", cal_ok ? "saved" : "missing");
 #endif
 #if LV_MO_INSIDE

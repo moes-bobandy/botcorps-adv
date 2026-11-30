@@ -705,7 +705,7 @@ static void lv_pg_enter(void)
 
 static void lv_pg_leave_cache(void)
 {
-    lv_pg_cache_end();
+    lv_pg_cache_end(); lv_c17_slide_end(lv_pg_page);
     lv_pg_free_cache();
     lv_cb_panel_free();
     lv_pg_dragging = false; lv_pg_drag = 0; lv_pg_anim = 0; lv_pg_pill_on = 0;
@@ -757,7 +757,7 @@ static void lv_pg_frame(bool full)
 #if LV_PG_PROF
             if (lv_pg_prof) { lv_pg_flip_log("slide"); lv_pg_prof = false; }
 #endif
-            lv_pg_cache_end();
+            lv_pg_cache_end(); lv_c17_slide_end(lv_pg_page);
         }
     }
     if (lv_pg_pill_on && (int32_t)(lv_now - lv_pg_pill_t) >= LV_PG_PILL_MS) { lv_pg_pill_on = 0; lv_pg_dirty = true; }
@@ -796,7 +796,12 @@ static const char *lv_pg_tap(int x, int y)
     if (lv_pg_anim) return "pager-busy";
 #if LV_NO_BANNER_BACK
     /* v1.2.32 (Mobandy 2026-11-29): on a pager sub-screen the LEFT pin strip (same 3 zones that cycle pages on the pager) is Back. */
-    if (lv_ls_active() || lv_rs_active() || lv_mg_active()) for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_L[i], x, y)) return lv_back();
+    if (lv_ls_active() || lv_rs_active() || lv_mg_active()) for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_L[i], x, y)) {
+#if LV_MOCK_RADAR_CLEAR
+        if (lv_rs_active()) { const char *b = lv_rs_back(); if (b) return b; }
+#endif
+        return lv_back();
+    }
 #endif
 #if LV_MOCK_MOGOTCHIBOT
     if (lv_mg_active()) {
@@ -913,7 +918,7 @@ static void lv_pg_touch(bool down, int x, int y)
 #if LV_PG_PROF
         if (lv_pg_prof) { lv_pg_flip_log("drag-cancel"); lv_pg_prof = false; }
 #endif
-        lv_pg_cache_end();
+        lv_pg_cache_end(); lv_c17_slide_end(lv_pg_page);
         lv_pg_dirty = true; /* snap back */
     }
 }

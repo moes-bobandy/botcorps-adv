@@ -21,6 +21,9 @@
 #ifndef LV_C17_CTL
 #define LV_C17_CTL 0   /* 1 = also overpaint the CONTROLbot panel (hides its live controls; extra mock only) */
 #endif
+#if !(LV_CYD17_PANEL_TERM || LV_CYD19_LOGBOT)
+static void lv_c17_slide_end(int keep_page) { (void)keep_page; }
+#endif
 #if LV_CYD17_PANEL_TERM || LV_CYD19_LOGBOT
 #define LV_C17_MS    45        /* ms per typed cell */
 #define LV_C17_PAUSE 4         /* extra cells of pause at end of each line */
@@ -45,17 +48,82 @@ static uint16_t lv_c17_role_px(int role, uint32_t T)
     }
 }
 /* v1.2.23: the 21,584 B panel buffer is heap, allocated on first pager panel draw (static .bss overflowed dram0 by 21,088 B).
- * lv_c17_alloc() false -> the caller leaves the locked panel (lv_pg_panel_fx_row falls through). lv_c17_buf keeps its name for lv_pager_log19.h. */
+ * lv_c17_alloc() false -> the caller leaves the locked panel (lv_pg_panel_fx_row falls through). lv_c17_buf keeps its name for lv_pager_log19.h.
+ * v1.2.34: a second 21,584 B typist slot is allocated only while a two-page slide is cached, so the landed page keeps
+ * its own plate (the readout shows the current bot, not the last one). The whole-page slide itself is unchanged from v1.2.33. */
+#define LV_C17_SLOTS 2
+#define LV_C17_BUF_B (sizeof(uint16_t) * (size_t)LV_CB_PH * (size_t)LV_CB_PW)
+static uint16_t (*lv_c17_slot[LV_C17_SLOTS])[LV_CB_PW] = {nullptr, nullptr};
+static int lv_c17_slot_pg[LV_C17_SLOTS] = {-1, -1};
+static int lv_c17_cur = 0;
 static uint16_t (*lv_c17_bufp)[LV_CB_PW] = nullptr;
 #define lv_c17_buf lv_c17_bufp
+static uint32_t lv_c17_key_[LV_C17_SLOTS] = {0xFFFFFFFFu, 0xFFFFFFFFu};
+static int lv_c17_keypg_[LV_C17_SLOTS] = {-1, -1};
+static int lv_c17_lastpg_[LV_C17_SLOTS] = {-1, -1};
+static uint32_t lv_c17_t0_[LV_C17_SLOTS];
+static int lv_c17_slotkey_[LV_C17_SLOTS] = {-1, -1};
+static int lv_c17_settled_[LV_C17_SLOTS];
+#define lv_c17_key      lv_c17_key_[lv_c17_cur]
+#define lv_c17_keypg    lv_c17_keypg_[lv_c17_cur]
+#define lv_c17_lastpg   lv_c17_lastpg_[lv_c17_cur]
+#define lv_c17_t0       lv_c17_t0_[lv_c17_cur]
+#define lv_c17_slotkey  lv_c17_slotkey_[lv_c17_cur]
+#define lv_c17_settled  lv_c17_settled_[lv_c17_cur]
+static void lv_c17_invalidate(void)
+{
+    for (int i = 0; i < LV_C17_SLOTS; ++i) lv_c17_key_[i] = 0xFFFFFFFFu;
+}
 static bool lv_c17_alloc(void)
 {
-    if (!lv_c17_bufp) lv_c17_bufp = (uint16_t (*)[LV_CB_PW])malloc(sizeof(uint16_t) * LV_CB_PH * LV_CB_PW);
+    if (!lv_c17_slot[0]) lv_c17_slot[0] = (uint16_t (*)[LV_CB_PW])malloc(LV_C17_BUF_B);
+    if (!lv_c17_bufp) lv_c17_bufp = lv_c17_slot[0];
+    return lv_c17_slot[0] != nullptr;
+}
+/* Bind the shared panel pointer to a per-page slot. Still pages stay on slot 0 (same pixels as v1.2.33).
+ * During a slide (lv_pg_cache_on) a second slot holds the other page so typist / LOGbot / MOGOTCHI / RADAR
+ * rasters run at most once per tick per page. If the second malloc fails, both pages share slot 0 (old path). */
+static bool lv_c17_bind(int page)
+{
+    if (!lv_c17_alloc()) return false;
+    int s = 0;
+    if (lv_pg_cache_on) {
+        if (lv_c17_slot_pg[0] == page) s = 0;
+        else if (lv_c17_slot[1] && lv_c17_slot_pg[1] == page) s = 1;
+        else if (lv_c17_slot_pg[0] < 0 || lv_c17_slot_pg[0] == page) s = 0;
+        else {
+            if (!lv_c17_slot[1]) lv_c17_slot[1] = (uint16_t (*)[LV_CB_PW])malloc(LV_C17_BUF_B);
+            s = lv_c17_slot[1] ? 1 : 0;
+        }
+    }
+    lv_c17_slot_pg[s] = page;
+    lv_c17_cur = s;
+    lv_c17_bufp = lv_c17_slot[s];
     return lv_c17_bufp != nullptr;
 }
-static uint32_t lv_c17_key = 0xFFFFFFFFu; static int lv_c17_keypg = -1;
-static int lv_c17_lastpg = -1; static uint32_t lv_c17_t0 = 0;
-static int lv_c17_slotkey = -1, lv_c17_settled = 0;
+/* After a slide: keep the landed page in slot 0 (typist clock included) and free the spare 21,584 B. */
+static void lv_c17_slide_end(int keep_page)
+{
+    if (lv_c17_slot[1] && lv_c17_slot_pg[1] == keep_page) {
+        uint16_t (*tmp)[LV_CB_PW] = lv_c17_slot[0];
+        lv_c17_slot[0] = lv_c17_slot[1];
+        lv_c17_slot[1] = tmp;
+        const int pg0 = lv_c17_slot_pg[0]; lv_c17_slot_pg[0] = lv_c17_slot_pg[1]; lv_c17_slot_pg[1] = pg0;
+        const uint32_t k0 = lv_c17_key_[0]; lv_c17_key_[0] = lv_c17_key_[1]; lv_c17_key_[1] = k0;
+        const int kp0 = lv_c17_keypg_[0]; lv_c17_keypg_[0] = lv_c17_keypg_[1]; lv_c17_keypg_[1] = kp0;
+        const int lp0 = lv_c17_lastpg_[0]; lv_c17_lastpg_[0] = lv_c17_lastpg_[1]; lv_c17_lastpg_[1] = lp0;
+        const uint32_t t0 = lv_c17_t0_[0]; lv_c17_t0_[0] = lv_c17_t0_[1]; lv_c17_t0_[1] = t0;
+        const int sk0 = lv_c17_slotkey_[0]; lv_c17_slotkey_[0] = lv_c17_slotkey_[1]; lv_c17_slotkey_[1] = sk0;
+        const int st0 = lv_c17_settled_[0]; lv_c17_settled_[0] = lv_c17_settled_[1]; lv_c17_settled_[1] = st0;
+    }
+    if (lv_c17_slot[1]) { free(lv_c17_slot[1]); lv_c17_slot[1] = nullptr; }
+    lv_c17_slot_pg[1] = -1;
+    lv_c17_key_[1] = 0xFFFFFFFFu; lv_c17_keypg_[1] = -1; lv_c17_lastpg_[1] = -1;
+    lv_c17_slotkey_[1] = -1; lv_c17_settled_[1] = 0;
+    lv_c17_cur = 0;
+    lv_c17_bufp = lv_c17_slot[0];
+    if (keep_page >= 0) lv_c17_slot_pg[0] = keep_page;
+}
 
 static inline uint16_t lv_c17_maxc(uint16_t a, uint16_t b)
 {
@@ -95,7 +163,7 @@ static const LvC17Page LV_C17_PG[7] = {
     { { "> GIBSONbot", "> role: home radar", "  3D tower scan view", "  tap tower: lock", "  tower height = RSSI", "> _" },               { 0, 1, 2, 2, 2, 3 } },
     { { "> TERMINALbot", "> role: term", "  sweep 10 device bots", "  scan lock zap purge", "  restart", "> _" },                          { 0, 1, 2, 2, 2, 3 } },
     { { "> CONTROLbot", "> role: ctl", "  radar sleep bright", "  recal rotate bar", "  exit", "> _" },                                   { 0, 1, 2, 2, 2, 3 } },
-    { { "> RADARbot", "> role: signal radar", "  passive listen only", "  tap chip: radar view", "  blip = device, dBm", "> _" },            { 0, 1, 2, 2, 2, 3 } },   /* MOCK ONLY: RADARbot panel text */
+    { { "> SONARbot", "> role: signal radar", "  passive listen only", "  tap chip: radar view", "  blip = device, dBm", "> _" },            { 0, 1, 2, 2, 2, 3 } },   /* v1.2.34: SONARbot (same length as RADARbot) */
     { { "> MOGOTCHIbot", "> role: scan pet", "  feeds on wifi/ble", "  handshakes level it", "  can die, re-hatch", "> _" },            { 0, 1, 2, 2, 2, 3 } },   /* MOCK ONLY */
 };
 
@@ -163,6 +231,7 @@ static void lv_c17_render(int page, int rel)
 static void lv_c17_row(uint16_t *row, int y, int page)
 {
     if (y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH || lv_c17_ix(page) < 0) return;
+    if (!lv_c17_bind(page)) return;
     if (page != lv_c17_lastpg) { lv_c17_lastpg = page; lv_c17_t0 = lv_now; lv_c17_key = 0xFFFFFFFFu; lv_c17_settled = 0; }
     {
         const int slot = lv_cb_slot();

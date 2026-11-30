@@ -13,7 +13,11 @@
  * scoreboard pop, no scrolling text) is untouched. A = RADARbot termlist (52b232e).
  * B = GIBSON scan-board chip panel (lv_rd_panel_buttons). C = home-board chip frames
  * with metallic faces (drawBotChipK / e_metal_face / hb_gib_face, variant O).
- * S = still home (pet frozen, terminal readout). MOCK ONLY, no bin. */
+ * S = still home (pet frozen, terminal readout).
+ * D/E = Tamagotchi-styled banners in the SAME LV_R_TICK {1,1,238,23} strip: the phrase
+ * pops in, then slides across and exits (no-scroll override for D/E only). D = P1
+ * printed icon-row + monochrome LCD well; E = Hungry/Happy meter (4 hearts + discipline
+ * bar) on a cooler LCD well. Controls stay the locked typist chips. MOCK ONLY, no bin. */
 #pragma once
 /* v1.2.32 firmware port: LV_MG_SAMPLE 0 (firmware) = the pet eats REAL Wi-Fi scan results: every AP a Wi-Fi scan returns
  * (any scan: this page's SCAN chip, LOGbot, GIBSON, RADARbot, auto re-scan) adds food; hunger drains with time. FED UP when
@@ -84,7 +88,7 @@ static void lv_mg_load(void)
 #endif
     lv_mg_apply_state(view);
 #if LV_MG_SAMPLE
-    if (lv_mg_ui() >= 1 && lv_mg_ui() <= 3 && lv_mg_view != LV_MG_DEAD && lv_mg_chip < 0)
+    if (lv_mg_ui() != 4 && lv_mg_view != LV_MG_DEAD && lv_mg_chip < 0)
         lv_mg_chip = LV_MG_SCAN;   /* stills: show the selected-control treatment */
     lv_mg_mat_t0 = 0;              /* scoreboard already materialized in the stills */
 #endif
@@ -133,7 +137,8 @@ static bool lv_mg_banner_active(void)
 {
     return lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_MOGOTCHI;
 }
-/* SIM_MOG_UI: A/1 terminal, B/2 GIBSON chip panel, C/3 home chip frames, S/4 still home. Default A. */
+/* SIM_MOG_UI: A/1 terminal, B/2 GIBSON chip panel, C/3 home chip frames, S/4 still home,
+ * D/5 Tamagotchi icon-row LCD banner, E/6 Tamagotchi meter LCD banner. Default A. */
 static int lv_mg_ui(void)
 {
 #if LV_MG_SAMPLE
@@ -141,6 +146,8 @@ static int lv_mg_ui(void)
         if (s[0] == 'B' || s[0] == 'b' || s[0] == '2') return 2;
         if (s[0] == 'C' || s[0] == 'c' || s[0] == '3') return 3;
         if (s[0] == 'S' || s[0] == 's' || s[0] == '4') return 4;
+        if (s[0] == 'D' || s[0] == 'd' || s[0] == '5') return 5;
+        if (s[0] == 'E' || s[0] == 'e' || s[0] == '6') return 6;
     }
 #endif
     return 1;
@@ -303,7 +310,7 @@ static void lv_mg_mark(LvBand *B, int x, int y, const char *lab)
 static const char *lv_mg_ui_lab(void)
 {
     const int u = lv_mg_ui();
-    return u == 2 ? "B" : u == 3 ? "C" : u == 4 ? "S" : "A";
+    return u == 2 ? "B" : u == 3 ? "C" : u == 4 ? "S" : u == 5 ? "D" : u == 6 ? "E" : "A";
 }
 /* termlist glyph path, copied from lv_rs_gput / lv_rs_gchar (52b232e lv_pager_radar.h) */
 static void lv_mg_gput(uint16_t c, int px, int py)
@@ -635,6 +642,202 @@ static void lv_mg_scoreboard(LvBand &B, int x0, int y0, int x1, int y1, uint16_t
                 plot(gx + cx * sc + dx, ty + cy * sc + dy, ink);
     }
 }
+
+/* D/E Tamagotchi banner: same LV_R_TICK strip. Phrase pops in, slides across, exits.
+ * Icon and heart accents from P1 1996 layout (food/light/play/medicine; 4 hunger hearts;
+ * discipline bar). House 5x7 / 3x5 only, LCD-dot treatment. */
+#define LV_MG_DE_PER  2100u
+#define LV_MG_DE_AP0  120u
+#define LV_MG_DE_AP1  240u
+#define LV_MG_DE_HOLD 1000u
+#define LV_MG_DE_GONE 1900u
+static void lv_mg_de_phase(int exit_dist, int *show, int *dim, int *ox)
+{
+    /* exit_dist = pixels the left edge must travel to leave the well, so the slide fills GONE-HOLD. */
+    const uint32_t t0 = lv_mg_t0 ? lv_mg_t0 : lv_now;
+    const uint32_t ph = (uint32_t)(lv_now - t0) % LV_MG_DE_PER;
+    *show = 1; *dim = 0; *ox = 0;
+    if (ph < LV_MG_DE_AP0) { *show = 0; return; }
+    if (ph < LV_MG_DE_AP1) { *dim = 1; return; }
+    if (ph < LV_MG_DE_HOLD) return;
+    if (ph < LV_MG_DE_GONE) {
+        const int travel = exit_dist < 1 ? 1 : exit_dist;
+        *ox = (int)(ph - LV_MG_DE_HOLD) * travel / (int)(LV_MG_DE_GONE - LV_MG_DE_HOLD);
+        return;
+    }
+    *show = 0;
+}
+static void lv_mg_lcd_pix(LvBand &B, int x, int y, uint16_t c, int cx0, int cy0, int cx1, int cy1)
+{
+    if (x < cx0 || x > cx1 || y < cy0 || y > cy1) return;
+    b_pix(B, x, y, c);
+}
+/* House 5x7 at `sc`, each on-pixel is an sc x sc LCD cell. Clipped to the LCD well. */
+static void lv_mg_lcd_text(LvBand &B, const char *msg, int tx, int ty, uint16_t ink, int sc,
+                           int cx0, int cy0, int cx1, int cy1)
+{
+    if (!msg) return;
+    const int gw = 6 * sc;
+    for (int i = 0; msg[i]; ++i) {
+        int ch = (unsigned char)msg[i]; if (ch < 0x20 || ch > 0x7e) ch = '?';
+        const uint8_t *g = LV_GLCD + (ch - 0x20) * 5;
+        const int gx = tx + i * gw;
+        for (int cx = 0; cx < 5; ++cx) for (int cy = 0; cy < 7; ++cy) if (g[cx] >> cy & 1)
+            for (int dy = 0; dy < sc; ++dy) for (int dx = 0; dx < sc; ++dx) {
+                /* leave the far corner of each 2x2 cell a touch dimmer: LCD-segment bevel */
+                uint16_t p = ink;
+                if (sc >= 2 && dx == sc - 1 && dy == sc - 1) p = lv_dim(ink, 6, 8);
+                lv_mg_lcd_pix(B, gx + cx * sc + dx, ty + cy * sc + dy, p, cx0, cy0, cx1, cy1);
+            }
+    }
+}
+static void lv_mg_icon7(LvBand &B, int x, int y, const uint8_t *rows, uint16_t c)
+{
+    for (int r = 0; r < 7; ++r) for (int b = 0; b < 7; ++b)
+        if (rows[r] & (1 << (6 - b))) b_pix(B, x + b, y + r, c);
+}
+static void lv_mg_heart5(LvBand &B, int x, int y, int fill, uint16_t c)
+{
+    /* P1 Hungry / Happy meter hearts: filled vs empty outline, 5x5 LCD dots */
+    static const uint8_t F[5] = { 0x0A, 0x1F, 0x1F, 0x0E, 0x04 };
+    static const uint8_t E[5] = { 0x0A, 0x15, 0x11, 0x0A, 0x04 };
+    const uint8_t *g = fill ? F : E;
+    for (int r = 0; r < 5; ++r) for (int b = 0; b < 5; ++b)
+        if (g[r] & (1 << (4 - b))) b_pix(B, x + b, y + r, c);
+}
+static void lv_mg_face5(LvBand &B, int x, int y, int happy, uint16_t c)
+{
+    /* P1 Attention pair (happy / sad), 5x5 */
+    static const uint8_t H[5] = { 0x0A, 0x00, 0x11, 0x0A, 0x04 };
+    static const uint8_t S[5] = { 0x0A, 0x00, 0x04, 0x0A, 0x11 };
+    const uint8_t *g = happy ? H : S;
+    for (int r = 0; r < 5; ++r) for (int b = 0; b < 5; ++b)
+        if (g[r] & (1 << (4 - b))) b_pix(B, x + b, y + r, c);
+}
+/* P1 1996 top icon row, L→R: Food (fork+knife), Light (bulb), Play (bat+ball), Medicine (syringe).
+ * Bitmaps reduced from the official-style P1 faceplate (cctp506m tama-sm / architecture diagram). */
+static const uint8_t LV_MG_IC_FOOD[7] = { 0x54, 0x54, 0x54, 0x5C, 0x50, 0x50, 0x60 };
+static const uint8_t LV_MG_IC_LITE[7] = { 0x14, 0x2A, 0x1C, 0x22, 0x22, 0x1C, 0x08 };
+static const uint8_t LV_MG_IC_PLAY[7] = { 0x02, 0x05, 0x09, 0x10, 0x20, 0x40, 0x03 };
+static const uint8_t LV_MG_IC_MEDS[7] = { 0x68, 0x30, 0x1A, 0x0C, 0x06, 0x03, 0x01 };
+static int lv_mg_hearts_n(void)
+{
+    /* P1 Hungry meter is 4 hearts in 25% steps. FED UP (86) reads full; NEED SCAN (12) reads one. */
+    if (lv_mg_hun >= 75) return 4;
+    if (lv_mg_hun >= 50) return 3;
+    if (lv_mg_hun >= 25) return 2;
+    if (lv_mg_hun >= 1)  return 1;
+    return 0;
+}
+static void lv_mg_banner_de(LvBand &B, int x0, int y0, int x1, int y1, int which)
+{
+    /* which 5 = D (P1 icon-row + warm LCD well), 6 = E (meter hearts + cooler LCD well). */
+    const uint16_t acc = lv_hex(lv_theme_at(lv_theme, 8, 8));
+    const uint16_t ink_t = lv_hex(lv_cb_g_ink);
+    const uint32_t bg32 = lv_cb_g_bg, acc32 = lv_theme_at(lv_theme, 8, 8);
+    if (which == 5) {
+        /* D: P1 yellow icon-row (light theme tint) over a warm olive LCD well, gold eggshell frame.
+         * lv_mix3(a,b,n,d) lerps toward b, so keep the Tamagotchi LCD colors as the target. */
+        const uint16_t row = lv_hex(lv_mix3(acc32, 0xE8D85A, 88, 100));
+        const uint16_t well_a = lv_hex(lv_mix3(bg32, 0xD0DCA8, 90, 100));
+        const uint16_t well_b = lv_hex(lv_mix3(bg32, 0xC0D090, 90, 100));
+        const uint16_t ink = lv_hex(lv_mix3(lv_cb_g_ink, 0x2A2C18, 92, 100));
+        const uint16_t gold = lv_hex(lv_mix3(acc32, 0xD4C070, 80, 100));
+        const uint16_t idim = lv_hex(lv_mix3(acc32, 0x2A2C18, 88, 100));
+        const uint16_t isel = lv_hex(lv_mix3(acc32, 0x14140C, 92, 100));
+        b_fill(B, x0, y0, x1 - x0 + 1, y1 - y0 + 1, row);
+        const int ly0 = y0 + 8, ly1 = y1 - 1;
+        /* faint P1-style checker in the LCD well (printed card showing through) */
+        for (int y = ly0; y <= ly1; ++y) for (int x = x0 + 1; x < x1; ++x) {
+            const int chk = ((x / 4) + (y / 4)) & 1;
+            b_pix(B, x, y, chk ? well_a : well_b);
+        }
+        for (int x = x0; x <= x1; ++x) { b_pix(B, x, y0, gold); b_pix(B, x, y1, gold); b_pix(B, x, ly0, gold); }
+        for (int y = y0; y <= y1; ++y) { b_pix(B, x0, y, gold); b_pix(B, x1, y, gold); }
+        /* recessed LCD lip */
+        if (ly0 + 1 <= ly1) for (int x = x0 + 1; x < x1; ++x) b_pix(B, x, ly0 + 1, lv_dim(well_b, 6, 8));
+        const uint8_t *ics[4] = { LV_MG_IC_FOOD, LV_MG_IC_LITE, LV_MG_IC_PLAY, LV_MG_IC_MEDS };
+        const int iy = y0;
+        int ix = x0 + 18;
+        for (int i = 0; i < 4; ++i, ix += 36) {
+            /* FED UP highlights Food, the first P1 care icon, like the original cursor invert */
+            const int sel = (i == 0 && lv_mg_view == LV_MG_FED);
+            if (sel) {
+                for (int yy = 0; yy < 7; ++yy) for (int xx = -1; xx < 8; ++xx)
+                    b_pix(B, ix + xx, iy + yy, isel);
+                lv_mg_icon7(B, ix, iy, ics[i], row);
+            } else {
+                lv_mg_icon7(B, ix, iy, ics[i], idim);
+            }
+        }
+        /* Attention pair, far right of the icon row: happy lit when FED UP (not calling) */
+        const uint16_t fc = (lv_mg_view == LV_MG_FED) ? isel : idim;
+        const uint16_t fcd = idim;
+        lv_mg_face5(B, x1 - 48, y0 + 1, 1, fc);
+        lv_mg_face5(B, x1 - 41, y0 + 1, 0, fcd);
+        b_text35(B, x0 + 3, y0 + 1, "D", idim);
+#if LV_MG_SAMPLE
+        b_text35(B, x1 - 30, y0 + 1, "EX.DATA", idim);
+#endif
+        const char *msg = lv_mg_line();
+        const int sc = 2, gw = 6 * sc, tw = (int)strlen(msg) * gw, th = 7 * sc;
+        const int cx0 = x0 + 2, cy0 = ly0 + 2, cx1 = x1 - 2, cy1 = y1 - 1;
+        const int tx0 = x0 + ((x1 - x0 + 1) - tw) / 2;
+        const int ty = cy0 + ((cy1 - cy0 + 1) - th) / 2;
+        int show, dim, ox;
+        lv_mg_de_phase(cx1 - tx0 + 2, &show, &dim, &ox);
+        if (show) {
+            uint16_t c = dim ? lv_dim(ink, 4, 8) : ink;
+            lv_mg_lcd_text(B, msg, tx0 + ox, ty, c, sc, cx0, cy0, cx1, cy1);
+        }
+        (void)ink_t; (void)acc;
+        return;
+    }
+    /* E: cooler monochrome LCD well, Hungry 4-hearts + discipline bar accents, same pop-slide-exit. */
+    /* cooler grey-green LCD (no printed yellow card). mix toward the LCD colors. */
+    const uint16_t well = lv_hex(lv_mix3(bg32, 0xB8C4A8, 88, 100));
+    const uint16_t well2 = lv_hex(lv_mix3(bg32, 0xA8B498, 88, 100));
+    const uint16_t ink = lv_hex(lv_mix3(lv_cb_g_ink, 0x1C2218, 92, 100));
+    const uint16_t fr = lv_hex(lv_mix3(acc32, 0x6A7460, 70, 100));
+    const uint16_t dimc = lv_hex(lv_mix3(acc32, 0x5A6454, 70, 100));
+    b_fill(B, x0, y0, x1 - x0 + 1, y1 - y0 + 1, well);
+    /* faint LCD row grain, no printed checker — this is the meter screen itself */
+    for (int y = y0 + 1; y < y1; ++y) if ((y & 1) == 0)
+        for (int x = x0 + 1; x < x1; ++x) b_pix(B, x, y, well2);
+    for (int x = x0; x <= x1; ++x) { b_pix(B, x, y0, fr); b_pix(B, x, y1, fr); }
+    for (int y = y0; y <= y1; ++y) { b_pix(B, x0, y, fr); b_pix(B, x1, y, fr); }
+    /* left: HUN + 4 hearts (P1 Hungry meter) */
+    b_text35(B, x0 + 3, y0 + 3, "HUN", ink);
+    const int hn = lv_mg_hearts_n();
+    for (int i = 0; i < 4; ++i) lv_mg_heart5(B, x0 + 3 + i * 6, y0 + 10, i < hn, ink);
+    /* right: DIS bar at 0/25/50/75/100 (lvl 1..3 maps to 25/50/75; FED mock is lvl 3 = 75) */
+    b_text35(B, x1 - 46, y0 + 3, "DIS", ink);
+    const int segs = (lv_mg_lvl <= 0) ? 0 : (lv_mg_lvl >= 4) ? 4 : lv_mg_lvl;
+    const int bx = x1 - 46, by = y0 + 11;
+    for (int i = 0; i < 4; ++i) {
+        const uint16_t bc = (i < segs) ? ink : dimc;
+        for (int yy = 0; yy < 3; ++yy) for (int xx = 0; xx < 6; ++xx)
+            if (i < segs || xx == 0 || xx == 5 || yy == 0 || yy == 2)
+                b_pix(B, bx + i * 8 + xx, by + yy, bc);
+    }
+    lv_mg_mark(&B, x0 + 3, y1 - 6, "E");
+#if LV_MG_SAMPLE
+    b_text35(B, x1 - 30, y1 - 6, "EX.DATA", dimc);
+#endif
+    const char *msg = lv_mg_line();
+    const int sc = 2, gw = 6 * sc, tw = (int)strlen(msg) * gw, th = 7 * sc;
+    /* appear centered in the banner (same as A/B/C); clip so hearts / DIS stay put as it slides */
+    const int cx0 = x0 + 30, cy0 = y0 + 2, cx1w = x1 - 50, cy1 = y1 - 2;
+    const int mid_w = cx1w - cx0 + 1;
+    const int tx0 = x0 + ((x1 - x0 + 1) - tw) / 2;
+    const int ty = cy0 + ((cy1 - cy0 + 1) - th) / 2;
+    int show, dim, ox;
+    lv_mg_de_phase(cx1w - tx0 + 2, &show, &dim, &ox);
+    if (show) {
+        uint16_t c = dim ? lv_dim(ink, 4, 8) : ink;
+        lv_mg_lcd_text(B, msg, tx0 + ox, ty, c, sc, cx0, cy0, cx1w, cy1);
+    }
+}
 static void lv_mg_banner_draw(LvBand &B)
 {
     lv_mg_load();
@@ -684,6 +887,7 @@ static void lv_mg_banner_draw(LvBand &B)
 #endif
         return;
     }
+    if (ui == 5 || ui == 6) { lv_mg_banner_de(B, x0, y0, x1, y1, ui); return; }
     /* C: home-board chip chrome in the ticker — dark body, gold meander header, silk well, scoreboard on the metal.
      * Meander is 4 px so the locked 5x7-x2 scoreboard (16 px at ty=8) clears it and the 23 px banner. */
     {

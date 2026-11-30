@@ -29,8 +29,8 @@ static bool lv_rs_sel_have = false; static uint8_t lv_rs_sel_mac[6]; static int 
 static bool lv_rs_sel_ble = false; static uint32_t lv_rs_sel_kseq = 0; static int lv_rs_sel_cur = -127, lv_rs_sel_prev = -127;
 static int lv_rs_trend(void) { return (lv_rs_sel_cur > -127 && lv_rs_sel_prev > -127) ? lv_rs_sel_cur - lv_rs_sel_prev : 0; }
 static inline bool lv_rs_active(void) { return lv_rs_on && lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_RADAR; }
-static void lv_rs_enter(void) { lv_rs_on = true; lv_rs_t0 = lv_now; lv_rs_sel_have = false; lv_rs_sel_id = -1; lv_rs_sel_cur = lv_rs_sel_prev = -127; lv_c17_key = 0xFFFFFFFFu; lv_pg_dirty = true; }
-static void lv_rs_leave(void) { lv_rs_on = false; lv_c17_key = 0xFFFFFFFFu; lv_pg_dirty = true; }
+static void lv_rs_enter(void) { lv_rs_on = true; lv_rs_t0 = lv_now; lv_rs_sel_have = false; lv_rs_sel_id = -1; lv_rs_sel_cur = lv_rs_sel_prev = -127; lv_c17_invalidate(); lv_pg_dirty = true; }
+static void lv_rs_leave(void) { lv_rs_on = false; lv_c17_invalidate(); lv_pg_dirty = true; }
 
 #define LV_RS_BLAZE_PINK 0xFF1F8E   /* "Blaze Pink": one flat solid face colour (hot pink, the pink sibling of BLAZE ORANGE #FF6D00) */
 #define LV_RS_SWEEP_MS 2600
@@ -245,7 +245,8 @@ static void lv_rs_panel_render(void)
 }
 static void lv_rs_panel_row(uint16_t *row, int y)
 {
-    if (y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH || !lv_c17_bufp) return;
+    if (y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH) return;
+    if (!lv_c17_bind(LV_PG_RADAR)) return;
     if (y == LV_CB_PY0) lv_rs_panel_render();   /* rebuild once per frame, on the first panel row */
     memcpy(row + LV_CB_PX0, lv_c17_buf[y - LV_CB_PY0], LV_CB_PW * 2);
 }

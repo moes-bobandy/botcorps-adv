@@ -475,7 +475,8 @@ static void lv_mg_panel_render(void)
 }
 static void lv_mg_panel_row(uint16_t *row, int y)
 {
-    if (y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH || !lv_c17_bufp) return;
+    if (y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH) return;
+    if (!lv_c17_bind(LV_PG_MOGOTCHI)) return;
     if (y == LV_CB_PY0) lv_mg_panel_render();
     memcpy(row + LV_CB_PX0, lv_c17_buf[y - LV_CB_PY0], LV_CB_PW * 2);
 }
@@ -484,12 +485,12 @@ static void lv_mg_panel_row(uint16_t *row, int y)
 static void lv_mg_wake(void)
 {
     lv_mg_awake = true; lv_mg_t0 = lv_now; lv_mg_mat_t0 = lv_now; lv_mg_flash_id = -1;
-    lv_c17_key = 0xFFFFFFFFu; lv_pg_dirty = true;
+    lv_c17_invalidate(); lv_pg_dirty = true;
 }
 static void lv_mg_sleep(void)
 {
     lv_mg_awake = false; lv_mg_flash_id = -1;
-    lv_c17_key = 0xFFFFFFFFu; lv_pg_dirty = true;
+    lv_c17_invalidate(); lv_pg_dirty = true;
 }
 /* RIGHT pin strip on the awake screen: step the selection (same law as the RADARbot termlist lv_rs_step: wraps; with nothing
  * selected, down picks the top row and up picks the bottom row). Selection only, no action. */

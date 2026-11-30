@@ -587,24 +587,41 @@ static int lv_pg_off_now(void)
     return (int)lroundf((lv_pg_dir > 0 ? -1.f : 1.f) * (float)LV_PG_BOUNCE * u);
 }
 
+/* Slide a single inclusive window [x0..x1] by `off` px (same sign as the 240-wide pager off).
+ * out starts as ra. off < 0 : A exits left, B enters from the right. */
+static void lv_pg_splice_win(uint16_t *out, const uint16_t *ra, const uint16_t *rb, int x0, int x1, int off)
+{
+    const int w = x1 - x0 + 1;
+    if (w <= 0) return;
+    if (off <= -w || off >= w) { memcpy(out + x0, rb + x0, (size_t)w * 2); return; }
+    if (off == 0) return;
+    if (off < 0) {
+        const int k = -off;
+        memmove(out + x0, ra + x0 + k, (size_t)(w - k) * 2);
+        memcpy(out + x0 + (w - k), rb + x0, (size_t)k * 2);
+    } else {
+        memmove(out + x0 + off, ra + x0, (size_t)(w - off) * 2);
+        memcpy(out + x0, rb + x0 + (w - off), (size_t)off * 2);
+    }
+}
+
 static void lv_pg_scene_row(LvBand &B, int page_a, int page_b, int off)
 {
     uint16_t ra[240], rb[240], out[240];
+    /* Map the 240 px page off onto each window so both finish together (Mobandy 2026-11-30:
+     * only the face and the terminal readout move; shell / pins / banner / pips stay put). */
+    const int foff = (int)lroundf((float)off * (float)LV_PG_FX_S / 240.f);
+    const int poff = (int)lroundf((float)off * (float)LV_CB_PW / 240.f);
     for (int y = B.y0; y < B.y0 + B.h; ++y) {
         lv_pg_compose_row(ra, y, page_a, lv_pg_set[0]);
-        if (off == 0) memcpy(out, ra, sizeof out);
-        else {
-            lv_pg_compose_row(rb, y, page_b, lv_pg_set[1]);
-            /* off < 0 : A slides left, B enters from the right */
-            if (off <= -240) memcpy(out, rb, sizeof out);
-            else if (off >= 240) memcpy(out, rb, sizeof out);
-            else if (off < 0) {
-                const int k = -off;
-                memcpy(out, ra + k, (240 - k) * 2);
-                memcpy(out + (240 - k), rb, k * 2);
-            } else {
-                memcpy(out, rb + (240 - off), off * 2);
-                memcpy(out + off, ra, (240 - off) * 2);
+        memcpy(out, ra, sizeof out);
+        if (off != 0) {
+            const bool face = (y >= LV_PG_FX_Y0 && y <= LV_PG_FX_Y1);
+            const bool pan  = (y >= LV_CB_PY0 && y < LV_CB_PY0 + LV_CB_PH);
+            if (face || pan) {
+                lv_pg_compose_row(rb, y, page_b, lv_pg_set[1]);
+                if (face) lv_pg_splice_win(out, ra, rb, LV_PG_FX_X0, LV_PG_FX_X0 + LV_PG_FX_S - 1, foff);
+                if (pan)  lv_pg_splice_win(out, ra, rb, LV_CB_PX0, LV_CB_PX0 + LV_CB_PW - 1, poff);
             }
         }
         lv_pg_pills_row(out, y);   /* chrome: the chips stay put while the pages slide */
@@ -667,7 +684,12 @@ static void lv_pg_blit(int a, int b, int off, bool full)
      * Entry/return used that path (lv_pg_entry_full), so the stale still banner sat on
      * the glass until the (slow) full push finished and lv_ticker_tick ran after it.
      * Band-split + early ticker (lv_pg_frame) paints the current banner first. */
-    if (full || off != 0) {   /* band split: banner interior x1..238 y1..23 is not sent; ticker fills it */
+    if (off != 0) {
+        /* v1.2.33 slide fix: only the face and the terminal readout are pushed. The shell, pins,
+         * banner/ticker and pips stay on the glass from the still of the from-page. */
+        lv_render(lv_blit_hw, LvRect{LV_PG_FX_X0, LV_PG_FX_Y0, LV_PG_FX_X0 + LV_PG_FX_S - 1, LV_PG_FX_Y1}, lv_pg_scene, &c);
+        lv_render(lv_blit_hw, LvRect{LV_CB_PX0, LV_CB_PY0, LV_CB_PX0 + LV_CB_PW - 1, LV_CB_PY0 + LV_CB_PH - 1}, lv_pg_scene, &c);
+    } else if (full) {   /* band split: banner interior x1..238 y1..23 is not sent; ticker fills it */
         lv_render(lv_blit_hw, LvRect{0, 0, 239, 0}, lv_pg_scene, &c);
         lv_render(lv_blit_hw, LvRect{0, 1, 0, 23}, lv_pg_scene, &c);
         lv_render(lv_blit_hw, LvRect{239, 1, 239, 23}, lv_pg_scene, &c);
@@ -705,7 +727,7 @@ static void lv_pg_enter(void)
 
 static void lv_pg_leave_cache(void)
 {
-    lv_pg_cache_end();
+    lv_pg_cache_end(); lv_c17_slide_end(lv_pg_page);
     lv_pg_free_cache();
     lv_cb_panel_free();
     lv_pg_dragging = false; lv_pg_drag = 0; lv_pg_anim = 0; lv_pg_pill_on = 0;
@@ -757,7 +779,7 @@ static void lv_pg_frame(bool full)
 #if LV_PG_PROF
             if (lv_pg_prof) { lv_pg_flip_log("slide"); lv_pg_prof = false; }
 #endif
-            lv_pg_cache_end();
+            lv_pg_cache_end(); lv_c17_slide_end(lv_pg_page);
         }
     }
     if (lv_pg_pill_on && (int32_t)(lv_now - lv_pg_pill_t) >= LV_PG_PILL_MS) { lv_pg_pill_on = 0; lv_pg_dirty = true; }
@@ -781,7 +803,8 @@ static void lv_pg_frame(bool full)
     if (lv_cb_flash_on && (int32_t)(lv_now - lv_cb_flash_t) >= 130) {
         lv_cb_flash_on = false; lv_pg_dirty = true;
     }
-    if (!banner_first) lv_ticker_tick();
+    /* During a swipe the banner stays put (Mobandy 2026-11-30); ticker resumes on the landed still. */
+    if (!banner_first && !lv_pg_anim && !lv_pg_dragging) lv_ticker_tick();
 }
 
 static void lv_pg_pill_go(int pill, int dir)
@@ -913,7 +936,7 @@ static void lv_pg_touch(bool down, int x, int y)
 #if LV_PG_PROF
         if (lv_pg_prof) { lv_pg_flip_log("drag-cancel"); lv_pg_prof = false; }
 #endif
-        lv_pg_cache_end();
+        lv_pg_cache_end(); lv_c17_slide_end(lv_pg_page);
         lv_pg_dirty = true; /* snap back */
     }
 }

@@ -135,6 +135,7 @@ static void mo3_files(LvBand &B, int i, int x0, int x1, int ylo, int yhi, uint16
 {
     if (yhi - ylo < 6 || x1 - x0 < 3) return;
     if (!b_yhit(B, ylo - 1, yhi + 1)) return;   /* v1.2.11 speed: every pixel is clipped to ylo..yhi (+1 outline) */
+    if (x1 < B.x0 || x0 >= B.x0 + B.w) return;   /* v1.2.34 dojo-lag: the list is wholly outside this band (writes already clipped) */
     const int fw = x1 - x0 + 1, rowh = fw >= 40 ? 15 : fw >= 22 ? 8 : 4;
     const int pos = (int)(lv_now / 1000.0f * speed) + MO_EID[i] * 37, base = pos / rowh, frac = pos % rowh;
     for (int k = 0;; ++k) { const int y = ylo + 2 - frac + k * rowh; if (y > yhi) break; const int e = (base + k) % 8; const char *nm = MO_ITEM_K[i][e];   /* real KEY (was a made-up file name) */
@@ -216,6 +217,9 @@ static void mo11_tower_fx(LvBand &B, const LvTower &T)
     const int bx0 = x0 + (int)lv_lroundf((T.bx0 - x0) * kd), bx1 = x1 + (int)lv_lroundf((T.bx1 - x1) * kd), byt = yt + (int)lv_lroundf((T.byt - yt) * kd), byb = yb + (int)lv_lroundf((T.byb - yb) * kd);
     const float t = lv_now / 1000.0f;
     const int yv = yb < 246 || !open ? yb : 246;   /* visible bottom of the body (the open panel covers 247..) */
+    /* v1.2.34 dojo-lag: skip this pillar when its cap, sides, front and contact shadow all miss the band (writes already clip). 16 px pad covers mo3_shadow (x1+6, yb+3) and side-face overhang. */
+    { int xa = x0 < bx0 ? x0 : bx0, xb = x1 > bx1 ? x1 : bx1, ya = yt < byt ? yt : byt, yb2 = yv > byb ? yv : byb; if (yb > yb2) yb2 = yb;
+      if (xb + 16 < B.x0 || xa - 16 >= B.x0 + B.w || yb2 + 16 < B.y0 || ya - 16 >= B.y0 + B.h) return; }
     const int S = mo_embS4(i, fw); mo_ui_a = a;
     const int L = MO_BODY >= 4 ? 3 : (MO_LOOKOF[i] == 1 ? 1 : 3);   /* towers3c: all 18 take the new body; MO_LOOKOF still picks the height group */   /* v5d: the 5 HIGH towers = T1 black Matrix code glass, the other 13 = see-through wood (T3) */
     if (L == 1) {

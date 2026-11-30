@@ -1,0 +1,10 @@
+tick 300
+motion 1
+theme 22
+page 6
+pgstate
+tickto 11130
+recstart cycle
+tickto 13630
+recstop
+dump last

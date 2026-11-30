@@ -1,7 +1,12 @@
 MOGOTCHIbot AWAKE UI mock gate (host sim, real C++ renderer). SIM-ONLY, not a board pass. MOCK ONLY, not in any bin.
 base: v1.2.32 ceae9db, branch backup/cyd-mogo-awake-ui-2026-11-29
 
-@3x PNGs are a pixel-exact 3x nearest-neighbor expansion of @1x (0 px) on all four stills.
-Pet face window (65,88)-(174,197) is 0 px between A, B and C (same t=9900, theme 22, FED UP). S differs (no rain, no breath, no blink) as intended.
+@3x PNGs are a pixel-exact 3x nearest-neighbor expansion of @1x (0 px) on A, B, C, S, D and E.
+Pet face window (65,88)-(174,197) is 0 px between A, B, C, D and E (same t=9900, theme 22, FED UP). S differs (no rain, no breath, no blink) as intended.
+D typist plate is 0 px vs E (both use the locked awake-base chips). D/E banners differ from each other and from A (every banner pixel).
 
-Theme 22 VAPOR GRID. SIM_MOG_STATE=0 (FED UP). SCAN is selected on A/B/C so the selected-control treatment is visible.
+D/E motion (portrait @3x MP4, 720x960, h264 yuv420p, 30 fps, flags=neighbor): 84 frames / 2.8 s, one appear → hold → slide-right-exit cycle plus the next pop-in. Banner strip only; icon-row / hearts stay put.
+
+Theme 22 VAPOR GRID. SIM_MOG_STATE=0 (FED UP). SCAN is selected on A/B/C/D/E so the selected-control treatment is visible.
+
+S (still home) was already delivered in 7fc46dc; no later S-fix brief was found. A/B/C/S hashes are unchanged from that commit.

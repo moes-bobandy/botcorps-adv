@@ -1,0 +1,14 @@
+tick 300
+motion 1
+theme 22
+page 6
+pgstate
+tap 120 140
+tap 220 280
+tickto 9900
+pgstate
+dump shot
+tickto 11130
+recstart cycle
+tickto 13630
+recstop

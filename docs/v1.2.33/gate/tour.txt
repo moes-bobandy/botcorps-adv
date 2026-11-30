@@ -1,0 +1,27 @@
+tick 300
+motion 1
+theme 22
+page 6
+tick 40
+dump fw_still
+tap 120 140
+tick 40
+dump fw_awake
+tap 220 280
+tick 20
+tap 220 280
+tick 20
+tap 220 100
+tick 20
+dump fw_awake_sel
+tap 30 150
+tick 5
+tap 120 236
+tick 300
+dump fw_scan
+tap 10 100
+tick 20
+dump fw_back
+tap 220 100
+tick 40
+pgstate

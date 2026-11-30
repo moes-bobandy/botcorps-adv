@@ -1,0 +1,38 @@
+F awake screen gate: v1.2.33 (fw flags + LV_MG_SAMPLE=1, tap face to wake, right-pin down selects SCAN, t=9900) vs 989b337 mock sim (SIM_MOG_UI=F), one fresh run per theme.
+theme diff_px diff_px_outside_removed_E_mark(x4..6,y17..21)
+0 10 0
+1 10 0
+2 10 0
+3 10 0
+4 10 0
+5 10 0
+6 10 0
+7 10 0
+8 10 0
+9 10 0
+10 10 0
+11 10 0
+12 10 0
+13 10 0
+14 18144 18130  (theme 14 removed: v1.2.33 shows IR WHITE-HOT 17; new t14 frame == new t17 frame, 0 bytes)
+15 10 0
+16 10 0
+17 10 0
+18 10 0
+19 10 0
+20 10 0
+21 10 0
+22 10 0
+23 10 0
+24 10 0
+25 10 0
+26 10 0
+27 10 0
+28 10 0
+29 10 0
+30 10 0
+31 10 0
+32 10 0
+33 10 0
+34 10 0
+Delivered F_ctrlA_bannerE@1x.png vs v1.2.33 (theme 22): 10 px, bbox (4,17)-(6,21) = the removed "E" variant mark only. F@3x.mp4 cycle (84 frames): 840 px total, same bbox only.

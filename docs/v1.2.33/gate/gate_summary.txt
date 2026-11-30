@@ -1,0 +1,25 @@
+GATE A: v1.2.33 fw-flag sim vs base, 35-theme script (630 dumps). Theme 14 (removed) excluded from the count, its diff listed separately.
+screen ref themes_compared diff_px theme14_diff_px bbox_union
+dl ceae9db 34 0 2935 -
+dlplay ceae9db 34 0 2935 -
+g2 ceae9db 34 0 630 -
+gib ceae9db 34 0 3431 -
+gibdeck ceae9db 34 0 3214 -
+logsub ceae9db 34 42 8726 (62, 47, 66, 53)
+mo ceae9db 34 0 0 -
+p0 ceae9db 34 331979 23178 (65, 88, 174, 197)
+p1 ceae9db 34 0 12461 -
+p2 ceae9db 34 0 12356 -
+p3 ceae9db 34 0 26994 -
+p4 ceae9db 34 0 12060 -
+p5 ceae9db 34 0 12127 -
+rsfind 52b232e 34 0 18041 -
+rslist 52b232e 34 0 18101 -
+rsmain 52b232e 34 0 14000 -
+rsradar 52b232e 34 0 17868 -
+rstrack 52b232e 34 0 18014 -
+
+GATE B: MOGOTCHIbot v1.2.33 (LV_MG_SAMPLE=1) vs 989b337 mock sim, 35 themes
+S still (page entry) frames 35 diff_px 22187 bbox_union (0, 1, 239, 315)
+F awake (after tap+pin) frames 35 diff_px 44928 bbox_union (0, 1, 239, 315)
+S after left-pin Back frames 35 diff_px 22293 bbox_union (0, 1, 239, 315)

@@ -1,0 +1,387 @@
+tick 300
+motion 1
+theme 0
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t00_mgF
+tap 10 250
+tick 10
+dump t00_mgS2
+theme 1
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t01_mgF
+tap 10 250
+tick 10
+dump t01_mgS2
+theme 2
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t02_mgF
+tap 10 250
+tick 10
+dump t02_mgS2
+theme 3
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t03_mgF
+tap 10 250
+tick 10
+dump t03_mgS2
+theme 4
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t04_mgF
+tap 10 250
+tick 10
+dump t04_mgS2
+theme 5
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t05_mgF
+tap 10 250
+tick 10
+dump t05_mgS2
+theme 6
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t06_mgF
+tap 10 250
+tick 10
+dump t06_mgS2
+theme 7
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t07_mgF
+tap 10 250
+tick 10
+dump t07_mgS2
+theme 8
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t08_mgF
+tap 10 250
+tick 10
+dump t08_mgS2
+theme 9
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t09_mgF
+tap 10 250
+tick 10
+dump t09_mgS2
+theme 10
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t10_mgF
+tap 10 250
+tick 10
+dump t10_mgS2
+theme 11
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t11_mgF
+tap 10 250
+tick 10
+dump t11_mgS2
+theme 12
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t12_mgF
+tap 10 250
+tick 10
+dump t12_mgS2
+theme 13
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t13_mgF
+tap 10 250
+tick 10
+dump t13_mgS2
+theme 14
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t14_mgF
+tap 10 250
+tick 10
+dump t14_mgS2
+theme 15
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t15_mgF
+tap 10 250
+tick 10
+dump t15_mgS2
+theme 16
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t16_mgF
+tap 10 250
+tick 10
+dump t16_mgS2
+theme 17
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t17_mgF
+tap 10 250
+tick 10
+dump t17_mgS2
+theme 18
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t18_mgF
+tap 10 250
+tick 10
+dump t18_mgS2
+theme 19
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t19_mgF
+tap 10 250
+tick 10
+dump t19_mgS2
+theme 20
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t20_mgF
+tap 10 250
+tick 10
+dump t20_mgS2
+theme 21
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t21_mgF
+tap 10 250
+tick 10
+dump t21_mgS2
+theme 22
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t22_mgF
+tap 10 250
+tick 10
+dump t22_mgS2
+theme 23
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t23_mgF
+tap 10 250
+tick 10
+dump t23_mgS2
+theme 24
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t24_mgF
+tap 10 250
+tick 10
+dump t24_mgS2
+theme 25
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t25_mgF
+tap 10 250
+tick 10
+dump t25_mgS2
+theme 26
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t26_mgF
+tap 10 250
+tick 10
+dump t26_mgS2
+theme 27
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t27_mgF
+tap 10 250
+tick 10
+dump t27_mgS2
+theme 28
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t28_mgF
+tap 10 250
+tick 10
+dump t28_mgS2
+theme 29
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t29_mgF
+tap 10 250
+tick 10
+dump t29_mgS2
+theme 30
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t30_mgF
+tap 10 250
+tick 10
+dump t30_mgS2
+theme 31
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t31_mgF
+tap 10 250
+tick 10
+dump t31_mgS2
+theme 32
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t32_mgF
+tap 10 250
+tick 10
+dump t32_mgS2
+theme 33
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t33_mgF
+tap 10 250
+tick 10
+dump t33_mgS2
+theme 34
+page 0
+tick 10
+page 6
+tap 120 140
+tap 220 280
+tick 40
+dump t34_mgF
+tap 10 250
+tick 10
+dump t34_mgS2

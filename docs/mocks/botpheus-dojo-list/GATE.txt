@@ -1,0 +1,14 @@
+BOTpheus Dojo tower list mock gate  (vs 0bbddcc stock sim, same script/times)
+List region formal (padded union of landed+settled diff boxes): x=10..57  y=120..247
+idle/push must be 0 px everywhere (list not yet active).
+
+idle: 0 diffs  PASS 0 px
+push: 0 diffs  PASS 0 px
+landed: 4440 diffs inside list region, 0 outside, box=[12, 126, 48, 245]  PASS 0 px outside
+settled: 4340 diffs inside list region, 0 outside, box=[21, 122, 55, 245]  PASS 0 px outside
+@3x nearest-neighbor of settled @1x: 0 mismatches  PASS
+mp4: h264 yuv420p 720x960 frames=266 rate=30/1 dur=8.866667
+mp4 gate: PASS (expect h264 yuv420p 720x960 266 frames)
+motion: frames=266  mid-vs-first=42081px  late-vs-mid=16550px  last-vs-first=40143px  PASS
+
+RESULT: PASS

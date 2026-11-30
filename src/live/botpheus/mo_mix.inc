@@ -247,9 +247,17 @@ static void mo11_tower_fx(LvBand &B, const LvTower &T)
     /* the file list window */
     const int ly0 = (S ? iy + S + (big ? 17 : 3) : yt + 10), ly1 = yv - (big ? 4 : 2);
     if (big) { for (int y = ly0 - 3; y <= ly1 + 1; ++y) mo13_span(B, y, x0 + 2, x1 - 2, lv_hex(0x010604), a);
-        mo13_line(B, x0 + 2, ly0 - 4, x1 - 2, ly0 - 4, lv_hex(MO11_GH), a); mo3_t35(B, x0 + 3, ly0 - 11, "FILES", lv_hex(MO11_GH), a, 0, 999, x1);
-        { char n[8]; snprintf(n, sizeof n, "%d", 8); mo3_t35(B, x1 - 5, ly0 - 11, n, lv_hex(0x5ac080), a, 0, 999, x1); } }
-    mo_txt_oc = 0x010805; mo3_files(B, i, x0 + 2, x1 - 2, ly0, ly1, lv_hex(MO11_GH), lv_hex(big ? 0xd8ffe6 : 0x7dffb0), lv_hex(0x5ac080), a, big ? 9.0f : 6.0f); mo_txt_oc = -1;
+        mo13_line(B, x0 + 2, ly0 - 4, x1 - 2, ly0 - 4, lv_hex(MO11_GH), a);
+#if LV_MOCK_BOTPHEUS_LIST
+        if (!mo_list_active(open, cp))
+#endif
+        { mo3_t35(B, x0 + 3, ly0 - 11, "FILES", lv_hex(MO11_GH), a, 0, 999, x1);
+        { char n[8]; snprintf(n, sizeof n, "%d", 8); mo3_t35(B, x1 - 5, ly0 - 11, n, lv_hex(0x5ac080), a, 0, 999, x1); } } }
+#if LV_MOCK_BOTPHEUS_LIST
+    if (mo_list_active(open, cp)) mo_list_note(x0 + 2, big ? ly0 - 11 : ly0, x1 - 2, ly1 + 1);
+    else
+#endif
+    { mo_txt_oc = 0x010805; mo3_files(B, i, x0 + 2, x1 - 2, ly0, ly1, lv_hex(MO11_GH), lv_hex(big ? 0xd8ffe6 : 0x7dffb0), lv_hex(0x5ac080), a, big ? 9.0f : 6.0f); mo_txt_oc = -1; }
     /* glowing edges */
     mo13_line(B, x0, yt, x0, yv, lv_hex(0x7dffb0), a); mo13_line(B, x1, yt, x1, yv, lv_hex(MO11_GH), a); mo13_line(B, x0, yt, x1, yt, lv_hex(0xd8ffe6), a); mo13_line(B, x0, yb, x1, yb, lv_hex(0x0a6a30), a);
     if (S) mo_emb_draw(B, i, x0 + 1 + (fw - 1 - S) / 2, iy, S, MO_EMB_COL[i], MO_EMB_DET[i], 0x010805, a, a);   /* v4: emblem on top of the edges */
@@ -274,7 +282,11 @@ static void mo11_tower_fx(LvBand &B, const LvTower &T)
     else if (fw >= 5) { const int gx = (x0 + x1) / 2 - 1; for (int r = 0; r < 5; ++r) for (int c = 0; c < 3; ++c) if (MO13_GLY[MO_KIND[i]][r][c] == '#') mo13_px(B, gx + c, yt + 3 + r, lv_hex(MO11_G), a); }
     const int ly0 = (S ? iy + S + (big ? 12 : 4) : yt + 10), ly1 = yv - (big ? 4 : 2);
     if (big) mo13_line(B, x0 + 3, ly0 - 5, x1 - 3, ly0 - 5, lv_hex(MO11_G), a);
-    mo_txt_oc = 0xffffff; mo3_files(B, i, x0 + 2, x1 - 2, ly0, ly1, lv_hex(0x008a32), lv_hex(0x1e2a24), lv_hex(0x2e4a3a), a, big ? 9.0f : 6.0f); mo_txt_oc = -1;   /* v4: dark text, white outline, opaque */
+#if LV_MOCK_BOTPHEUS_LIST
+    if (mo_list_active(open, cp)) mo_list_note(x0 + 2, ly0, x1 - 2, ly1);
+    else
+#endif
+    { mo_txt_oc = 0xffffff; mo3_files(B, i, x0 + 2, x1 - 2, ly0, ly1, lv_hex(0x008a32), lv_hex(0x1e2a24), lv_hex(0x2e4a3a), a, big ? 9.0f : 6.0f); mo_txt_oc = -1; }   /* v4: dark text, white outline, opaque */
     mo13_line(B, x0, yt, x0, yv, lv_hex(MO11_G), a); mo13_line(B, x1, yt, x1, yv, lv_hex(MO11_G), a); mo13_line(B, x0, yt, x1, yt, lv_hex(MO11_GH), a); mo13_line(B, x0, yb, x1, yb, lv_hex(MO11_G), a);
     if (S) mo_emb_draw(B, i, x0 + 1 + (fw - 1 - S) / 2, iy, S, 0x005a20, 0x00b843, 0xffffff, a, a);   /* v4: emblem on top of the edges */
     } else {
@@ -372,7 +384,11 @@ static void mo11_tower_fx(LvBand &B, const LvTower &T)
         const int ly0 = Sl ? iy + Sl + (big ? 8 : 2) : py0 + 1, ly1 = py1 - 1;
         if (big) mo13_line(B, px0 + 2, ly0 - 4, px1 - 2, ly0 - 4, lv_hex(0xd8aa52), a);
         const bool lt5 = ((MO_EMB_COL[i] >> 16 & 255) * 3 + (MO_EMB_COL[i] >> 8 & 255) * 6 + (MO_EMB_COL[i] & 255)) / 10 > 120;   /* E: light enamel -> dark ink, dark enamel -> white ink */
-        mo_txt_oc = MO_BODY >= 4 ? -1 : 0x1c120c; mo3_files(B, i, px0 + 1, px1 - 1, ly0, ly1, lv_hex(MO_BODY == 4 ? 0x5a3a08 : MO_BODY == 6 ? 0xa8141e : MO_BODY == 5 ? (lt5 ? 0x101010 : 0xffffff) : MO11_GH), lv_hex(MO_BODY == 4 ? 0x2a1604 : MO_BODY == 6 ? 0x2a1a10 : MO_BODY == 5 ? (lt5 ? 0x101010 : 0xffffff) : 0xfff0c8), lv_hex(MO_BODY == 4 ? 0x4a2a04 : MO_BODY == 6 ? 0x5a3a20 : MO_BODY == 5 ? (lt5 ? 0x202020 : 0xf0f0f0) : 0xffd878), a, big ? 9.0f : 6.0f); mo_txt_oc = -1;   /* v4: cream text, dark outline, opaque */
+#if LV_MOCK_BOTPHEUS_LIST
+        if (mo_list_active(open, cp)) mo_list_note(px0 + 1, ly0, px1 - 1, ly1);
+        else
+#endif
+        { mo_txt_oc = MO_BODY >= 4 ? -1 : 0x1c120c; mo3_files(B, i, px0 + 1, px1 - 1, ly0, ly1, lv_hex(MO_BODY == 4 ? 0x5a3a08 : MO_BODY == 6 ? 0xa8141e : MO_BODY == 5 ? (lt5 ? 0x101010 : 0xffffff) : MO11_GH), lv_hex(MO_BODY == 4 ? 0x2a1604 : MO_BODY == 6 ? 0x2a1a10 : MO_BODY == 5 ? (lt5 ? 0x101010 : 0xffffff) : 0xfff0c8), lv_hex(MO_BODY == 4 ? 0x4a2a04 : MO_BODY == 6 ? 0x5a3a20 : MO_BODY == 5 ? (lt5 ? 0x202020 : 0xf0f0f0) : 0xffd878), a, big ? 9.0f : 6.0f); mo_txt_oc = -1; }   /* v4: cream text, dark outline, opaque */
     }
     /* edges: lit brass left / top, dark right, green inner rail */
 #if MO_BODY == 0

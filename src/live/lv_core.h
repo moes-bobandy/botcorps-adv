@@ -300,6 +300,9 @@ static bool lv_ls_on = false;
 #ifndef LV_MOCK_MOGOTCHIBOT
 #define LV_MOCK_MOGOTCHIBOT 0   /* MOCK ONLY (2026-11-29, MOGOTCHIbot): 7th pager page + pet face (pager/lv_pager_mogotchibot.h). Not in any bin. */
 #endif
+#ifndef LV_MOCK_BOTPHEUS_LIST
+#define LV_MOCK_BOTPHEUS_LIST 0   /* MOCK ONLY (2026-11-30): Gibson tower-forward list (lv_rd_list_draw) on the open Dojo pillar face. Not in any bin. */
+#endif
 #ifndef LV_BANNER_BACK_ON
 #define LV_BANNER_BACK_ON (     lv_scr == LV_SC_RADAR     || (LV_DL_GAME && lv_scr == LV_SC_DL)     || (LV_MO_INSIDE && lv_scr == LV_SC_MO)     || LV_BANNER_BACK_CT || LV_BANNER_BACK_TR || LV_BANNER_BACK_LS || LV_BANNER_BACK_RS     || (LV_TERM_PS && lv_scr == LV_SC_TPSG2 && !LV_CYD22_G2))
 #endif

@@ -1929,4 +1929,72 @@ static void lv_rd_list_draw(LvBand &B)
     }
     if (typing || ((lv_now / 420) & 1)) { bool ok; LvBand c = lv_rd_list_clip(B, cur_y, cur_y + 6, ok); if (ok && cur_x < 98) for (int py = c.y0; py < c.y0 + c.h; ++py) for (int px = cur_x; px < cur_x + 4; ++px) b_pix(c, px, py, lv_tps2_shade_at(P, LV_TPS2_R_CUR, px, py)); }
 }
+
+#if LV_MOCK_BOTPHEUS_LIST
+/* Cloned from lv_rd_list_draw / lv_rd_list_fmt (v1.2.31 GIBSON tower-forward typist list).
+ * Placement and clip are the open Dojo pillar's file window; typist, highlight, cursor, scroll
+ * and cycle law are verbatim. Line width is shortened to the face (name / RSSI / WIFI|BLE).
+ * During itw_mo_scene the real finds live in lv_hc_w (world is swapped). EX.DATA = host canned finds. */
+static void mo_list_draw(LvBand &B)
+{
+    if (mo_list_x0 < 0 || mo_list_x1 < mo_list_x0 || mo_list_y1 < mo_list_y0) return;
+    const int nf = lv_hc_w.nf; const LvFind *F = lv_hc_w.f;
+    if (nf <= 0) return;
+    if (lv_rd_list_sel >= nf) lv_rd_list_sel = nf - 1;
+    if (lv_rd_list_sel < 0) lv_rd_list_sel = 0;
+    const int lx = mo_list_x0 + 1, xhi = mo_list_x1, hy = mo_list_y0 + 1, y0 = hy + 9, pitch = 16;
+    int slots = (mo_list_y1 - y0 + 1) / pitch; if (slots < 1) slots = 1;
+    if (lv_rd_list_sel < lv_rd_list_top) lv_rd_list_top = lv_rd_list_sel;
+    if (lv_rd_list_sel > lv_rd_list_top + slots - 1) lv_rd_list_top = lv_rd_list_sel - slots + 1;
+    if (lv_rd_list_top > nf - slots) lv_rd_list_top = nf - slots > 0 ? nf - slots : 0;
+    const int el = (int)(lv_now - itw_mo_t0) - MO12_PUSH_MS;   /* after the close-up push, same 180 ms typist start as Gibson */
+    if (el < 0) return;
+    char hdr[24];
+    const int cols = (xhi - lx) / 4;
+    if (cols >= 11) snprintf(hdr, sizeof hdr, "TOWER %02d/%02d", lv_rd_list_sel + 1, nf);
+    else if (cols >= 7) snprintf(hdr, sizeof hdr, "T %02d/%02d", lv_rd_list_sel + 1, nf);
+    else snprintf(hdr, sizeof hdr, "%02d/%02d", lv_rd_list_sel + 1, nf);
+    const int n = nf - lv_rd_list_top < slots ? nf - lv_rd_list_top : slots;
+    { bool ok; LvBand c = lv_rd_list_clip(B, mo_list_y0, mo_list_y1, ok); if (ok) b_fill(c, mo_list_x0, c.y0, mo_list_x1 - mo_list_x0 + 1, c.h, LV_TPSC_BG); }
+    if (B.y0 == 0) printf("MOLIST %d %d %d %d sel=%d top=%d nf=%d el=%d\n", mo_list_x0, mo_list_y0, mo_list_x1, mo_list_y1, lv_rd_list_sel, lv_rd_list_top, nf, el);
+    LvTps2Pal P; lv_tps2_init_pal(P);
+    const int hl = (xhi - (lx - 1) + 1) < 71 ? (xhi - (lx - 1) + 1) : 71;
+    const int nl = 1 + 2 * n; int t_cur = 180, cur_x = lx, cur_y = hy; bool typing = false;
+    for (int r = 0; r < nl; ++r) {
+        char l1[20], l2[20]; const char *s; int idx = -1, y;
+        if (r == 0) { s = hdr; y = hy; }
+        else {
+            idx = lv_rd_list_top + (r - 1) / 2;
+            const LvFind &f = F[idx]; char nm[16]; lv_label(f, nm, 7);
+            snprintf(l1, 20, "%c%02d %.6s", idx == lv_rd_list_sel ? '>' : ' ', idx + 1, nm);
+            if (f.kind == LV_K_WIFI) snprintf(l2, 20, "%4dWIFI", f.rssi); else snprintf(l2, 20, "%4d BLE", f.rssi);
+            s = (r & 1) ? l1 : l2; y = y0 + ((r - 1) / 2) * pitch + ((r & 1) ? 0 : 7);
+        }
+        const int k = r == 0 ? 5 : 2, ms_per = k == 5 ? 10 : 12;
+        const bool grp_end = r == 0 || (r > 0 && !(r & 1));
+        const int pause_after = (k == 5) ? 120 : grp_end ? 70 : 32;
+        if (el < t_cur) break;
+        const int L = (int)strlen(s), dt = el - t_cur; int shown = 0, acc = 0;
+        for (int ci = 0; ci < L; ++ci) { const int step = ms_per + ((r * 7 + ci * 11) % 3) * (ms_per / 3); if (dt >= acc) shown = ci + 1; acc += step; }
+        if (dt < acc) typing = true;
+        const bool sel = idx >= 0 && idx == lv_rd_list_sel;
+        if (sel && (r & 1)) { bool ok; LvBand c = lv_rd_list_clip(B, y - 1, y + 12, ok); if (ok) for (int py = c.y0; py < c.y0 + c.h; ++py) for (int px = lx - 1; px < lx - 1 + hl; ++px) if (px >= mo_list_x0 && px <= mo_list_x1) b_pix(c, px, py, lv_tps2_shade_at(P, LV_TPS2_R_HOT, px, py)); }
+        for (int ci = 0; ci < shown; ++ci) {
+            const int x = lx + ci * 4; if (x + 3 > xhi) break;
+            const bool fresh = ci == shown - 1 && dt < acc;
+            if (sel) { char g[2] = {s[ci], 0}; b_text35(B, x, y, g, LV_TPSC_BG); continue; }
+            int fg = LV_TPS2_R_BODY;
+            if (fresh) fg = LV_TPS2_R_LEAD;
+            else if (r == 0) fg = LV_TPS2_R_TAG;
+            else if (r & 1) fg = ci <= 3 ? LV_TPS2_R_SEC : LV_TPS2_R_BODY;
+            else fg = ci <= 6 ? LV_TPS2_R_HOT : ci <= 11 ? LV_TPS2_R_SEC : LV_TPS2_R_TAG;
+            lv_tps2_draw_char(B, P, x, y, s[ci], fg, fresh ? LV_TPS2_R_MID : LV_TPS2_R_NONE, LV_TPS2_R_NONE, true);
+        }
+        cur_x = lx + shown * 4; cur_y = y;
+        t_cur += acc + pause_after; if (el < t_cur) break;
+    }
+    if (typing || ((lv_now / 420) & 1)) { bool ok; LvBand c = lv_rd_list_clip(B, cur_y, cur_y + 6, ok); if (ok && cur_x + 3 <= xhi) for (int py = c.y0; py < c.y0 + c.h; ++py) for (int px = cur_x; px < cur_x + 4 && px <= mo_list_x1; ++px) b_pix(c, px, py, lv_tps2_shade_at(P, LV_TPS2_R_CUR, px, py)); }
+}
+#endif /* LV_MOCK_BOTPHEUS_LIST */
+
 #endif /* LV_TERM_PS */

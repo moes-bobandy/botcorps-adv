@@ -145,6 +145,14 @@ static inline uint32_t mo_vnow(void) { return lv_sel_clk_now(mo_clk, lv_now); } 
 /* v1.2.11 (Mobandy 2026-11-20 "None of the folders are responsive or interactive"): a landed folder is a button.
  * Tap = press flash + it opens (green frame, its real facts in the footer); tap it again or another one to switch. */
 static int mo_fold_sel = -1;
+#if LV_MOCK_BOTPHEUS_LIST
+static int mo_list_x0 = -1, mo_list_y0 = -1, mo_list_x1 = -1, mo_list_y1 = -1;   /* open-pillar file window, this frame */
+static void mo_list_draw(LvBand &B);   /* defined in lv_term_ps.h: cloned Gibson lv_rd_list_draw, clipped to the face */
+static inline bool mo_list_active(bool open, float cp) {
+    return open && cp >= 1.0f && itw_mo_sel >= 0 && !mo_closing && lv_hc_w.nf > 0;
+}
+static inline void mo_list_note(int x0, int y0, int x1, int y1) { mo_list_x0 = x0; mo_list_y0 = y0; mo_list_x1 = x1; mo_list_y1 = y1; }
+#endif
 static const char *mo_fold_line(int i, int j, int k);
 static int mo_txt_bad = 0, mo_txt_n = 0; static char mo_txt_why[160] = ""; static long mo_txt_tot = 0, mo_txt_lines = 0;
 static LvTower mo11_tw[MO_N]; static bool mo11_have[MO_N]; static float mo11_cam = 0; static int MO_ORD[MO_N], mo11_nord = 0;   /* this frame's lv_rd_tw, by device */
@@ -837,13 +845,25 @@ static const char *mo_strip_tap(int x, int y)
     if (id == 10) { mo_speed = mo_speed % 3 + 1; static const char *const S[3] = {"mo-speed-1x", "mo-speed-2x", "mo-speed-3x"}; return S[mo_speed - 1]; }
     if (itw_mo_sel >= 0) {
         if (id == 6) { mo_pick = itw_mo_sel; mo_last = itw_mo_sel; mo_closing = true; mo_close_t = mo_vnow(); itw_mo_sel = -1; itw_mo_phase = 0; mo_fold_sel = -1; return "mo-pad-b-towers"; }   /* = MO_BTN */
-        if (id == 5 || id == 1 || id == 2) { mo_fold_sel = id == 1 ? (mo_fold_sel + 2) % 3 : (mo_fold_sel + 1) % 3; static const char *const T[3] = {"mo-scroll1", "mo-scroll2", "mo-scroll3"}; return T[mo_fold_sel]; }
+        if (id == 1 || id == 2) {
+#if LV_MOCK_BOTPHEUS_LIST
+            if (lv_nf > 0) {   /* Gibson lv_rd_pad_go: L/R move the list highlight only; the towers do not change */
+                lv_rd_list_sel = (lv_rd_list_sel + (id == 2 ? 1 : lv_nf - 1)) % lv_nf;
+                return id == 2 ? "list-down" : "list-up";
+            }
+#endif
+            mo_fold_sel = id == 1 ? (mo_fold_sel + 2) % 3 : (mo_fold_sel + 1) % 3; static const char *const T[3] = {"mo-scroll1", "mo-scroll2", "mo-scroll3"}; return T[mo_fold_sel]; }
+        if (id == 5) { mo_fold_sel = (mo_fold_sel + 1) % 3; static const char *const T[3] = {"mo-scroll1", "mo-scroll2", "mo-scroll3"}; return T[mo_fold_sel]; }
         return "mo-strip";
     }
     if (id == 6) { lv_go_soon(LV_SC_HOME, 0); return "mo-pad-b-home"; }
     if (mo_closing) return "mo-camera-moving";
     if (id == 1 || id == 2) { mo_pick = mo_pick < 0 ? 0 : (mo_pick + (id == 2 ? 1 : MO_N - 1)) % MO_N; return id == 1 ? "mo-pad-left" : "mo-pad-right"; }
-    if (id == 5) { const int i = mo_pick < 0 ? 0 : mo_pick; mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1; return MO_DEV[i].name; }   /* = a pillar tap */
+    if (id == 5) { const int i = mo_pick < 0 ? 0 : mo_pick; mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1;
+#if LV_MOCK_BOTPHEUS_LIST
+        lv_rd_list_sel = 0; lv_rd_list_top = 0;
+#endif
+        return MO_DEV[i].name; }   /* = a pillar tap */
     return "mo-strip";
 }
 #endif
@@ -855,9 +875,16 @@ static void itw_mo_scene(LvBand &B, void *)
     lv_rd_skin = 1;
     /* v1.2.11 speed: the layout is a function of the frame clock only, so it runs once per frame (first band, y 24)
      * instead of once per band; every later band of the same frame reuses the same towers / camera (0 px gate). */
-    if (B.y0 <= 24) mo11_layout();           /* skin 1 during layout: lv_rd_place runs mo11_drift */
+    if (B.y0 <= 24) { mo11_layout();
+#if LV_MOCK_BOTPHEUS_LIST
+        mo_list_x0 = mo_list_y0 = mo_list_x1 = mo_list_y1 = -1;
+#endif
+    }           /* skin 1 during layout: lv_rd_place runs mo11_drift */
     mo12_B = &B;
     lv_rd_skin_fa = MO11_FA; lv_scene_radar(B, 0); lv_rd_skin = 0; lv_rd_skin_fa = 3; lv_rd_skin_tw = 1.0f; lv_rd_skin_th = 1.0f;
+#if LV_MOCK_BOTPHEUS_LIST
+    mo_list_draw(B);   /* after the tower is painted, still inside the swap: real finds are in lv_hc_w */
+#endif
     mo12_B = nullptr;
     lv_rain = rain;
     lv_hc_swap();
@@ -971,7 +998,11 @@ static const char *itw_mo_tap(int x, int y)
     }
     if (mo_closing) return "mo-camera-moving";
     const int i = mo_hit(x, y);
-    if (i >= 0) { mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1; return MO_DEV[i].name; }
+    if (i >= 0) { mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1;
+#if LV_MOCK_BOTPHEUS_LIST
+        lv_rd_list_sel = 0; lv_rd_list_top = 0;
+#endif
+        return MO_DEV[i].name; }
     return "mo-none";
 }
 static const char *mo_fold_line(int i, int j, int k)   /* footer lines for an opened folder: its real name + fact */

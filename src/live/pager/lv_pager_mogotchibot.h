@@ -135,7 +135,14 @@ static void lv_mg_tick(void)
 }
 static bool lv_mg_banner_active(void)
 {
-    return lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_MOGOTCHI;
+    /* Home still (S): leave the stock ticker alone — same banner every other
+     * home pager page uses (lv_scene_ticker / tint path). Do not redraw it.
+     * Special-edition banners (A–E) belong only on the awake screen after tap.
+     * At ceae9db this hook was true for the whole MOGOTCHIbot page, so that
+     * home page did NOT use the standard banner. */
+    if (lv_scr != LV_SC_HOME || lv_pg_page != LV_PG_MOGOTCHI) return false;
+    if (lv_mg_still()) return false;
+    return true;
 }
 /* SIM_MOG_UI: A/1 terminal, B/2 GIBSON chip panel, C/3 home chip frames, S/4 still home,
  * D/5 Tamagotchi icon-row LCD banner, E/6 Tamagotchi meter LCD banner. Default A. */
@@ -847,18 +854,8 @@ static void lv_mg_banner_draw(LvBand &B)
     const int ui = lv_mg_ui();
     const uint16_t bg = lv_hex(lv_cb_g_bg), ink0 = lv_hex(lv_cb_g_ink), sh = lv_hex(lv_cb_g_shadow);
     const uint16_t sa = lv_hex(lv_cb_g_stripe_a), acc = lv_hex(lv_theme_at(lv_theme, 8, 8));
-    if (ui == 4) {
-        /* still home: a quiet terminal plate, no scoreboard pop */
-        b_fill(B, x0, y0, x1 - x0 + 1, y1 - y0 + 1, lv_rgb(0, 0, 0));
-        for (int x = x0; x <= x1; ++x) { b_pix(B, x, y0, acc); b_pix(B, x, y1, acc); }
-        for (int y = y0; y <= y1; ++y) { b_pix(B, x0, y, acc); b_pix(B, x1, y, acc); }
-        b_text35(B, x0 + 4, 9, "> MOGOTCHIBOT", lv_hex(LV_MG_GREEN));
-        lv_mg_mark(&B, x0 + 62, 9, "S");
-#if LV_MG_SAMPLE
-        b_text35(B, x1 - 30, 9, "EX.DATA", lv_hex(lv_mix3(lv_cb_g_ink, 0x000000, 50, 100)));
-#endif
-        return;
-    }
+    /* ui==4 (S, still home) never reaches here: lv_mg_banner_active() is false
+     * so lv_scene_ticker paints the stock home banner. */
     if (ui == 1) {
         /* A: typist / termlist plate in the ticker rect (black well, accent frame, CRT glyphs) */
         b_fill(B, x0, y0, x1 - x0 + 1, y1 - y0 + 1, lv_rgb(0, 0, 0));

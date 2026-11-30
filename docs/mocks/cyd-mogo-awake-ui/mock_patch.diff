@@ -1,5 +1,5 @@
 diff --git a/src/live/pager/lv_pager_mogotchibot.h b/src/live/pager/lv_pager_mogotchibot.h
-index eb9405d..e813d86 100644
+index eb9405d..2313a08 100644
 --- a/src/live/pager/lv_pager_mogotchibot.h
 +++ b/src/live/pager/lv_pager_mogotchibot.h
 @@ -6,7 +6,18 @@
@@ -43,10 +43,20 @@ index eb9405d..e813d86 100644
  }
  #if !LV_MG_SAMPLE
  /* real: drain + feed from the Wi-Fi scan counters, then pick the emotion. Lazy: also catches up for the time off the page. */
-@@ -119,9 +137,26 @@ static bool lv_mg_banner_active(void)
- {
-     return lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_MOGOTCHI;
+@@ -117,11 +135,35 @@ static void lv_mg_tick(void)
  }
+ static bool lv_mg_banner_active(void)
+ {
+-    return lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_MOGOTCHI;
++    /* Home still (S): leave the stock ticker alone — same banner every other
++     * home pager page uses (lv_scene_ticker / tint path). Do not redraw it.
++     * Special-edition banners (A–E) belong only on the awake screen after tap.
++     * At ceae9db this hook was true for the whole MOGOTCHIbot page, so that
++     * home page did NOT use the standard banner. */
++    if (lv_scr != LV_SC_HOME || lv_pg_page != LV_PG_MOGOTCHI) return false;
++    if (lv_mg_still()) return false;
++    return true;
++}
 +/* SIM_MOG_UI: A/1 terminal, B/2 GIBSON chip panel, C/3 home chip frames, S/4 still home,
 + * D/5 Tamagotchi icon-row LCD banner, E/6 Tamagotchi meter LCD banner. Default A. */
 +static int lv_mg_ui(void)
@@ -61,7 +71,7 @@ index eb9405d..e813d86 100644
 +    }
 +#endif
 +    return 1;
-+}
+ }
 +static int lv_mg_still(void) { return lv_mg_ui() == 4; }
  /* Soft breath lift toward white (variant C). Hungry stays dimmer; dead does not breathe. */
  static int lv_mg_breath(void)
@@ -70,7 +80,7 @@ index eb9405d..e813d86 100644
      if (lv_mg_view == LV_MG_DEAD) return 0;
      const uint32_t p = lv_now % LV_MG_BREATH_MS;
      const int half = LV_MG_BREATH_MS / 2;
-@@ -132,6 +167,7 @@ static int lv_mg_breath(void)
+@@ -132,6 +174,7 @@ static int lv_mg_breath(void)
  }
  static int lv_mg_blinking(void)
  {
@@ -78,7 +88,7 @@ index eb9405d..e813d86 100644
      if (lv_mg_view == LV_MG_DEAD) return 0;
      return (int)(lv_now % LV_MG_BLINK_PER) < LV_MG_BLINK_MS;
  }
-@@ -217,7 +253,7 @@ static void lv_mg_face_row(uint16_t *row, int y, const uint8_t *fr)
+@@ -217,7 +260,7 @@ static void lv_mg_face_row(uint16_t *row, int y, const uint8_t *fr)
      for (int lx = 0; lx < S; ++lx)
          row[X0 + lx] = lv_mg_face_map(row[X0 + lx], X0 + lx, y);
      /* same black code rain the TERMINALbot / GIBSONbot faces use; skip=1 keeps the sockets on top */
@@ -87,7 +97,7 @@ index eb9405d..e813d86 100644
          const uint16_t pal[3] = { lv_hex(0x000000), lv_hex(0x000000), lv_hex(0x000000) };
          lv_pg_rain_row(row, y, pal, 1, LV_PG_MOGOTCHI);
      }
-@@ -251,33 +287,333 @@ static void lv_mg_face_row(uint16_t *row, int y, const uint8_t *fr)
+@@ -251,33 +294,333 @@ static void lv_mg_face_row(uint16_t *row, int y, const uint8_t *fr)
  /* Special-edition banner: exact stock ticker rect {1,1,238,23}, distinct held plate, pet dialogue. */
  /* Locked stripe chrome (verbatim stock ticker border), then a centered 5x7-x2
   * scoreboard line that scan-grid materializes in place. Our pixel fonts only. */
@@ -180,8 +190,8 @@ index eb9405d..e813d86 100644
 +        if (by >= 2 && by <= LV_CB_PH - 3) {
 +            if (l >= 2 && l <= LV_CB_PW - 3) lv_c17_buf[by][l] = c;
 +            if (r >= 2 && r <= LV_CB_PW - 3) lv_c17_buf[by][r] = c;
-+        }
-+    }
+         }
+     }
 +}
 +/* B: lv_rd_panel_buttons (fill, 1 px frame, 3x5 label; selected = dim fill + white text). */
 +static void lv_mg_btn_gibson(int x0, int y0, int x1, int y1, const char *lab, int lit, int flash, int id)
@@ -409,8 +419,8 @@ index eb9405d..e813d86 100644
 +        for (int i = 0; lab[i]; ++i) {
 +            if (B) b_text35(*B, tx + i * 4, ty, (char[2]){ lab[i], 0 }, ink);
 +            else lv_mg_pchar35(tx + i * 4, ty, lab[i], ink);
-         }
-     }
++        }
++    }
 +    if (lit) {   /* held selection ring (locked code flashes 200 ms; the still holds it so the pick is visible) */
 +        const uint16_t acc = lv_hex(lv_theme_at(lv_theme, mx, my)), wh = lv_rgb(255, 255, 255);
 +        const int o = k16 >= 16 ? 4 : 3;
@@ -436,7 +446,7 @@ index eb9405d..e813d86 100644
      if (grid_on) {
          const uint16_t gc = lv_hex(lv_mix3(lv_cb_g_stripe_a, lv_cb_g_bg, 40, 100));
          for (int y = 5; y <= 19; ++y) for (int x = tx - 4; x < tx + w + 4 && x <= x1; ++x) {
-@@ -288,13 +624,14 @@ static void lv_mg_banner_draw(LvBand &B)
+@@ -288,13 +631,14 @@ static void lv_mg_banner_draw(LvBand &B)
          if (sy >= 5 && sy <= 19) for (int x = tx - 4; x < tx + w + 4 && x <= x1; ++x)
              if (x >= x0) b_pix(B, x, sy, ink);
      }
@@ -454,7 +464,7 @@ index eb9405d..e813d86 100644
      };
      for (int i = 0; msg[i]; ++i) {
          int ch = (unsigned char)msg[i]; if (ch < 0x20 || ch > 0x7e) ch = '?';
-@@ -304,23 +641,291 @@ static void lv_mg_banner_draw(LvBand &B)
+@@ -304,23 +648,281 @@ static void lv_mg_banner_draw(LvBand &B)
              for (int dy = 0; dy < sc; ++dy) for (int dx = 0; dx < sc; ++dx)
                  plot(gx + cx * sc + dx, ty + cy * sc + dy, ink);
      }
@@ -673,18 +683,8 @@ index eb9405d..e813d86 100644
 +    const int ui = lv_mg_ui();
 +    const uint16_t bg = lv_hex(lv_cb_g_bg), ink0 = lv_hex(lv_cb_g_ink), sh = lv_hex(lv_cb_g_shadow);
 +    const uint16_t sa = lv_hex(lv_cb_g_stripe_a), acc = lv_hex(lv_theme_at(lv_theme, 8, 8));
-+    if (ui == 4) {
-+        /* still home: a quiet terminal plate, no scoreboard pop */
-+        b_fill(B, x0, y0, x1 - x0 + 1, y1 - y0 + 1, lv_rgb(0, 0, 0));
-+        for (int x = x0; x <= x1; ++x) { b_pix(B, x, y0, acc); b_pix(B, x, y1, acc); }
-+        for (int y = y0; y <= y1; ++y) { b_pix(B, x0, y, acc); b_pix(B, x1, y, acc); }
-+        b_text35(B, x0 + 4, 9, "> MOGOTCHIBOT", lv_hex(LV_MG_GREEN));
-+        lv_mg_mark(&B, x0 + 62, 9, "S");
-+#if LV_MG_SAMPLE
-+        b_text35(B, x1 - 30, 9, "EX.DATA", lv_hex(lv_mix3(lv_cb_g_ink, 0x000000, 50, 100)));
-+#endif
-+        return;
-+    }
++    /* ui==4 (S, still home) never reaches here: lv_mg_banner_active() is false
++     * so lv_scene_ticker paints the stock home banner. */
 +    if (ui == 1) {
 +        /* A: typist / termlist plate in the ticker rect (black well, accent frame, CRT glyphs) */
 +        b_fill(B, x0, y0, x1 - x0 + 1, y1 - y0 + 1, lv_rgb(0, 0, 0));
@@ -756,7 +756,7 @@ index eb9405d..e813d86 100644
      const uint16_t fr = lv_rgb(41, 52, 66);
      for (int y = y0; y <= y1; ++y) for (int x = x0; x <= x1; ++x) {
          const int o = (x == x0 || x == x1 || y == y0 || y == y1);
-@@ -345,6 +950,40 @@ static void lv_mg_panel_render(void)
+@@ -345,6 +947,40 @@ static void lv_mg_panel_render(void)
          memcpy(lv_c17_buf[by], tmp + LV_CB_PX0, LV_CB_PW * 2);
      }
      const int PX0 = LV_CB_PX0;
@@ -797,7 +797,7 @@ index eb9405d..e813d86 100644
      char st[28];
      snprintf(st, sizeof st, "L%d HS%d", lv_mg_lvl, lv_mg_hs);
      st[16] = 0;
-@@ -353,9 +992,22 @@ static void lv_mg_panel_render(void)
+@@ -353,9 +989,22 @@ static void lv_mg_panel_render(void)
      const char *EX = "EX.DATA";
      for (const char *p = EX; *p; ++p) lv_c17_char(PX0 + 104 + (int)(p - EX) * 6, 224, *p, C17_MID, C17_NONE, C17_NONE);
  #endif

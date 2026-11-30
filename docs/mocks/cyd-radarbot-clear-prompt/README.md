@@ -41,3 +41,15 @@ VAPOR GRID (theme 22), SAMPLE art, CAFE-5G selected so the green glow is visible
 Env: `SIM_RADAR_UI=A|B|C`, `SIM_RADAR_STYLE=0|1|2`, `SIM_RADAR_VIEW=0|1|2` (radar / prompt / list), `SIM_RADAR_MENU=0|1`, `SIM_RADAR_SEL=<id>`.
 
 Files: `00_before_radar`, `A|B|C_after_radar`, `A|B|C_prompt`, `A|B|C_style_classic|sonar|grid`, `A|B|C_pinglist` (`@1x` + `@3x` PNG); `A|B|C_interact@3x.mp4`; `sim_script_still.txt`, `sim_script_video.txt`, `sim_script_home.txt`; `mock_patch.diff`; `GATE.txt`; `SHA256SUMS`.
+
+## D — SONARbot (full square grid + sonar pulse)
+
+Mobandy 2026-11-30 10:32–10:36 AM ET: "full grid without radar circles," then "make the radar screen have the sonar," then rename RADARbot to SONARbot in this mock.
+
+D is C's scope grid taken edge to edge across the whole 110×110 face: square grid, no static range rings, no circular bezel or compass ticks. N/E/S/W, BRG, Wi-Fi square / BLE diamond marks, selected + nearest labels, and the header/footer readouts stay. The scan is B's expanding sonar pulse (leading ring, residuals, wash, blips lighting as it passes), growing out from the centre across the grid and into the corners — a moving ping, not a static circle.
+
+On D every visible name is SONARbot: home typist `> SONARbot` (same length as `> RADARbot`, only those glyphs move; 0 px elsewhere), sub readout `> SONARbot  D`, prompt header `SONARbot  GRID`. A/B/C stills and names are unchanged. Firmware path is untouched (`LV_MOCK_RADAR_CLEAR` is 0 in stock).
+
+Default style is GRID, and on D that style *is* this look (sonar is always on; no rotating PPI sweep). Prompt is the same F/control-A list: PING LIST / RADAR STYLE.
+
+Files added: `D_after_radar`, `D_prompt`, `D_home` (`@1x`+`@3x` PNG), `D_interact@3x.mp4` (~5.4 s, one full 2.2 s pulse then prompt then ping list), `sim_script_video_D.txt`, `GATE_D.txt`.

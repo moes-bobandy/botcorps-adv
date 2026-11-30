@@ -86,6 +86,9 @@ static void lv_c17_char(int x, int y, char ch, int fg, int g1, int g2)
         }
 }
 #endif
+#ifndef LV_MOCK_RADAR_CLEAR
+#define LV_MOCK_RADAR_CLEAR 0
+#endif
 #if LV_CYD17_PANEL_TERM
 struct LvC17Page { const char *l[LV_C17_NL]; uint8_t kind[LV_C17_NL]; };   /* kind 0 name, 1 role, 2 body, 3 prompt */
 /* Index = LV_PG_* page id (BOTPHEUS 0, HACKBOT 1, GIBSON 2, TERMINAL 3, CTL 4). Max 23 chars per line. */
@@ -142,7 +145,14 @@ static void lv_c17_render(int page, int rel)
     }
     n = 0;
     for (int i = 0; i < LV_C17_NL; ++i) {
-        const char *s = P.l[i]; const int L = (int)strlen(s);
+        const char *s = P.l[i];
+#if LV_MOCK_RADAR_CLEAR
+        /* D mock only: the home typist name RADARbot -> SONARbot (same length, so only those glyphs move). */
+        if (page == LV_PG_RADAR && i == 0) {
+            if (const char *u = getenv("SIM_RADAR_UI")) if (u[0] == 'D' || u[0] == 'd') s = "> SONARbot";
+        }
+#endif
+        const int L = (int)strlen(s);
         const int y = LV_C17_Y + i * LV_C17_ROW;
         for (int c = 0; c < L; ++c) {
             if (s[c] == ' ') continue;

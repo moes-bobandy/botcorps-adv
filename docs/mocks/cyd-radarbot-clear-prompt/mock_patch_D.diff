@@ -1,0 +1,247 @@
+diff --git a/src/live/pager/lv_pager_radar.h b/src/live/pager/lv_pager_radar.h
+index 9eb1ce3..13a4888 100644
+--- a/src/live/pager/lv_pager_radar.h
++++ b/src/live/pager/lv_pager_radar.h
+@@ -43,7 +43,7 @@ enum { LV_RS_ST_CLASSIC = 0, LV_RS_ST_SONAR = 1, LV_RS_ST_GRID = 2, LV_RS_ST_N =
+ enum { LV_RS_M_LIST = 0, LV_RS_M_STYLE = 1, LV_RS_M_N = 2 };
+ static int lv_rs_ui = 0, lv_rs_style = 0, lv_rs_view = 0, lv_rs_menu = 0, lv_rs_cfg = 0;
+ static const char *const LV_RS_STNAME[LV_RS_ST_N] = { "CLASSIC", "SONAR", "GRID" };
+-static const char *const LV_RS_UINAME[3] = { "A", "B", "C" };
++static const char *const LV_RS_UINAME[4] = { "A", "B", "C", "D" };
+ #define LV_RS_SONAR_MS 2200
+ static void lv_rs_load(void)
+ {
+@@ -52,9 +52,10 @@ static void lv_rs_load(void)
+     if (const char *s = getenv("SIM_RADAR_UI")) {
+         if (s[0] == 'B' || s[0] == 'b') lv_rs_ui = 1;
+         else if (s[0] == 'C' || s[0] == 'c') lv_rs_ui = 2;
++        else if (s[0] == 'D' || s[0] == 'd') lv_rs_ui = 3;
+         else lv_rs_ui = 0;
+     }
+-    lv_rs_style = lv_rs_ui;   /* A defaults to CLASSIC, B to SONAR, C to GRID */
++    lv_rs_style = (lv_rs_ui >= 2) ? LV_RS_ST_GRID : lv_rs_ui;   /* A CLASSIC, B SONAR, C/D GRID */
+     if (const char *s = getenv("SIM_RADAR_STYLE")) { int v = atoi(s); if (v >= 0 && v < LV_RS_ST_N) lv_rs_style = v; }
+     if (const char *s = getenv("SIM_RADAR_VIEW")) { int v = atoi(s); if (v >= 0 && v <= 2) lv_rs_view = v; }
+     if (const char *s = getenv("SIM_RADAR_MENU")) { int v = atoi(s); if (v >= 0 && v < LV_RS_M_N) lv_rs_menu = v; }
+@@ -146,14 +147,16 @@ static void lv_rs_calc_real(uint32_t t)
+ }
+ #endif
+ #if LV_MOCK_RADAR_CLEAR
++static float lv_rs_pulse_rmax(void) { return lv_rs_ui == 3 ? 78.f : (LV_RS_R + 2.f); }   /* D: pulse reaches the square corners */
+ static void lv_rs_since_sonar(uint32_t t)
+ {
+-    if (lv_rs_style != LV_RS_ST_SONAR) return;
+-    const float pr = (float)(t % LV_RS_SONAR_MS) * (LV_RS_R + 2.f) / (float)LV_RS_SONAR_MS;
++    if (lv_rs_style != LV_RS_ST_SONAR && lv_rs_ui != 3) return;
++    const float Rmax = lv_rs_pulse_rmax();
++    const float pr = (float)(t % LV_RS_SONAR_MS) * Rmax / (float)LV_RS_SONAR_MS;
+     for (int i = 0; i < lv_rs_f.nb; ++i) {
+         const float br = lv_rs_f.br[i] * LV_RS_R;
+-        float ago = pr - br; if (ago < 0.f) ago += LV_RS_R + 2.f;
+-        lv_rs_f.since[i] = ago / (LV_RS_R + 2.f) * LV_RS_2PI;
++        float ago = pr - br; if (ago < 0.f) ago += Rmax;
++        lv_rs_f.since[i] = ago / Rmax * LV_RS_2PI;
+     }
+ }
+ #endif
+@@ -260,17 +263,19 @@ static void lv_rs_clear_row(uint16_t *row, int y)
+     const int X0 = LV_PG_FX_X0, ly = y - LV_PG_FX_Y0;
+     const float cy = 54.5f, R = LV_RS_R, sw = lv_rs_f.sw;
+     const int ui = lv_rs_ui, st = lv_rs_style;
+-    const int want_grid = (st == LV_RS_ST_GRID) || (ui == 2);
+-    const int want_sweep = (st == LV_RS_ST_CLASSIC) || (st == LV_RS_ST_GRID);
+-    const int want_sonar = (st == LV_RS_ST_SONAR);
++    const int is_d = (ui == 3);
++    const int want_grid = (st == LV_RS_ST_GRID) || (ui == 2) || is_d;
++    const int want_sweep = !is_d && ((st == LV_RS_ST_CLASSIC) || (st == LV_RS_ST_GRID));
++    const int want_sonar = (st == LV_RS_ST_SONAR) || is_d;   /* D: B's expanding pulse on the square grid, no static rings */
+     const uint32_t td = lv_rs_active() ? (uint32_t)(lv_now - lv_rs_t0) : lv_now;
+-    const float pr = (float)(td % LV_RS_SONAR_MS) * (R + 2.f) / (float)LV_RS_SONAR_MS;
++    const float Rmax = is_d ? 78.f : (R + 2.f);
++    const float pr = (float)(td % LV_RS_SONAR_MS) * Rmax / (float)LV_RS_SONAR_MS;
+     const float trail = ui == 2 ? 0.52f : (ui == 1 ? 0.88f : 0.68f);
+     const int trail_pk = ui == 1 ? 13 : (ui == 2 ? 10 : 11);
+     for (int lx = 2; lx < LV_PG_FX_S - 2; ++lx) {
+         const int x = X0 + lx;
+         const float dx = (float)lx - 54.5f, dy = (float)ly - cy, d = sqrtf(dx * dx + dy * dy);
+-        if (d > R + 0.5f) continue;
++        if (!is_d && d > R + 0.5f) continue;   /* D fills the square edge to edge */
+         const uint16_t inkH = lv_rs_ink(C17_HOT, x, y), inkM = lv_rs_ink(C17_MID, x, y), inkL = lv_rs_ink(C17_LEAD, x, y);
+         float ang = atan2f(dx, -dy); if (ang < 0.f) ang += LV_RS_2PI;
+         /* Grid: solid 1 px lines through the centre every 10 px, clipped to the disc. C always; GRID style on A/B. */
+@@ -278,24 +283,24 @@ static void lv_rs_clear_row(uint16_t *row, int y)
+             const int on_v = ((lx - 54) % 10 == 0) || ((lx - 55) % 10 == 0 && lx >= 55);
+             const int on_h = ((ly - 54) % 10 == 0) || ((ly - 55) % 10 == 0 && ly >= 55);
+             /* only the exact centre pair (54/55) plus ±10,20,30,40 */
+-            auto on10 = [](int p) {
++            const int gmax = is_d ? 50 : 40;
++            auto on10 = [gmax](int p) {
+                 int a = p - 54, b = p - 55;
+                 if (a < 0) a = -a; if (b < 0) b = -b;
+-                int m = a < b ? a : b; return m % 10 == 0 && m <= 40;
++                int m = a < b ? a : b; return m % 10 == 0 && m <= gmax;
+             };
+-            if ((on10(lx) || on10(ly)) && d < R - 0.5f) row[x] = lv_mix(row[x], inkM, ui == 2 ? 7 : 5, 16);
++            if ((on10(lx) || on10(ly)) && (is_d || d < R - 0.5f)) row[x] = lv_mix(row[x], inkM, (ui >= 2) ? 7 : 5, 16);
+             (void)on_v; (void)on_h;
+         }
+-        /* Range rings: crisp 1 px (optional 2 px outer on B). No checker dither. */
+-        const float rings[3] = { 17.f, 34.f, 50.f };
+-        for (int k = 0; k < 3; ++k) {
+-            const float rd = fabsf(d - rings[k]);
+-            const int outer = (k == 2);
+-            if (outer && ui == 1 && rd < 1.2f) row[x] = lv_mix(row[x], inkH, rd < 0.55f ? 16 : 10, 16);
+-            else if (rd < 0.55f) row[x] = lv_mix(row[x], inkH, outer ? 16 : 14, 16);
+-        }
+-        /* Compass ticks on the outer ring: 10 deg short, 30 deg medium, 90 deg long. */
+-        {
++        /* Range rings + circular compass ticks: never on D (full square grid, no radar circles). */
++        if (!is_d) {
++            const float rings[3] = { 17.f, 34.f, 50.f };
++            for (int k = 0; k < 3; ++k) {
++                const float rd = fabsf(d - rings[k]);
++                const int outer = (k == 2);
++                if (outer && ui == 1 && rd < 1.2f) row[x] = lv_mix(row[x], inkH, rd < 0.55f ? 16 : 10, 16);
++                else if (rd < 0.55f) row[x] = lv_mix(row[x], inkH, outer ? 16 : 14, 16);
++            }
+             float deg = ang * (180.f / 3.14159265f); if (deg < 0.f) deg += 360.f;
+             const int id = (int)(deg + 0.5f) % 360;
+             const int wrap = id < 2 || id > 358 || (id % 10 <= 1) || (id % 10 >= 9);
+@@ -318,27 +323,29 @@ static void lv_rs_clear_row(uint16_t *row, int y)
+             else if (dl > LV_RS_2PI - 0.018f && d < R) row[x] = inkL;
+         }
+         /* Sonar: expanding pulse + two fading residuals, thin wash behind the leading ring. */
+-        if (want_sonar && d < R + 0.5f) {
++        if (want_sonar && (is_d || d < R + 0.5f)) {
+             auto pulse = [&](float rr, int a0, int a1, float w) {
+-                if (rr <= 0.f || rr > R + 1.f) return;
++                if (rr <= 0.f || rr > Rmax) return;
+                 const float rd = fabsf(d - rr);
+                 if (rd < w) row[x] = lv_mix(row[x], inkL, rd < w * 0.45f ? a0 : a1, 16);
+             };
+-            pulse(pr, 16, 10, 1.15f);
+-            pulse(pr - (R + 2.f), 8, 4, 1.0f);
+-            pulse(pr - 2.f * (R + 2.f), 4, 2, 0.8f);
+-            if (d < pr && pr - d < (ui == 1 ? 10.f : 7.f) && pr < R + 1.f) {
+-                const float k = 1.f - (pr - d) / (ui == 1 ? 10.f : 7.f);
+-                row[x] = lv_mix(row[x], inkM, 1 + (int)(k * k * 5.f), 16);
++            pulse(pr, 16, 10, is_d ? 1.35f : 1.15f);
++            pulse(pr - Rmax, 8, 4, 1.0f);
++            pulse(pr - 2.f * Rmax, 4, 2, 0.8f);
++            const float wash = (ui == 1 || is_d) ? 10.f : 7.f;
++            if (d < pr && pr - d < wash && pr < Rmax) {
++                const float k = 1.f - (pr - d) / wash;
++                row[x] = lv_mix(row[x], inkM, 1 + (int)(k * k * (is_d ? 6.f : 5.f)), 16);
+             }
+         }
+         /* Sharper crosshair: 2-on 2-off dashes, a 5 px gap at the centre so the pip stays clear. */
+-        if ((lx == 54 || lx == 55 || ly == 54 || ly == 55) && d < R - 1.f && d > 5.f) {
++        if ((lx == 54 || lx == 55 || ly == 54 || ly == 55) && d > 5.f && (is_d || d < R - 1.f)) {
+             const int along = (lx == 54 || lx == 55) ? ly : lx;
+             if ((along & 3) < 2) row[x] = lv_mix(row[x], inkM, 12, 16);
+         }
+-        /* Centre pip. */
+-        if (d <= 1.6f) row[x] = lv_mix(row[x], inkL, d <= 0.8f ? 16 : 10, 16);
++        /* Centre pip: small square on D (no circle), disc pip on A/B/C. */
++        if (is_d) { if (fabsf(dx) <= 1.f && fabsf(dy) <= 1.f) row[x] = inkL; }
++        else if (d <= 1.6f) row[x] = lv_mix(row[x], inkL, d <= 0.8f ? 16 : 10, 16);
+     }
+     /* Blips on top: opaque cores, thin rings, selected green glow (cloned law), C uses Wi-Fi square / BLE diamond. */
+     for (int pass = 0; pass < 2; ++pass)
+@@ -350,7 +357,7 @@ static void lv_rs_clear_row(uint16_t *row, int y)
+         const int a = 13 + (int)(fade * 3.f + 0.5f);   /* 13..16: stay brighter than stock so they never sink into the face */
+         const int wk = since < 1.0f ? (int)((1.f - since) * 8.f) + 5 : 5;
+         const float ringr = since < 1.0f ? 2.f + since * 9.f : -1.f;
+-        const int shape = (ui == 2);   /* C: IFF marks */
++        const int shape = (ui >= 2);   /* C/D: IFF marks (Wi-Fi square, BLE diamond) */
+         for (int lx = (int)bx - 12; lx <= (int)bx + 12; ++lx) {
+             if (lx < 2 || lx >= LV_PG_FX_S - 2) continue;
+             const float dx = (float)lx - bx;
+@@ -360,7 +367,7 @@ static void lv_rs_clear_row(uint16_t *row, int y)
+                 else d = fabsf(dx) > fabsf(dyb) ? fabsf(dx) : fabsf(dyb);  /* square */
+             }
+             const int x = X0 + lx;
+-            const float cr = sqrtf((lx - 54.5f) * (lx - 54.5f) + (ly - cy) * (ly - cy)); if (cr > R + 0.5f) continue;
++            const float cr = sqrtf((lx - 54.5f) * (lx - 54.5f) + (ly - cy) * (ly - cy)); if (!is_d && cr > R + 0.5f) continue;
+             if (pass == 0) { if (d <= rb + 2.2f) row[x] = lv_mix(row[x], lv_rgb(0, 0, 0), 15, 16); continue; }
+             const uint16_t bg = lv_rgb(0, 0, 0);
+             if (i == lv_rs_f.sel) {
+@@ -405,7 +412,7 @@ static void lv_rs_clear_row(uint16_t *row, int y)
+     lv_rs_text35(row, y, X0 + LV_PG_FX_S - 8, LV_PG_FX_Y0 + 4, t, lv_rs_ink(C17_TAG, X0 + 100, y));
+     /* Cardinal N (C, and B): just under the top of the rim, centred. */
+     if (ui >= 1) lv_rs_text35(row, y, X0 + 54 - 1, LV_PG_FX_Y0 + 8, "N", lv_rs_ink(C17_TAG, X0 + 54, y));
+-    if (ui == 2) {
++    if (ui >= 2) {
+         lv_rs_text35(row, y, X0 + LV_PG_FX_S - 10, LV_PG_FX_Y0 + 54 - 2, "E", lv_rs_ink(C17_TAG, X0 + 100, y));
+         lv_rs_text35(row, y, X0 + 54 - 1, LV_PG_FX_Y0 + LV_PG_FX_S - 14, "S", lv_rs_ink(C17_TAG, X0 + 54, y));
+         lv_rs_text35(row, y, X0 + 6, LV_PG_FX_Y0 + 54 - 2, "W", lv_rs_ink(C17_TAG, X0 + 8, y));
+@@ -438,7 +445,7 @@ static void lv_rs_prompt_render(void)
+     }
+     char line[32];
+     if (lv_rs_view == LV_RS_V_RADAR) {
+-        snprintf(line, sizeof line, "> RADARbot  %s", LV_RS_UINAME[lv_rs_ui]);
++        snprintf(line, sizeof line, "> %s  %s", lv_rs_ui == 3 ? "SONARbot" : "RADARbot", LV_RS_UINAME[lv_rs_ui]);
+         for (int i = 0; line[i]; ++i) lv_c17_char(LV_C17_X + i * 6, 224, line[i], C17_TAG, C17_T1, C17_NONE);
+         snprintf(line, sizeof line, "  %s  %d DEV", LV_RS_STNAME[lv_rs_style], lv_rs_f.nb);
+         for (int i = 0; line[i]; ++i) lv_c17_char(LV_C17_X + i * 6, 236, line[i], C17_BODY, C17_T1, C17_NONE);
+@@ -451,7 +458,8 @@ static void lv_rs_prompt_render(void)
+         return;
+     }
+     /* PROMPT: header + two command rows (PING LIST, RADAR STYLE). */
+-    snprintf(line, sizeof line, "%s  %s", LV_RS_UINAME[lv_rs_ui], LV_RS_STNAME[lv_rs_style]);
++    if (lv_rs_ui == 3) snprintf(line, sizeof line, "SONARbot  %s", LV_RS_STNAME[lv_rs_style]);
++    else snprintf(line, sizeof line, "%s  %s", LV_RS_UINAME[lv_rs_ui], LV_RS_STNAME[lv_rs_style]);
+     for (int i = 0; line[i]; ++i) lv_c17_char(LV_C17_X + i * 6, 224, line[i], C17_TAG, C17_T1, C17_NONE);
+ #if LV_RS_SAMPLE
+     const char *EX = "EX.DATA";
+@@ -487,13 +495,16 @@ static void lv_rs_bg_row(uint16_t *row, int y)
+     /* no rain on the radar face (Mobandy 2026-11-30: clear the scanner up) */
+     const int ly = y - LV_PG_FX_Y0;
+     const uint16_t fill = lv_rs_ui == 1 ? lv_rgb(1, 3, 7) : lv_rgb(2, 4, 8);
++    const int is_d = (lv_rs_ui == 3);
+     for (int lx = 0; lx < LV_PG_FX_S; ++lx) {
+         const float dx = (float)lx - 54.5f, dy = (float)ly - 54.5f, d = sqrtf(dx * dx + dy * dy);
+         uint16_t c = fill;
+-        if (d <= LV_RS_R + 0.5f) {
+-            const float v = 1.f - (d / (LV_RS_R + 0.5f));
+-            const int k = lv_rs_ui == 1 ? 5 : (lv_rs_ui == 2 ? 2 : 3);
+-            const int a = (int)(v * v * (float)k + 0.5f);
++        const int in_well = is_d || d <= LV_RS_R + 0.5f;   /* D: the well is the whole square */
++        if (in_well) {
++            const float den = is_d ? 78.f : (LV_RS_R + 0.5f);
++            const float v = 1.f - (d / den); const float vv = v < 0.f ? 0.f : v;
++            const int k = lv_rs_ui == 1 ? 5 : (lv_rs_ui >= 2 ? 2 : 3);
++            const int a = (int)(vv * vv * (float)k + 0.5f);
+             if (a > 0) c = lv_mix(c, lv_rs_ink(C17_MID, X0 + lx, y), a, 16);
+         }
+         row[X0 + lx] = c;
+diff --git a/src/live/pager/lv_pager_term17.h b/src/live/pager/lv_pager_term17.h
+index 6035081..c2eb306 100644
+--- a/src/live/pager/lv_pager_term17.h
++++ b/src/live/pager/lv_pager_term17.h
+@@ -86,6 +86,9 @@ static void lv_c17_char(int x, int y, char ch, int fg, int g1, int g2)
+         }
+ }
+ #endif
++#ifndef LV_MOCK_RADAR_CLEAR
++#define LV_MOCK_RADAR_CLEAR 0
++#endif
+ #if LV_CYD17_PANEL_TERM
+ struct LvC17Page { const char *l[LV_C17_NL]; uint8_t kind[LV_C17_NL]; };   /* kind 0 name, 1 role, 2 body, 3 prompt */
+ /* Index = LV_PG_* page id (BOTPHEUS 0, HACKBOT 1, GIBSON 2, TERMINAL 3, CTL 4). Max 23 chars per line. */
+@@ -142,7 +145,14 @@ static void lv_c17_render(int page, int rel)
+     }
+     n = 0;
+     for (int i = 0; i < LV_C17_NL; ++i) {
+-        const char *s = P.l[i]; const int L = (int)strlen(s);
++        const char *s = P.l[i];
++#if LV_MOCK_RADAR_CLEAR
++        /* D mock only: the home typist name RADARbot -> SONARbot (same length, so only those glyphs move). */
++        if (page == LV_PG_RADAR && i == 0) {
++            if (const char *u = getenv("SIM_RADAR_UI")) if (u[0] == 'D' || u[0] == 'd') s = "> SONARbot";
++        }
++#endif
++        const int L = (int)strlen(s);
+         const int y = LV_C17_Y + i * LV_C17_ROW;
+         for (int c = 0; c < L; ++c) {
+             if (s[c] == ' ') continue;

@@ -2,6 +2,6 @@ tick 300
 motion 1
 theme 22
 page 7
-tickto 5200
+tickto 14000
 dump shot
 pgstate

@@ -130,3 +130,37 @@ PASS  RIGHT/LEFT pin strips unchanged (locked 3-zone hits, 280 ms guard, top/bot
 PASS  CLEAR bg_row paints a clean disc (no lv_pg_rain_row); stock rain stays in the #else path. Theme MID/HOT ink on the sweep can look magenta on VAPOR GRID and is not rain. Visual read of A/B/C after stills: no code-rain glyphs.
 
 RESULT: PASS  128/128 checks, 0 failed
+
+---- D add (2026-11-30 10:36 AM ET) ----
+RADARbot/SONARbot D (full square grid + sonar pulse) gate — mock only, not in any bin
+PASS  D_after_radar@1x 240x320 (320, 240, 3)
+PASS  D_after_radar@3x 720x960 (960, 720, 3)
+PASS  D_after_radar@1x matches rgb
+PASS  D_after_radar@3x exact neighbor 3x
+PASS  D_prompt@1x 240x320 (320, 240, 3)
+PASS  D_prompt@3x 720x960 (960, 720, 3)
+PASS  D_prompt@1x matches rgb
+PASS  D_prompt@3x exact neighbor 3x
+PASS  D_home@1x 240x320 (320, 240, 3)
+PASS  D_home@3x 720x960 (960, 720, 3)
+PASS  D_home@1x matches rgb
+PASS  D_home@3x exact neighbor 3x
+PASS  D face corner is painted (full square grid), max=239
+PASS  A/stock home 0 px (D rename does not touch A)
+PASS  D home 0 px outside typist (outside=0)
+PASS  D home name changed (72 px, bbox typist only)
+PASS  D home diffs in name glyphs only bbox 63,226-81,234
+PASS  D after vs C after 0 px outside face+typist (out=0)
+PASS  D prompt vs after 0 px outside typist (face identical, out=0)
+PASS  D prompt typist changed (1664 px)
+PASS  D_interact@3x.mp4 exists
+PASS  D codec h264
+PASS  D pix_fmt yuv420p
+PASS  D 720x960
+PASS  D rgb frames 161 (~5.4s @30fps, covers one 2.2s sonar pulse)
+PASS  D video sonar motion in opening hold (max interframe 3996 px, mean 2749.6)
+PASS  D pulse frame 0 != frame 50 (pulse has moved)
+PASS  D first != last
+PASS  A/B/C stills remain in the out dir
+
+RESULT: PASS  29/29 checks, 0 failed

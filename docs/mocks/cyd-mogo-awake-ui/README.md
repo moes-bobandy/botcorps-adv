@@ -14,7 +14,7 @@ Only the banner chrome and the four controls (SCAN / STATS / HATCH / LOG) change
 - **A terminal** — RADARbot termlist look from `52b232e` (`lv_pager_radar.h`): typist plate, 5x7 GLCD, CRT odd-scanline, selected row `>` in terminal green `#00FF41`.
 - **B chip panel** — GIBSON scan-board chip panel (`lv_rd_panel_buttons` in `lv_radar.h`): 1 px colored frame, black fill, 3x5 label; selected = dim fill + white text. Palette: SCAN cyan, STATS grey, HATCH magenta, LOG lime.
 - **C home chip frames** — locked home portrait board (variant O) chips via `drawBotChipK` at k16=6 (32×45, fits the typist well): gold meander header, silk body, side/bottom gold pins, metallic faces (`e_gold_face` SCAN, `e_silver_face` STATS, `hb_gib_face` + variant O cream ramp HATCH, `cb_face` in the live theme LOG). The selected chip holds a white+accent ring on the still (the locked painter only flashes that ring for 200 ms).
-- **S still home** (included, it was cheap) — pet frozen (no rain, no breath, no blink), terminal readout (`> MOGOTCHIBOT`, HUN/HS/L, `TAP TO WAKE`). Already delivered in `7fc46dc`; no later S-fix brief was found, so S is unchanged.
+- **S still home** — pet frozen (no rain, no breath, no blink), terminal readout (`> MOGOTCHIBOT`, HUN/HS/L, `TAP TO WAKE`). The banner is the exact standard home ticker every other home pager page uses (cloned by leaving `lv_scene_ticker` in place, not redrawn). The special A–E banners appear only after tap, on the awake screen. (S fix: the previous still had a custom `> MOGOTCHIBOT` banner; that was wrong.)
 
 ## D / E — Tamagotchi banners (same strip)
 

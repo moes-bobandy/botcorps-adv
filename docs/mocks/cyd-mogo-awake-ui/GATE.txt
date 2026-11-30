@@ -9,4 +9,6 @@ D/E motion (portrait @3x MP4, 720x960, h264 yuv420p, 30 fps, flags=neighbor): 84
 
 Theme 22 VAPOR GRID. SIM_MOG_STATE=0 (FED UP). SCAN is selected on A/B/C/D/E so the selected-control treatment is visible.
 
-S (still home) was already delivered in 7fc46dc; no later S-fix brief was found. A/B/C/S hashes are unchanged from that commit.
+S fix (Mobandy: home banner must not change; new banner only after tap): S_still_home banner rows y=1..23 are 0 px vs RADARbot home (page 7) and vs CONTROLbot (page 3) at theme 22, t=9900. Still pet + typist terminal readout are 0 px vs the previous S still (only the banner changed). A–E hashes unchanged.
+
+ceae9db firmware/mock code: LV_MOCK_MOGOTCHIBOT is 0 in stock bins, so the hook is compiled out. In the ceae9db mock source, lv_mg_banner_active() was true for the entire MOGOTCHIbot pager page — that home page did NOT use the standard ticker (it always drew the special scoreboard banner). This fix leaves the stock ticker in place on the home still (S) and keeps A–E on the awake screen.

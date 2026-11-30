@@ -1,0 +1,8 @@
+BOTpheus Dojo tower TYPES mock gate vs 0bbddcc (same script/times). List region x=10..57 y=120..247.
+idle: inside=0 outside=0 PASS
+push: inside=0 outside=0 PASS
+landed: inside=4440 outside=0 PASS
+settled: inside=4340 outside=0 PASS
+Cycle frames: scrolls (x>=84) change to the selected type by design; list region otherwise.
+mp4: {'codec_name': 'h264', 'width': 720, 'height': 960, 'pix_fmt': 'yuv420p', 'nb_frames': '266'}
+RESULT: PASS

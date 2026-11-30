@@ -146,10 +146,11 @@ static inline uint32_t mo_vnow(void) { return lv_sel_clk_now(mo_clk, lv_now); } 
  * Tap = press flash + it opens (green frame, its real facts in the footer); tap it again or another one to switch. */
 static int mo_fold_sel = -1;
 #if LV_MOCK_BOTPHEUS_LIST
+static int mo_type_sel = 0;   /* tower list row = device type (MO_DEV index); the scrolls show this type */
 static int mo_list_x0 = -1, mo_list_y0 = -1, mo_list_x1 = -1, mo_list_y1 = -1;   /* open-pillar file window, this frame */
 static void mo_list_draw(LvBand &B);   /* defined in lv_term_ps.h: cloned Gibson lv_rd_list_draw, clipped to the face */
 static inline bool mo_list_active(bool open, float cp) {
-    return open && cp >= 1.0f && itw_mo_sel >= 0 && !mo_closing && lv_hc_w.nf > 0;
+    return open && cp >= 1.0f && itw_mo_sel >= 0 && !mo_closing;
 }
 static inline void mo_list_note(int x0, int y0, int x1, int y1) { mo_list_x0 = x0; mo_list_y0 = y0; mo_list_x1 = x1; mo_list_y1 = y1; }
 #endif
@@ -758,7 +759,13 @@ static void mo11_overlay(LvBand &B)   /* skin-1 hook: called by lv_scene_radar a
         mo12_nland = nland;
         mo12_index(B, nland, ys);
         for (int j = 2; j >= 0; --j) { const int tt = del - MO12_DROP0 - j * MO12_GAP; if (tt < 0) continue;
-            mo_cy0 = 35; mo12_folder(B, sel, j, ys[j], ph[j] > 1 ? 1 : ph[j], tt - MO12_DROP_MS); mo_cy0 = -10000;
+            mo_cy0 = 35; mo12_folder(B,
+#if LV_MOCK_BOTPHEUS_LIST
+                mo_type_sel,
+#else
+                sel,
+#endif
+                j, ys[j], ph[j] > 1 ? 1 : ph[j], tt - MO12_DROP_MS); mo_cy0 = -10000;
             if (B.y0 == 0) { mo12_fys[j] = ys[j]; mo12_fph100[j] = (int)(100 * (ph[j] > 1 ? 1 : ph[j])); } }
         if (mo_fold_sel >= 0 && mo_fold_sel < nland) {   /* v1.2.11: the opened folder wears a 2 px green frame */
             const int fy = ys[mo_fold_sel] + 8; const uint16_t g = lv_hex(MO11_GH);
@@ -847,8 +854,8 @@ static const char *mo_strip_tap(int x, int y)
         if (id == 6) { mo_pick = itw_mo_sel; mo_last = itw_mo_sel; mo_closing = true; mo_close_t = mo_vnow(); itw_mo_sel = -1; itw_mo_phase = 0; mo_fold_sel = -1; return "mo-pad-b-towers"; }   /* = MO_BTN */
         if (id == 1 || id == 2) {
 #if LV_MOCK_BOTPHEUS_LIST
-            if (lv_nf > 0) {   /* Gibson lv_rd_pad_go: L/R move the list highlight only; the towers do not change */
-                lv_rd_list_sel = (lv_rd_list_sel + (id == 2 ? 1 : lv_nf - 1)) % lv_nf;
+            {   /* Gibson lv_rd_pad_go law over the device TYPES: wrap, towers do not change */
+                mo_type_sel = (mo_type_sel + (id == 2 ? 1 : MO_N - 1)) % MO_N; mo_fold_sel = -1;
                 return id == 2 ? "list-down" : "list-up";
             }
 #endif
@@ -861,7 +868,7 @@ static const char *mo_strip_tap(int x, int y)
     if (id == 1 || id == 2) { mo_pick = mo_pick < 0 ? 0 : (mo_pick + (id == 2 ? 1 : MO_N - 1)) % MO_N; return id == 1 ? "mo-pad-left" : "mo-pad-right"; }
     if (id == 5) { const int i = mo_pick < 0 ? 0 : mo_pick; mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1;
 #if LV_MOCK_BOTPHEUS_LIST
-        lv_rd_list_sel = 0; lv_rd_list_top = 0;
+        mo_type_sel = i; lv_rd_list_top = 0;
 #endif
         return MO_DEV[i].name; }   /* = a pillar tap */
     return "mo-strip";
@@ -1000,7 +1007,7 @@ static const char *itw_mo_tap(int x, int y)
     const int i = mo_hit(x, y);
     if (i >= 0) { mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1;
 #if LV_MOCK_BOTPHEUS_LIST
-        lv_rd_list_sel = 0; lv_rd_list_top = 0;
+        mo_type_sel = i; lv_rd_list_top = 0;
 #endif
         return MO_DEV[i].name; }
     return "mo-none";

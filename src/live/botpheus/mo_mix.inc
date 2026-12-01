@@ -657,11 +657,11 @@ static void mo_spoof_sheet(LvBand &B, int i, int j)
     if (!b_yhit(B, y - 2, y + h + 1)) return;
     const uint16_t body = lv_hex(BODY), out = lv_hex(OUT), in = lv_hex(IN), head = lv_hex(HEAD), tab = lv_hex(TAB);
     const uint16_t ink = lv_hex(NAME), muted = lv_hex(ACT), glow = lv_hex(GLOW), pap = lv_hex(0xe8dec8);
-    /* translucent wood card: a dark undercoat buries busy tower glyphs, then grain at high alpha so the scene is only a faint tint (t2033u). Text stays readable. */
+    /* opaque wood card in FRONT of the glass tower — never blend into / recolor the close-up face (t2038u). */
     (void)body; (void)head;
-    for (int yy = b_ylo(B, y); yy < y + h && yy < B.y0 + B.h; ++yy) mo_hspan(B, yy, x, x + w - 1, lv_hex(0x3a2414), 200);
-    mo_wood_fill(B, x, y, w, h, 200);
-    mo_wood_fill(B, x, y, w, 22, 70);   /* slightly denser header, still translucent */
+    for (int yy = b_ylo(B, y); yy < y + h && yy < B.y0 + B.h; ++yy) mo_hspan(B, yy, x, x + w - 1, lv_hex(0x5a3016), 256);
+    mo_wood_fill(B, x, y, w, h, 140);   /* grain on the solid plate only; tower pixels are already covered */
+    for (int yy = b_ylo(B, y); yy < y + 22 && yy < B.y0 + B.h; ++yy) mo_hspan(B, yy, x, x + w - 1, lv_hex(0x3a2414), 120);
     b_frame(B, x, y, w, h, out); b_frame(B, x + 1, y + 1, w - 2, h - 2, out); b_frame(B, x + 3, y + 3, w - 6, h - 6, in);
     b_text35(B, x + 6, y + 6, MO_FOLD_NAME[i][j], MO_LOOK == 2 ? lv_hex(0x006a26) : pap);
     b_text35(B, x + 6, y + 13, "EX.DATA  MOCK", muted);

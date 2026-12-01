@@ -614,6 +614,37 @@ const int MO_LOOK = MO_LOOKOF[i];   /* the opened pillar's own look */
 
 /* mock 2026-12-01: tap-opened folder shows this action sheet in the left field (folders, pad, typist, glass tower path unchanged).
  * Dojo timber/paper card. EX.DATA only — not a live radio. */
+/* mock 2026-12-01 (t2032u/t2033u): translucent warm wood + grain. alpha < 256 lets the already-drawn scene show through. */
+#ifndef MO_DOJO_WOOD
+#define MO_DOJO_WOOD 1
+#endif
+static uint16_t mo_wood_col(int x, int y)
+{
+    unsigned h = (unsigned)(x * 19u + (unsigned)(x >> 2) * 11u + (unsigned)y * 3u);
+    h ^= (unsigned)x * 0x9e37u + (unsigned)y * 0x85ebu;
+    int g = (int)(h & 31);
+    const int vein = (x * 2 + y / 6) & 15;
+    if (vein == 0) g += 10;
+    if (vein == 7) g -= 8;
+    if (g < 0) g = 0; if (g > 31) g = 31;
+    if (g < 16) return mo_mixh(0x5a3016, 0x8a5428, g, 16);
+    return mo_mixh(0x8a5428, 0xc49a58, g - 16, 16);
+}
+static void mo_wood_fill(LvBand &B, int x0, int y0, int w, int h, int a)
+{
+    if (a <= 0 || w <= 0 || h <= 0) return;
+    const int xa = x0, xb = x0 + w - 1, y1 = y0 + h - 1;
+    if (!b_yhit(B, y0, y1)) return;
+    for (int y = b_ylo(B, y0); y <= y1 && y < B.y0 + B.h; ++y) {
+        int run = xa; uint16_t rc = mo_wood_col(xa, y);
+        for (int x = xa + 1; x <= xb; ++x) {
+            const uint16_t c = mo_wood_col(x, y);
+            if (c != rc) { mo11_hrow(B, y, run, x - 1, rc, a); run = x; rc = c; }
+        }
+        mo11_hrow(B, y, run, xb, rc, a);
+    }
+}
+
 static void mo_spoof_sheet(LvBand &B, int i, int j)
 {
     if (i < 0 || i >= MO_N || j < 0 || j > 2) return;
@@ -626,9 +657,11 @@ static void mo_spoof_sheet(LvBand &B, int i, int j)
     if (!b_yhit(B, y - 2, y + h + 1)) return;
     const uint16_t body = lv_hex(BODY), out = lv_hex(OUT), in = lv_hex(IN), head = lv_hex(HEAD), tab = lv_hex(TAB);
     const uint16_t ink = lv_hex(NAME), muted = lv_hex(ACT), glow = lv_hex(GLOW), pap = lv_hex(0xe8dec8);
-    /* card + 2 px outer, 1 px inner, matching the locked folders */
-    for (int yy = b_ylo(B, y); yy < y + h && yy < B.y0 + B.h; ++yy) mo_hspan(B, yy, x, x + w - 1, body, 256);
-    for (int yy = b_ylo(B, y); yy < y + 22 && yy < B.y0 + B.h; ++yy) mo_hspan(B, yy, x, x + w - 1, head, 256);
+    /* translucent wood card: a dark undercoat buries busy tower glyphs, then grain at high alpha so the scene is only a faint tint (t2033u). Text stays readable. */
+    (void)body; (void)head;
+    for (int yy = b_ylo(B, y); yy < y + h && yy < B.y0 + B.h; ++yy) mo_hspan(B, yy, x, x + w - 1, lv_hex(0x3a2414), 200);
+    mo_wood_fill(B, x, y, w, h, 200);
+    mo_wood_fill(B, x, y, w, 22, 70);   /* slightly denser header, still translucent */
     b_frame(B, x, y, w, h, out); b_frame(B, x + 1, y + 1, w - 2, h - 2, out); b_frame(B, x + 3, y + 3, w - 6, h - 6, in);
     b_text35(B, x + 6, y + 6, MO_FOLD_NAME[i][j], MO_LOOK == 2 ? lv_hex(0x006a26) : pap);
     b_text35(B, x + 6, y + 13, "EX.DATA  MOCK", muted);

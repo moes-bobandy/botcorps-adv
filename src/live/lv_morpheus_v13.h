@@ -147,7 +147,7 @@ static LvSelClk mo_clk;   /* lv_select.h (LOCKED shared selection) */
 static inline uint32_t mo_vnow(void) { return lv_sel_clk_now(mo_clk, lv_now); }   /* the Dojo clock, read outside the frame (taps) */
 /* v1.2.11 (Mobandy 2026-11-20 "None of the folders are responsive or interactive"): a landed folder is a button.
  * Tap = press flash + it opens (green frame, its real facts in the footer); tap it again or another one to switch. */
-static int mo_fold_sel = -1;
+static int mo_fold_sel = -1; static int mo_spoof_hi = 0, mo_spoof_sel = -1;   /* mock 2026-12-01: option highlight / selection inside a spoof sheet */
 static const char *mo_fold_line(int i, int j, int k);
 static int mo_txt_bad = 0, mo_txt_n = 0; static char mo_txt_why[160] = ""; static long mo_txt_tot = 0, mo_txt_lines = 0;
 static LvTower mo11_tw[MO_N]; static bool mo11_have[MO_N]; static float mo11_cam = 0; static int MO_ORD[MO_N], mo11_nord = 0;   /* this frame's lv_rd_tw, by device */
@@ -470,7 +470,7 @@ static void mo_terminal(LvBand &B)   /* footer terminal rows 287..319, x 1..238 
     else { snprintf(a, sizeof a, "PILLAR OPEN  THREAT: %s  EX.DATA", MO_TNAME[MO_THREAT[itw_mo_sel]]); snprintf(b, sizeof b, "LOADED %s  3 SCROLLS", MO_DEV[itw_mo_sel].name); }
     b_text35(B, x0 + 4, y0 + 4, a, g); b_text35(B, x0 + 4, y0 + 11, b, ink);
     b_fill(B, x0 + 2, y0 + 18, x1 - x0 - 3, 1, lv_hex(0x3a3228));
-    int x = b_text(B, x0 + 4, y0 + 22, ">", lv_hex(MO11_GH)); const char *pr = itw_mo_sel < 0 ? "FREE YOUR MIND" : mo_fold_sel >= 0 ? "TAP SCROLL AGAIN = CLOSE IT" : "< TOWERS TO GO BACK"; x = b_text(B, x + 3, y0 + 22, pr, lv_hex(MO11_GH));
+    int x = b_text(B, x0 + 4, y0 + 22, ">", lv_hex(MO11_GH)); const char *pr = itw_mo_sel < 0 ? "FREE YOUR MIND" : mo_fold_sel >= 0 ? "TAP AGAIN = CLOSE IT" : "< TOWERS TO GO BACK"; x = b_text(B, x + 3, y0 + 22, pr, lv_hex(MO11_GH));
     if ((lv_now / 500) & 1) b_fill(B, x + 1, y0 + 29, 5, 1, lv_hex(MO11_GH));
     if (B.y0 == 0) { mo_audit(x0 + 4, y0 + 4, lv_w35(a), 5, x0 + 2, y0 + 2, x1 - 2, y0 + 17, "term1"); mo_audit(x0 + 4, y0 + 11, lv_w35(b), 5, x0 + 2, y0 + 2, x1 - 2, y0 + 17, "term2"); mo_audit(x0 + 4, y0 + 22, x - x0 - 4 + 6, 7, x0 + 2, y0 + 20, x1 - 2, y1 - 1, "term3"); }
 }
@@ -769,7 +769,8 @@ static void mo11_overlay(LvBand &B)   /* skin-1 hook: called by lv_scene_radar a
             if (B.y0 == 0) { mo12_fys[j] = ys[j]; mo12_fph100[j] = (int)(100 * (ph[j] > 1 ? 1 : ph[j])); } }
         if (mo_fold_sel >= 0 && mo_fold_sel < nland) {   /* v1.2.11: the opened folder wears a 2 px green frame */
             const int fy = ys[mo_fold_sel] + 8; const uint16_t g = lv_hex(MO11_GH);
-            if (b_yhit(B, fy - 13, fy + MO12_FH + 3)) { b_frame(B, MO12_FX - 4, fy - 13, MO12_FW + 8, MO12_FH + 17, g); b_frame(B, MO12_FX - 3, fy - 12, MO12_FW + 6, MO12_FH + 15, g); } }
+            if (b_yhit(B, fy - 13, fy + MO12_FH + 3)) { b_frame(B, MO12_FX - 4, fy - 13, MO12_FW + 8, MO12_FH + 17, g); b_frame(B, MO12_FX - 3, fy - 12, MO12_FW + 6, MO12_FH + 15, g); }
+            mo_spoof_sheet(B, sel, mo_fold_sel); }   /* mock 2026-12-01: action sheet for the tapped spoof folder */
         mo12_search(B, T, sel, (int)el);
         mo_panel(B);
     }
@@ -810,7 +811,7 @@ static void mo_strip(LvBand &B)
       const int cur = itw_mo_sel >= 0 ? itw_mo_sel : mo_pick;
       if (cur < 0) { b_text35(B, 10, 253, "L/R PICK PILLAR", ink); b_text35(B, 10 + 140, 253, "A OPEN  B BACK", dim); }
       else { snprintf(a, sizeof a, "%s", MO_DEV[cur].name); while (lv_w35(a) > 140 && a[0]) a[strlen(a) - 1] = 0;
-             if (itw_mo_sel >= 0) snprintf(b, sizeof b, mo_fold_sel >= 0 ? "SCROLL %d/3" : "OPEN %d/%d", mo_fold_sel >= 0 ? mo_fold_sel + 1 : cur + 1, MO_N);
+             if (itw_mo_sel >= 0) { if (mo_fold_sel >= 0) snprintf(b, sizeof b, mo_spoof_sel >= 0 ? "SEL %d/3" : "OPT %d/3", (mo_spoof_sel >= 0 ? mo_spoof_sel : mo_spoof_hi) + 1); else snprintf(b, sizeof b, "OPEN %d/%d", cur + 1, MO_N); }
              else snprintf(b, sizeof b, "SEL %d/%d", cur + 1, MO_N);
              b_text35(B, 10, 253, a, lv_hex(0xffffff)); b_text35(B, 10 + 168, 253, b, itw_mo_sel >= 0 ? lv_hex(0xff2ad4) : ink); } }
     { /* pad_draw_joey, verbatim but A says OPEN (HACKbot deck word) */
@@ -854,14 +855,20 @@ static const char *mo_strip_tap(int x, int y)
     const int id = mo_strip_id(x, y);
     if (id == 10) { mo_speed = mo_speed % 3 + 1; static const char *const S[3] = {"mo-speed-1x", "mo-speed-2x", "mo-speed-3x"}; return S[mo_speed - 1]; }
     if (itw_mo_sel >= 0) {
-        if (id == 6) { mo_pick = itw_mo_sel; mo_last = itw_mo_sel; mo_closing = true; mo_close_t = mo_vnow(); itw_mo_sel = -1; itw_mo_phase = 0; mo_fold_sel = -1; return "mo-pad-b-towers"; }   /* = MO_BTN */
-        if (id == 5 || id == 1 || id == 2) { mo_fold_sel = id == 1 ? (mo_fold_sel + 2) % 3 : (mo_fold_sel + 1) % 3; static const char *const T[3] = {"mo-scroll1", "mo-scroll2", "mo-scroll3"}; return T[mo_fold_sel]; }
+        if (id == 6) { mo_pick = itw_mo_sel; mo_last = itw_mo_sel; mo_closing = true; mo_close_t = mo_vnow(); itw_mo_sel = -1; itw_mo_phase = 0; mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; return "mo-pad-b-towers"; }   /* = MO_BTN */
+        if (mo_fold_sel >= 0) {   /* inside a spoof subscreen: right pin steps the highlight, A / pad selects it */
+            if (id == 2) { mo_spoof_hi = (mo_spoof_hi + 1) % 3; return "mo-opt-next"; }
+            if (id == 1) { mo_spoof_hi = (mo_spoof_hi + 2) % 3; return "mo-opt-prev"; }
+            if (id == 5) { mo_spoof_sel = mo_spoof_hi; return "mo-opt-sel"; }
+            return "mo-strip";
+        }
+        if (id == 5 || id == 1 || id == 2) { mo_fold_sel = id == 1 ? (mo_fold_sel + 2) % 3 : (mo_fold_sel + 1) % 3; mo_spoof_hi = 0; mo_spoof_sel = -1; static const char *const T[3] = {"mo-scroll1", "mo-scroll2", "mo-scroll3"}; return T[mo_fold_sel]; }
         return "mo-strip";
     }
     if (id == 6) { lv_go_soon(LV_SC_HOME, 0); return "mo-pad-b-home"; }
     if (mo_closing) return "mo-camera-moving";
     if (id == 1 || id == 2) { mo_pick = mo_pick < 0 ? 0 : (mo_pick + (id == 2 ? 1 : MO_N - 1)) % MO_N; return id == 1 ? "mo-pad-left" : "mo-pad-right"; }
-    if (id == 5) { const int i = mo_pick < 0 ? 0 : mo_pick; mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1; return MO_DEV[i].name; }   /* = a pillar tap */
+    if (id == 5) { const int i = mo_pick < 0 ? 0 : mo_pick; mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; return MO_DEV[i].name; }   /* = a pillar tap */
     return "mo-strip";
 }
 #endif
@@ -977,19 +984,29 @@ static const char *itw_mo_tap(int x, int y)
 #endif
     if (y >= 287) { lv_term_from_mo = true; lv_go_soon(LV_SC_TERMBOT, 0); return "mo-terminal"; }   /* v1.2.23: G2 is THE TERMINALbot screen */
     if (itw_mo_sel >= 0) {
-        if (lv_in(MO_BTN, x, y)) { mo_last = itw_mo_sel; mo_closing = true; mo_close_t = mo_vnow(); itw_mo_sel = -1; itw_mo_phase = 0; mo_fold_sel = -1; return "mo-towers"; }
+        if (lv_in(MO_BTN, x, y)) { mo_last = itw_mo_sel; mo_closing = true; mo_close_t = mo_vnow(); itw_mo_sel = -1; itw_mo_phase = 0; mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; return "mo-towers"; }
+        if (mo_fold_sel >= 0 && x >= 4 && x <= 87) {   /* tap an option row on the action sheet */
+            for (int k = 0; k < 3; ++k) {
+                const int ry = MO_SPOOF_OPT_Y + k * MO_SPOOF_OPT_DY;
+                if (y >= ry - 2 && y < ry + MO_SPOOF_OPT_DY - 2) {
+                    if (mo_spoof_hi == k) mo_spoof_sel = k; else mo_spoof_hi = k;
+                    return mo_spoof_sel == k ? "mo-opt-sel" : "mo-opt-hi";
+                }
+            }
+        }
         const int j = mo_fold_hit(x, y);
         if (j >= 0) {   /* v1.2.11: folder = button (press flash on the whole folder, then open / close it) */
             const int ty = MO12_FY0 + j * MO12_FDY;
             lv_press({(int16_t)(MO12_FX - 4), (int16_t)(ty - 2), (int16_t)(MO12_FX + MO12_FW + 3), (int16_t)(ty + 8 + MO12_FH + 2)});
-            mo_fold_sel = mo_fold_sel == j ? -1 : j;
+            if (mo_fold_sel == j) { mo_fold_sel = -1; mo_spoof_sel = -1; mo_spoof_hi = 0; }
+            else { mo_fold_sel = j; mo_spoof_hi = 0; mo_spoof_sel = -1; }
             static const char *const T[3] = {"mo-scroll1", "mo-scroll2", "mo-scroll3"}; return T[j];
         }
         return "mo-open";
     }
     if (mo_closing) return "mo-camera-moving";
     const int i = mo_hit(x, y);
-    if (i >= 0) { mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1; return MO_DEV[i].name; }
+    if (i >= 0) { mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; return MO_DEV[i].name; }
     return "mo-none";
 }
 static const char *mo_fold_line(int i, int j, int k)   /* footer lines for an opened folder: its real name + fact */

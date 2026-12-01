@@ -173,6 +173,9 @@ static void mo3_shadow(LvBand &B, int x0, int x1, int yb, uint32_t c, int a)   /
 #ifndef MO_BODY
 #define MO_BODY 0
 #endif
+#ifndef MO_DOJO_SCANFILL
+#define MO_DOJO_SCANFILL 0
+#endif
 static inline uint32_t mo_tc(int i) { const int th = MO_THREAT[i]; return th == 0 ? 0xff385c : th == 1 ? 0xffb000 : 0x30ff90; }   /* threat colour */
 static inline float mo_sig(int i) { int l = mo_db(i) + 100; if (l < 4) l = 4; if (l > 60) l = 60; return (l - 4) / 56.0f; }   /* example signal 0..1 (lv_rd_level) */
 static inline uint32_t mo_mixc(uint32_t a, uint32_t b, float t) { if (t < 0) t = 0; if (t > 1) t = 1; uint32_t o = 0;
@@ -192,9 +195,63 @@ static inline uint16_t mo_mixc_hex(uint32_t a, uint32_t b, float t)
     return lv_rgb((uint8_t)c2, (uint8_t)c1, (uint8_t)c0);
 }
 static uint16_t mo_bm;   /* perf-all r2: body-row blend memo value */
+/* mock 2026-12-01: feed lv_scene_radar's existing face/edge path the pillar's MO_EMB_COL (and a lit accent edge). */
+static void mo11_scanfill_ink(const LvTower &T, uint16_t &face, uint16_t &edge, int br)
+{
+    const int i = T.i; const uint32_t col = (i >= 0 && i < MO_N) ? MO_EMB_COL[i] : (uint32_t)MO11_LAQ;
+    face = lv_hex(col);
+    const uint16_t e_lo = lv_hex(mo_mixc(col, 0x000000, 0.25f)), e_hi = lv_hex(mo_mixc(col, 0xffffff, 0.50f));
+    edge = lv_mix(e_lo, e_hi, br, 8);
+    if (i == itw_mo_sel) edge = lv_hex(mo_mixc(col, 0xffffff, 0.60f));
+    else if (mo_closing && i == mo_last) { const float p = mo12_p(i); if (p > 0) edge = lv_mix(edge, lv_hex(mo_mixc(col, 0xffffff, 0.60f)), (int)(256 * p), 256); }
+}
+/* stained-glass emblem set into the face: translucent panes in the pillar colours, lead came, glass sheen. Never a solid plate. */
+/* stained-glass emblem set into the face: translucent panes in the pillar colours, dark lead came, glass sheen. Never a solid plate. */
+static void mo_emb_glass(LvBand &B, int i, int x0, int y0, int S, int a, int yhi)
+{
+    MoEmbV E; if (!mo_emb_view(MO_EID[i], S, E)) return; S = E.S; const int H = S + 2;
+    const uint32_t bc = MO_EMB_COL[i], dc = MO_EMB_DET[i];
+    const uint32_t lead = mo_mixc(bc, 0x000000, 0.78f), lip = mo_mixc(bc, 0xffffff, 0.50f);
+    const int ya = B.y0 - y0 + 1 > 0 ? B.y0 - y0 + 1 : 0, yz = B.y0 + B.h - y0 + 1;
+    auto hit = [&](int x, int y) -> int {   /* 0 empty, 1 body, 2 detail */
+        if (x < 0 || y < 0 || x >= S || y >= S) return 0;
+        if (mo_ev(E, E.det, y * S + x)) return 2;
+        if (mo_ev(E, E.body, y * S + x)) return 1;
+        return 0; };
+    /* 1 px recessed lip around the emblem (perimeter only — interior stays the tower/rain) */
+    { const int xa = x0 - 1, xb = x0 + S, ya2 = y0 - 1, yb2 = y0 + S;
+      for (int x = xa; x <= xb; ++x) {
+          if (ya2 <= yhi) mo13_px(B, x, ya2, lv_hex(lip), a * 130 / 256);
+          if (yb2 <= yhi) mo13_px(B, x, yb2, lv_hex(lead), a * 150 / 256); }
+      for (int y = ya2 + 1; y <= yb2 - 1; ++y) {
+          if (y > yhi) break;
+          mo13_px(B, xa, y, lv_hex(lip), a * 130 / 256);
+          mo13_px(B, xb, y, lv_hex(lead), a * 150 / 256); } }
+    /* lead came from the halo: dark, readable at small sizes, still a blend so the tower shows at the edge */
+    if (a > 0) for (int y = ya; y < H && y < yz; ++y) { if (y0 - 1 + y > yhi) break;
+        for (int x = 0; x < H; ++x) {
+            if (!mo_ev(E, E.halo, y * H + x)) continue;
+            const int gx = x0 - 1 + x, gy = y0 - 1 + y;
+            const bool hi = (x + y) <= (H * 2 / 5);
+            mo13_px(B, gx, gy, lv_hex(hi ? mo_mixc(lead, 0xffffff, 0.18f) : lead), a * 220 / 256); } }
+    /* coloured glass panes: same hues as the pillar, a step darker than the scan-fill so the logo reads, always < opaque */
+    for (int y = ya > 0 ? ya - 1 : 0; y < S && y < yz - 1; ++y) { if (y0 + y > yhi) break;
+        for (int x = 0; x < S; ++x) {
+            const int k = hit(x, y); if (!k) continue;
+            uint32_t c = k == 2 ? dc : mo_mixc(bc, 0x000000, 0.18f);
+            const float u = S > 1 ? x / (float)(S - 1) : 0.0f;
+            c = mo_mixc(c, 0xffffff, u < 0.30f ? 0.22f * (1.0f - u / 0.30f) : 0.0f);
+            const int sh = x + y - S; if (sh >= -1 && sh <= 1) c = mo_mixc(c, 0xffffff, 0.42f);
+            const bool rim = !hit(x - 1, y) || !hit(x, y - 1);
+            if (rim) c = mo_mixc(c, 0xffffff, 0.18f);
+            int ga = a * (k == 2 ? 190 : 205) / 256; if (ga > 220) ga = 220;
+            mo13_px(B, x0 + x, y0 + y, lv_hex(c), ga); } }
+}
 static bool mo11_body_rows(const LvTower &T, int &ra, int &rb)
 {
-#if MO_BODY == 5
+#if MO_DOJO_SCANFILL
+    (void)T; (void)ra; (void)rb; return false;   /* let lv_scene_radar's b_blend face fill run; no opaque enamel overpaint */
+#elif MO_BODY == 5
     const int i = T.i; if (i < 0 || i >= MO_N) return false;
     const bool open = i == itw_mo_sel || (mo_closing && i == mo_last);
     const int a = open ? 256 : mo11_fade(); if (a < 256) return false;
@@ -301,7 +358,11 @@ static void mo11_tower_fx(LvBand &B, const LvTower &T)
     if (bx0 < x0) side(x0, bx0);
     if (byt < yt) { const float X[4] = {(float)x0, (float)bx0, (float)bx1, (float)x1}, Y[4] = {(float)yt, (float)byt, (float)byt, (float)yt}; mo_quad(B, X, Y, lv_hex(MO_BODY == 4 ? 0xfff2b0 : MO_BODY == 5 ? mo_mixc(MO_EMB_COL[i], 0xffffff, 0.45f) : MO_BODY == 6 ? 0xe8404a : 0xb08a3a), a);   /* v5e: solid cap; towers3b: cap highlight */ mo13_line(B, bx0, byt, bx1, byt, lv_hex(MO_BODY == 6 ? 0xff9a9a : 0xfff0b0), a); }
     /* translucent wood front: grain at ~38% (v3; v2 was 55%) so the room / rain behind shows through, a soft sheen near the lit edge, a faint warm inner light */
-#if MO_BODY == 5   /* v1.2.10 speed: mo_shade3's first stage depends on the column only; computed once per column (identical values) */
+#if MO_DOJO_SCANFILL
+    /* mock 2026-12-01: skip the opaque enamel / grain front fill. The face is already painted by lv_scene_radar's
+     * b_blend(face, fa) in MO_EMB_COL. Caps, sides, LEDs, files, rims stay below. The if(0) disables the for-loop after #endif. */
+    if (0)
+#elif MO_BODY == 5   /* v1.2.10 speed: mo_shade3's first stage depends on the column only; computed once per column (identical values) */
     const uint32_t e_lit = mo_mixc(MO_EMB_COL[i], 0xffffff, 0.30f), e_mid = mo_mixc(MO_EMB_COL[i], 0x000000, 0.12f), e_dk = mo_mixc(MO_EMB_COL[i], 0x000000, 0.50f);
     uint32_t e_col[240]; const int ex0 = x0 < B.x0 ? B.x0 : x0, ex1 = x1 > B.x0 + B.w - 1 ? B.x0 + B.w - 1 : x1;
     for (int x = ex0; x <= ex1; ++x) { const float u = (x - x0) / (float)fw; e_col[x - ex0] = u < 0.35f ? mo_mixc(e_lit, e_mid, u / 0.35f) : mo_mixc(e_mid, e_dk, (u - 0.35f) / 0.65f); }
@@ -372,7 +433,9 @@ static void mo11_tower_fx(LvBand &B, const LvTower &T)
     if (px1 - px0 >= 2 && py1 - py0 >= 4) {
         const bool big = fw >= 40; const int Sl = S;   /* v4: same big idle emblem rule as T1 / T2 */
         const int iy = py0 + (big ? 4 : 2);
+#if !MO_DOJO_SCANFILL
         if (Sl) { const int ix = x0 + 1 + (fw - 1 - Sl) / 2; mo_emb_draw(B, i, ix, iy, Sl, MO_EMB_COL[i], MO_EMB_DET[i], 0x1c120c, a, a, py1); }   /* v5: per-device colour */
+#endif
         const int ly0 = Sl ? iy + Sl + (big ? 8 : 2) : py0 + 1, ly1 = py1 - 1;
         if (big) mo13_line(B, px0 + 2, ly0 - 4, px1 - 2, ly0 - 4, lv_hex(0xd8aa52), a);
         const bool lt5 = ((MO_EMB_COL[i] >> 16 & 255) * 3 + (MO_EMB_COL[i] >> 8 & 255) * 6 + (MO_EMB_COL[i] & 255)) / 10 > 120;   /* E: light enamel -> dark ink, dark enamel -> white ink */
@@ -391,11 +454,15 @@ static void mo11_tower_fx(LvBand &B, const LvTower &T)
 #else
     mo13_line(B, x0, yt, x0, yv, lv_hex(0x8a1018), a); mo13_line(B, x1, yt, x1, yv, lv_hex(0x4a0408), a); mo13_line(B, x0, yb, x1, yb, lv_hex(0x4a0408), a);
 #endif
-#if MO_BODY == 4 || MO_BODY == 5
+#if MO_DOJO_SCANFILL
+    if (S && px1 - px0 >= 2 && py1 - py0 >= 4) mo_emb_glass(B, i, x0 + 1 + (fw - 1 - S) / 2, py0 + (fw >= 40 ? 4 : 2), S, a, py1);
+#elif MO_BODY == 4 || MO_BODY == 5
     if (S && px1 - px0 >= 2 && py1 - py0 >= 4) { const int ex = x0 + 1 + (fw - 1 - S) / 2, ey = py0 + (fw >= 40 ? 4 : 2);   /* the emblem's plate: 1 px around the emblem */
         for (int y = ey - 1; y <= ey + S && y <= py1; ++y) mo13_span(B, y, ex - 1, ex + S, lv_hex(y == ey + S ? (MO_BODY == 4 ? 0xfff4c0 : 0x5a5a64) : 0x14100c), a); }
+    if (S && px1 - px0 >= 2 && py1 - py0 >= 4) mo_emb_draw(B, i, x0 + 1 + (fw - 1 - S) / 2, py0 + (fw >= 40 ? 4 : 2), S, MO_EMB_COL[i], MO_EMB_DET[i], 0x1c120c, a, a, py1);
+#else
+    if (S && px1 - px0 >= 2 && py1 - py0 >= 4) mo_emb_draw(B, i, x0 + 1 + (fw - 1 - S) / 2, py0 + (fw >= 40 ? 4 : 2), S, MO_EMB_COL[i], MO_EMB_DET[i], 0x1c120c, a, a, py1);
 #endif
-    if (S && px1 - px0 >= 2 && py1 - py0 >= 4) mo_emb_draw(B, i, x0 + 1 + (fw - 1 - S) / 2, py0 + (fw >= 40 ? 4 : 2), S, MO_EMB_COL[i], MO_EMB_DET[i], 0x1c120c, a, a, py1);   /* v4: emblem on top of the edges; v5 per-device colour */
     }
 }
 /* ---- the 3 right-hand folders, per look (DOWNLOAD structure kept: tab, device glyph, big name, big size, action line, 70x7 bar, drop stagger) ---- */

@@ -105,7 +105,10 @@ static const float MO11_WH[MO_N] = {0.62f, 0.94f, 0.77f, 0.66f, 0.88f, 0.9f, 0.9
 #define MO11_AH 0.06f    /* breathing: H * (1 + 0.06 sin) */
 #define MO11_TW 1.35f    /* lv_rd_skin_tw: pillars a little broader than Gibson's needles (touch) */
 #define MO11_TH 1.0f     /* lv_rd_skin_th: Gibson's own height law */
-#define MO11_FA 4        /* lv_rd_skin_fa: lacquer face blend 4/8 */
+#define MO11_FA 4        /* lv_rd_skin_fa: face blend 4/8 (scan-tower path; enamel no longer overpaints) */
+#ifndef MO_DOJO_SCANFILL
+#define MO_DOJO_SCANFILL 1   /* mock 2026-12-01: scan-tower fill in MO_EMB_COL, stained-glass emblems. Sim-only. */
+#endif
 #define MO_CAM_MS 520
 #define MO_PILL_MS 480
 #define MO_FLOOD_MS 420
@@ -490,13 +493,25 @@ static void mo12_wash(LvBand &B, float p)   /* v12: the room behind the close-up
     for (int y = ya; y <= yb; ++y) { uint16_t *q = B.px + (y - B.y0) * B.w + (xa - B.x0);
         for (int x = xa; x <= xb; ++x, ++q) { if (a >= 256) { *q = pap; continue; } if (!have || *q != lk) { have = true; lk = *q; lv = lv_mix(lk, pap, a, 256); } *q = lv; } }
 }
+static void mo11_scanfill_ink(const LvTower &T, uint16_t &face, uint16_t &edge, int br);   /* mo_mix.inc: MO_EMB_COL face + accent edge */
 static void mo11_ink(const LvTower &T, uint16_t &face, uint16_t &edge)
 {
-    const int br = 3 + lv_rd_level(lv_f[T.i]) * 5 / 60;   /* Gibson's brightness by signal, 3..8 of 8: stronger = inkier timber */
+    const int br = 3 + lv_rd_level(lv_f[T.i]) * 5 / 60;   /* Gibson's brightness by signal, 3..8 of 8 */
+#if MO_DOJO_SCANFILL
+    mo11_scanfill_ink(T, face, edge, br);   /* reuse lv_scene_radar's b_blend/b_line with Dojo colours */
+#else
     face = lv_hex(MO11_LAQ); edge = lv_mix(lv_hex(MO11_MAT_A), lv_hex(MO11_BEAM), br, 8);
+#endif
     if (T.i == itw_mo_sel) { const float p = mo12_p(T.i); if (p > 0 && mo12_B) mo12_wash(*mo12_B, p);
-        if (mo_flood() > 0) { const int k = (int)(256 * p); face = lv_mix(lv_hex(0x0a7a34), lv_hex(MO11_LAQ), k, 256); edge = lv_mix(lv_hex(0x005a20), lv_hex(MO11_G), k, 256); } else edge = lv_hex(MO11_BEAM); return; }
-    if (mo_closing && T.i == mo_last) { const float p = mo12_p(T.i); if (p > 0) { if (mo12_B) mo12_wash(*mo12_B, p); edge = lv_mix(edge, lv_hex(MO11_G), (int)(256 * p), 256); return; } }
+#if !MO_DOJO_SCANFILL
+        if (mo_flood() > 0) { const int k = (int)(256 * p); face = lv_mix(lv_hex(0x0a7a34), lv_hex(MO11_LAQ), k, 256); edge = lv_mix(lv_hex(0x005a20), lv_hex(MO11_G), k, 256); } else edge = lv_hex(MO11_BEAM);
+#endif
+        return; }
+    if (mo_closing && T.i == mo_last) { const float p = mo12_p(T.i); if (p > 0) { if (mo12_B) mo12_wash(*mo12_B, p);
+#if !MO_DOJO_SCANFILL
+        edge = lv_mix(edge, lv_hex(MO11_G), (int)(256 * p), 256);
+#endif
+        return; } }
     const int f = mo11_fade(); if (f < 256) { face = lv_mix(lv_hex(MO11_MAT_A), face, f, 256); edge = lv_mix(lv_hex(MO11_MAT_A), edge, f, 256); }
 }
 /* v12 close-up body: solid lacquer front, timber side face (the near side toward the screen centre), Matrix-green silhouette edges */

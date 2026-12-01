@@ -772,16 +772,21 @@ static void mo11_overlay(LvBand &B)   /* skin-1 hook: called by lv_scene_radar a
             if (b_yhit(B, fy - 13, fy + MO12_FH + 3)) { b_frame(B, MO12_FX - 4, fy - 13, MO12_FW + 8, MO12_FH + 17, g); b_frame(B, MO12_FX - 3, fy - 12, MO12_FW + 6, MO12_FH + 15, g); }
             mo_spoof_sheet(B, sel, mo_fold_sel); }   /* mock 2026-12-01: action sheet for the tapped spoof folder */
         mo12_search(B, T, sel, (int)el);
+#if !(LV_MO_STRIP && LV_RD_PAD && LV_RD_FOLD)
         mo_panel(B);
+#endif
     }
-    mo_terminal(B); mo_chrome(B);
+#if !(LV_MO_STRIP && LV_RD_PAD && LV_RD_FOLD)
+    mo_terminal(B);
+#endif
+    mo_chrome(B);
 #if LV_MO_STRIP && LV_RD_PAD && LV_RD_FOLD
     mo_strip(B);   /* mock/v1220 item 4 */
 #endif
     lv_draw_backbot(B, LV_R_BACKBOT.x0, LV_R_BACKBOT.y0);
 }
 /* mock/v1220 hit-list item 4 (LV_MO_STRIP, default 1; 0 = byte-identical v1.2.19): the GIBSON scan-tower control strip on the Dojo,
- * WHITE in the Dojo style. Same rect as GIBSON (PAD_X0..PAD_X1, PAD_Y0..PAD_Y1 = x1..238 y247..319: the black void y247..286 and
+ * translucent wood in the Dojo style (t2032u/t2033u; was a white HSL invert). Same rect as GIBSON (PAD_X0..PAD_X1, PAD_Y0..PAD_Y1 = x1..238 y247..319: the black void y247..286 and
  * the footer terminal y287..319 are both under it). Drawn with GIBSON's own primitives (lv_rd_pad_draw body + pad_draw_joey +
  * pad_draw_speed, cloned), ink = Dojo timber seam, then an HSL lightness inversion (out = c + 255 - max - min: hue + saturation
  * kept, black -> white, white text -> near-black, MO11_SEAM-inverse ink -> MO11_SEAM). L/R pick a pillar, A OPEN (= a pillar tap)
@@ -801,15 +806,20 @@ static inline uint16_t mo_inv(uint16_t c)
 static void mo_strip(LvBand &B)
 {
     if (!b_yhit(B, PAD_Y0, PAD_Y1)) return;
-    const uint16_t ink = mo_inv(lv_hex(MO11_SEAM)), dim = mo_inv(lv_hex(0xa08a6a));
-    /* lv_rd_pad_draw body, verbatim */
-    b_fill(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, lv_hex(0x000000));
-    b_frame(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, ink);
+    const uint16_t ink = lv_hex(MO11_SEAM), dim = lv_hex(0xa08a6a);
+    /* translucent wood plate over a parchment undercoat (the Dojo floor continuing under the console) */
+    b_fill(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, lv_hex(MO11_PAPER));
+    for (int k = 0; k < 5; ++k) {   /* a few floor-grid seams peeking under the varnish */
+        const int yy = PAD_Y0 + 8 + k * 14;
+        if (b_yhit(B, yy, yy)) mo11_hrow(B, yy, PAD_X0 + 2, PAD_X1 - 2, ink, 160);
+    }
+    mo_wood_fill(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, 176);
+    b_frame(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, lv_hex(MO11_BEAM));
     pad_vias_frame(B, ink);
     pad_plaque(B, ink, dim);
     { char a[36], b[28];   /* pad_status law, Dojo words */
       const int cur = itw_mo_sel >= 0 ? itw_mo_sel : mo_pick;
-      if (cur < 0) { b_text35(B, 10, 253, "L/R PICK PILLAR", ink); b_text35(B, 10 + 140, 253, "A OPEN  B BACK", dim); }
+      if (cur < 0) { b_text35(B, 10, 253, "L/R PICK PILLAR", lv_hex(0xe8dec8)); b_text35(B, 10 + 140, 253, "A OPEN  B BACK", dim); }
       else { snprintf(a, sizeof a, "%s", MO_DEV[cur].name); while (lv_w35(a) > 140 && a[0]) a[strlen(a) - 1] = 0;
              if (itw_mo_sel >= 0) { if (mo_fold_sel >= 0) snprintf(b, sizeof b, mo_spoof_sel >= 0 ? "SEL %d/3" : "OPT %d/3", (mo_spoof_sel >= 0 ? mo_spoof_sel : mo_spoof_hi) + 1); else snprintf(b, sizeof b, "OPEN %d/%d", cur + 1, MO_N); }
              else snprintf(b, sizeof b, "SEL %d/%d", cur + 1, MO_N);
@@ -834,13 +844,6 @@ static void mo_strip(LvBand &B)
       const int ks = lv_rd_speed; lv_rd_speed = mo_speed; lv_rd_pad_held = mo_held == 10 ? 10 : 0;
       pad_draw_speed(B);
       lv_rd_speed = ks; lv_rd_pad_held = keep; }
-    /* white version: HSL lightness inversion of the strip rows in this band */
-    const int y0 = B.y0 > PAD_Y0 ? B.y0 : PAD_Y0, y1 = B.y0 + B.h - 1 < PAD_Y1 ? B.y0 + B.h - 1 : PAD_Y1;
-    /* v1.2.34 dojo-lag: same mo_inv per pixel, but a one-entry memo (the pad is long runs of one colour). 0 px. */
-    { const int xa = PAD_X0 > B.x0 ? PAD_X0 : B.x0, xb = PAD_X1 < B.x0 + B.w - 1 ? PAD_X1 : B.x0 + B.w - 1;
-      uint16_t lk = 0, lv = 0; bool have = false;
-      for (int y = y0; y <= y1; ++y) { uint16_t *q = B.px + (y - B.y0) * B.w + (xa - B.x0);
-        for (int x = xa; x <= xb; ++x, ++q) { if (!have || *q != lk) { have = true; lk = *q; lv = mo_inv(lk); } *q = lv; } } }
 }
 static int mo_strip_id(int x, int y)
 {

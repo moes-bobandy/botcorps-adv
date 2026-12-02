@@ -805,13 +805,8 @@ static const char *lv_pg_tap(int x, int y)
 #endif
 #if LV_MOCK_MOGOTCHIBOT
     if (lv_mg_active()) {
-        /* v1.2.33 MOGOTCHIbot awake screen: the RIGHT pin strip steps the control list, top half up / bottom half down.
-         * Same 3 hit zones and the same 280 ms guard as the RADARbot termlist; no glow, no new button. */
-        for (int i = 0; i < 3; ++i) if (lv_in(LV_PG_PINHIT_R[i], x, y)) {
-            if (lv_pg_pill_guard && (int32_t)(lv_now - lv_pg_pill_guard) < LV_PG_PILL_DEBOUNCE) return "pager-chip-debounce";
-            lv_pg_pill_guard = lv_now;
-            return lv_mg_step(y < (LV_PG_PIN_R.y0 + LV_PG_PIN_R.y1 + 1) / 2 ? -1 : +1);
-        }
+        /* v1.2.37 MOGOTCHIbot awake screen: its own chip buttons (SCAN / STATS / LOG / HATCH), hit-tested like the LOGbot sub-screen.
+         * The right pin strip no longer steps a terminal list (the list is gone); the left pin strip stays Back (above). */
         const char *a = lv_mg_tap(x, y); return a ? a : "mogosub-none";
     }
 #endif

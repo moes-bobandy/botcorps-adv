@@ -1,0 +1,52 @@
+go 7
+tick 30
+tick 1500
+press 52 51
+tick 1500
+release
+tick 600
+press 187 51
+tick 1500
+release
+tick 600
+press 187 222
+tick 1500
+release
+tick 600
+press 52 222
+tick 1500
+release
+tick 1500
+tick 400
+motion 0
+page 6
+tick 60
+rtap 150 150 110
+tick 20
+rtap 219 224 110
+tick 20
+rtap 82 230 110
+tick 20
+rtap 128 238 110
+tick 20
+rtap 138 141 110
+tick 20
+rtap 213 183 110
+tick 20
+rtap 201 261 110
+tick 20
+rtap 84 239 110
+tick 50
+rtap 158 239 110
+tick 10
+dump r_stats
+rtap 158 239 110
+tick 10
+rtap 84 271 110
+tick 10
+dump r_log
+rtap 84 271 110
+tick 10
+rtap 158 271 110
+tick 10
+rtap 20 150 110

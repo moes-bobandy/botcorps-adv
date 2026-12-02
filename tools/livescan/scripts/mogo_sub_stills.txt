@@ -1,0 +1,37 @@
+tick 400
+motion 0
+page 6
+tick 60
+dump 01_home_still
+tap 150 150
+tick 30
+dump 02_awake_chips_idle
+tap 84 239
+tick 2
+dump 03_scan_press_flash
+tick 2
+dump 04_scan_scanning
+tick 300
+dump 05_scan_done_banner_ate
+tap 158 239
+tick 10
+dump 06_stats_open
+tap 158 239
+tick 5
+tap 84 271
+tick 10
+dump 07_log_open
+tap 84 271
+tick 5
+tap 158 271
+tick 3
+dump 08_hatch_while_alive_note
+skip 700000
+tick 40
+dump 09_dead_awake
+tap 84 239
+tick 10
+dump 10_dead_scan_tap_rehatch_me
+tap 158 271
+tick 10
+dump 11_rehatched

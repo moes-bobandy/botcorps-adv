@@ -29,7 +29,17 @@ static uint32_t lv_mg_flash_t = 0, lv_mg_last_glow = 0xFFFFFFFFu, lv_mg_t0 = 0, 
 #define LV_MG_BLINK_PER 2400
 #define LV_MG_BLINK_MS  120
 static const char *const LV_MG_CLAB[LV_MG_NCHIP] = { "SCAN", "STATS", "HATCH", "LOG" };
+/* v1.2.37 chips: 2 x 2 on the bottom plate, 70 x 28 each, drawn rect == tap rect (indexed SCAN, STATS, HATCH, LOG) */
+static const LvRect LV_MG_CHIPR[LV_MG_NCHIP] = { {49, 226, 118, 253}, {124, 226, 193, 253}, {124, 258, 193, 285}, {49, 258, 118, 285} };
 static bool lv_mg_awake = false;   /* v1.2.33: false = still home page, true = awake screen (tap the pet) */
+#if !(LV_CYD27_LOGSUB && LV_CYD27_LOGSUB_B)
+#error "MOGOTCHIbot sub-screen reuses LOGbot's chip + log window code (LV_CYD27_LOGSUB / LV_CYD27_LOGSUB_B)"
+#endif
+/* v1.2.37 (Mobandy 2026-12-02 "different buttons than the terminal menu" / "change it back to how log bot is"): the awake screen has its OWN chip buttons
+ * (SCAN, STATS, LOG, HATCH), selected and opened like LOGbot's sub-screen: drawn rect == tap rect, a 160 ms press flash, the open chip stays lit.
+ * lv_mg_pane = what the face window shows: 0 the pet, 1 STATS (the pet's real numbers), 2 LOG (the real Wi-Fi lines of the lv_log ring, LOGbot's window code). */
+static int lv_mg_pane = 0;
+static const char *lv_mg_note = nullptr; static uint32_t lv_mg_note_t = 0;   /* one-line banner note (HATCH while alive) */
 #if !LV_MG_SAMPLE
 /* Device path only: the SAMPLE=1 mock stills stay on one state line (FED UP). On the board the same
  * 2.1 s pop-slide-exit would otherwise loop "FED UP" until hunger drops below 30 (3 min) or a scan
@@ -52,6 +62,7 @@ static void lv_mg_apply_state(int view)
 }
 static const char *lv_mg_line(void)
 {
+    if (lv_mg_note && (int32_t)(lv_now - lv_mg_note_t) < 2500) return lv_mg_note;
     /* Short scoreboard phrases (5x7-x2 / E LCD 5x7-x2, 12 px/char; 11 glyphs = 132 px, fits the well). */
 #if !LV_MG_SAMPLE
     if (lv_mg_meal == 0) return "NO APS";
@@ -259,9 +270,48 @@ static void lv_mg_lids(uint16_t *row, int y, int X0)
         }
     }
 }
+/* sub-screen face window (LOGbot's window look: near-black field, 1 px theme-ink rim). Returns true on the rim rows (nothing more to draw there). */
+static bool lv_mg_win_frame(uint16_t *row, int y)
+{
+    const uint16_t fill = lv_rgb(3, 5, 9);
+    for (int x = LV_PG_FX_X0; x <= LV_PG_FX_X0 + LV_PG_FX_S - 1; ++x) row[x] = fill;
+    if (y == LV_PG_FX_Y0 || y == LV_PG_FX_Y1 || y == LV_PG_FX_Y0 + 1 || y == LV_PG_FX_Y1 - 1) {
+        for (int x = LV_PG_FX_X0; x <= LV_PG_FX_X0 + LV_PG_FX_S - 1; ++x) row[x] = lv_lb_ink((y == LV_PG_FX_Y0 || y == LV_PG_FX_Y1) ? C17_T1 : C17_MID, x, y);
+        return true;
+    }
+    row[LV_PG_FX_X0] = row[LV_PG_FX_X0 + LV_PG_FX_S - 1] = lv_lb_ink(C17_T1, LV_PG_FX_X0, y);
+    row[LV_PG_FX_X0 + 1] = row[LV_PG_FX_X0 + LV_PG_FX_S - 2] = lv_lb_ink(C17_MID, LV_PG_FX_X0 + 1, y);
+    return false;
+}
+/* STATS pane: only values the pet code already keeps (level, state, hunger, handshakes, APs eaten, APs to the next level). */
+static void lv_mg_stats_row(uint16_t *row, int y)
+{
+    if (lv_mg_win_frame(row, y)) return;
+    const int X0 = LV_PG_FX_X0, Y0 = LV_PG_FX_Y0, XL = X0 + 3, XH = X0 + LV_PG_FX_S - 4;
+    lv_lb_gl_row(row, y, X0 + (LV_PG_FX_S - 8 * 6 + 1) / 2, Y0 + 7, "MOGOTCHI", C17_HOT, XL, XH);
+    if (y == Y0 + 18) for (int x = X0 + 6; x < X0 + LV_PG_FX_S - 6; ++x) row[x] = lv_lb_ink(C17_T1, x, y);
+    const char *st = lv_mg_view == LV_MG_DEAD ? "DEAD" : lv_mg_view == LV_MG_HUNGRY ? "HUNGRY" : lv_mg_view == LV_MG_FEED ? "CAUGHT" : "FED";
+    const int to_next = lv_mg_lvl >= 9 ? -1 : 25 - (int)(lv_mg_life_eaten % 25u);
+    char v[6][12];
+    snprintf(v[0], 12, "L%d", lv_mg_lvl);
+    snprintf(v[1], 12, "%s", st);
+    snprintf(v[2], 12, "%d%%", lv_mg_hun);
+    snprintf(v[3], 12, "%u APS", (unsigned)(lv_mg_life_eaten > 9999u ? 9999u : lv_mg_life_eaten));
+    if (to_next < 0) snprintf(v[4], 12, "MAX"); else snprintf(v[4], 12, "%d APS", to_next);
+    snprintf(v[5], 12, "%d", lv_mg_hs);
+    static const char *const LAB[6] = { "LEVEL", "STATE", "HUNGER", "ATE", "NEXT LV", "HS" };
+    for (int k = 0; k < 6; ++k) {
+        const int gy = Y0 + 24 + k * 13 + (k >= 3 ? 8 : 0);
+        lv_lb_gl_row(row, y, X0 + 7, gy, LAB[k], C17_MID, XL, XH);
+        lv_lb_gl_row(row, y, X0 + 7 + 8 * 6, gy, v[k], C17_LEAD, XL, XH);
+    }
+    lv_mg_bar(row, y, X0 + 7, X0 + LV_PG_FX_S - 8, Y0 + 24 + 2 * 13 + 10, Y0 + 24 + 2 * 13 + 15, lv_mg_hun, lv_mg_ink(C17_HOT, X0 + 20, y), lv_rgb(28, 32, 36), lv_rgb(58, 64, 72));
+}
 static void lv_mg_face_row(uint16_t *row, int y, const uint8_t *fr)
 {
     lv_mg_load();
+    if (lv_mg_awake && lv_mg_pane == 1) { if (y >= LV_PG_FX_Y0 && y <= LV_PG_FX_Y1) lv_mg_stats_row(row, y); return; }
+    if (lv_mg_awake && lv_mg_pane == 2) { if (y >= LV_PG_FX_Y0 && y <= LV_PG_FX_Y1) lv_lsb_face_row(row, y); return; }   /* LOG pane = LOGbot's log window code, Wi-Fi lines */
     const int X0 = LV_PG_FX_X0, S = LV_PG_FACE_S, ly = y - LV_PG_FX_Y0;
     /* locked home-board chip art, same window, same pixels — then the pet effects */
     if (fr) memcpy(row + X0, fr, S * 2);
@@ -493,19 +543,17 @@ static void lv_mg_panel_render(void)
 #endif
         return;
     }
-    /* awake (F): A's terminal list of the four controls, selected row green with '>' (52b232e termlist) */
-    char st[28];
-    snprintf(st, sizeof st, "L%d HS%d", lv_mg_lvl, lv_mg_hs);
-    for (int i = 0; st[i]; ++i) lv_c17_char(LV_C17_X + i * 6, 224, st[i], C17_TAG, C17_T1, C17_NONE);
-#if LV_MG_SAMPLE
-    const char *EX = "EX.DATA";
-    for (const char *p = EX; *p; ++p) lv_c17_char(PX0 + 104 + (int)(p - EX) * 6, 224, *p, C17_MID, C17_NONE, C17_NONE);
-#endif
+    /* v1.2.37 awake: LOGbot-style chips (D-grey frame, black well, theme-ink label, open chip lit) on the same plate; the old terminal list is gone */
     for (int i = 0; i < LV_MG_NCHIP; ++i) {
-        const int sel = (lv_mg_chip == i);
-        char line[20];
-        snprintf(line, sizeof line, "%c %s", sel ? '>' : ' ', LV_MG_CLAB[i]);
-        lv_mg_termline(LV_C17_X, 234 + i * 10, line, sel);
+        const LvRect &r = LV_MG_CHIPR[i];
+        const bool scanning =
+#if !LV_MG_SAMPLE
+            i == LV_MG_SCAN && lv_mg_scan_wait && lv_mg_view != LV_MG_DEAD;
+#else
+            false;
+#endif
+        const bool lit = (i == LV_MG_STATS && lv_mg_pane == 1) || (i == LV_MG_LOG && lv_mg_pane == 2) || scanning || (i == LV_MG_HATCH && lv_mg_view == LV_MG_DEAD);
+        lv_lsb_btn(r.x0, r.y0, r.x1, r.y1, scanning ? "SCANNING" : LV_MG_CLAB[i], lit, lv_mg_flash_id == i && (int32_t)(lv_mg_flash_t - lv_now) > 0);
     }
 }
 static void lv_mg_panel_row(uint16_t *row, int y)
@@ -519,7 +567,7 @@ static void lv_mg_panel_row(uint16_t *row, int y)
  * home (lv_back). Everything else on the awake screen goes through lv_mg_tap / lv_mg_step. */
 static void lv_mg_wake(void)
 {
-    lv_mg_awake = true; lv_mg_t0 = lv_now; lv_mg_mat_t0 = lv_now; lv_mg_flash_id = -1;
+    lv_mg_awake = true; lv_mg_pane = 0; lv_mg_note = nullptr; lv_mg_t0 = lv_now; lv_mg_mat_t0 = lv_now; lv_mg_flash_id = -1;
 #if !LV_MG_SAMPLE
     lv_mg_say = 0; lv_mg_say_cyc = 0; lv_mg_meal = -1; lv_mg_scan_wait = 0;   /* first cycle stays FED UP */
 #endif
@@ -527,20 +575,10 @@ static void lv_mg_wake(void)
 }
 static void lv_mg_sleep(void)
 {
-    lv_mg_awake = false; lv_mg_flash_id = -1;
+    lv_mg_awake = false; lv_mg_pane = 0; lv_mg_note = nullptr; lv_mg_flash_id = -1;
     lv_c17_invalidate(); lv_pg_dirty = true;
 }
-/* RIGHT pin strip on the awake screen: step the selection (same law as the RADARbot termlist lv_rs_step: wraps; with nothing
- * selected, down picks the top row and up picks the bottom row). Selection only, no action. */
-static const char *lv_mg_step(int dir)
-{
-    lv_mg_load();
-    if (lv_mg_chip < 0) lv_mg_chip = dir > 0 ? 0 : LV_MG_NCHIP - 1;
-    else lv_mg_chip = ((lv_mg_chip + dir) % LV_MG_NCHIP + LV_MG_NCHIP) % LV_MG_NCHIP;
-    lv_pg_dirty = true;
-    return dir < 0 ? "mogosub-pin-up" : "mogosub-pin-down";
-}
-/* awake row hit bands (rows drawn at y = 234 + 10 i); the first / last band also take the rest of the panel */
+/* still-home wake bands only (v1.2.37: the awake screen no longer has rows): a tap on the readout panel (+ 8 px pad) wakes the pet */
 static int lv_mg_row_at(int x, int y)
 {
     if (x < LV_CB_PX0 || x >= LV_CB_PX0 + LV_CB_PW || y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH) return -1;
@@ -569,22 +607,32 @@ static const char *lv_mg_tap(int x, int y)
         if (lv_in(LV_CB_FACE, x, y) || lv_mg_row_at_pad(x, y) >= 0) { lv_mg_wake(); return "pager-mogotchibot-wake"; }
         return nullptr;
     }
-    const int i = lv_mg_row_at_pad(x, y);
+    /* v1.2.37: LOGbot's model: drawn chip rect == tap rect, 160 ms press flash, the open chip stays lit. Pin strips are not buttons here
+     * (the left strip is Back, lv_pg_tap); a tap anywhere else is "mogosub-none", as on the LOGbot sub-screen. */
+    int i = -1;
+    for (int c = 0; c < LV_MG_NCHIP; ++c) if (lv_in(LV_MG_CHIPR[c], x, y)) { i = c; break; }
     if (i < 0) return nullptr;
     lv_mg_flash_id = i; lv_mg_flash_t = lv_now + 160; lv_pg_dirty = true;
-    lv_mg_chip = i;   /* the tapped row is the selection (it stays selected, like the termlist) */
+    lv_mg_note = nullptr;
+    if (i == LV_MG_STATS) { lv_mg_pane = lv_mg_pane == 1 ? 0 : 1; return lv_mg_pane == 1 ? "mg-stats" : "mg-stats-close"; }
+    if (i == LV_MG_LOG) {
+        lv_mg_pane = lv_mg_pane == 2 ? 0 : 2;
+        lv_lsb_filt = LV_LSB_WIFI; lv_lsb_paused = 0; lv_lsb_from = 0; lv_lsb_lay.key0 = 0xFFFFFFFFu;   /* the pet's LOG = the Wi-Fi lines of the log ring */
+        return lv_mg_pane == 2 ? "mg-log" : "mg-log-close";
+    }
+    lv_mg_pane = 0;   /* SCAN / HATCH show the pet again */
 #if !LV_MG_SAMPLE
-    /* real: SCAN starts a normal Wi-Fi scan (the meal); HATCH brings a dead pet back; STATS / LOG only select */
-    if (i == LV_MG_SCAN)  { if (lv_mg_view == LV_MG_DEAD) { lv_mg_chip = LV_MG_HATCH; return "mg-scan-dead"; }
+    /* real: SCAN starts a normal Wi-Fi scan (the meal); HATCH brings a dead pet back (alive: says so) */
+    if (i == LV_MG_SCAN)  { if (lv_mg_view == LV_MG_DEAD) return "mg-scan-dead";
                             if (lv_job == LV_J_NONE) { lv_job_start(LV_J_WIFI, -1); lv_mg_scan_wait = 1; }
                             return "mg-scan"; }
-    if (i == LV_MG_HATCH) { if (lv_mg_view == LV_MG_DEAD) { lv_mg_view = LV_MG_FED; lv_mg_hun = 60; lv_mg_life_eaten = 0; lv_mg_lvl = 1; lv_mg_drain_t = lv_now; lv_mg_eaten_seen = lv_wifi_eaten; lv_mg_mat_t0 = lv_now; }
-                            return "mg-hatch"; }
-    return i == LV_MG_STATS ? "mg-stats" : "mg-log";
+    /* HATCH */
+    if (lv_mg_view == LV_MG_DEAD) { lv_mg_view = LV_MG_FED; lv_mg_hun = 60; lv_mg_life_eaten = 0; lv_mg_lvl = 1; lv_mg_drain_t = lv_now; lv_mg_eaten_seen = lv_wifi_eaten; lv_mg_mat_t0 = lv_now; return "mg-hatch"; }
+    lv_mg_note = "STILL ALIVE"; lv_mg_note_t = lv_now;
+    return "mg-hatch-alive";
 #else
-    if (i == LV_MG_SCAN)  { if (lv_mg_view != LV_MG_DEAD) lv_mg_apply_state(LV_MG_FEED); lv_mg_chip = i; return "mg-scan"; }
-    if (i == LV_MG_HATCH) { lv_mg_apply_state(LV_MG_DEAD); lv_mg_chip = i; return "mg-hatch"; }
-    return i == LV_MG_STATS ? "mg-stats" : "mg-log";
+    if (i == LV_MG_SCAN)  { if (lv_mg_view != LV_MG_DEAD) lv_mg_apply_state(LV_MG_FEED); return "mg-scan"; }
+    lv_mg_apply_state(LV_MG_DEAD); return "mg-hatch";
 #endif
 }
 #endif

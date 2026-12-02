@@ -1,0 +1,58 @@
+# v1.2.37-mogo tap replay (HOST SIM ONLY, not tested on a CYD). Same lv_core.h as firmware, env cyd_livescan flags.
+## A. direct lv_tap: logged device coords, then each new chip (replay.txt)
+t=13800 tap 150,150 -> pager-mogotchibot-wake (scr=2 seg=-1)
+t=14700 tap 219,224 -> mogosub-none (scr=2 seg=-1)
+t=15060 tap 82,230 -> mg-scan (scr=2 seg=-1)
+t=15420 tap 128,238 -> mg-stats (scr=2 seg=-1)
+t=15780 tap 138,141 -> mogosub-none (scr=2 seg=-1)
+t=16140 tap 213,183 -> mogosub-none (scr=2 seg=-1)
+t=16500 tap 201,261 -> mogosub-none (scr=2 seg=-1)
+t=17160 tap 84,239 -> mg-scan (scr=2 seg=-1)
+t=30450 tap 158,239 -> mg-stats (scr=2 seg=-1)
+t=30750 tap 158,239 -> mg-stats-close (scr=2 seg=-1)
+t=31050 tap 84,271 -> mg-log (scr=2 seg=-1)
+t=31350 tap 84,271 -> mg-log-close (scr=2 seg=-1)
+t=31650 tap 158,271 -> mg-hatch-alive (scr=2 seg=-1)
+t=31950 tap 20,150 -> backbot-mogosub (scr=2 seg=-1)
+
+## B. real touch path (raw XPT2046 -> CALbot cal -> rot2 -> release-edge filter -> lv_tap), NEW build
+t=338855 rtap glass 150,150 110ms -> last raw->cal 148,148 -> tap 150,148 -> pager-mogotchibot-wake (scr=2)
+t=339610 rtap glass 219,224 110ms -> last raw->cal 220,224 -> tap 219,226 -> mogosub-none (scr=2)
+t=340365 rtap glass 82,230 110ms -> last raw->cal 81,231 -> tap 80,231 -> mg-scan (scr=2)
+t=341120 rtap glass 128,238 110ms -> last raw->cal 128,241 -> tap 130,236 -> mg-stats (scr=2)
+t=341875 rtap glass 138,141 110ms -> last raw->cal 138,143 -> tap 139,143 -> mogosub-none (scr=2)
+t=342630 rtap glass 213,183 110ms -> last raw->cal 214,186 -> tap 215,184 -> mogosub-none (scr=2)
+t=343385 rtap glass 201,261 110ms -> last raw->cal 199,260 -> tap 201,262 -> mogosub-none (scr=2)
+t=344140 rtap glass 84,239 110ms -> last raw->cal 84,239 -> tap 86,240 -> mg-scan (scr=2)
+t=345795 rtap glass 158,239 110ms -> last raw->cal 157,242 -> tap 157,241 -> mg-stats (scr=2)
+t=346250 rtap glass 158,239 110ms -> last raw->cal 158,239 -> tap 158,238 -> mg-stats-close (scr=2)
+t=346705 rtap glass 84,271 110ms -> last raw->cal 83,274 -> tap 83,274 -> mg-log (scr=2)
+t=347160 rtap glass 84,271 110ms -> last raw->cal 83,271 -> tap 86,272 -> mg-log-close (scr=2)
+t=347615 rtap glass 158,271 110ms -> last raw->cal 159,274 -> tap 160,273 -> mg-hatch-alive (scr=2)
+t=348070 rtap glass 20,150 110ms -> last raw->cal 19,149 -> tap 20,151 -> backbot-mogosub (scr=2)
+
+## C. same real-path replay on the v1.2.36 base (reproduces the device-log labels)
+t=338855 rtap glass 150,150 110ms -> last raw->cal 148,148 -> tap 150,148 -> pager-mogotchibot-wake (scr=2)
+t=339610 rtap glass 219,224 110ms -> last raw->cal 220,224 -> tap 219,226 -> mogosub-pin-down (scr=2)
+t=340365 rtap glass 82,230 110ms -> last raw->cal 81,231 -> tap 80,231 -> mg-scan (scr=2)
+t=341120 rtap glass 128,238 110ms -> last raw->cal 128,241 -> tap 130,236 -> mg-scan (scr=2)
+t=341875 rtap glass 138,141 110ms -> last raw->cal 138,143 -> tap 139,143 -> mogosub-none (scr=2)
+t=342630 rtap glass 213,183 110ms -> last raw->cal 214,186 -> tap 215,184 -> mogosub-pin-down (scr=2)
+t=343385 rtap glass 201,261 110ms -> last raw->cal 199,260 -> tap 201,262 -> mogosub-pin-down (scr=2)
+t=344140 rtap glass 84,239 110ms -> last raw->cal 84,239 -> tap 86,240 -> mg-scan (scr=2)
+t=345795 rtap glass 158,239 110ms -> last raw->cal 157,242 -> tap 157,241 -> mg-scan (scr=2)
+t=346250 rtap glass 158,239 110ms -> last raw->cal 158,239 -> tap 158,238 -> mg-scan (scr=2)
+t=346705 rtap glass 84,271 110ms -> last raw->cal 83,274 -> tap 83,274 -> mg-log (scr=2)
+t=347160 rtap glass 84,271 110ms -> last raw->cal 83,271 -> tap 86,272 -> mg-log (scr=2)
+t=347615 rtap glass 158,271 110ms -> last raw->cal 159,274 -> tap 160,273 -> mg-log (scr=2)
+t=348070 rtap glass 20,150 110ms -> last raw->cal 19,149 -> tap 20,151 -> backbot-mogosub (scr=2)
+
+## D. home diff vs v1.2.36 (px changed of 76800, 240x320 portrait)
+home_p0 px changed: 0
+home_p1 px changed: 0
+home_p2 px changed: 0
+home_p3 px changed: 0
+home_p4 px changed: 0
+home_p5 px changed: 0
+home_p6 px changed: 0
+home_p6_after_back px changed: 0

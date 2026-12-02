@@ -148,7 +148,6 @@ static void lv_mg_face_row(uint16_t *row, int y, const uint8_t *fr);   /* lv_pag
 static void lv_mg_panel_row(uint16_t *row, int y);
 static const char *lv_mg_tap(int x, int y);
 static inline bool lv_mg_active(void);   /* v1.2.33: MOGOTCHIbot awake screen is up */
-static const char *lv_mg_step(int dir);
 static void lv_mg_sleep(void);
 #else
 #define lv_mg_active() false

@@ -244,11 +244,28 @@ static uint16_t mo_bm;   /* perf-all r2: body-row blend memo value */
 /* mock 2026-12-01: feed lv_scene_radar's existing face/edge path the pillar's MO_EMB_COL (and a lit accent edge). */
 static void mo11_scanfill_ink(const LvTower &T, uint16_t &face, uint16_t &edge, int br)
 {
-    const int i = T.i; const uint32_t col = (i >= 0 && i < MO_N) ? MO_EMB_COL[i] : (uint32_t)MO11_LAQ;
+    const int i = T.i; uint32_t col = (i >= 0 && i < MO_N) ? MO_EMB_COL[i] : (uint32_t)MO11_LAQ;
+#if MO_DOJO_TOWER_LOOK
+    if (i == itw_mo_sel && itw_mo_sel >= 0) {   /* mock 2026-12-02: the open colored tower changes with scan state */
+        if (mo_scan_st == MO_SCAN_RUN) {
+            const float w = 0.22f + 0.38f * (0.5f + 0.5f * sinf((float)(int)(lv_now - mo_scan_t0) / 140.0f));
+            col = mo_mixc(col, 0xffffff, w);
+        } else if (mo_scan_st == MO_SCAN_STOP) col = mo_mixc(col, 0x000000, 0.45f);
+        else if (mo_scan_st == MO_SCAN_DONE) col = mo_mixc(col, 0xa0ff60, 0.35f);
+    }
+#endif
     face = lv_hex(col);
     const uint16_t e_lo = lv_hex(mo_mixc(col, 0x000000, 0.25f)), e_hi = lv_hex(mo_mixc(col, 0xffffff, 0.50f));
     edge = lv_mix(e_lo, e_hi, br, 8);
-    if (i == itw_mo_sel) edge = lv_hex(mo_mixc(col, 0xffffff, 0.60f));
+    if (i == itw_mo_sel) {
+#if MO_DOJO_TOWER_LOOK
+        if (mo_scan_st == MO_SCAN_RUN) edge = lv_hex(mo_mixc(col, 0xffffff, 0.80f));
+        else if (mo_scan_st == MO_SCAN_DONE) edge = lv_hex(0xd8ff6a);
+        else if (mo_scan_st == MO_SCAN_STOP) edge = lv_hex(mo_mixc(col, 0xffffff, 0.25f));
+        else
+#endif
+        edge = lv_hex(mo_mixc(col, 0xffffff, 0.60f));
+    }
     else if (mo_closing && i == mo_last) { const float p = mo12_p(i); if (p > 0) edge = lv_mix(edge, lv_hex(mo_mixc(col, 0xffffff, 0.60f)), (int)(256 * p), 256); }
 }
 /* stained-glass emblem set into the face: translucent panes in the pillar colours, lead came, glass sheen. Never a solid plate. */
@@ -671,11 +688,17 @@ static void mo_spoof_sheet(LvBand &B, int i, int j)
     if (!b_yhit(B, y - 2, y + h + 1)) return;
     const uint16_t body = lv_hex(BODY), out = lv_hex(OUT), in = lv_hex(IN), head = lv_hex(HEAD), tab = lv_hex(TAB);
     const uint16_t ink = lv_hex(NAME), muted = lv_hex(ACT), glow = lv_hex(GLOW), pap = lv_hex(0xe8dec8);
-    /* opaque wood card in FRONT of the glass tower — never blend into / recolor the close-up face (t2038u). */
-    (void)body; (void)head;
+    /* 2026-12-02 look mock: drop the wood card; fill with the folder look's own body so text does not blend. */
+    (void)head;
+#if MO_DOJO_TOWER_LOOK
+    for (int yy = b_ylo(B, y); yy < y + h && yy < B.y0 + B.h; ++yy) mo_hspan(B, yy, x, x + w - 1, body, 256);
+    for (int yy = b_ylo(B, y); yy < y + 22 && yy < B.y0 + B.h; ++yy) mo_hspan(B, yy, x, x + w - 1, head, 180);
+#else
+    (void)body;
     for (int yy = b_ylo(B, y); yy < y + h && yy < B.y0 + B.h; ++yy) mo_hspan(B, yy, x, x + w - 1, lv_hex(0x5a3016), 256);
     mo_wood_fill(B, x, y, w, h, 140);   /* grain on the solid plate only; tower pixels are already covered */
     for (int yy = b_ylo(B, y); yy < y + 22 && yy < B.y0 + B.h; ++yy) mo_hspan(B, yy, x, x + w - 1, lv_hex(0x3a2414), 120);
+#endif
     b_frame(B, x, y, w, h, out); b_frame(B, x + 1, y + 1, w - 2, h - 2, out); b_frame(B, x + 3, y + 3, w - 6, h - 6, in);
     b_text35(B, x + 6, y + 6, MO_FOLD_NAME[i][j], MO_LOOK == 2 ? lv_hex(0x006a26) : pap);
     b_text35(B, x + 6, y + 13, "EX.DATA  MOCK", muted);

@@ -1,0 +1,28 @@
+tick 400
+motion 0
+go 13
+tick 40
+dump dojo_idle
+tap 216 292
+tick 80
+dump tower_open_idle
+tap 216 292
+tick 2
+dump scan_starting
+tick 20
+dump scan_running
+tap 172 292
+tick 3
+dump scan_stopped_by_B
+tap 160 80
+tick 8
+dump spoof_folder_subfolder
+tap 172 292
+tick 3
+dump back_up_one_level
+tap 70 292
+tick 50
+dump dojo_cycle_next_tower
+tap 30 292
+tick 50
+dump dojo_cycle_prev_tower

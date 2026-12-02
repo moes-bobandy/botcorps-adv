@@ -1,0 +1,15 @@
+t=0 BACKLIGHT 80% (duty 204/255) (SIM)
+t=0 CONTROLbot boot settings scan=0 vol=40 bri=80 chime=1 time=0 bar=3 tone=0 rain=1 rainmode=0
+DUMP gibson_idle scr=8 seg=-1 clipframe=-1 t=16500
+OVL gibson_idle
+t=16500 tap 110,150 -> radar-tower (scr=8 seg=-1)
+DUMP gibson_banner_name_centered scr=8 seg=-1 clipframe=-1 t=16650
+OVL gibson_banner_name_centered
+t=16650 tap 216,292 -> pad-a-lock (scr=8 seg=-1)
+DUMP gibson_tower_locked scr=8 seg=-1 clipframe=-1 t=18150
+OVL gibson_tower_locked
+t=18150 tap 70,292 -> pad-right-tower (scr=8 seg=-1)
+DUMP gibson_cycle_next_tower scr=8 seg=-1 clipframe=-1 t=19350
+OVL gibson_cycle_next_tower
+px pushed by overlays: 13328482
+MOUI tot=0 part=0

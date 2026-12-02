@@ -148,6 +148,17 @@ static inline uint32_t mo_vnow(void) { return lv_sel_clk_now(mo_clk, lv_now); } 
 /* v1.2.11 (Mobandy 2026-11-20 "None of the folders are responsive or interactive"): a landed folder is a button.
  * Tap = press flash + it opens (green frame, its real facts in the footer); tap it again or another one to switch. */
 static int mo_fold_sel = -1; static int mo_spoof_hi = 0, mo_spoof_sel = -1;   /* mock 2026-12-01: option highlight / selection inside a spoof sheet */
+#ifndef MO_DOJO_TOWER_LOOK
+#define MO_DOJO_TOWER_LOOK 1   /* mock 2026-12-02: no wood on open-tower scan-info / start-scan / spoof sheet; colored tower shows scan state. Sim-only, not in a bin. */
+#endif
+#define MO_SCAN_IDLE 0
+#define MO_SCAN_RUN  1
+#define MO_SCAN_STOP 2
+#define MO_SCAN_DONE 3
+#define MO_SCAN_MS   2400
+static int mo_scan_st = 0; static uint32_t mo_scan_t0 = 0;
+static int mo_pick = -1;   /* pad-selected pillar; also set when a tower is opened */
+static void mo_scan_reset(void) { mo_scan_st = MO_SCAN_IDLE; mo_scan_t0 = 0; }
 static const char *mo_fold_line(int i, int j, int k);
 static int mo_txt_bad = 0, mo_txt_n = 0; static char mo_txt_why[160] = ""; static long mo_txt_tot = 0, mo_txt_lines = 0;
 static LvTower mo11_tw[MO_N]; static bool mo11_have[MO_N]; static float mo11_cam = 0; static int MO_ORD[MO_N], mo11_nord = 0;   /* this frame's lv_rd_tw, by device */
@@ -427,6 +438,22 @@ static void mo_audit(int x, int y, int w, int h, int bx0, int by0, int bx1, int 
 #if LV_MO_STRIP && LV_RD_PAD && LV_RD_FOLD
 static void mo_strip(LvBand &B);
 static void mo12_plan(int i);
+static void mo_goto_tower(int i)   /* stay in close-up; switch pillar; folders and scan reset */
+{
+    if (i < 0 || i >= MO_N) return;
+    mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow();
+    mo_pick = i; mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; mo_scan_reset();
+}
+static const char *mo_b_action(const char *leave_tag)   /* B / < TOWERS: stop a running scan, else up one level, else exit the tower */
+{
+    if (itw_mo_sel < 0) return leave_tag;
+    if (mo_scan_st == MO_SCAN_RUN) { mo_scan_st = MO_SCAN_STOP; return "mo-scan-stop"; }
+    if (mo_spoof_sel >= 0) { mo_spoof_sel = -1; return "mo-opt-back"; }
+    if (mo_fold_sel >= 0) { mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; return "mo-folder-back"; }
+    mo_pick = itw_mo_sel; mo_last = itw_mo_sel; mo_closing = true; mo_close_t = mo_vnow();
+    itw_mo_sel = -1; itw_mo_phase = 0; mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; mo_scan_reset();
+    return leave_tag;
+}
 #endif
 static void mo_chrome(LvBand &B)   /* header bar rows 24..34: charcoal + parchment ink + green // */
 {
@@ -796,7 +823,7 @@ static void mo11_overlay(LvBand &B)   /* skin-1 hook: called by lv_scene_radar a
 #define LV_MO_STRIP 1
 #endif
 #if LV_MO_STRIP && LV_RD_PAD && LV_RD_FOLD
-static int mo_pick = -1, mo_speed = 1, mo_held = 0; static uint32_t mo_soff = 0, mo_slast = 0;
+static int mo_speed = 1, mo_held = 0; static uint32_t mo_soff = 0, mo_slast = 0;
 static inline uint16_t mo_inv(uint16_t c)
 {
     int r = (c >> 11) << 3, g = ((c >> 5) & 63) << 2, b = (c & 31) << 3; r |= r >> 5; g |= g >> 6; b |= b >> 5;
@@ -806,20 +833,37 @@ static inline uint16_t mo_inv(uint16_t c)
 static void mo_strip(LvBand &B)
 {
     if (!b_yhit(B, PAD_Y0, PAD_Y1)) return;
-    const uint16_t ink = lv_hex(MO11_SEAM), dim = lv_hex(0xa08a6a);
-    /* translucent wood plate over a parchment undercoat (the Dojo floor continuing under the console) */
-    b_fill(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, lv_hex(MO11_PAPER));
-    for (int k = 0; k < 5; ++k) {   /* a few floor-grid seams peeking under the varnish */
-        const int yy = PAD_Y0 + 8 + k * 14;
-        if (b_yhit(B, yy, yy)) mo11_hrow(B, yy, PAD_X0 + 2, PAD_X1 - 2, ink, 160);
+    const bool open_look = MO_DOJO_TOWER_LOOK && itw_mo_sel >= 0;
+    const uint32_t twcol = (itw_mo_sel >= 0 && itw_mo_sel < MO_N) ? MO_EMB_COL[itw_mo_sel] : (uint32_t)MO11_BEAM;
+    const uint16_t ink = open_look ? lv_hex(mo_mixc(twcol, 0xffffff, 0.45f)) : lv_hex(MO11_SEAM);
+    const uint16_t dim = open_look ? lv_hex(0xc8d0d8) : lv_hex(0xa08a6a);
+    if (open_look) {   /* mock 2026-12-02: drop the wood; dark plate in the tower's colour so scan-info text stays readable */
+        b_fill(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, lv_hex(mo_mixc(twcol, 0x000000, 0.82f)));
+        b_frame(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, lv_hex(mo_mixc(twcol, 0xffffff, 0.40f)));
+    } else {
+        /* translucent wood plate over a parchment undercoat (the Dojo floor continuing under the console) */
+        b_fill(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, lv_hex(MO11_PAPER));
+        for (int k = 0; k < 5; ++k) {   /* a few floor-grid seams peeking under the varnish */
+            const int yy = PAD_Y0 + 8 + k * 14;
+            if (b_yhit(B, yy, yy)) mo11_hrow(B, yy, PAD_X0 + 2, PAD_X1 - 2, ink, 160);
+        }
+        mo_wood_fill(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, 176);
+        b_frame(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, lv_hex(MO11_BEAM));
     }
-    mo_wood_fill(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, 176);
-    b_frame(B, PAD_X0, PAD_Y0, PAD_X1 - PAD_X0 + 1, PAD_Y1 - PAD_Y0 + 1, lv_hex(MO11_BEAM));
     pad_vias_frame(B, ink);
     pad_plaque(B, ink, dim);
     { char a[36], b[28];   /* pad_status law, Dojo words */
       const int cur = itw_mo_sel >= 0 ? itw_mo_sel : mo_pick;
       if (cur < 0) { b_text35(B, 10, 253, "L/R PICK PILLAR", lv_hex(0xe8dec8)); b_text35(B, 10 + 140, 253, "A OPEN  B BACK", dim); }
+      else if (open_look && itw_mo_sel >= 0) {
+          snprintf(a, sizeof a, "%s", MO_DEV[cur].name); while (lv_w35(a) > 108 && a[0]) a[strlen(a) - 1] = 0;
+          static const char *const ST[4] = {"IDLE", "SCANNING", "STOPPED", "DONE"};
+          const int st = mo_scan_st >= 0 && mo_scan_st <= 3 ? mo_scan_st : 0;
+          if (mo_fold_sel >= 0) snprintf(b, sizeof b, mo_spoof_sel >= 0 ? "SEL %d/3" : "OPT %d/3", (mo_spoof_sel >= 0 ? mo_spoof_sel : mo_spoof_hi) + 1);
+          else snprintf(b, sizeof b, "%s", ST[st]);
+          const uint16_t stc = st == MO_SCAN_RUN ? lv_hex(0xfff060) : st == MO_SCAN_DONE ? lv_hex(0x70ff90) : st == MO_SCAN_STOP ? lv_hex(0xff9060) : lv_hex(0xffffff);
+          b_text35(B, 10, 253, a, lv_hex(0xffffff)); b_text35(B, 10 + 112, 253, b, stc);
+      }
       else { snprintf(a, sizeof a, "%s", MO_DEV[cur].name); while (lv_w35(a) > 140 && a[0]) a[strlen(a) - 1] = 0;
              if (itw_mo_sel >= 0) { if (mo_fold_sel >= 0) snprintf(b, sizeof b, mo_spoof_sel >= 0 ? "SEL %d/3" : "OPT %d/3", (mo_spoof_sel >= 0 ? mo_spoof_sel : mo_spoof_hi) + 1); else snprintf(b, sizeof b, "OPEN %d/%d", cur + 1, MO_N); }
              else snprintf(b, sizeof b, "SEL %d/%d", cur + 1, MO_N);
@@ -839,8 +883,8 @@ static void mo_strip(LvBand &B)
           b_text35(B, cx - 1, cy - 6, lab, held ? lv_hex(0xffffff) : col);
           b_text35(B, cx - lv_w35(sub) / 2, cy + 3, sub, held ? lv_hex(0xffffff) : lv_dim(col, 6, 8));
       };
-      arcade(172, PAD_CY, ice, "B", "BACK", mo_held == 6);
-      arcade(216, PAD_CY, ac,  "A", "OPEN", mo_held == 5);
+      arcade(172, PAD_CY, ice, "B", (open_look && mo_scan_st == MO_SCAN_RUN) ? "STOP" : "BACK", mo_held == 6);
+      arcade(216, PAD_CY, ac,  "A", (open_look && mo_fold_sel < 0) ? "START" : "OPEN", mo_held == 5);
       const int ks = lv_rd_speed; lv_rd_speed = mo_speed; lv_rd_pad_held = mo_held == 10 ? 10 : 0;
       pad_draw_speed(B);
       lv_rd_speed = ks; lv_rd_pad_held = keep; }
@@ -858,14 +902,15 @@ static const char *mo_strip_tap(int x, int y)
     const int id = mo_strip_id(x, y);
     if (id == 10) { mo_speed = mo_speed % 3 + 1; static const char *const S[3] = {"mo-speed-1x", "mo-speed-2x", "mo-speed-3x"}; return S[mo_speed - 1]; }
     if (itw_mo_sel >= 0) {
-        if (id == 6) { mo_pick = itw_mo_sel; mo_last = itw_mo_sel; mo_closing = true; mo_close_t = mo_vnow(); itw_mo_sel = -1; itw_mo_phase = 0; mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; return "mo-pad-b-towers"; }   /* = MO_BTN */
+        if (id == 6) return mo_b_action("mo-pad-b-towers");   /* stop scan / up one level / leave tower */
         if (mo_fold_sel >= 0) {   /* inside a spoof subscreen: right pin steps the highlight, A / pad selects it */
             if (id == 2) { mo_spoof_hi = (mo_spoof_hi + 1) % 3; return "mo-opt-next"; }
             if (id == 1) { mo_spoof_hi = (mo_spoof_hi + 2) % 3; return "mo-opt-prev"; }
             if (id == 5) { mo_spoof_sel = mo_spoof_hi; return "mo-opt-sel"; }
             return "mo-strip";
         }
-        if (id == 5 || id == 1 || id == 2) { mo_fold_sel = id == 1 ? (mo_fold_sel + 2) % 3 : (mo_fold_sel + 1) % 3; mo_spoof_hi = 0; mo_spoof_sel = -1; static const char *const T[3] = {"mo-scroll1", "mo-scroll2", "mo-scroll3"}; return T[mo_fold_sel]; }
+        if (id == 1 || id == 2) { mo_goto_tower((itw_mo_sel + (id == 2 ? 1 : MO_N - 1)) % MO_N); return id == 2 ? "mo-pad-next-tower" : "mo-pad-prev-tower"; }
+        if (id == 5) { mo_scan_st = MO_SCAN_RUN; mo_scan_t0 = mo_vnow(); return "mo-scan-start"; }
         return "mo-strip";
     }
     if (id == 6) { lv_go_soon(LV_SC_HOME, 0); return "mo-pad-b-home"; }
@@ -893,7 +938,7 @@ static void itw_mo_scene(LvBand &B, void *)
 static void itw_mo_enter(void)
 {
     mo_build(); itw_nt = MO_N; itw_mo_sel = -1; itw_mo_phase = 0; itw_mo_nav = false; mo_closing = false; mo_last = -1;
-    lv_sel_clk_reset(mo_clk, lv_now); mo_fold_sel = -1;
+    lv_sel_clk_reset(mo_clk, lv_now); mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; mo_scan_reset();
     LvHcWorld &w = lv_hc_w; memset(&w, 0, sizeof w);
     for (int i = 0; i < MO_N; ++i) {
         snprintf(itw_lab[i], sizeof itw_lab[i], "%s", MO_DEV[i].name); itw_icon[i] = MO_ICON[i];
@@ -909,6 +954,8 @@ static void itw_mo_frame(void)
 {
     mo_emb_mark_frame();
     mo_live_update();   /* v1.2.10: real finds -> pillars, before the render swaps the example world in */
+    if (itw_mo_sel >= 0 && mo_scan_st == MO_SCAN_RUN && (int)(lv_now - mo_scan_t0) >= MO_SCAN_MS) mo_scan_st = MO_SCAN_DONE;
+    if (itw_mo_sel < 0 && !mo_closing && mo_scan_st) mo_scan_reset();
     const uint32_t real = lv_now; uint32_t cap = LV_SEL_NOCAP;
     if (itw_mo_sel >= 0 || mo_closing) {   /* v1.2.11: cap the step while the camera / folders move (lv_select.h clock) */
         const uint32_t el = mo_clk.vt - itw_mo_t0;
@@ -987,7 +1034,7 @@ static const char *itw_mo_tap(int x, int y)
 #endif
     if (y >= 287) { lv_term_from_mo = true; lv_go_soon(LV_SC_TERMBOT, 0); return "mo-terminal"; }   /* v1.2.23: G2 is THE TERMINALbot screen */
     if (itw_mo_sel >= 0) {
-        if (lv_in(MO_BTN, x, y)) { mo_last = itw_mo_sel; mo_closing = true; mo_close_t = mo_vnow(); itw_mo_sel = -1; itw_mo_phase = 0; mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; return "mo-towers"; }
+        if (lv_in(MO_BTN, x, y)) return mo_b_action("mo-towers");
         if (mo_fold_sel >= 0 && x >= 4 && x <= 87) {   /* tap an option row on the action sheet */
             for (int k = 0; k < 3; ++k) {
                 const int ry = MO_SPOOF_OPT_Y + k * MO_SPOOF_OPT_DY;

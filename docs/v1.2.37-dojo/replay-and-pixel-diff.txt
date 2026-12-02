@@ -1,0 +1,53 @@
+# v1.2.37-dojo host-sim replay and pixel diffs (SIM ONLY, not tested on a CYD)
+Same lv_core.h as firmware, cyd_livescan -D flags (see sim_build_flags.txt). Base sim built from c00a1e6 with the same flags.
+
+## A. Behavior replay (new sim, dojo_tower_fix_stills.txt + dojo_tower_fix_gibson.txt)
+
+Dojo (scr=13 throughout, never dropped to home):
+t=13200 tap 216,292 -> DEAUTH                 open first pillar
+t=15600 tap 216,292 -> mo-scan-start          A starts the scan (stayed in the tower)
+t=16260 tap 172,292 -> mo-scan-stop           B stops the scan (stayed in the tower, scr=13)
+t=16350 tap 160,80  -> mo-scroll1             open spoof/folder subfolder
+t=16590 tap 172,292 -> mo-folder-back         Back goes up one level (still scr=13, folder closed)
+t=16680 tap 70,292  -> mo-pad-next-tower      L/R cycles to HACK, stays in close-up
+t=18180 tap 30,292  -> mo-pad-prev-tower      L cycles back, stays in close-up
+
+GIBSON (scr=8):
+t=16500 tap 110,150 -> radar-tower
+t=16650 tap 216,292 -> pad-a-lock
+t=18150 tap 70,292  -> pad-right-tower        L/R cycles towers without unlocking
+
+Same script on the mogotchi baseline (old behavior):
+t=15600 tap 216,292 -> mo-scroll1             A stepped folders (no start-scan)
+t=16260 tap 172,292 -> mo-pad-b-towers        B left the tower
+t=16350 tap 160,80  -> mo-camera-moving
+t=16590 tap 172,292 -> mo-pad-b-home          then left the Dojo
+t=16680 tap 70,292  -> busy-nav               (now on home, scr=2)
+t=18150 tap 70,292  -> list-down              GIBSON locked L/R only moved the list highlight
+
+## B. Pixel diffs vs mogotchi baseline (px changed of 76800, 240x320 portrait, motion 0, same t)
+
+home_p0: 0
+home_p1: 0
+home_p2: 0
+home_p3: 0
+home_p4: 0
+home_p5: 0
+home_p6: 0
+dojo_idle: 0
+gibson_idle: 0
+tower_open_idle: 7848  box=(1,247)-(238,319)   pad only (wood dropped); close-up tower geometry 0 px at idle
+gibson_banner_name_centered: 1092  box=(61,5)-(190,19); 0 px outside the banner (y1..23)
+gibson_tower_locked: 1092  box=(61,5)-(190,19); 0 px outside the banner
+gibson_cycle_next_tower: 2609 all, 1526 outside the banner (expected: new sim cycled to another tower; baseline only moved the list highlight)
+
+scan_stopped_by_B vs baseline is not a look-regression number: the baseline had already exited the tower on that B tap.
+
+## C. Scan-state / stay-in-tower diffs on the NEW sim (proves the colored tower changes and B stays inside)
+
+open_idle vs starting, tower y55-246: 8360
+starting vs running, tower y55-246: 9614   (pulse)
+running vs stopped, tower y55-246: 8783
+stopped vs dojo_idle (all): 63536          still inside the close-up
+back_up_one_level vs dojo_idle (all): 64128
+cycle_next vs cycle_prev (all): 28921      different pillars (DEAUTH <-> HACK)

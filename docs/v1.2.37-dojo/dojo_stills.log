@@ -1,0 +1,29 @@
+t=0 BACKLIGHT 80% (duty 204/255) (SIM)
+t=0 CONTROLbot boot settings scan=0 vol=40 bri=80 chime=1 time=0 bar=3 tone=0 rain=1 rainmode=0
+DUMP dojo_idle scr=13 seg=-1 clipframe=-1 t=13200
+OVL dojo_idle
+t=13200 tap 216,292 -> DEAUTH (scr=13 seg=-1)
+DUMP tower_open_idle scr=13 seg=-1 clipframe=-1 t=15600
+OVL tower_open_idle
+t=15600 tap 216,292 -> mo-scan-start (scr=13 seg=-1)
+DUMP scan_starting scr=13 seg=-1 clipframe=-1 t=15660
+OVL scan_starting
+DUMP scan_running scr=13 seg=-1 clipframe=-1 t=16260
+OVL scan_running
+t=16260 tap 172,292 -> mo-scan-stop (scr=13 seg=-1)
+DUMP scan_stopped_by_B scr=13 seg=-1 clipframe=-1 t=16350
+OVL scan_stopped_by_B
+t=16350 tap 160,80 -> mo-scroll1 (scr=13 seg=-1)
+DUMP spoof_folder_subfolder scr=13 seg=-1 clipframe=-1 t=16590
+OVL spoof_folder_subfolder
+t=16590 tap 172,292 -> mo-folder-back (scr=13 seg=-1)
+DUMP back_up_one_level scr=13 seg=-1 clipframe=-1 t=16680
+OVL back_up_one_level
+t=16680 tap 70,292 -> mo-pad-next-tower (scr=13 seg=-1)
+DUMP dojo_cycle_next_tower scr=13 seg=-1 clipframe=-1 t=18180
+OVL dojo_cycle_next_tower
+t=18180 tap 30,292 -> mo-pad-prev-tower (scr=13 seg=-1)
+DUMP dojo_cycle_prev_tower scr=13 seg=-1 clipframe=-1 t=19680
+OVL dojo_cycle_prev_tower
+px pushed by overlays: 13260596
+MOUI tot=262815 part=0

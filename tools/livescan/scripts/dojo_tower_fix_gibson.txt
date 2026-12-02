@@ -1,0 +1,14 @@
+tick 400
+motion 0
+go 8
+tick 150
+dump gibson_idle
+tap 110 150
+tick 5
+dump gibson_banner_name_centered
+tap 216 292
+tick 50
+dump gibson_tower_locked
+tap 70 292
+tick 40
+dump gibson_cycle_next_tower

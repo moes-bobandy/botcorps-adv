@@ -16,6 +16,7 @@ static int  lv_rd_cycle_prev(void);
 static void lv_rd_select(int i);
 static void lv_rd_lock_on(int i);
 static void lv_rd_release(void);
+static void lv_rd_hunt_stop(void);
 
 #define PAD_X0 1
 #define PAD_Y0 247
@@ -98,8 +99,14 @@ static const char *lv_rd_pad_go(int id)
         if (nx < 0) return "pad-empty";
         lv_rd_select(nx); lv_rd_glow = true; lv_rd_glow_t = lv_now; return id == 2 ? "pad-right" : "pad-left";
     }
-    if ((id == 1 || id == 2) && lv_rd_lock && lv_rd_fold_mode == 1 && lv_nf > 0) {   /* v1.2.31: with a tower open, L/R move the list highlight only; the towers do not change */
-        lv_rd_list_sel = (lv_rd_list_sel + (id == 2 ? 1 : lv_nf - 1)) % lv_nf; return id == 2 ? "list-down" : "list-up";
+    if ((id == 1 || id == 2) && lv_rd_lock) {   /* 2026-12-02: once inside a tower, L/R cycle other towers without exiting */
+        const int nx = (id == 2) ? lv_rd_cycle_next() : lv_rd_cycle_prev();
+        if (nx < 0) return "pad-empty";
+        if (nx == lv_rd_sel) return id == 2 ? "pad-right-same" : "pad-left-same";
+        if (lv_rd_hunting) lv_rd_hunt_stop();
+        lv_rd_lock_on(nx);
+        if (lv_rd_fold_mode == 1) lv_rd_fold_t = lv_sel_clk_now(lv_rd_fclk, lv_now);   /* new tower pulls in; stay locked */
+        lv_rd_glow = true; lv_rd_glow_t = lv_now; return id == 2 ? "pad-right-tower" : "pad-left-tower";
     }
     if (id == 1 || id == 2) {
         const int nx = (id == 2) ? lv_rd_cycle_next() : lv_rd_cycle_prev();

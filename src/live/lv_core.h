@@ -813,8 +813,13 @@ static void lv_scene_ticker(LvBand &B, void *vctx)
             if (!(y <= 3 || y >= 21)) continue;
             for (int x = B.x0; x < B.x0 + B.w; ++x) { const bool red = (((x + (y <= 3 ? y : -y) + ph) / 5) & 1); b_pix(B, x, y, red ? lv_hex(0xe00000) : dc); }
         }
-        b_text(B, 73, 6, nm, lv_hex(0x200000), 2);
-        b_text(B, 72, 5, nm, dc, 2);
+        /* 2026-12-02: highlighted device name is centered in the banner, not pinned at x=72. */
+        { const int tw = nm[0] ? (int)strlen(nm) * 12 - 2 : 0;
+          const int xL = (LV_NO_BANNER_BACK || !LV_BANNER_BACK_ON) ? LV_R_TICK.x0 : (LV_R_BANNER_BACK.x1 + 1);
+          const int xR = LV_R_TICK.x1;
+          int tx = xL + (xR - xL + 1 - tw) / 2; if (tx < xL) tx = xL;
+          b_text(B, tx + 1, 6, nm, lv_hex(0x200000), 2);
+          b_text(B, tx, 5, nm, dc, 2); }
         lv_banner_back_draw(B);
         return;
       } }

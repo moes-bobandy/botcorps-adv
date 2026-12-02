@@ -1,0 +1,21 @@
+screen files diff_px in_banner(1,1..238,23) OUTSIDE_banner
+dl 35 0 0 0
+dlplay 35 0 0 0
+g2 35 0 0 0
+gib 35 0 0 0
+gibdeck 35 0 0 0
+logsub 35 348 0 348
+mo 35 0 0 0
+p0 35 0 0 0
+p1 35 0 0 0
+p2 35 0 0 0
+p3 35 0 0 0
+p4 35 0 0 0
+p5 35 0 0 0
+rsfind 35 0 0 0
+rslist 35 0 0 0
+rsmain 35 0 0 0
+rsradar 35 0 0 0
+rstrack 35 0 0 0
+TOTAL 630 348 0 348
+OUTSIDE logsub 35 files, first ('t00_logsub', 59, 49, 63, 53, 8)

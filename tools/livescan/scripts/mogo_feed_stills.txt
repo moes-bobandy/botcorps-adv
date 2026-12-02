@@ -1,0 +1,32 @@
+tick 400
+motion 0
+page 6
+tick 60
+tap 150 150
+tick 30
+dump 01_awake_chips_feed
+tap 84 271
+tick 10
+dump 02_no_food
+tap 84 239
+tick 4
+dump 03_scan_press
+tick 50
+dump 04_scan_food_ready
+tap 84 271
+tick 10
+dump 05_fed_ate
+tap 84 239
+tick 300
+tap 84 271
+tick 30
+dump 06_fed_full
+skip 800000
+tick 40
+dump 07_dead_awake
+tap 84 271
+tick 10
+dump 08_feed_dead
+tap 158 271
+tick 10
+dump 09_rehatched

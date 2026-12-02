@@ -747,7 +747,7 @@ static void lv_pg_frame(bool full)
     if (lv_ls_active()) lv_lsb_tick();   /* v1.2.26: the SD health read, off the flip-in frame */
 #endif
 #if LV_MOCK_MOGOTCHIBOT
-    if (lv_pg_page == LV_PG_MOGOTCHI) lv_mg_tick();
+    lv_mg_tick();   /* v1.2.37-feed: drain + food collect on every pager page (ticker also calls this off HOME) */
 #endif
     lv_pg_ensure(lv_pg_page);
     if (lv_pg_anim) {

@@ -3,7 +3,7 @@
  * Home page (still, mock S 20249e1/989b337): the stock home ticker banner (same as every other home page), the pet held still
  * at full brightness (no blink / breath / rain), terminal readout "> MOGOTCHIBOT / HUN HS / L / TAP TO WAKE".
  * Tap the pet (or its readout) = the awake screen (mock F 989b337): E's Tamagotchi LCD banner in the LV_R_TICK strip (HUN hearts,
- * DIS bar, the phrase pops in, slides across and exits, 2.1 s loop) + A's termlist controls (SCAN / STATS / HATCH / LOG, selected
+ * DIS bar, the phrase pops in, slides across and exits, 2.1 s loop) + A's termlist controls (SCAN / STATS / HATCH / FEED, selected
  * row "> " in terminal green). RIGHT pin strip steps the selection (top half up, bottom half down, 280 ms guard, as RADARbot);
  * LEFT pin strip = Back to the still home. The mock-only A-E selector (SIM_MOG_UI) and the in-banner variant marks are gone. */
 #pragma once
@@ -20,7 +20,7 @@
 #define LV_MG_FOOD_AP   4       /* real: +4 hunger per AP a Wi-Fi scan returned */
 static uint32_t lv_mg_eaten_seen = 0, lv_mg_drain_t = 0, lv_mg_life_eaten = 0;
 enum { LV_MG_FED = 0, LV_MG_HUNGRY, LV_MG_FEED, LV_MG_DEAD };
-enum { LV_MG_SCAN = 0, LV_MG_STATS, LV_MG_HATCH, LV_MG_LOG, LV_MG_NCHIP };
+enum { LV_MG_SCAN = 0, LV_MG_STATS, LV_MG_HATCH, LV_MG_FEEDC, LV_MG_NCHIP };   /* FEEDC = FEED chip (LV_MG_FEED is the CAUGHT-HS view) */
 static int lv_mg_view = LV_MG_FED, lv_mg_chip = -1, lv_mg_flash_id = -1;
 static int lv_mg_hun = 86, lv_mg_hs = 14, lv_mg_lvl = 3, lv_mg_ready = 0, lv_mg_onpg = 0, lv_mg_tour = 0;
 static uint32_t lv_mg_flash_t = 0, lv_mg_last_glow = 0xFFFFFFFFu, lv_mg_t0 = 0, lv_mg_mat_t0 = 0;
@@ -28,8 +28,8 @@ static uint32_t lv_mg_flash_t = 0, lv_mg_last_glow = 0xFFFFFFFFu, lv_mg_t0 = 0, 
 #define LV_MG_MAT_MS    540   /* scan-grid materialize of the scoreboard line */
 #define LV_MG_BLINK_PER 2400
 #define LV_MG_BLINK_MS  120
-static const char *const LV_MG_CLAB[LV_MG_NCHIP] = { "SCAN", "STATS", "HATCH", "LOG" };
-/* v1.2.37 chips: 2 x 2 on the bottom plate, 70 x 28 each, drawn rect == tap rect (indexed SCAN, STATS, HATCH, LOG) */
+static const char *const LV_MG_CLAB[LV_MG_NCHIP] = { "SCAN", "STATS", "HATCH", "FEED" };
+/* v1.2.37 chips: 2 x 2 on the bottom plate, 70 x 28 each, drawn rect == tap rect (indexed SCAN, STATS, HATCH, FEED) */
 static const LvRect LV_MG_CHIPR[LV_MG_NCHIP] = { {49, 226, 118, 253}, {124, 226, 193, 253}, {124, 258, 193, 285}, {49, 258, 118, 285} };
 static bool lv_mg_awake = false;   /* v1.2.33: false = still home page, true = awake screen (tap the pet) */
 #if !(LV_CYD27_LOGSUB && LV_CYD27_LOGSUB_B)
@@ -37,9 +37,15 @@ static bool lv_mg_awake = false;   /* v1.2.33: false = still home page, true = a
 #endif
 /* v1.2.37 (Mobandy 2026-12-02 "different buttons than the terminal menu" / "change it back to how log bot is"): the awake screen has its OWN chip buttons
  * (SCAN, STATS, LOG, HATCH), selected and opened like LOGbot's sub-screen: drawn rect == tap rect, a 160 ms press flash, the open chip stays lit.
- * lv_mg_pane = what the face window shows: 0 the pet, 1 STATS (the pet's real numbers), 2 LOG (the real Wi-Fi lines of the lv_log ring, LOGbot's window code). */
+ * lv_mg_pane = what the face window shows: 0 the pet, 1 STATS (the pet's real numbers). */
 static int lv_mg_pane = 0;
-static const char *lv_mg_note = nullptr; static uint32_t lv_mg_note_t = 0;   /* one-line banner note (HATCH while alive) */
+static const char *lv_mg_note = nullptr; static uint32_t lv_mg_note_t = 0;   /* one-line banner note (HATCH while alive, FEED / SCAN results) */
+static char lv_mg_notebuf[12];
+#if !LV_MG_SAMPLE
+static int lv_mg_food = 0;     /* v1.2.37-feed: APs collected by SCAN (any Wi-Fi scan), not yet eaten */
+static int lv_mg_found = -1;   /* last finished SCAN's AP count, for "n FOOD" / "NO APS"; -1 none */
+static int lv_mg_scan_idle = 0;  /* frames of job-idle with no new APs before we say NO APS */
+#endif
 #if !LV_MG_SAMPLE
 /* Device path only: the SAMPLE=1 mock stills stay on one state line (FED UP). On the board the same
  * 2.1 s pop-slide-exit would otherwise loop "FED UP" until hunger drops below 30 (3 min) or a scan
@@ -48,6 +54,19 @@ static int lv_mg_say = 0, lv_mg_meal = -1, lv_mg_scan_wait = 0;
 static uint32_t lv_mg_say_cyc = 0;
 #endif
 static inline bool lv_mg_active(void) { return lv_mg_awake && lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_MOGOTCHI; }
+/* Hungry at the existing threshold (hun < 30), not dead. "FEEDING TIME" if the bowl has food, else "FEED ME".
+ * Used by the stock ticker on every non-locked screen; cleared once FEED brings hunger back to 30+. */
+static const char *lv_mg_feed_tk_line(void)
+{
+    if (!lv_mg_ready) return nullptr;
+    if (lv_mg_view == LV_MG_DEAD || lv_mg_hun >= 30) return nullptr;
+    if (lv_scr == LV_SC_CAL) return nullptr;   /* locked CALbot never paints this ticker */
+#if !LV_MG_SAMPLE
+    return lv_mg_food > 0 ? "FEEDING TIME" : "FEED ME";
+#else
+    return "FEED ME";
+#endif
+}
 static int lv_mg_still(void);
 static void lv_mg_apply_state(int view)
 {
@@ -65,15 +84,25 @@ static const char *lv_mg_line(void)
     if (lv_mg_note && (int32_t)(lv_now - lv_mg_note_t) < 2500) return lv_mg_note;
     /* Short scoreboard phrases (5x7-x2 / E LCD 5x7-x2, 12 px/char; 11 glyphs = 132 px, fits the well). */
 #if !LV_MG_SAMPLE
-    if (lv_mg_meal == 0) return "NO APS";
     if (lv_mg_meal > 0) {
         static char b[12];
         const int n = lv_mg_meal > 99 ? 99 : lv_mg_meal;
         snprintf(b, sizeof b, "ATE %d", n);
         return b;
     }
+    if (lv_mg_found == 0) return "NO APS";
+    if (lv_mg_found > 0) {
+        static char b[12];
+        snprintf(b, sizeof b, "%d FOOD", lv_mg_found > 99 ? 99 : lv_mg_found);
+        return b;
+    }
 #endif
-    if (lv_mg_view == LV_MG_HUNGRY)  return "NEED SCAN";
+    if (lv_mg_view == LV_MG_HUNGRY)
+#if !LV_MG_SAMPLE
+        return lv_mg_food > 0 ? "FEED ME" : "NEED SCAN";
+#else
+        return "NEED SCAN";
+#endif
     if (lv_mg_view == LV_MG_FEED)    return "CAUGHT HS";
     if (lv_mg_view == LV_MG_DEAD)    return "RE-HATCH ME";
 #if !LV_MG_SAMPLE
@@ -112,25 +141,45 @@ static void lv_mg_load(void)
 #endif
 }
 #if !LV_MG_SAMPLE
-/* real: drain + feed from the Wi-Fi scan counters, then pick the emotion. Lazy: also catches up for the time off the page. */
+/* real: drain hunger; SCAN (any Wi-Fi scan) collects APs into the food bowl; FEED eats them. Lazy: also catches up off the page. */
+static void lv_mg_eat(int food)
+{
+    if (food <= 0) return;
+    const int n = food > 25 ? 25 : food;   /* existing cap: at most +100 hunger from one meal */
+    lv_mg_hun += n * LV_MG_FOOD_AP;
+    if (lv_mg_hun > 100) lv_mg_hun = 100;
+    lv_mg_life_eaten += (uint32_t)food;   /* XP uses the full AP count, as before */
+    lv_mg_lvl = 1 + (int)(lv_mg_life_eaten / 25u); if (lv_mg_lvl > 9) lv_mg_lvl = 9;
+    lv_mg_meal = food > 99 ? 99 : food;
+    lv_mg_view = lv_mg_hun < 30 ? LV_MG_HUNGRY : LV_MG_FED;
+    lv_mg_mat_t0 = lv_now;
+}
 static void lv_mg_live(void)
 {
-    const int was_view = lv_mg_view, was_hun = lv_mg_hun, was_chip = lv_mg_chip, was_lvl = lv_mg_lvl;
+    const int was_view = lv_mg_view, was_hun = lv_mg_hun, was_lvl = lv_mg_lvl, was_food = lv_mg_food, was_wait = lv_mg_scan_wait;
+    const uint32_t incoming = lv_wifi_eaten - lv_mg_eaten_seen;
+    lv_mg_eaten_seen = lv_wifi_eaten;
+    if (incoming) {
+        const int add = incoming > 1000u ? 1000 : (int)incoming;
+        lv_mg_food += add; if (lv_mg_food > 9999) lv_mg_food = 9999;
+        lv_mg_found = add > 99 ? 99 : add;
+        snprintf(lv_mg_notebuf, sizeof lv_mg_notebuf, "%d FOOD", lv_mg_found);
+        lv_mg_note = lv_mg_notebuf; lv_mg_note_t = lv_now;
+        lv_mg_scan_wait = 0;
+    } else if (lv_mg_scan_wait && lv_job == LV_J_NONE) {
+        lv_mg_scan_idle++;
+        if (lv_mg_scan_idle >= 3) { lv_mg_scan_wait = 0; lv_mg_found = 0; lv_mg_note = "NO APS"; lv_mg_note_t = lv_now; }
+    } else lv_mg_scan_idle = 0;
     if (lv_mg_view != LV_MG_DEAD) {
         const uint32_t dt = (uint32_t)(lv_now - lv_mg_drain_t);
         if (dt >= LV_MG_DRAIN_MS) { const int k = (int)(dt / LV_MG_DRAIN_MS); lv_mg_drain_t += (uint32_t)k * LV_MG_DRAIN_MS; lv_mg_hun -= k; }
-        const uint32_t food = lv_wifi_eaten - lv_mg_eaten_seen;
-        if (food) { lv_mg_hun += (int)(food > 25u ? 25u : food) * LV_MG_FOOD_AP; lv_mg_life_eaten += food; lv_mg_meal = (int)(food > 99u ? 99u : food); lv_mg_scan_wait = 0; }
-        else if (lv_mg_scan_wait && lv_job == LV_J_NONE) { lv_mg_scan_wait = 0; lv_mg_meal = 0; lv_pg_dirty = true; }
-        if (lv_mg_hun > 100) lv_mg_hun = 100;
-        if (lv_mg_hun <= 0) { lv_mg_hun = 0; lv_mg_view = LV_MG_DEAD; lv_mg_chip = LV_MG_HATCH; }
+        if (lv_mg_hun <= 0) { lv_mg_hun = 0; lv_mg_view = LV_MG_DEAD; }
         else lv_mg_view = lv_mg_hun < 30 ? LV_MG_HUNGRY : LV_MG_FED;
-        lv_mg_lvl = 1 + (int)(lv_mg_life_eaten / 25u); if (lv_mg_lvl > 9) lv_mg_lvl = 9;
-        /* v1.2.33: the selection is the termlist cursor (right pin strip / row tap) and stays put; it is no longer cleared after a scan */
     } else lv_mg_drain_t = lv_now;
-    lv_mg_eaten_seen = lv_wifi_eaten;   /* a dead pet does not eat */
-    if (lv_mg_view != was_view) lv_mg_mat_t0 = lv_now;   /* new scoreboard line: scan-grid reveal */
-    if (lv_mg_view != was_view || lv_mg_hun != was_hun || lv_mg_chip != was_chip || lv_mg_lvl != was_lvl) lv_pg_dirty = true;
+    if (lv_mg_view != was_view) lv_mg_mat_t0 = lv_now;
+    if (lv_scr == LV_SC_HOME && lv_pg_page == LV_PG_MOGOTCHI &&
+        (lv_mg_view != was_view || lv_mg_hun != was_hun || lv_mg_lvl != was_lvl || lv_mg_food != was_food || lv_mg_scan_wait != was_wait))
+        lv_pg_dirty = true;
 }
 #endif
 static void lv_mg_tick(void)
@@ -148,6 +197,7 @@ static void lv_mg_tick(void)
         if (cyc != lv_mg_say_cyc) {
             lv_mg_say_cyc = cyc;
             if (lv_mg_meal >= 0) lv_mg_meal = -1;
+            else if (lv_mg_found >= 0) lv_mg_found = -1;
             else ++lv_mg_say;
         }
     }
@@ -311,7 +361,6 @@ static void lv_mg_face_row(uint16_t *row, int y, const uint8_t *fr)
 {
     lv_mg_load();
     if (lv_mg_awake && lv_mg_pane == 1) { if (y >= LV_PG_FX_Y0 && y <= LV_PG_FX_Y1) lv_mg_stats_row(row, y); return; }
-    if (lv_mg_awake && lv_mg_pane == 2) { if (y >= LV_PG_FX_Y0 && y <= LV_PG_FX_Y1) lv_lsb_face_row(row, y); return; }   /* LOG pane = LOGbot's log window code, Wi-Fi lines */
     const int X0 = LV_PG_FX_X0, S = LV_PG_FACE_S, ly = y - LV_PG_FX_Y0;
     /* locked home-board chip art, same window, same pixels — then the pet effects */
     if (fr) memcpy(row + X0, fr, S * 2);
@@ -552,7 +601,11 @@ static void lv_mg_panel_render(void)
 #else
             false;
 #endif
-        const bool lit = (i == LV_MG_STATS && lv_mg_pane == 1) || (i == LV_MG_LOG && lv_mg_pane == 2) || scanning || (i == LV_MG_HATCH && lv_mg_view == LV_MG_DEAD);
+        const bool lit = (i == LV_MG_STATS && lv_mg_pane == 1) || scanning || (i == LV_MG_HATCH && lv_mg_view == LV_MG_DEAD)
+#if !LV_MG_SAMPLE
+            || (i == LV_MG_FEEDC && lv_mg_food > 0 && lv_mg_view != LV_MG_DEAD)
+#endif
+            ;
         lv_lsb_btn(r.x0, r.y0, r.x1, r.y1, scanning ? "SCANNING" : LV_MG_CLAB[i], lit, lv_mg_flash_id == i && (int32_t)(lv_mg_flash_t - lv_now) > 0);
     }
 }
@@ -569,7 +622,7 @@ static void lv_mg_wake(void)
 {
     lv_mg_awake = true; lv_mg_pane = 0; lv_mg_note = nullptr; lv_mg_t0 = lv_now; lv_mg_mat_t0 = lv_now; lv_mg_flash_id = -1;
 #if !LV_MG_SAMPLE
-    lv_mg_say = 0; lv_mg_say_cyc = 0; lv_mg_meal = -1; lv_mg_scan_wait = 0;   /* first cycle stays FED UP */
+    lv_mg_say = 0; lv_mg_say_cyc = 0; lv_mg_meal = -1; lv_mg_found = -1; lv_mg_scan_wait = 0;   /* first cycle stays FED UP; the food bowl is kept */
 #endif
     lv_c17_key = 0xFFFFFFFFu; lv_pg_dirty = true;
 }
@@ -615,23 +668,27 @@ static const char *lv_mg_tap(int x, int y)
     lv_mg_flash_id = i; lv_mg_flash_t = lv_now + 160; lv_pg_dirty = true;
     lv_mg_note = nullptr;
     if (i == LV_MG_STATS) { lv_mg_pane = lv_mg_pane == 1 ? 0 : 1; return lv_mg_pane == 1 ? "mg-stats" : "mg-stats-close"; }
-    if (i == LV_MG_LOG) {
-        lv_mg_pane = lv_mg_pane == 2 ? 0 : 2;
-        lv_lsb_filt = LV_LSB_WIFI; lv_lsb_paused = 0; lv_lsb_from = 0; lv_lsb_lay.key0 = 0xFFFFFFFFu;   /* the pet's LOG = the Wi-Fi lines of the log ring */
-        return lv_mg_pane == 2 ? "mg-log" : "mg-log-close";
-    }
-    lv_mg_pane = 0;   /* SCAN / HATCH show the pet again */
+    lv_mg_pane = 0;   /* SCAN / FEED / HATCH show the pet again */
 #if !LV_MG_SAMPLE
-    /* real: SCAN starts a normal Wi-Fi scan (the meal); HATCH brings a dead pet back (alive: says so) */
+    /* SCAN collects APs into the food bowl (does not eat). FEED eats the bowl. HATCH brings a dead pet back. */
     if (i == LV_MG_SCAN)  { if (lv_mg_view == LV_MG_DEAD) return "mg-scan-dead";
-                            if (lv_job == LV_J_NONE) { lv_job_start(LV_J_WIFI, -1); lv_mg_scan_wait = 1; }
+                            if (lv_job == LV_J_NONE) { lv_job_start(LV_J_WIFI, -1); lv_mg_scan_wait = 1; lv_mg_found = -1; }
                             return "mg-scan"; }
+    if (i == LV_MG_FEEDC) {
+        if (lv_mg_view == LV_MG_DEAD) { lv_mg_note = "RE-HATCH ME"; lv_mg_note_t = lv_now; return "mg-feed-dead"; }
+        if (lv_mg_food <= 0) { lv_mg_note = "NO FOOD"; lv_mg_note_t = lv_now; lv_mg_meal = -1; return "mg-feed-empty"; }
+        if (lv_mg_hun >= 100) { lv_mg_note = "FULL"; lv_mg_note_t = lv_now; lv_mg_meal = -1; return "mg-feed-full"; }
+        const int n = lv_mg_food; lv_mg_food = 0; lv_mg_note = nullptr; lv_mg_eat(n);
+        if (lv_mg_hun >= 100) { lv_mg_note = "FULL"; lv_mg_note_t = lv_now; lv_mg_meal = -1; }   /* the meal filled him */
+        lv_pg_dirty = true; return lv_mg_note ? "mg-feed-full" : "mg-feed";
+    }
     /* HATCH */
     if (lv_mg_view == LV_MG_DEAD) { lv_mg_view = LV_MG_FED; lv_mg_hun = 60; lv_mg_life_eaten = 0; lv_mg_lvl = 1; lv_mg_drain_t = lv_now; lv_mg_eaten_seen = lv_wifi_eaten; lv_mg_mat_t0 = lv_now; return "mg-hatch"; }
     lv_mg_note = "STILL ALIVE"; lv_mg_note_t = lv_now;
     return "mg-hatch-alive";
 #else
     if (i == LV_MG_SCAN)  { if (lv_mg_view != LV_MG_DEAD) lv_mg_apply_state(LV_MG_FEED); return "mg-scan"; }
+    if (i == LV_MG_FEEDC) { if (lv_mg_view == LV_MG_DEAD) return "mg-feed-dead"; lv_mg_apply_state(LV_MG_FED); return "mg-feed"; }
     lv_mg_apply_state(LV_MG_DEAD); return "mg-hatch";
 #endif
 }

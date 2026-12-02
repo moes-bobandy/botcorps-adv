@@ -1,0 +1,29 @@
+tick 80
+motion 0
+page 0
+tick 4
+dump home_p0
+page 1
+tick 4
+dump home_p1
+page 2
+tick 4
+dump home_p2
+page 3
+tick 4
+dump home_p3
+page 4
+tick 4
+dump home_p4
+page 5
+tick 4
+dump home_p5
+page 6
+tick 4
+dump home_p6
+tap 150 150
+tick 20
+dump awake_idle
+tap 20 150
+tick 8
+dump home_p6_after_back

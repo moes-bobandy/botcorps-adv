@@ -1,0 +1,33 @@
+# v1.2.37-mogo-feed tap replay and diffs (HOST SIM ONLY, not tested on a CYD)
+
+## A. FEED chip replay (stills.txt)
+
+t=13800 tap 150,150 -> pager-mogotchibot-wake
+t=14700 tap 84,271 -> mg-feed-empty          # no food in the bowl, banner NO FOOD
+t=15000 tap 84,239 -> mg-scan                # SCAN collects, does not eat
+t=16620  dump 04, banner "9 FOOD", FEED chip lit, hunger not raised
+t=16620 tap 84,271 -> mg-feed                # banner ATE 9, hunger up, XP/level run
+t=16920  dump 05
+t=16920 tap 84,239 -> mg-scan                # second bowl
+t=25920 tap 84,271 -> mg-feed-full           # meal fills him to 100, banner FULL
+t=827420 tap 84,271 -> mg-feed-dead          # after drain to 0, banner RE-HATCH ME
+t=827720 tap 158,271 -> mg-hatch
+
+## B. Home pages vs d159453 (short prelude, hunger still 60, no feed-time line)
+
+home_p0 .. home_p6: 0 px changed
+MOGOTCHIbot still home (direct to page 6, no LOGbot auto-scan): 0 px
+
+## C. Awake chips vs d159453 (direct to page 6, no prior scan)
+
+total diffs 76, all inside the FEED chip rect (49,258)-(118,285)
+outside FEED chip (SCAN, STATS, HATCH, face, plate, LCD banner): 0 px
+
+## D. Feed-time ticker vs d159453 at the same clock (alert.txt)
+
+Not hungry (ok dumps): home, GIBSON pager, Dojo: 0 px
+Hungry (hun < 30):
+  alert_home_hungry:  2444 px, 0 outside the banner text well (y 3..20, includes neon glyph bloom)
+  alert_gib_hungry:   2700 px, 0 outside the banner text well
+  alert_dojo_hungry:  1564 px, 0 outside the banner text well
+The new text is "FEED ME" leading the normal line (SCANNING... on these stills, because a job is in flight). When the bowl has food the line is "FEEDING TIME". Style, size, and timing law are unchanged. CALbot is not in this set (it never paints this ticker).

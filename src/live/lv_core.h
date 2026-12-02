@@ -783,6 +783,8 @@ static void lv_rs_banner_back_draw(LvBand &B)
 #if LV_MOCK_MOGOTCHIBOT
 static bool lv_mg_banner_active(void);   /* pager/lv_pager_mogotchibot.h, defined later in this TU */
 static void lv_mg_banner_draw(LvBand &B);
+static void lv_mg_tick(void);
+static const char *lv_mg_feed_tk_line(void);   /* FEED ME / FEEDING TIME when hungry, else 0 */
 #endif
 #if LV_RD_SEL_BANNER_HOOK
 static bool lv_rd_sel_banner(char *name, int n, uint16_t *col);   /* lv_radar.h */
@@ -879,6 +881,19 @@ static void lv_tk_next(void)
 }
 static void lv_ticker_tick(void)
 {
+#if LV_MOCK_MOGOTCHIBOT
+    /* Drain / collect even off the MOGOTCHIbot page so the feed-time line can appear anywhere. */
+    lv_mg_tick();
+    char tk_save[LV_TKLEN];
+    int tk_appended = 0;
+    /* Additive, same banner style: the feed-time phrase rotates through at the end of the current line.
+     * Not an alert flash. Locked CALbot never reaches here. Restore after draw unless lv_tk_next just replaced the line. */
+    if (const char *f = lv_mg_feed_tk_line()) {
+        memcpy(tk_save, lv_tk_msg, sizeof tk_save);
+        snprintf(lv_tk_msg, sizeof lv_tk_msg, "%s   %s", f, tk_save);   /* feed-time leads, then the normal line scrolls in behind it */
+        tk_appended = 1;
+    }
+#endif
     const LvRect r = LV_R_TICK;
     const int w = (int)strlen(lv_tk_msg) * 12;
     {   /* v1.2.35: time-based advance (was a fixed lv_speed+1 px per call, so banner speed = 2 x fps and changed with every screen's frame cost).
@@ -894,6 +909,9 @@ static void lv_ticker_tick(void)
     lv_render(lv_cb_tint_active() ? lv_blit_hw : lv_blit, r, lv_scene_ticker, &c);   /* fw-3locks-1116: tinted banner = final colours */
 #else
     lv_render(lv_blit, r, lv_scene_ticker, &c);
+#endif
+#if LV_MOCK_MOGOTCHIBOT
+    if (tk_appended && lv_tk_off != 0) memcpy(lv_tk_msg, tk_save, sizeof tk_save);
 #endif
 }
 

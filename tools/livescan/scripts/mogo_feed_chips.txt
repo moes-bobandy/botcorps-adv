@@ -1,0 +1,8 @@
+tick 80
+motion 0
+page 6
+tick 8
+dump home_p6
+tap 150 150
+tick 20
+dump awake_idle

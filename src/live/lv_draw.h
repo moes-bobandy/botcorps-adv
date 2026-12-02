@@ -131,6 +131,59 @@ static inline uint16_t lv_mix(uint16_t a, uint16_t b, int k, int n) /* a -> b by
               bl = (a & 31) + (((b & 31) - (a & 31)) * k) / n;
     return (uint16_t)((r << 11) | (g << 5) | bl);
 }
+/* MOCK only (backup/cyd-neon-banner-2026-12-02): neon halo around the same 5x7 glyphs b_text draws.
+ * Same advance and clip. glow = live theme accent, core = lifted accent (bright tube).
+ * gk = 1..8 faint flicker gain (callers modulate this; scroll timing is untouched).
+ * Radius-2 max-stamp into a band-sized alpha pad, then one mix onto the already-drawn plate, then the core fill.
+ * Does not paint outside the band. */
+static inline int b_text_neon(LvBand &B, int x, int y, const char *s, uint16_t glow, uint16_t core, int sc, int gk)
+{
+    if (sc < 1) sc = 1;
+    if (gk < 1) gk = 1;
+    if (gk > 8) gk = 8;
+    if (B.w <= 0 || B.h <= 0 || B.w > 240 || B.h > 32) return b_text(B, x, y, s, core, sc);
+    static uint8_t A[240 * 32];
+    memset(A, 0, (size_t)B.w * (size_t)B.h);
+    auto stamp = [&](int px, int py, uint8_t a) {
+        if ((unsigned)(px - B.x0) >= (unsigned)B.w || (unsigned)(py - B.y0) >= (unsigned)B.h) return;
+        uint8_t &c = A[(py - B.y0) * B.w + (px - B.x0)];
+        if (a > c) c = a;
+    };
+    const int x_start = x;
+    for (const char *p = s; *p; ++p, x += 6 * sc) {
+        int ch = (uint8_t)*p; if (ch < 0x20 || ch > 0x7e) ch = '?';
+        if (x >= B.x0 + B.w + 2 || x + 5 * sc + 2 <= B.x0 || y >= B.y0 + B.h + 2 || y + 8 * sc + 2 <= B.y0) continue;
+        const uint8_t *g = LV_GLCD + (ch - 0x20) * 5;
+        for (int cx = 0; cx < 5; ++cx)
+            for (int cy = 0; cy < 8; ++cy) {
+                if (!((g[cx] >> cy) & 1)) continue;
+                const int x0 = x + cx * sc, y0 = y + cy * sc;
+                for (int dy = -2; dy < sc + 2; ++dy)
+                    for (int dx = -2; dx < sc + 2; ++dx) {
+                        if (dx >= 0 && dx < sc && dy >= 0 && dy < sc) continue;
+                        const int qx = dx < 0 ? -dx : (dx >= sc ? dx - (sc - 1) : 0);
+                        const int qy = dy < 0 ? -dy : (dy >= sc ? dy - (sc - 1) : 0);
+                        const int d2 = qx * qx + qy * qy;
+                        uint8_t a = 0;
+                        if      (d2 == 1) a = 14;
+                        else if (d2 == 2) a = 11;
+                        else if (d2 == 4) a = 8;
+                        else if (d2 == 5) a = 5;
+                        else if (d2 == 8) a = 3;
+                        else continue;
+                        a = (uint8_t)((a * gk + 4) / 8);
+                        if (a) stamp(x0 + dx, y0 + dy, a);
+                    }
+            }
+    }
+    for (int row = 0; row < B.h; ++row) {
+        uint8_t *ap = A + row * B.w;
+        uint16_t *pp = B.px + row * B.w;
+        for (int col = 0; col < B.w; ++col)
+            if (ap[col]) pp[col] = lv_mix(pp[col], glow, ap[col], 16);
+    }
+    return b_text(B, x_start, y, s, core, sc);
+}
 /* perf-all 2026-11-21: lroundf without the libm call (round half away from zero, the same value for |v| < 2^31). */
 static inline long lv_lroundf(float v) { long i = (long)v; const float d = v - (float)i; if (d >= 0.5f) ++i; else if (d <= -0.5f) --i; return i; }
 

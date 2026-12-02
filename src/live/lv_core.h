@@ -27,9 +27,9 @@ struct LkIo {
 #include "lv_build_3locks.h"   /* fw-3locks-1116: CONTROLbot v6 + BOTpheus EB3 + HACKbot game switches */
 
 #ifdef BOTCORPS_BUILD_ID
-#define LV_VERSION "cyd-livescan v1.2.34 " BOTCORPS_BUILD_ID   /* v1.2.32: RADARbot page (real RSSI) + MOGOTCHIbot pet page (real Wi-Fi food) in the ATTACKbot slot, banner Stripe Slot back removed everywhere (left pin strip is Back on the pager sub-screens). v1.2.31: pin strips scroll the pager (arrow chips removed) + GIBSON tower-forward typed tower list + HUNT folder thermometer meter, hunt bar off the banner. v1.2.30: GIBSON radar frame cost (lock fly-in / folders) + touch read per band on the radar. v1.2.29: CONTROLbot is the post-CALbot start page (LV_PG_DEFAULT). v1.2.28: v1.2.27 with the unreachable screens physically removed (no clip blob, no TTY / glossary / HOT COLD HUNT / old TERM / old SCAN). v1.2.27: v1.2.26 + lossless flash packs (glossary layers, TERMINALbot no-rain colours). v1.2.26: LOGbot log subscreen, home order, CONTROLbot panel + EXIT, GIBSONbot size, LOGbot lag. v1.2.22: v1.2.21 + theme refresh (CYBER TEAL / VAPOR GRID / AMBER CRT in place of NEON GRAPE / CIRCUIT / SONAR, + SUNSET / TRON / ACID GRID, VAPOR GRID default, pager pips follow the theme) */
+#define LV_VERSION "cyd-livescan v1.2.35 " BOTCORPS_BUILD_ID   /* v1.2.32: RADARbot page (real RSSI) + MOGOTCHIbot pet page (real Wi-Fi food) in the ATTACKbot slot, banner Stripe Slot back removed everywhere (left pin strip is Back on the pager sub-screens). v1.2.31: pin strips scroll the pager (arrow chips removed) + GIBSON tower-forward typed tower list + HUNT folder thermometer meter, hunt bar off the banner. v1.2.30: GIBSON radar frame cost (lock fly-in / folders) + touch read per band on the radar. v1.2.29: CONTROLbot is the post-CALbot start page (LV_PG_DEFAULT). v1.2.28: v1.2.27 with the unreachable screens physically removed (no clip blob, no TTY / glossary / HOT COLD HUNT / old TERM / old SCAN). v1.2.27: v1.2.26 + lossless flash packs (glossary layers, TERMINALbot no-rain colours). v1.2.26: LOGbot log subscreen, home order, CONTROLbot panel + EXIT, GIBSONbot size, LOGbot lag. v1.2.22: v1.2.21 + theme refresh (CYBER TEAL / VAPOR GRID / AMBER CRT in place of NEON GRAPE / CIRCUIT / SONAR, + SUNSET / TRON / ACID GRID, VAPOR GRID default, pager pips follow the theme) */
 #else
-#define LV_VERSION "cyd-livescan v1.2.34"
+#define LV_VERSION "cyd-livescan v1.2.35"
 #endif
 
 /* ---------- finds ---------- */
@@ -876,7 +876,13 @@ static void lv_ticker_tick(void)
 {
     const LvRect r = LV_R_TICK;
     const int w = (int)strlen(lv_tk_msg) * 12;
-    if (!lv_hunt_bar_on()) lv_tk_off += lv_speed + 1;
+    {   /* v1.2.35: time-based advance (was a fixed lv_speed+1 px per call, so banner speed = 2 x fps and changed with every screen's frame cost).
+         * (lv_speed+1) px per 30 ms of real time (lv_now), remainder carried; a 30 ms frame steps exactly lv_speed+1 px as before. dt > 200 ms (a pause) restarts at 30. */
+        static uint32_t tk_t = 0; static uint8_t tk_rem = 0;
+        uint32_t dt = tk_t ? (uint32_t)(lv_now - tk_t) : 30u; tk_t = lv_now; if (dt > 200u) dt = 30u;
+        const uint32_t acc = tk_rem + dt * (uint32_t)(lv_speed + 1); tk_rem = (uint8_t)(acc % 30u);
+        if (!lv_hunt_bar_on()) lv_tk_off += (int)(acc / 30u);
+    }
     if (lv_tk_off > (r.x1 - r.x0 + 1) + w) lv_tk_next();
     LvTickCtx c{r.x0, r.x1};
 #if LV_CB

@@ -141,8 +141,8 @@ static inline int b_text_neon(LvBand &B, int x, int y, const char *s, uint16_t g
     if (sc < 1) sc = 1;
     if (gk < 1) gk = 1;
     if (gk > 8) gk = 8;
-    if (B.w <= 0 || B.h <= 0 || B.w > 240 || B.h > 32) return b_text(B, x, y, s, core, sc);
-    static uint8_t A[240 * 32];
+    if (B.w <= 0 || B.h <= 0 || B.w > 240 || B.h > 24) return b_text(B, x, y, s, core, sc);
+    static uint8_t A[240 * 24];   /* v1.2.35: 5,760 B (was 240x32 = 7,680). Banner bands are lv_band_rows=24; same pixels. */
     memset(A, 0, (size_t)B.w * (size_t)B.h);
     auto stamp = [&](int px, int py, uint8_t a) {
         if ((unsigned)(px - B.x0) >= (unsigned)B.w || (unsigned)(py - B.y0) >= (unsigned)B.h) return;

@@ -1,0 +1,10 @@
+screen files diff_px in_banner(1,1..238,23) OUTSIDE_banner
+x_act0 1 0 0 0
+x_act1 1 0 0 0
+x_act2 1 0 0 0
+x_hi 1 0 0 0
+x_idle 1 0 0 0
+x_idleb 1 0 0 0
+x_open 1 0 0 0
+x_sel 1 0 0 0
+TOTAL 8 0 0 0

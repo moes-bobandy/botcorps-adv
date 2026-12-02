@@ -1,0 +1,32 @@
+screen files diff_px in_banner(1,1..238,23) OUTSIDE_banner
+dl 35 0 0 0
+dlplay 35 0 0 0
+g2 35 0 0 0
+gib 35 0 0 0
+gibdeck 35 0 0 0
+logsub 35 0 0 0
+mo 35 800236 0 800236
+p0 35 7330 0 7330
+p1 35 7108 0 7108
+p2 35 7108 0 7108
+p3 35 7108 0 7108
+p4 35 7108 0 7108
+p5 35 7108 0 7108
+rsfind 35 674645 191590 483055
+rslist 35 674434 191590 482844
+rsmain 35 600102 97039 503063
+rsradar 35 670886 191590 479296
+rstrack 35 674581 191590 482991
+TOTAL 630 4137754 863399 3274355
+OUTSIDE mo 35 files, first ('t00_mo', 1, 74, 238, 319, 22863)
+OUTSIDE p0 35 files, first ('t00_p0', 88, 25, 149, 29, 210)
+OUTSIDE p1 35 files, first ('t00_p1', 90, 25, 149, 29, 204)
+OUTSIDE p2 35 files, first ('t00_p2', 90, 25, 149, 29, 204)
+OUTSIDE p3 35 files, first ('t00_p3', 90, 25, 149, 29, 204)
+OUTSIDE p4 35 files, first ('t00_p4', 90, 25, 149, 29, 204)
+OUTSIDE p5 35 files, first ('t00_p5', 90, 25, 149, 29, 204)
+OUTSIDE rsfind 35 files, first ('t00_rsfind', 51, 25, 174, 271, 13799)
+OUTSIDE rslist 35 files, first ('t00_rslist', 51, 25, 174, 271, 13814)
+OUTSIDE rsmain 35 files, first ('t00_rsmain', 52, 25, 174, 263, 12922)
+OUTSIDE rsradar 35 files, first ('t00_rsradar', 51, 25, 174, 271, 13673)
+OUTSIDE rstrack 35 files, first ('t00_rstrack', 51, 25, 174, 271, 13801)

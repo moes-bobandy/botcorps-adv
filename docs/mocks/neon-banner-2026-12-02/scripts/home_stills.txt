@@ -1,0 +1,9 @@
+waitscr 2
+tick 24
+pgstate
+tkstill 2160 180 0
+dump home_vapor
+theme 29
+redraw
+tkstill 2160 180 0
+dump home_split

@@ -42,9 +42,26 @@ static void lv_scene_ticker_tint(LvBand &B, int span1)
         }
     }
     const int tx = span1 + 1 - lv_tk_off;
+#ifndef LV_MOCK_NEON_BANNER
+#define LV_MOCK_NEON_BANNER 1   /* mock branch backup/cyd-neon-banner-2026-12-02; 0 = stock shadow+ink text */
+#endif
+#if LV_MOCK_NEON_BANNER
+    /* Neon tube: bright core + soft accent halo. Color = live LV_ACC (split themes use their accent, never the
+     * second-color HDR). Plate / stripes / font / position / scroll speed unchanged. Alert stays white-hot. */
+    {
+        const uint32_t acc = lv_tk_alert ? 0xffffffu : LV_ACC[lv_theme];
+        const uint16_t glow = lv_hex(acc);
+        const uint16_t core = lv_lift(glow, 6);
+        const int wave = (int)(lv_now % 480);
+        const int tri = wave < 240 ? wave : 480 - wave;
+        const int gk = 6 + (tri * 2) / 240;   /* 6..8, ~480 ms breathe; does not touch lv_tk_off / lv_speed */
+        b_text_neon(B, tx, 5, lv_tk_msg, glow, core, 2, gk);
+    }
+#else
     const uint16_t ink = lv_hex(lv_cb_g_ink);
     b_text(B, tx + 1, 6, lv_tk_msg, lv_hex(lv_cb_g_shadow), 2);
     b_text(B, tx, 5, lv_tk_msg, ink, 2);
+#endif
 }
 /* the tinted banner is final colour (the lock renders it with no per-pixel theme re-ink): bypass lv_blit_theme for it */
 static bool lv_cb_tint_active(void);

@@ -1,0 +1,3 @@
+waitscr 2
+tick 24
+rec 120 home_neon_scroll

@@ -1,0 +1,6 @@
+tick 300
+go 8
+tick 150
+tap 110 150
+tick 20
+devrec 120 gibson_sel

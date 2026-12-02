@@ -1,0 +1,4 @@
+tick 300
+go 8
+tick 150
+devrec 120 gibson_radar

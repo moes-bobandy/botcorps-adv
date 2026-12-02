@@ -1,0 +1,6 @@
+tick 300
+page 7
+tick 20
+tap 120 145
+tick 20
+devrec 120 radarbot_sub

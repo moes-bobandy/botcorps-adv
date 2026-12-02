@@ -1,0 +1,10 @@
+tick 300
+rec 60 g_home_p0
+page 3
+rec 60 g_home_p3
+page 1
+rec 60 g_home_p1
+go 8
+rec 60 g_gib
+go 13
+rec 60 g_dojo

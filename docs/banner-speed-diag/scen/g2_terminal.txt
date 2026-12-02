@@ -1,0 +1,6 @@
+tick 300
+page 4
+tick 20
+tap 120 140
+tick 40
+devrec 120 g2_terminal

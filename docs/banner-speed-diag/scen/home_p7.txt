@@ -1,0 +1,4 @@
+tick 300
+page 7
+tick 20
+devrec 120 home_p7

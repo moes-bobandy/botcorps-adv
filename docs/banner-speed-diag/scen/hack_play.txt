@@ -1,0 +1,5 @@
+tick 300
+go 12
+tick 80
+dlopen 99
+devrec 120 hack_play

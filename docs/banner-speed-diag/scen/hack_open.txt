@@ -1,0 +1,6 @@
+tick 300
+go 12
+tick 80
+dlopen 99
+dlopen 4
+devrec 120 hack_open

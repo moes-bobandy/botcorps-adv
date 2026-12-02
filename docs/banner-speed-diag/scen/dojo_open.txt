@@ -1,0 +1,6 @@
+tick 300
+go 13
+tick 60
+tickto 17000
+tap 120 160
+devrec 120 dojo_open

@@ -1,0 +1,16 @@
+--- a/src/live/lv_core.h	2026-11-30 14:09:02.000000000 -0500
++++ b/src/live/lv_core.h	2026-12-02 08:48:28.003851746 -0500
+@@ -876,7 +876,12 @@
+ {
+     const LvRect r = LV_R_TICK;
+     const int w = (int)strlen(lv_tk_msg) * 12;
+-    if (!lv_hunt_bar_on()) lv_tk_off += lv_speed + 1;
++    {   /* PROTOTYPE (sim only): time-based advance. (lv_speed+1) px per 30 ms of real time, remainder carried; 30 ms frames step exactly 2 px as before. */
++        static uint32_t tk_t = 0; static uint8_t tk_rem = 0;
++        uint32_t dt = tk_t ? (uint32_t)(lv_now - tk_t) : 30u; tk_t = lv_now; if (dt > 200u) dt = 30u;
++        const uint32_t acc = tk_rem + dt * (uint32_t)(lv_speed + 1); tk_rem = (uint8_t)(acc % 30u);
++        if (!lv_hunt_bar_on()) lv_tk_off += (int)(acc / 30u);
++    }
+     if (lv_tk_off > (r.x1 - r.x0 + 1) + w) lv_tk_next();
+     LvTickCtx c{r.x0, r.x1};
+ #if LV_CB

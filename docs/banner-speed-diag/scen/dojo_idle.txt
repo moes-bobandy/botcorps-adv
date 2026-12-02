@@ -1,0 +1,4 @@
+tick 300
+go 13
+tick 60
+devrec 120 dojo_idle

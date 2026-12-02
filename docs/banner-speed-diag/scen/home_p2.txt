@@ -1,0 +1,4 @@
+tick 300
+page 2
+tick 20
+devrec 120 home_p2

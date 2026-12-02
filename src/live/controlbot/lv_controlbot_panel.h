@@ -41,7 +41,16 @@ static void lv_cb_rotate_go(void);               /* lv_core.h: flip 180 deg, per
  *    (as mocked). RADAR (cbscan) stays in NVS and keeps driving lv_rain / lv_rainmode at its saved value.
  *  - BAR chip gone; EXIT is one wide 80 x 34 chip over both old slots (BAR stays in NVS, unused on the panel).
  *  - EXIT tap opens ARE YOU SURE? [OFF] [LAUNCHER]; a tap anywhere else closes it. */
-static uint8_t lv_cb_contrast = 0;               /* CONTRST chip: 0 OFF, 1 ON (RAM only, like the mock) */
+/* v1.2.36 (Mobandy 2026-12-02 9:24 AM ET "the contrast button doesnt show much difference"): CONTRST was only an ON/OFF label (it changed no pixel).
+ * It now selects the ILI9341 gamma curve (GAMSET 0x26: 0x08 = G1.0, 0x02 = G1.8, 0x01 = G2.2 = the curve the panel boots with, 0x04 = G2.5), a
+ * hardware setting: no pixel in any frame changes and there is no per-pixel cost. One tap steps MIN -> LOW -> OFF -> HIGH -> MIN. OFF (G2.2) is the
+ * default and is exactly the look before this change. Saved in NVS "botcorps" key cbcon with the other CONTROLbot settings (lv_ui.cpp). */
+#define LV_CB_NCON 4
+static const char *const LV_CB_CON_NAME[LV_CB_NCON] = {"MIN", "LOW", "OFF", "HIGH"};
+static const uint8_t LV_CB_CON_LIT[LV_CB_NCON] = {1, 1, 1, 8};          /* meter segments; OFF keeps its old 1 */
+static const uint8_t LV_CB_CON_GAMSET[LV_CB_NCON] = {0x08, 0x02, 0x01, 0x04};
+static uint8_t lv_cb_contrast = 2;               /* CONTRST step 0..3 (MIN LOW OFF HIGH), default 2 = OFF = G2.2 */
+static void (*lv_cb_contrast_hook)(int step) = nullptr;       /* lv_ui.cpp: writes GAMSET to the panel */
 static bool lv_cb_confirm = false;               /* the EXIT ARE YOU SURE? box is up */
 static int lv_cb_exit_mode = 0;                  /* the choice in that box: 0 OFF (power off), 1 LAUNCHER; read by lv_cb_exit_hook */
 
@@ -147,7 +156,7 @@ static void lv_cb_panel_draw(int slot)
     lv_cb_g_t = LV_CB_REINK_T[slot]; lv_cb_n7 = 0;
     const LvCbSet &s = lv_cb_set; char b[8];
     lv_cb_fill(LV_CB_PX0, LV_CB_PY0, LV_CB_PW, LV_CB_PH, CB_PLATE); lv_cb_frame(LV_CB_PX0, LV_CB_PY0, LV_CB_PW, LV_CB_PH, CB_KEY);
-    lv_cb_bar(46, 221, "CONTRST", lv_cb_contrast ? "ON" : "OFF", lv_cb_contrast ? 8 : 1, true);   /* v1.2.32: was RADAR */
+    lv_cb_bar(46, 221, "CONTRST", LV_CB_CON_NAME[lv_cb_contrast & 3], LV_CB_CON_LIT[lv_cb_contrast & 3], true);   /* v1.2.32: was RADAR */
     lv_cb_bar(46, 244, "SLEEP", LV_CB_SLEEP_NAME[s.sleep], s.sleep ? s.sleep * 2 + 1 : 1, false);
     snprintf(b, sizeof b, "%d%%", s.bri); lv_cb_bar(46, 267, "BRIGHT", b, lv_cb_lit(s.bri), false);
     lv_cb_btn(116, 221, "RECAL", "TOUCH", true);                    /* was CHIME */

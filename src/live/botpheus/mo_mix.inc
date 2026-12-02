@@ -618,7 +618,13 @@ const int MO_LOOK = MO_LOOKOF[i];   /* the opened pillar's own look */
 #ifndef MO_DOJO_WOOD
 #define MO_DOJO_WOOD 1
 #endif
-static uint16_t mo_wood_col(int x, int y)
+/* v1.2.36 perf (Mobandy 2026-12-02 9:17 AM ET "Dojo is supposed to be smoother"): the wood grain was the whole Dojo idle regression (sim: 43.7 ms
+ * without it, 64.4 ms with it). It evaluated mo_wood_col + a 1-px mo11_hrow blend for ~17k pixels every frame. Same maths, cheaper: the grain value
+ * g (0..31) is computed inline, its colour comes from a 32-entry table built with the original mo_mixh expression, and the blend over the plate
+ * (which is one flat colour, or two with the seam rows) is cached per (plate colour, g) so lv_mix runs once per distinct pair, not once per pixel.
+ * Every pixel is still lv_mix(dst, woodcol(g), a, 256): 0 px changed vs d2fb7f7. */
+static uint16_t mo_wood_tab[32]; static bool mo_wood_tab_ok = false;
+static inline int mo_wood_g(int x, int y)
 {
     unsigned h = (unsigned)(x * 19u + (unsigned)(x >> 2) * 11u + (unsigned)y * 3u);
     h ^= (unsigned)x * 0x9e37u + (unsigned)y * 0x85ebu;
@@ -627,21 +633,29 @@ static uint16_t mo_wood_col(int x, int y)
     if (vein == 0) g += 10;
     if (vein == 7) g -= 8;
     if (g < 0) g = 0; if (g > 31) g = 31;
-    if (g < 16) return mo_mixh(0x5a3016, 0x8a5428, g, 16);
-    return mo_mixh(0x8a5428, 0xc49a58, g - 16, 16);
+    return g;
 }
 static void mo_wood_fill(LvBand &B, int x0, int y0, int w, int h, int a)
 {
     if (a <= 0 || w <= 0 || h <= 0) return;
     const int xa = x0, xb = x0 + w - 1, y1 = y0 + h - 1;
     if (!b_yhit(B, y0, y1)) return;
+    if (!mo_wood_tab_ok) {
+        for (int g = 0; g < 32; ++g) mo_wood_tab[g] = g < 16 ? mo_mixh(0x5a3016, 0x8a5428, g, 16) : mo_mixh(0x8a5428, 0xc49a58, g - 16, 16);
+        mo_wood_tab_ok = true;
+    }
+    const int xl = xa > B.x0 ? xa : B.x0, xr = xb < B.x0 + B.w - 1 ? xb : B.x0 + B.w - 1;   /* same clip as mo11_hrow */
+    if (xl > xr) return;
     for (int y = b_ylo(B, y0); y <= y1 && y < B.y0 + B.h; ++y) {
-        int run = xa; uint16_t rc = mo_wood_col(xa, y);
-        for (int x = xa + 1; x <= xb; ++x) {
-            const uint16_t c = mo_wood_col(x, y);
-            if (c != rc) { mo11_hrow(B, y, run, x - 1, rc, a); run = x; rc = c; }
+        uint16_t *q = B.px + (y - B.y0) * B.w + (xl - B.x0);
+        uint16_t mix[32]; uint32_t have = 0; uint16_t lk = 0; bool first = true;
+        for (int x = xl; x <= xr; ++x, ++q) {
+            const uint16_t d = *q;
+            if (first || d != lk) { lk = d; have = 0; first = false; }
+            const int g = mo_wood_g(x, y);
+            if (!(have & (1u << g))) { mix[g] = lv_mix(d, mo_wood_tab[g], a, 256); have |= 1u << g; }
+            *q = mix[g];
         }
-        mo11_hrow(B, y, run, xb, rc, a);
     }
 }
 

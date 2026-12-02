@@ -646,11 +646,23 @@ static void r_cb_save(const LvCbSet &c)
     if (prefs.begin("botcorps", false)) {
         const uint8_t *v = &c.scan;
         for (int i = 0; i < 8; ++i) prefs.putUChar(LV_CB_NVS[i], v[i]);
+        prefs.putUChar("cbcon", lv_cb_contrast);   /* v1.2.36: CONTRST step */
         prefs.end();
     }
     Serial.printf("[live] NVS %u %u %u %u %u %u %u %u\n", c.scan, c.vol, c.bri, c.chime, c.time, c.bar, c.tone, c.sleep);
 }
 static void r_cb_bright(int pct) { g_cyd.setBrightness((uint8_t)(pct * 255 / 100)); }
+/* v1.2.36: CONTRST = ILI9341 GAMSET (0x26). Lovy's panel init already sends GAMSET 0x01 (G2.2) + the E0/E1 tables; this only swaps the curve.
+ * Called from a tap (inside startWrite, DMA idle after waitDMA) and once at boot. */
+static void r_cb_contrast(int step)
+{
+    if (step < 0 || step >= LV_CB_NCON) step = 2;
+    g_cyd.waitDisplay(); g_cyd.waitDMA();
+    g_cyd.startWrite();
+    g_cyd.writeCommand(0x26); g_cyd.writedata(LV_CB_CON_GAMSET[step]);
+    g_cyd.endWrite();
+    Serial.printf("[live] CONTRST step=%d GAMSET=0x%02X\n", step, (unsigned)LV_CB_CON_GAMSET[step]);
+}
 #define CB_SPK_PIN 26
 static bool s_spk_on = false;
 static void r_cb_tone(int hz, int vol)
@@ -705,6 +717,7 @@ static void r_cb_load(void)
     if (prefs.begin("botcorps", true)) {
         uint8_t *v = &lv_cb_set.scan;
         for (int i = 0; i < 8; ++i) v[i] = prefs.getUChar(LV_CB_NVS[i], v[i]);
+        { const uint8_t c = prefs.getUChar("cbcon", 2); lv_cb_contrast = c < LV_CB_NCON ? c : 2; }   /* v1.2.36: CONTRST step (default OFF = G2.2) */
         prefs.end();
     }
 }
@@ -842,6 +855,7 @@ void lv_ui_begin(void)
     ui_live_end();
 #if LV_CB
     lv_cb_bright_hook = r_cb_bright; r_cb_bright(lv_cb_set.bri);   /* CONTROLbot BRIGHT (NVS cbbri, default 80 %) */
+    lv_cb_contrast_hook = r_cb_contrast; if (lv_cb_contrast != 2) r_cb_contrast(lv_cb_contrast);   /* v1.2.36: restore the saved CONTRST curve (default 2 = OFF = the boot curve, nothing sent) */
 #else
     g_cyd.setBrightness(255);
 #endif

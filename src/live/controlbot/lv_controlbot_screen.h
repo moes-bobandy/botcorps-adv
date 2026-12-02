@@ -141,7 +141,7 @@ static const char *lv_controlbot_tap(int x, int y)
     lv_cb_blk = LV_CB_BLK[blk]; lv_cb_blk_on = true; lv_cb_blk_t = lv_now;
     LvCbSet &s = lv_cb_set; const char *r = "none";
     switch (blk) {
-    case 0: lv_cb_contrast ^= 1; lv_print("CONTROLbot CONTRST %s", lv_cb_contrast ? "ON" : "OFF"); lv_cb_panel_dirty = true; return "cb-contrast";   /* v1.2.32: was RADAR */
+    case 0: lv_cb_contrast = (uint8_t)((lv_cb_contrast + 1) % LV_CB_NCON); if (lv_cb_contrast_hook) lv_cb_contrast_hook(lv_cb_contrast); if (lv_cb_save_hook) lv_cb_save_hook(lv_cb_set); lv_print("CONTROLbot CONTRST %s", LV_CB_CON_NAME[lv_cb_contrast]); lv_cb_panel_dirty = true; return "cb-contrast";   /* v1.2.32: was RADAR */
     case 1: s.sleep = (s.sleep + 1) % LV_CB_NSLEEP; lv_print("CONTROLbot SLEEP %s", LV_CB_SLEEP_NAME[s.sleep]); r = "cb-sleep"; break;
     case 2: { const int d = x < 80 ? -10 : 10, v = s.bri + d; s.bri = v < 10 ? 10 : v > 100 ? 100 : v; lv_print("CONTROLbot BRIGHT %d%%", s.bri); r = d < 0 ? "cb-bright-" : "cb-bright+"; break; }
     case 3: lv_print("CONTROLbot RECAL TOUCH"); lv_cb_blk_on = false; lv_cb_recal_go(); return "cb-recal";   /* v1.2.12: was CHIME */

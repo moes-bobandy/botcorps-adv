@@ -27,9 +27,9 @@ struct LkIo {
 #include "lv_build_3locks.h"   /* fw-3locks-1116: CONTROLbot v6 + BOTpheus EB3 + HACKbot game switches */
 
 #ifdef BOTCORPS_BUILD_ID
-#define LV_VERSION "cyd-livescan v1.2.37 " BOTCORPS_BUILD_ID   /* v1.2.32: RADARbot page (real RSSI) + MOGOTCHIbot pet page (real Wi-Fi food) in the ATTACKbot slot, banner Stripe Slot back removed everywhere (left pin strip is Back on the pager sub-screens). v1.2.31: pin strips scroll the pager (arrow chips removed) + GIBSON tower-forward typed tower list + HUNT folder thermometer meter, hunt bar off the banner. v1.2.30: GIBSON radar frame cost (lock fly-in / folders) + touch read per band on the radar. v1.2.29: CONTROLbot is the post-CALbot start page (LV_PG_DEFAULT). v1.2.28: v1.2.27 with the unreachable screens physically removed (no clip blob, no TTY / glossary / HOT COLD HUNT / old TERM / old SCAN). v1.2.27: v1.2.26 + lossless flash packs (glossary layers, TERMINALbot no-rain colours). v1.2.26: LOGbot log subscreen, home order, CONTROLbot panel + EXIT, GIBSONbot size, LOGbot lag. v1.2.22: v1.2.21 + theme refresh (CYBER TEAL / VAPOR GRID / AMBER CRT in place of NEON GRAPE / CIRCUIT / SONAR, + SUNSET / TRON / ACID GRID, VAPOR GRID default, pager pips follow the theme) */
+#define LV_VERSION "cyd-livescan v1.2.38 " BOTCORPS_BUILD_ID   /* v1.2.32: RADARbot page (real RSSI) + MOGOTCHIbot pet page (real Wi-Fi food) in the ATTACKbot slot, banner Stripe Slot back removed everywhere (left pin strip is Back on the pager sub-screens). v1.2.31: pin strips scroll the pager (arrow chips removed) + GIBSON tower-forward typed tower list + HUNT folder thermometer meter, hunt bar off the banner. v1.2.30: GIBSON radar frame cost (lock fly-in / folders) + touch read per band on the radar. v1.2.29: CONTROLbot is the post-CALbot start page (LV_PG_DEFAULT). v1.2.28: v1.2.27 with the unreachable screens physically removed (no clip blob, no TTY / glossary / HOT COLD HUNT / old TERM / old SCAN). v1.2.27: v1.2.26 + lossless flash packs (glossary layers, TERMINALbot no-rain colours). v1.2.26: LOGbot log subscreen, home order, CONTROLbot panel + EXIT, GIBSONbot size, LOGbot lag. v1.2.22: v1.2.21 + theme refresh (CYBER TEAL / VAPOR GRID / AMBER CRT in place of NEON GRAPE / CIRCUIT / SONAR, + SUNSET / TRON / ACID GRID, VAPOR GRID default, pager pips follow the theme) */
 #else
-#define LV_VERSION "cyd-livescan v1.2.37"
+#define LV_VERSION "cyd-livescan v1.2.38"
 #endif
 
 /* ---------- finds ---------- */
@@ -92,6 +92,8 @@ struct LvRadio {
 #if LV_BG_ENGINE
     void (*bg_save)(int style, int col);         /* background engine: BG STYLE 0..4 (5 = OFF) + BG COLOR 0..5, NVS lkbgs / lkbgc */
 #endif
+    void (*kv_save)(const char *key, uint32_t v);          /* v1.2.38: persist a small uint (MOGOTCHIbot XP mgxp) in NVS "botcorps" */
+    uint32_t (*kv_load)(const char *key, uint32_t def);    /* read it back on boot; def when the key is absent */
 };
 
 /* v1.2.28 (Mobandy 2026-11-28 "Physically remove the software"): BOOT, HOME_INTRO, old TERM, old SCAN, old CTL, TTY,

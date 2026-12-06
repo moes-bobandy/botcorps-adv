@@ -114,12 +114,23 @@ static const char *lv_mg_line(void)
 #endif
     return "FED UP";
 }
+#if !LV_MG_SAMPLE
+/* Bug 1 fix (Mobandy v1.2.37 field: "keeps resetting to level one"): the pet's LEVEL is derived from lifetime
+ * APs eaten (lv_mg_life_eaten / 25). Pre-v1.2.38 that counter lived in RAM only, so every reboot dropped it to 0
+ * -> L1. Persist it in NVS "botcorps" key "mgxp" (same store/pattern as theme/rot/cal), restore it on boot. */
+static void lv_mg_save_xp(void)
+{
+    if (lv_radio && lv_radio->kv_save) lv_radio->kv_save("mgxp", lv_mg_life_eaten);
+}
+#endif
 static void lv_mg_load(void)
 {
     if (lv_mg_ready) return;
     lv_mg_ready = 1;
 #if !LV_MG_SAMPLE
-    lv_mg_hun = 60; lv_mg_hs = 0; lv_mg_lvl = 1; lv_mg_chip = -1;   /* real: a fresh hatch at power-on (RAM only) */
+    lv_mg_life_eaten = (lv_radio && lv_radio->kv_load) ? lv_radio->kv_load("mgxp", 0) : 0;   /* restore lifetime XP */
+    lv_mg_lvl = 1 + (int)(lv_mg_life_eaten / 25u); if (lv_mg_lvl > 9) lv_mg_lvl = 9;          /* level from XP */
+    lv_mg_hun = 60; lv_mg_hs = 0; lv_mg_chip = -1;   /* real: hunger/state still start fresh at power-on */
     lv_mg_eaten_seen = lv_wifi_eaten; lv_mg_drain_t = lv_now;
     lv_mg_view = LV_MG_FED;
     return;
@@ -150,6 +161,7 @@ static void lv_mg_eat(int food)
     if (lv_mg_hun > 100) lv_mg_hun = 100;
     lv_mg_life_eaten += (uint32_t)food;   /* XP uses the full AP count, as before */
     lv_mg_lvl = 1 + (int)(lv_mg_life_eaten / 25u); if (lv_mg_lvl > 9) lv_mg_lvl = 9;
+    lv_mg_save_xp();   /* Bug 1: persist LEVEL/XP so it survives a reboot */
     lv_mg_meal = food > 99 ? 99 : food;
     lv_mg_view = lv_mg_hun < 30 ? LV_MG_HUNGRY : LV_MG_FED;
     lv_mg_mat_t0 = lv_now;
@@ -653,6 +665,25 @@ static int lv_mg_row_at_pad(int x, int y)
     if (y < LV_CB_PY0) y = LV_CB_PY0; else if (y >= LV_CB_PY0 + LV_CB_PH) y = LV_CB_PY0 + LV_CB_PH - 1;
     return lv_mg_row_at(x, y);
 }
+/* Bug 2/3 fix (Mobandy v1.2.37 field: control chips "hard to push", SCAN "goes off / won't scan unless you keep pushing"):
+ * the four awake chips are small (69x27) and sit at the very bottom of the glass where resistive touch is loosest, and
+ * the hit test was the exact drawn rect with no slack. A near-miss (or the 4-5 px gaps between chips) returned nothing,
+ * so a clean single tap often did not register. Keep the DRAWN rects pixel-for-pixel; only grow the invisible hit zone:
+ * a direct hit wins, otherwise snap to the nearest chip within 8 px of its edge (same 8 px reach the wake pad already uses,
+ * and the slack LOGbot-style plates get in practice). The pin strips are claimed by lv_pg_tap before we get here. */
+static int lv_mg_chip_at(int x, int y)
+{
+    int best = -1; long bestd = 0;
+    for (int c = 0; c < LV_MG_NCHIP; ++c) {
+        const LvRect &r = LV_MG_CHIPR[c];
+        if (lv_in(r, x, y)) return c;                      /* direct hit on the drawn rect: exact as before */
+        const int dx = x < r.x0 ? r.x0 - x : (x > r.x1 ? x - r.x1 : 0);
+        const int dy = y < r.y0 ? r.y0 - y : (y > r.y1 ? y - r.y1 : 0);
+        const long d = (long)dx * dx + (long)dy * dy;
+        if (best < 0 || d < bestd) { best = c; bestd = d; }
+    }
+    return bestd <= 8 * 8 ? best : -1;                     /* within 8 px of the nearest chip edge */
+}
 static const char *lv_mg_tap(int x, int y)
 {
     lv_mg_load();
@@ -662,8 +693,7 @@ static const char *lv_mg_tap(int x, int y)
     }
     /* v1.2.37: LOGbot's model: drawn chip rect == tap rect, 160 ms press flash, the open chip stays lit. Pin strips are not buttons here
      * (the left strip is Back, lv_pg_tap); a tap anywhere else is "mogosub-none", as on the LOGbot sub-screen. */
-    int i = -1;
-    for (int c = 0; c < LV_MG_NCHIP; ++c) if (lv_in(LV_MG_CHIPR[c], x, y)) { i = c; break; }
+    int i = lv_mg_chip_at(x, y);   /* Bug 2/3: padded hit zone (drawn rect unchanged) */
     if (i < 0) return nullptr;
     lv_mg_flash_id = i; lv_mg_flash_t = lv_now + 160; lv_pg_dirty = true;
     lv_mg_note = nullptr;
@@ -683,7 +713,7 @@ static const char *lv_mg_tap(int x, int y)
         lv_pg_dirty = true; return lv_mg_note ? "mg-feed-full" : "mg-feed";
     }
     /* HATCH */
-    if (lv_mg_view == LV_MG_DEAD) { lv_mg_view = LV_MG_FED; lv_mg_hun = 60; lv_mg_life_eaten = 0; lv_mg_lvl = 1; lv_mg_drain_t = lv_now; lv_mg_eaten_seen = lv_wifi_eaten; lv_mg_mat_t0 = lv_now; return "mg-hatch"; }
+    if (lv_mg_view == LV_MG_DEAD) { lv_mg_view = LV_MG_FED; lv_mg_hun = 60; lv_mg_life_eaten = 0; lv_mg_lvl = 1; lv_mg_drain_t = lv_now; lv_mg_eaten_seen = lv_wifi_eaten; lv_mg_mat_t0 = lv_now; lv_mg_save_xp(); return "mg-hatch"; }
     lv_mg_note = "STILL ALIVE"; lv_mg_note_t = lv_now;
     return "mg-hatch-alive";
 #else

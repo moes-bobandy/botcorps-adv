@@ -496,6 +496,19 @@ static void r_mac_save(const char *key, const uint8_t *macs, int n)
     prefs.end(); Serial.printf("[live] NVS %s = %d MACs\n", key, n);
 }
 
+/* v1.2.38: a small uint (MOGOTCHIbot lifetime XP, key "mgxp") in NVS "botcorps" so the pet's LEVEL survives a reboot. */
+static void r_kv_save(const char *key, uint32_t v)
+{
+    Preferences prefs; if (!prefs.begin("botcorps", false)) return;
+    prefs.putUInt(key, v); prefs.end();
+    Serial.printf("[live] NVS %s = %lu\n", key, (unsigned long)v);
+}
+static uint32_t r_kv_load(const char *key, uint32_t def)
+{
+    Preferences prefs; if (!prefs.begin("botcorps", true)) return def;
+    const uint32_t v = prefs.isKey(key) ? prefs.getUInt(key, def) : def; prefs.end(); return v;
+}
+
 #if LV_DL_GAME
 /* v1.2.17 HACKbot save slots (locked 2026-11-20): SD /BOTcorps/hackbot/slot1.sav..slot3.sav (16-byte HB1 record), NVS
  * "botcorps" hbsl1..hbsl3 only when there is no SD. CYD ESP32-2432S028 TF slot: CS 5, SCK 18, MISO 19, MOSI 23 on the
@@ -728,6 +741,7 @@ static const LvRadio s_radio{r_wifi_start, r_wifi_poll, r_ble_start, r_ble_poll,
 #if LV_BG_ENGINE
                              , r_bg_save
 #endif
+                             , r_kv_save, r_kv_load
                              };
 
 static void ui_live_init(void)
@@ -830,7 +844,7 @@ void lv_ui_begin(void)
     lv_begin(&s_radio, ui_blit, th, millis(), cal_ok);
 #if LV_CYD27_LOGSUB
     lv_log_sd_hook = r_log_sd; lv_log_heap_hook = r_log_heap; lv_log_save_hook = r_log_save;
-    lv_log_pushf(LV_LOG_SYS, "BOOT v1.2.37 heap %uK", (unsigned)(ESP.getFreeHeap() / 1024));
+    lv_log_pushf(LV_LOG_SYS, "BOOT v1.2.38 heap %uK", (unsigned)(ESP.getFreeHeap() / 1024));
     lv_log_pushf(LV_LOG_SYS, "TOUCH cal %s", cal_ok ? "saved" : "missing");
 #endif
 #if LV_MO_INSIDE

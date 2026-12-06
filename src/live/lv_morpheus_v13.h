@@ -859,14 +859,27 @@ static void mo_strip(LvBand &B)
           snprintf(a, sizeof a, "%s", MO_DEV[cur].name); while (lv_w35(a) > 108 && a[0]) a[strlen(a) - 1] = 0;
           static const char *const ST[4] = {"IDLE", "SCANNING", "STOPPED", "DONE"};
           const int st = mo_scan_st >= 0 && mo_scan_st <= 3 ? mo_scan_st : 0;
-          if (mo_fold_sel >= 0) snprintf(b, sizeof b, mo_spoof_sel >= 0 ? "SEL %d/3" : "OPT %d/3", (mo_spoof_sel >= 0 ? mo_spoof_sel : mo_spoof_hi) + 1);
-          else snprintf(b, sizeof b, "%s", ST[st]);
-          const uint16_t stc = st == MO_SCAN_RUN ? lv_hex(0xfff060) : st == MO_SCAN_DONE ? lv_hex(0x70ff90) : st == MO_SCAN_STOP ? lv_hex(0xff9060) : lv_hex(0xffffff);
+          /* Bug fix (Mobandy v1.2.38 field): Dojo had no folder-change UI once the strip replaced the footer.
+           * Old footer showed "SCROLL n OPEN  <dev>  <FOLDER NAME>"; strip only showed OPT/SEL n/3.
+           * When a folder is open, put the folder name on the left (same MO_FOLD_NAME the folders already use)
+           * so changing SCROLL 1/2/3 is visible; keep OPT/SEL on the right. */
+          if (mo_fold_sel >= 0) {
+              snprintf(a, sizeof a, "S%d %s", mo_fold_sel + 1, MO_FOLD_NAME[cur][mo_fold_sel]);
+              while (lv_w35(a) > 108 && a[0]) a[strlen(a) - 1] = 0;
+              snprintf(b, sizeof b, mo_spoof_sel >= 0 ? "SEL %d/3" : "OPT %d/3", (mo_spoof_sel >= 0 ? mo_spoof_sel : mo_spoof_hi) + 1);
+          } else snprintf(b, sizeof b, "%s", ST[st]);
+          const uint16_t stc = mo_fold_sel >= 0 ? lv_hex(0x70ff90)
+              : st == MO_SCAN_RUN ? lv_hex(0xfff060) : st == MO_SCAN_DONE ? lv_hex(0x70ff90) : st == MO_SCAN_STOP ? lv_hex(0xff9060) : lv_hex(0xffffff);
           b_text35(B, 10, 253, a, lv_hex(0xffffff)); b_text35(B, 10 + 112, 253, b, stc);
       }
       else { snprintf(a, sizeof a, "%s", MO_DEV[cur].name); while (lv_w35(a) > 140 && a[0]) a[strlen(a) - 1] = 0;
-             if (itw_mo_sel >= 0) { if (mo_fold_sel >= 0) snprintf(b, sizeof b, mo_spoof_sel >= 0 ? "SEL %d/3" : "OPT %d/3", (mo_spoof_sel >= 0 ? mo_spoof_sel : mo_spoof_hi) + 1); else snprintf(b, sizeof b, "OPEN %d/%d", cur + 1, MO_N); }
-             else snprintf(b, sizeof b, "SEL %d/%d", cur + 1, MO_N);
+             if (itw_mo_sel >= 0) {
+                 if (mo_fold_sel >= 0) {
+                     snprintf(a, sizeof a, "S%d %s", mo_fold_sel + 1, MO_FOLD_NAME[cur][mo_fold_sel]);
+                     while (lv_w35(a) > 140 && a[0]) a[strlen(a) - 1] = 0;
+                     snprintf(b, sizeof b, mo_spoof_sel >= 0 ? "SEL %d/3" : "OPT %d/3", (mo_spoof_sel >= 0 ? mo_spoof_sel : mo_spoof_hi) + 1);
+                 } else snprintf(b, sizeof b, "OPEN %d/%d", cur + 1, MO_N);
+             } else snprintf(b, sizeof b, "SEL %d/%d", cur + 1, MO_N);
              b_text35(B, 10, 253, a, lv_hex(0xffffff)); b_text35(B, 10 + 168, 253, b, itw_mo_sel >= 0 ? lv_hex(0xff2ad4) : ink); } }
     { /* pad_draw_joey, verbatim but A says OPEN (HACKbot deck word) */
       const uint16_t ac = lv_hex(0xff2ad4), ice = lv_hex(0x30e8ff);
@@ -891,12 +904,20 @@ static void mo_strip(LvBand &B)
 }
 static int mo_strip_id(int x, int y)
 {
-    if (x >= PAD_MID_X && x < PAD_MID_X + PAD_MID_W && y >= PAD_MID_YH && y < PAD_MID_YW + PAD_MID_H) return 10;
-    if (lv_in(PAD_HIT_L, x, y)) return 1;
-    if (lv_in(PAD_HIT_R, x, y)) return 2;
-    return lv_in(PAD_HIT_A, x, y) ? 5 : lv_in(PAD_HIT_B, x, y) ? 6 : 0;
+    /* Bug fix (Mobandy v1.2.38 field): Dojo bottom strip same 8 px edge slack as GIBSON pad / MOGOTCHIbot chips.
+     * Drawn buttons unchanged; invisible hit zone grows. Direct hit wins, else nearest within 8 px. */
+    static const LvRect SPEED = { (int16_t)PAD_MID_X, (int16_t)PAD_MID_YH, (int16_t)(PAD_MID_X + PAD_MID_W - 1), (int16_t)(PAD_MID_YW + PAD_MID_H - 1) };
+    struct { const LvRect *r; int id; } C[5] = {
+        { &SPEED, 10 }, { &PAD_HIT_L, 1 }, { &PAD_HIT_R, 2 }, { &PAD_HIT_A, 5 }, { &PAD_HIT_B, 6 }
+    };
+    int best = 0; long bestd = 0;
+    for (int i = 0; i < 5; ++i) {
+        long d; if (lv_rd_pad_near(*C[i].r, x, y, &d)) return C[i].id;
+        if (best == 0 || d < bestd) { best = C[i].id; bestd = d; }
+    }
+    return bestd <= 8 * 8 ? best : 0;
 }
-static void mo_strip_touch(bool down, int x, int y) { mo_held = down && y >= PAD_Y0 ? mo_strip_id(x, y) : 0; }
+static void mo_strip_touch(bool down, int x, int y) { mo_held = down && y >= PAD_Y0 - 8 ? mo_strip_id(x, y) : 0; }
 static const char *mo_strip_tap(int x, int y)
 {
     const int id = mo_strip_id(x, y);
@@ -1030,7 +1051,7 @@ static const char *itw_mo_tap(int x, int y)
 {
     if (y <= 23) { lv_go_soon(LV_SC_HOME, 0); return "mo-ticker"; }
 #if LV_MO_STRIP && LV_RD_PAD && LV_RD_FOLD
-    if (y >= PAD_Y0) return mo_strip_tap(x, y);   /* mock/v1220 item 4: the strip owns rows 247.. (was the "< TOWERS" box + footer terminal) */
+    if (y >= PAD_Y0 - 8) return mo_strip_tap(x, y);   /* mock/v1220 item 4: strip owns rows 247..; -8 matches hit slack */
 #endif
     if (y >= 287) { lv_term_from_mo = true; lv_go_soon(LV_SC_TERMBOT, 0); return "mo-terminal"; }   /* v1.2.23: G2 is THE TERMINALbot screen */
     if (itw_mo_sel >= 0) {

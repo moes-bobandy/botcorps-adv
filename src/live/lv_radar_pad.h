@@ -55,20 +55,36 @@ static int lv_pad_dpad_at(int x, int y)   /* 0 none, 1 up, 2 down, 3 left, 4 rig
 static int lv_rd_dpad_pick(int cur, int dir);   /* lv_radar.h: 0 L, 1 R (within the row), 2 UP (farther row), 3 DOWN (nearer row) */
 static int lv_rd_fsel = 0;   /* v1.2.14: the d-pad's folder cursor (0 HUNT, 1 IGNORE, 2 WATCH) */
 static const char *lv_radar_tap(int x, int y);
+/* Bug fix (Mobandy v1.2.38 field): SCAN TOWER / DOJO bottom strip hard to push — same root as MOGOTCHIbot chips:
+ * exact drawn-rect hit tests at the bottom of the glass. Keep DRAWN rects pixel-for-pixel; grow the invisible
+ * hit zone: direct hit wins, else snap to the nearest pad control within 8 px of its edge. */
+static int lv_rd_pad_near(const LvRect &r, int x, int y, long *dout)
+{
+    if (lv_in(r, x, y)) { *dout = 0; return 1; }
+    const int dx = x < r.x0 ? r.x0 - x : (x > r.x1 ? x - r.x1 : 0);
+    const int dy = y < r.y0 ? r.y0 - y : (y > r.y1 ? y - r.y1 : 0);
+    *dout = (long)dx * dx + (long)dy * dy; return 0;
+}
 static int lv_rd_pad_hit_at(int x, int y)
 {
-    if (y < PAD_Y0 || y > PAD_Y1 || x < PAD_X0 || x > PAD_X1) return 0;
-    if (lv_in(PAD_HIT_L, x, y)) return 1;   /* mock/v1219: restore v1.2.13 left/right rocker boxes (9efd705); 4-way diagonals were v1.2.14 */
-    if (lv_in(PAD_HIT_R, x, y)) return 2;
-    if (lv_in(PAD_HIT_B, x, y)) return 6;
-    if (lv_in(PAD_HIT_A, x, y)) return 5;
+    if (y < PAD_Y0 - 8 || y > PAD_Y1 + 8 || x < PAD_X0 - 8 || x > PAD_X1 + 8) return 0;
+    /* Prefer a direct hit, then the nearest control within 8 px. Order matches the old exact-rect priority. */
+    struct { const LvRect *r; int id; } C[7]; int n = 0;
+    C[n++] = { &PAD_HIT_L, 1 }; C[n++] = { &PAD_HIT_R, 2 }; C[n++] = { &PAD_HIT_B, 6 }; C[n++] = { &PAD_HIT_A, 5 };
 #if LV_RD_FOLD
-    if (lv_scr == LV_SC_RADAR && x >= PAD_HIT_HNT.x0 && x <= PAD_HIT_HNT.x1 && y >= PAD_HIT_HNT.y0 && y <= PAD_HIT_WAT.y1) return 10;   /* SPEED: the whole old stack, 46 x 49 */
+    if (lv_scr == LV_SC_RADAR) {
+        /* SPEED: the whole old HUNT/IGN/WAT stack as one fat hit (same as before). */
+        static const LvRect SPEED = { PAD_HIT_HNT.x0, PAD_HIT_HNT.y0, PAD_HIT_HNT.x1, PAD_HIT_WAT.y1 };
+        C[n++] = { &SPEED, 10 };
+    } else
 #endif
-    if (lv_in(PAD_HIT_IGN, x, y)) return 7;
-    if (lv_in(PAD_HIT_WAT, x, y)) return 8;
-    if (lv_in(PAD_HIT_HNT, x, y)) return 9;
-    return 0;
+    { C[n++] = { &PAD_HIT_IGN, 7 }; C[n++] = { &PAD_HIT_WAT, 8 }; C[n++] = { &PAD_HIT_HNT, 9 }; }
+    int best = 0; long bestd = 0;
+    for (int i = 0; i < n; ++i) {
+        long d; if (lv_rd_pad_near(*C[i].r, x, y, &d)) return C[i].id;
+        if (best == 0 || d < bestd) { best = C[i].id; bestd = d; }
+    }
+    return bestd <= 8 * 8 ? best : 0;
 }
 
 static int lv_rd_cycle_prev(void)

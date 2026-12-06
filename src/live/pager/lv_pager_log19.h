@@ -267,6 +267,11 @@ static void lv_lb_panel_row(uint16_t *row, int y)
 #endif
     if (lv_lb_keytab != lv_lb_tab || lv_lb_keyslot != slot || lv_lb_key == 0xFFFFFFFFu || lv_lb_key != lk) {
         lv_lb_key = lk; lv_lb_keytab = lv_lb_tab; lv_lb_keyslot = slot; lv_lb_render();
+        /* Bug fix (Mobandy v1.2.38 field): LOGbot chips bled onto BOTpheus. LOGbot writes the shared
+         * lv_c17_buf but never tagged the c17 key as LOGBOT; with one slot (2nd 21 KB often fails under
+         * DRAM pressure) BOTpheus reused the buffer, saw its own settled key, and blitted the chips.
+         * Mark this slot as LOGBOT and force the next non-LOGBOT page to re-render. */
+        lv_c17_keypg = LV_PG_LOGBOT; lv_c17_settled = 0; lv_c17_key = 0xFFFFFFFFu;
     }
     memcpy(row + LV_CB_PX0, lv_c17_buf[y - LV_CB_PY0], LV_CB_PW * 2);
 }

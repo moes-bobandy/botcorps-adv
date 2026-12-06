@@ -752,7 +752,17 @@ static void lv_pg_frame(bool full)
     lv_pg_ensure(lv_pg_page);
     if (lv_pg_anim) {
         if ((int32_t)(lv_now - lv_pg_t0) >= LV_PG_MS) {
-            if (lv_pg_anim == 1) { lv_pg_page = lv_pg_to; lv_cb_confirm = false; }   /* v1.2.32: leaving CONTROLbot closes the EXIT box */
+            if (lv_pg_anim == 1) {
+                const int was = lv_pg_page;
+                lv_pg_page = lv_pg_to; lv_cb_confirm = false;   /* v1.2.32: leaving CONTROLbot closes the EXIT box */
+#if LV_CYD27_LOGSUB
+                /* Bug fix (Mobandy v1.2.38 field): leaving LOGbot for BOTpheus (or any page) must drop the
+                 * subscreen flag and invalidate the shared typist buffer, or LOGbot chips persist on the next page. */
+                if (was == LV_PG_LOGBOT && lv_pg_to != LV_PG_LOGBOT) {
+                    lv_ls_on = false; lv_ls_rkey = 0xFFFFFFFFu; lv_lb_key = 0xFFFFFFFFu; lv_c17_invalidate();
+                }
+#endif
+            }
             lv_pg_anim = 0; lv_pg_drag = 0; full = true;
 #if LV_PG_PROF
             if (lv_pg_prof) { lv_pg_flip_log("slide"); lv_pg_prof = false; }

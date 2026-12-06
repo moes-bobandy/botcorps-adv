@@ -1754,7 +1754,7 @@ static void lv_rd_select(int i)   /* what a tower tap always did: select + its f
 static void lv_radar_touch(bool down, int x, int y)
 {
 #if LV_RD_PAD
-    if (y >= PAD_Y0) { lv_rd_pad_touch(down, x, y); return; }
+    if (y >= PAD_Y0 - 8) { lv_rd_pad_touch(down, x, y); return; }
 #endif
 #if LV_RD_INFO
     if (lv_rd_info) return;
@@ -1875,7 +1875,7 @@ static const char *lv_radar_tap(int x, int y)
             lv_rd_hunt_go(i); return "radar-hunt";
         }
 #if LV_RD_PAD
-        if (y >= PAD_Y0) {
+        if (y >= PAD_Y0 - 8) {
             const char *a = lv_rd_pad_tap(x, y);
             if (a && strcmp(a, "radar-term")) return a;
             return "radar-panel";
@@ -1887,7 +1887,7 @@ static const char *lv_radar_tap(int x, int y)
         lv_rd_release(); lv_rd_log("RELEASED"); return "radar-unlock";   /* a tap anywhere else releases the lock (and ends a hunt) */
     }
 #if LV_RD_PAD
-    if (y >= PAD_Y0 && !(LV_RD_INFO && lv_rd_info)) return lv_rd_pad_tap(x, y);
+    if (y >= PAD_Y0 - 8 && !(LV_RD_INFO && lv_rd_info)) return lv_rd_pad_tap(x, y);
 #endif
 #if LV_RD_CHARGE && !LV_RD_CG_NODRAW
     /* item 1: touch-owner latch + 350 ms post-release guard + widened arm zone -> a hold / abort / drift / release NEVER cycles or re-picks a tower */

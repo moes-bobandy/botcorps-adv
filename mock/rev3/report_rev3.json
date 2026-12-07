@@ -1,0 +1,26 @@
+{
+ "CONTROLbot_rev3_marquee1": {
+  "face_bbox_ext": "x93-227 y53-187 = 135x135",
+  "face_matches_portrait_LV_CB_FACE_pixel_for_pixel": true,
+  "face_center": [
+   160,
+   120
+  ]
+ },
+ "CONTROLbot_rev3_marquee2": {
+  "face_bbox_ext": "x93-227 y53-187 = 135x135",
+  "face_matches_portrait_LV_CB_FACE_pixel_for_pixel": true,
+  "face_center": [
+   160,
+   120
+  ]
+ },
+ "CONTROLbot_rev3_marquee3": {
+  "face_bbox_ext": "x93-227 y53-187 = 135x135",
+  "face_matches_portrait_LV_CB_FACE_pixel_for_pixel": true,
+  "face_center": [
+   160,
+   120
+  ]
+ }
+}

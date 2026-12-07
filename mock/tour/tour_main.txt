@@ -1,0 +1,52 @@
+tick 80
+motion 0
+page 0
+tick 6
+dump 01_pager0_LOGbot
+tap 120 150
+tick 30
+dump 02_LOGbot_subscreen
+tap 20 150
+tick 10
+page 1
+tick 6
+dump 03_pager1_BOTpheus
+page 2
+tick 6
+dump 04_pager2_GIBSONbot
+page 3
+tick 6
+dump 05_pager3_CONTROLbot
+page 4
+tick 6
+dump 06_pager4_TERMINALbot
+page 5
+tick 6
+dump 07_pager5_HACKbot
+page 6
+tick 60
+dump 08_pager6_MOGOTCHIbot
+tap 150 150
+tick 30
+dump 09_MOGOTCHIbot_awake
+tap 158 239
+tick 10
+dump 10_MOGOTCHIbot_stats
+go 8
+tick 150
+dump 11_GIBSON_radar_scan
+tap 110 150
+tick 20
+dump 12_GIBSON_select_deck
+go 12
+tick 80
+dump 13_SCANbot_game_save_slots
+tap 120 280
+tick 30
+dump 14_SCANbot_game_play
+go 13
+tick 80
+dump 15_DOJO_construct
+go 22
+tick 450
+dump 16_TERMINALbot_G2_typist

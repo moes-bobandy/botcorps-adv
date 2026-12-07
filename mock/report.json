@@ -1,0 +1,268 @@
+{
+ "rotation": "clockwise 90deg (np.rot90 k=-1): portrait (x,y) -> landscape (X=319-y, Y=x)",
+ "frames": {
+  "01_pager0_LOGbot": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "TOP rows y0-30 (portrait left strip) and BOTTOM rows y209-239 (portrait right strip), along the 320px long edges; banner on RIGHT edge x296-319, chip row on LEFT edge x0-19",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    1.0,
+    1.0
+   ],
+   "chip_face_bbox_portrait": "x53-187 y78-212 = 135x135",
+   "chip_face_bbox_mock": "x107-241 y53-187 = 135x135",
+   "face_pixels_identical_after_rotation": true,
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/01_pager0_LOGbot.png",
+   "ext_1x": "ext_1x/01_pager0_LOGbot_EXT320x240.png"
+  },
+  "02_LOGbot_subscreen": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "TOP rows y0-30 (portrait left strip) and BOTTOM rows y209-239 (portrait right strip), along the 320px long edges; banner on RIGHT edge x296-319, chip row on LEFT edge x0-19",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    1.0,
+    1.0
+   ],
+   "chip_face_bbox_portrait": "n/a (no BOTcyd chip face on this screen)",
+   "chip_face_bbox_mock": "n/a (no BOTcyd chip face on this screen)",
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/02_LOGbot_subscreen.png",
+   "ext_1x": "ext_1x/02_LOGbot_subscreen_EXT320x240.png"
+  },
+  "03_pager1_BOTpheus": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "TOP rows y0-30 (portrait left strip) and BOTTOM rows y209-239 (portrait right strip), along the 320px long edges; banner on RIGHT edge x296-319, chip row on LEFT edge x0-19",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    1.0,
+    1.0
+   ],
+   "chip_face_bbox_portrait": "x53-187 y78-212 = 135x135",
+   "chip_face_bbox_mock": "x107-241 y53-187 = 135x135",
+   "face_pixels_identical_after_rotation": true,
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/03_pager1_BOTpheus.png",
+   "ext_1x": "ext_1x/03_pager1_BOTpheus_EXT320x240.png"
+  },
+  "04_pager2_GIBSONbot": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "TOP rows y0-30 (portrait left strip) and BOTTOM rows y209-239 (portrait right strip), along the 320px long edges; banner on RIGHT edge x296-319, chip row on LEFT edge x0-19",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    1.0,
+    1.0
+   ],
+   "chip_face_bbox_portrait": "x53-187 y78-212 = 135x135",
+   "chip_face_bbox_mock": "x107-241 y53-187 = 135x135",
+   "face_pixels_identical_after_rotation": true,
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/04_pager2_GIBSONbot.png",
+   "ext_1x": "ext_1x/04_pager2_GIBSONbot_EXT320x240.png"
+  },
+  "05_pager3_CONTROLbot": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "TOP rows y0-30 (portrait left strip) and BOTTOM rows y209-239 (portrait right strip), along the 320px long edges; banner on RIGHT edge x296-319, chip row on LEFT edge x0-19",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    1.0,
+    1.0
+   ],
+   "chip_face_bbox_portrait": "x53-187 y78-212 = 135x135",
+   "chip_face_bbox_mock": "x107-241 y53-187 = 135x135",
+   "face_pixels_identical_after_rotation": true,
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/05_pager3_CONTROLbot.png",
+   "ext_1x": "ext_1x/05_pager3_CONTROLbot_EXT320x240.png"
+  },
+  "06_pager4_TERMINALbot": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "TOP rows y0-30 (portrait left strip) and BOTTOM rows y209-239 (portrait right strip), along the 320px long edges; banner on RIGHT edge x296-319, chip row on LEFT edge x0-19",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    1.0,
+    1.0
+   ],
+   "chip_face_bbox_portrait": "x53-187 y78-212 = 135x135",
+   "chip_face_bbox_mock": "x107-241 y53-187 = 135x135",
+   "face_pixels_identical_after_rotation": true,
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/06_pager4_TERMINALbot.png",
+   "ext_1x": "ext_1x/06_pager4_TERMINALbot_EXT320x240.png"
+  },
+  "07_pager5_HACKbot": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "TOP rows y0-30 (portrait left strip) and BOTTOM rows y209-239 (portrait right strip), along the 320px long edges; banner on RIGHT edge x296-319, chip row on LEFT edge x0-19",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    1.0,
+    1.0
+   ],
+   "chip_face_bbox_portrait": "x53-187 y78-212 = 135x135",
+   "chip_face_bbox_mock": "x107-241 y53-187 = 135x135",
+   "face_pixels_identical_after_rotation": true,
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/07_pager5_HACKbot.png",
+   "ext_1x": "ext_1x/07_pager5_HACKbot_EXT320x240.png"
+  },
+  "08_pager6_MOGOTCHIbot": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "TOP rows y0-30 (portrait left strip) and BOTTOM rows y209-239 (portrait right strip), along the 320px long edges; banner on RIGHT edge x296-319, chip row on LEFT edge x0-19",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    1.0,
+    1.0
+   ],
+   "chip_face_bbox_portrait": "x53-187 y78-212 = 135x135",
+   "chip_face_bbox_mock": "x107-241 y53-187 = 135x135",
+   "face_pixels_identical_after_rotation": true,
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/08_pager6_MOGOTCHIbot.png",
+   "ext_1x": "ext_1x/08_pager6_MOGOTCHIbot_EXT320x240.png"
+  },
+  "09_MOGOTCHIbot_awake": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "TOP rows y0-30 (portrait left strip) and BOTTOM rows y209-239 (portrait right strip), along the 320px long edges; banner on RIGHT edge x296-319, chip row on LEFT edge x0-19",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    1.0,
+    1.0
+   ],
+   "chip_face_bbox_portrait": "x53-187 y78-212 = 135x135",
+   "chip_face_bbox_mock": "x107-241 y53-187 = 135x135",
+   "face_pixels_identical_after_rotation": true,
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/09_MOGOTCHIbot_awake.png",
+   "ext_1x": "ext_1x/09_MOGOTCHIbot_awake_EXT320x240.png"
+  },
+  "10_MOGOTCHIbot_stats": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "TOP rows y0-30 (portrait left strip) and BOTTOM rows y209-239 (portrait right strip), along the 320px long edges; banner on RIGHT edge x296-319, chip row on LEFT edge x0-19",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    1.0,
+    1.0
+   ],
+   "chip_face_bbox_portrait": "n/a (no BOTcyd chip face on this screen)",
+   "chip_face_bbox_mock": "n/a (no BOTcyd chip face on this screen)",
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/10_MOGOTCHIbot_stats.png",
+   "ext_1x": "ext_1x/10_MOGOTCHIbot_stats_EXT320x240.png"
+  },
+  "11_GIBSON_radar_scan": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "none: this screen has no pin strips (full-screen art/UI); nothing to place",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    0.0,
+    0.0
+   ],
+   "chip_face_bbox_portrait": "n/a (no BOTcyd chip face on this screen)",
+   "chip_face_bbox_mock": "n/a (no BOTcyd chip face on this screen)",
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/11_GIBSON_radar_scan.png",
+   "ext_1x": "ext_1x/11_GIBSON_radar_scan_EXT320x240.png"
+  },
+  "12_GIBSON_select_deck": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "none: this screen has no pin strips (full-screen art/UI); nothing to place",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    0.0,
+    0.0
+   ],
+   "chip_face_bbox_portrait": "n/a (no BOTcyd chip face on this screen)",
+   "chip_face_bbox_mock": "n/a (no BOTcyd chip face on this screen)",
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/12_GIBSON_select_deck.png",
+   "ext_1x": "ext_1x/12_GIBSON_select_deck_EXT320x240.png"
+  },
+  "13_SCANbot_game_save_slots": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "none: this screen has no pin strips (full-screen art/UI); nothing to place",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    0.0,
+    0.0
+   ],
+   "chip_face_bbox_portrait": "n/a (no BOTcyd chip face on this screen)",
+   "chip_face_bbox_mock": "n/a (no BOTcyd chip face on this screen)",
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/13_SCANbot_game_save_slots.png",
+   "ext_1x": "ext_1x/13_SCANbot_game_save_slots_EXT320x240.png"
+  },
+  "14_SCANbot_game_play": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "none: this screen has no pin strips (full-screen art/UI); nothing to place",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    0.0,
+    0.0
+   ],
+   "chip_face_bbox_portrait": "n/a (no BOTcyd chip face on this screen)",
+   "chip_face_bbox_mock": "n/a (no BOTcyd chip face on this screen)",
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/14_SCANbot_game_play.png",
+   "ext_1x": "ext_1x/14_SCANbot_game_play_EXT320x240.png"
+  },
+  "15_DOJO_construct": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "none: this screen has no pin strips (full-screen art/UI); nothing to place",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    0.0,
+    0.055
+   ],
+   "chip_face_bbox_portrait": "n/a (no BOTcyd chip face on this screen)",
+   "chip_face_bbox_mock": "n/a (no BOTcyd chip face on this screen)",
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/15_DOJO_construct.png",
+   "ext_1x": "ext_1x/15_DOJO_construct_EXT320x240.png"
+  },
+  "16_TERMINALbot_G2_typist": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "none: this screen has no pin strips (full-screen art/UI); nothing to place",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    0.0,
+    0.0
+   ],
+   "chip_face_bbox_portrait": "n/a (no BOTcyd chip face on this screen)",
+   "chip_face_bbox_mock": "n/a (no BOTcyd chip face on this screen)",
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/16_TERMINALbot_G2_typist.png",
+   "ext_1x": "ext_1x/16_TERMINALbot_G2_typist_EXT320x240.png"
+  },
+  "17_CALbot_touch_calibration": {
+   "portrait": "240x320",
+   "orientation_original": "portrait",
+   "treatment": "re-oriented (lossless 90deg CW rotation)",
+   "pin_border": "CALbot own pin art (not the pager chrome): TOP edge about y0-21 and BOTTOM edge about y218-239 (read by eye), along the 320px long edges",
+   "pin_nonblack_match_vs_ref_top_bottom": [
+    0.0,
+    0.103
+   ],
+   "chip_face_bbox_portrait": "n/a (no BOTcyd chip face on this screen)",
+   "chip_face_bbox_mock": "n/a (no BOTcyd chip face on this screen)",
+   "whole_frame_rotate_back_identical": true,
+   "frame": "frames/17_CALbot_touch_calibration.png",
+   "ext_1x": "ext_1x/17_CALbot_touch_calibration_EXT320x240.png"
+  }
+ }
+}

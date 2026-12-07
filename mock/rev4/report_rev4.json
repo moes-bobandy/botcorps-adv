@@ -1,0 +1,28 @@
+{
+ "panel_source": "native_portrait/05_pager3_CONTROLbot.png, crop LV_CB_PX0/PY0/PW/PH from lv_controlbot_panel.h (v1.2.37 5049370)",
+ "panel_bbox_portrait": "x45-196 y220-290",
+ "panel_size_wxh": "152x71",
+ "int_size": "240x135",
+ "placement_offset_xy": [
+  44,
+  32
+ ],
+ "placement_bbox_int": "x44-195 y32-102",
+ "fits_1to1": true,
+ "leftover_px": {
+  "horizontal": 88,
+  "vertical": 64
+ },
+ "background": "empty black (0,0,0); no new chrome, frame, or label on the INT pixels",
+ "panel_unchanged_asserted": true,
+ "ext_byte_identical_to_rev3": {
+  "marquee1": "2964f3ab420f4fa699bf93edc1953fb2e7ae27c68ab2bc6c6bdaa3032d9d0685",
+  "marquee2": "7031552b6ec7fafb5abe470c328adb3dfd3a23c7aa44f714b7993cfd99dca87c",
+  "marquee3": "cc15209a6d81b5a57d2993995b73770cb2b84d46f6e2798daf6d041759af3f4d"
+ },
+ "frames": {
+  "marquee1": "/tmp/botcyd-adv-landscape/mock/rev4/src/../frames/CONTROLbot_rev4_marquee1.png",
+  "marquee2": "/tmp/botcyd-adv-landscape/mock/rev4/src/../frames/CONTROLbot_rev4_marquee2.png",
+  "marquee3": "/tmp/botcyd-adv-landscape/mock/rev4/src/../frames/CONTROLbot_rev4_marquee3.png"
+ }
+}

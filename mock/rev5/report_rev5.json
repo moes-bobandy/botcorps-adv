@@ -1,0 +1,504 @@
+{
+ "scope": "CONTROLbot only. MOCK ONLY, not firmware, no bin, no flash, no merge.",
+ "int_rule": "boxes, buttons, borders and bars nearest-neighbor stretched 152x71 -> 240x135 edge to edge; every text label stays original 1:1 glyph pixels",
+ "scale": {
+  "x": "240/152 = 1.578947",
+  "y": "135/71 = 1.901408",
+  "filter": "PIL NEAREST"
+ },
+ "text_free_panel": "real host sim (tools/livescan/sim_live.cpp including src/live/lv_core.h). A /tmp copy of src+tools was patched only in lv_controlbot_panel.h: lv_cb_text returns immediately if getenv(\"LV_CB_NOTEXT\"). Baseline dump pixel-identical to native_portrait/05_pager3_CONTROLbot.png (0 diffs). Text-free dump differs by 820 pixels, all inside the panel (portrait bbox x49-193 y224-280).",
+ "glyph_pixels": 820,
+ "all_pasted_labels_equal_source_crops": true,
+ "labels": [
+  {
+   "label": "CONTRST",
+   "text": "CONTRST",
+   "src_bbox": [
+    4,
+    4,
+    44,
+    10
+   ],
+   "cell": "BAR1",
+   "cell_src": [
+    1,
+    1,
+    68,
+    22
+   ],
+   "cell_dst": [
+    2,
+    2,
+    108,
+    43
+   ],
+   "src_offsets_LRTB": [
+    3,
+    24,
+    3,
+    12
+   ],
+   "anchor": [
+    "left",
+    "top"
+   ],
+   "paste_xy": [
+    5,
+    5
+   ],
+   "glyph_px": 105,
+   "pasted_equals_source_crop": true,
+   "invisible_on_stretched_bg": 0
+  },
+  {
+   "label": "OFF@bar1",
+   "text": "OFF",
+   "src_bbox": [
+    49,
+    4,
+    65,
+    10
+   ],
+   "cell": "CONTRST_BADGE",
+   "cell_src": [
+    48,
+    3,
+    66,
+    11
+   ],
+   "cell_dst": [
+    76,
+    6,
+    105,
+    22
+   ],
+   "src_offsets_LRTB": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "anchor": [
+    "center",
+    "center"
+   ],
+   "paste_xy": [
+    82,
+    11
+   ],
+   "glyph_px": 44,
+   "pasted_equals_source_crop": true,
+   "invisible_on_stretched_bg": 0
+  },
+  {
+   "label": "SLEEP",
+   "text": "SLEEP",
+   "src_bbox": [
+    4,
+    27,
+    32,
+    33
+   ],
+   "cell": "BAR2",
+   "cell_src": [
+    1,
+    24,
+    68,
+    45
+   ],
+   "cell_dst": [
+    2,
+    46,
+    108,
+    86
+   ],
+   "src_offsets_LRTB": [
+    3,
+    36,
+    3,
+    12
+   ],
+   "anchor": [
+    "left",
+    "top"
+   ],
+   "paste_xy": [
+    5,
+    49
+   ],
+   "glyph_px": 77,
+   "pasted_equals_source_crop": true,
+   "invisible_on_stretched_bg": 0
+  },
+  {
+   "label": "OFF@bar2",
+   "text": "OFF",
+   "src_bbox": [
+    49,
+    27,
+    65,
+    33
+   ],
+   "cell": "BAR2",
+   "cell_src": [
+    1,
+    24,
+    68,
+    45
+   ],
+   "cell_dst": [
+    2,
+    46,
+    108,
+    86
+   ],
+   "src_offsets_LRTB": [
+    48,
+    3,
+    3,
+    12
+   ],
+   "anchor": [
+    "right",
+    "top"
+   ],
+   "paste_xy": [
+    89,
+    49
+   ],
+   "glyph_px": 44,
+   "pasted_equals_source_crop": true,
+   "invisible_on_stretched_bg": 0
+  },
+  {
+   "label": "BRIGHT",
+   "text": "BRIGHT",
+   "src_bbox": [
+    4,
+    50,
+    38,
+    56
+   ],
+   "cell": "BAR3",
+   "cell_src": [
+    1,
+    47,
+    68,
+    68
+   ],
+   "cell_dst": [
+    2,
+    89,
+    108,
+    130
+   ],
+   "src_offsets_LRTB": [
+    3,
+    30,
+    3,
+    12
+   ],
+   "anchor": [
+    "left",
+    "top"
+   ],
+   "paste_xy": [
+    5,
+    92
+   ],
+   "glyph_px": 96,
+   "pasted_equals_source_crop": true,
+   "invisible_on_stretched_bg": 0
+  },
+  {
+   "label": "80%",
+   "text": "80%",
+   "src_bbox": [
+    49,
+    50,
+    65,
+    56
+   ],
+   "cell": "BAR3",
+   "cell_src": [
+    1,
+    47,
+    68,
+    68
+   ],
+   "cell_dst": [
+    2,
+    89,
+    108,
+    130
+   ],
+   "src_offsets_LRTB": [
+    48,
+    3,
+    3,
+    12
+   ],
+   "anchor": [
+    "right",
+    "top"
+   ],
+   "paste_xy": [
+    89,
+    92
+   ],
+   "glyph_px": 49,
+   "pasted_equals_source_crop": true,
+   "invisible_on_stretched_bg": 0
+  },
+  {
+   "label": "RECAL",
+   "text": "RECAL",
+   "src_bbox": [
+    76,
+    4,
+    104,
+    10
+   ],
+   "cell": "RECAL",
+   "cell_src": [
+    71,
+    1,
+    109,
+    34
+   ],
+   "cell_dst": [
+    112,
+    2,
+    173,
+    66
+   ],
+   "src_offsets_LRTB": [
+    5,
+    5,
+    3,
+    24
+   ],
+   "anchor": [
+    "center",
+    "top"
+   ],
+   "paste_xy": [
+    128,
+    5
+   ],
+   "glyph_px": 76,
+   "pasted_equals_source_crop": true,
+   "invisible_on_stretched_bg": 0
+  },
+  {
+   "label": "TOUCH",
+   "text": "TOUCH",
+   "src_bbox": [
+    76,
+    19,
+    104,
+    25
+   ],
+   "cell": "RECAL_IN",
+   "cell_src": [
+    74,
+    13,
+    106,
+    31
+   ],
+   "cell_dst": [
+    117,
+    25,
+    168,
+    60
+   ],
+   "src_offsets_LRTB": [
+    2,
+    2,
+    6,
+    6
+   ],
+   "anchor": [
+    "center",
+    "center"
+   ],
+   "paste_xy": [
+    128,
+    39
+   ],
+   "glyph_px": 74,
+   "pasted_equals_source_crop": true,
+   "invisible_on_stretched_bg": 0
+  },
+  {
+   "label": "ROTATE",
+   "text": "ROTATE",
+   "src_bbox": [
+    114,
+    4,
+    148,
+    10
+   ],
+   "cell": "ROTATE",
+   "cell_src": [
+    112,
+    1,
+    150,
+    34
+   ],
+   "cell_dst": [
+    177,
+    2,
+    237,
+    66
+   ],
+   "src_offsets_LRTB": [
+    2,
+    2,
+    3,
+    24
+   ],
+   "anchor": [
+    "center",
+    "top"
+   ],
+   "paste_xy": [
+    190,
+    5
+   ],
+   "glyph_px": 94,
+   "pasted_equals_source_crop": true,
+   "invisible_on_stretched_bg": 0
+  },
+  {
+   "label": "PORT",
+   "text": "PORT",
+   "src_bbox": [
+    120,
+    19,
+    142,
+    25
+   ],
+   "cell": "ROTATE_IN",
+   "cell_src": [
+    115,
+    13,
+    147,
+    31
+   ],
+   "cell_dst": [
+    182,
+    25,
+    233,
+    60
+   ],
+   "src_offsets_LRTB": [
+    5,
+    5,
+    6,
+    6
+   ],
+   "anchor": [
+    "center",
+    "center"
+   ],
+   "paste_xy": [
+    196,
+    39
+   ],
+   "glyph_px": 62,
+   "pasted_equals_source_crop": true,
+   "invisible_on_stretched_bg": 0
+  },
+  {
+   "label": "EXIT",
+   "text": "EXIT",
+   "src_bbox": [
+    99,
+    39,
+    121,
+    45
+   ],
+   "cell": "EXIT",
+   "cell_src": [
+    71,
+    36,
+    150,
+    69
+   ],
+   "cell_dst": [
+    112,
+    68,
+    237,
+    132
+   ],
+   "src_offsets_LRTB": [
+    28,
+    29,
+    3,
+    24
+   ],
+   "anchor": [
+    "center",
+    "top"
+   ],
+   "paste_xy": [
+    163,
+    71
+   ],
+   "glyph_px": 55,
+   "pasted_equals_source_crop": true,
+   "invisible_on_stretched_bg": 0
+  },
+  {
+   "label": "OFF@exit",
+   "text": "OFF",
+   "src_bbox": [
+    102,
+    54,
+    118,
+    60
+   ],
+   "cell": "EXIT_IN",
+   "cell_src": [
+    74,
+    48,
+    147,
+    66
+   ],
+   "cell_dst": [
+    117,
+    91,
+    233,
+    126
+   ],
+   "src_offsets_LRTB": [
+    28,
+    29,
+    6,
+    6
+   ],
+   "anchor": [
+    "center",
+    "center"
+   ],
+   "paste_xy": [
+    167,
+    105
+   ],
+   "glyph_px": 44,
+   "pasted_equals_source_crop": true,
+   "invisible_on_stretched_bg": 0
+  }
+ ],
+ "ext_byte_identical_to_rev4": {
+  "marquee1": "2964f3ab420f4fa699bf93edc1953fb2e7ae27c68ab2bc6c6bdaa3032d9d0685",
+  "marquee2": "7031552b6ec7fafb5abe470c328adb3dfd3a23c7aa44f714b7993cfd99dca87c",
+  "marquee3": "cc15209a6d81b5a57d2993995b73770cb2b84d46f6e2798daf6d041759af3f4d"
+ },
+ "frames": {
+  "marquee1": "rev5/frames/CONTROLbot_rev5_marquee1.png",
+  "marquee2": "rev5/frames/CONTROLbot_rev5_marquee2.png",
+  "marquee3": "rev5/frames/CONTROLbot_rev5_marquee3.png"
+ }
+}

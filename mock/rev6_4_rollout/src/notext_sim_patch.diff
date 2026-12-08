@@ -1,0 +1,28 @@
+--- /workspace/cyd-v1237-wt/src/live/pager/lv_pager_term17.h	2026-12-02 12:35:26.007542168 -0500
++++ tree/src/live/pager/lv_pager_term17.h	2026-12-08 16:07:57.491913756 -0500
+@@ -142,6 +142,7 @@
+ }
+ static void lv_c17_char(int x, int y, char ch, int fg, int g1, int g2)
+ {
++    { static int nt=-1; if(nt<0) nt = getenv("LV_CB_NOTEXT")?1:0; if(nt) return; }
+     const unsigned uc = (unsigned char)ch;
+     if (uc <= 32 || uc > 126) return;
+     const uint8_t *col5 = &LV_GLCD[(uc - 32) * 5];
+--- /workspace/cyd-v1237-wt/src/live/pager/lv_pager_mogotchibot.h	2026-12-02 12:35:26.007542168 -0500
++++ tree/src/live/pager/lv_pager_mogotchibot.h	2026-12-08 16:07:57.491913756 -0500
+@@ -266,6 +266,7 @@
+ static uint16_t lv_mg_ink(int role, int x, int y) { return lv_c17_role_px(role, lv_theme_at(lv_theme, x, y)); }
+ static void lv_mg_text35(uint16_t *row, int y, int x, int gy, const char *s, uint16_t c)
+ {
++    { static int nt=-1; if(nt<0) nt = getenv("LV_CB_NOTEXT")?1:0; if(nt) return; }
+     if (y < gy || y > gy + 4) return;
+     for (int i = 0; s[i]; ++i) {
+         int uc = (unsigned char)s[i]; if (uc >= 'a' && uc <= 'z') uc -= 32; if (uc <= 32 || uc > 126) continue;
+@@ -425,6 +426,7 @@
+ }
+ static void lv_mg_gchar(int x, int y, char ch, uint16_t fg, uint16_t bloom)
+ {
++    { static int nt=-1; if(nt<0) nt = getenv("LV_CB_NOTEXT")?1:0; if(nt) return; }
+     const unsigned uc = (unsigned char)ch;
+     if (uc <= 32 || uc > 126) return;
+     const uint8_t *col5 = &LV_GLCD[(uc - 32) * 5];

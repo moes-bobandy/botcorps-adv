@@ -1,0 +1,22 @@
+tick 80
+motion 0
+page 0
+tick 6
+dump 01_pager0_LOGbot
+tap 120 150
+tick 30
+dump 02_LOGbot_subscreen
+tap 20 150
+tick 10
+page 1
+tick 6
+dump 03_pager1_BOTpheus
+page 2
+tick 6
+dump 04_pager2_GIBSONbot
+page 3
+tick 6
+dump 05_pager3_CONTROLbot
+page 4
+tick 6
+dump 06_pager4_TERMINALbot

@@ -1,0 +1,922 @@
+{
+ "bots": {
+  "LOGbot": {
+   "page": 0,
+   "face_labels_1to1": [],
+   "int_labels": [
+    {
+     "src_panel_xy": [
+      5,
+      3
+     ],
+     "size": [
+      25,
+      9
+     ],
+     "dst_xy": [
+      15,
+      10
+     ],
+     "anchor": "center",
+     "glyph_px": 172,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 10
+    },
+    {
+     "src_panel_xy": [
+      36,
+      3
+     ],
+     "size": [
+      17,
+      9
+     ],
+     "dst_xy": [
+      62,
+      10
+     ],
+     "anchor": "center",
+     "glyph_px": 40,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 10
+    },
+    {
+     "src_panel_xy": [
+      104,
+      3
+     ],
+     "size": [
+      41,
+      9
+     ],
+     "dst_xy": [
+      176,
+      10
+     ],
+     "anchor": "center",
+     "glyph_px": 98,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 10
+    },
+    {
+     "src_panel_xy": [
+      4,
+      17
+     ],
+     "size": [
+      143,
+      7
+     ],
+     "dst_xy": [
+      6,
+      35
+     ],
+     "anchor": "left",
+     "glyph_px": 260,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 6
+    },
+    {
+     "src_panel_xy": [
+      4,
+      26
+     ],
+     "size": [
+      143,
+      7
+     ],
+     "dst_xy": [
+      6,
+      53
+     ],
+     "anchor": "left",
+     "glyph_px": 265,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 6
+    },
+    {
+     "src_panel_xy": [
+      4,
+      35
+     ],
+     "size": [
+      143,
+      7
+     ],
+     "dst_xy": [
+      6,
+      70
+     ],
+     "anchor": "left",
+     "glyph_px": 257,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 6
+    },
+    {
+     "src_panel_xy": [
+      4,
+      44
+     ],
+     "size": [
+      142,
+      7
+     ],
+     "dst_xy": [
+      6,
+      87
+     ],
+     "anchor": "left",
+     "glyph_px": 227,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 6
+    },
+    {
+     "src_panel_xy": [
+      3,
+      52
+     ],
+     "size": [
+      145,
+      9
+     ],
+     "dst_xy": [
+      5,
+      103
+     ],
+     "anchor": "left",
+     "glyph_px": 717,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 5
+    }
+   ],
+   "int_field_rgb": [
+    0,
+    4,
+    8
+   ],
+   "gates": {
+    "shell_outside_face_and_panel_identical_to_CONTROLbot_real_render_px_diff": 0,
+    "ext_outside_banner_interior_and_face_window_byte_identical_to_rev6_4": true,
+    "ext_banner_interior_equals_page_real_ticker_render": true,
+    "ext_face_equals_nearest_scale_of_real_LV_CB_FACE_crop": true,
+    "int_outside_pasted_glyphs_equals_nearest_stretch_of_text_free_panel": true,
+    "int_changed_px_vs_stretch": 2036,
+    "int_labels": 8,
+    "int_labels_all_match_source_px_for_px": true,
+    "int_labels_glyph_px_over_border_or_rule": 0,
+    "int_min_label_margin_to_edge": 5
+   }
+  },
+  "BOTpheus": {
+   "page": 1,
+   "face_labels_1to1": [],
+   "int_labels": [
+    {
+     "src_panel_xy": [
+      7,
+      6
+     ],
+     "size": [
+      60,
+      9
+     ],
+     "dst_xy": [
+      11,
+      15
+     ],
+     "anchor": "left",
+     "glyph_px": 334,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    },
+    {
+     "src_panel_xy": [
+      7,
+      16
+     ],
+     "size": [
+      132,
+      9
+     ],
+     "dst_xy": [
+      11,
+      34
+     ],
+     "anchor": "left",
+     "glyph_px": 592,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    },
+    {
+     "src_panel_xy": [
+      19,
+      26
+     ],
+     "size": [
+      102,
+      9
+     ],
+     "dst_xy": [
+      30,
+      53
+     ],
+     "anchor": "left",
+     "glyph_px": 491,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 30
+    },
+    {
+     "src_panel_xy": [
+      18,
+      36
+     ],
+     "size": [
+      127,
+      9
+     ],
+     "dst_xy": [
+      28,
+      73
+     ],
+     "anchor": "left",
+     "glyph_px": 560,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    },
+    {
+     "src_panel_xy": [
+      18,
+      46
+     ],
+     "size": [
+      103,
+      9
+     ],
+     "dst_xy": [
+      28,
+      92
+     ],
+     "anchor": "left",
+     "glyph_px": 472,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    },
+    {
+     "src_panel_xy": [
+      7,
+      56
+     ],
+     "size": [
+      18,
+      9
+     ],
+     "dst_xy": [
+      11,
+      111
+     ],
+     "anchor": "left",
+     "glyph_px": 40,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    }
+   ],
+   "int_field_rgb": [
+    0,
+    0,
+    0
+   ],
+   "gates": {
+    "shell_outside_face_and_panel_identical_to_CONTROLbot_real_render_px_diff": 0,
+    "ext_outside_banner_interior_and_face_window_byte_identical_to_rev6_4": true,
+    "ext_banner_interior_equals_page_real_ticker_render": true,
+    "ext_face_equals_nearest_scale_of_real_LV_CB_FACE_crop": true,
+    "int_outside_pasted_glyphs_equals_nearest_stretch_of_text_free_panel": true,
+    "int_changed_px_vs_stretch": 2489,
+    "int_labels": 6,
+    "int_labels_all_match_source_px_for_px": true,
+    "int_labels_glyph_px_over_border_or_rule": 0,
+    "int_min_label_margin_to_edge": 11
+   }
+  },
+  "GIBSONbot": {
+   "page": 2,
+   "face_labels_1to1": [],
+   "int_labels": [
+    {
+     "src_panel_xy": [
+      7,
+      6
+     ],
+     "size": [
+      66,
+      9
+     ],
+     "dst_xy": [
+      11,
+      15
+     ],
+     "anchor": "left",
+     "glyph_px": 395,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    },
+    {
+     "src_panel_xy": [
+      7,
+      16
+     ],
+     "size": [
+      108,
+      9
+     ],
+     "dst_xy": [
+      11,
+      34
+     ],
+     "anchor": "left",
+     "glyph_px": 462,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    },
+    {
+     "src_panel_xy": [
+      18,
+      26
+     ],
+     "size": [
+      109,
+      9
+     ],
+     "dst_xy": [
+      28,
+      53
+     ],
+     "anchor": "left",
+     "glyph_px": 514,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    },
+    {
+     "src_panel_xy": [
+      18,
+      36
+     ],
+     "size": [
+      90,
+      9
+     ],
+     "dst_xy": [
+      28,
+      73
+     ],
+     "anchor": "left",
+     "glyph_px": 397,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    },
+    {
+     "src_panel_xy": [
+      18,
+      46
+     ],
+     "size": [
+      114,
+      9
+     ],
+     "dst_xy": [
+      28,
+      92
+     ],
+     "anchor": "left",
+     "glyph_px": 567,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    },
+    {
+     "src_panel_xy": [
+      7,
+      56
+     ],
+     "size": [
+      18,
+      9
+     ],
+     "dst_xy": [
+      11,
+      111
+     ],
+     "anchor": "left",
+     "glyph_px": 40,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    }
+   ],
+   "int_field_rgb": [
+    0,
+    0,
+    0
+   ],
+   "gates": {
+    "shell_outside_face_and_panel_identical_to_CONTROLbot_real_render_px_diff": 0,
+    "ext_outside_banner_interior_and_face_window_byte_identical_to_rev6_4": true,
+    "ext_banner_interior_equals_page_real_ticker_render": true,
+    "ext_face_equals_nearest_scale_of_real_LV_CB_FACE_crop": true,
+    "int_outside_pasted_glyphs_equals_nearest_stretch_of_text_free_panel": true,
+    "int_changed_px_vs_stretch": 2375,
+    "int_labels": 6,
+    "int_labels_all_match_source_px_for_px": true,
+    "int_labels_glyph_px_over_border_or_rule": 0,
+    "int_min_label_margin_to_edge": 11
+   }
+  },
+  "CONTROLbot": {
+   "page": 3,
+   "face_labels_1to1": [],
+   "int": "CONTROLbot rev6.4 control panel (unchanged copy)",
+   "gates": {
+    "shell_outside_face_and_panel_identical_to_CONTROLbot_real_render_px_diff": 0,
+    "ext_outside_banner_interior_and_face_window_byte_identical_to_rev6_4": true,
+    "ext_banner_interior_equals_page_real_ticker_render": true,
+    "ext_face_equals_nearest_scale_of_real_LV_CB_FACE_crop": true,
+    "pipeline_reproduces_rev6_4_CONTROLbot_marquee2_byte_for_byte": true
+   }
+  },
+  "TERMINALbot": {
+   "page": 4,
+   "face_labels_1to1": [],
+   "int_labels": [
+    {
+     "src_panel_xy": [
+      7,
+      6
+     ],
+     "size": [
+      78,
+      9
+     ],
+     "dst_xy": [
+      11,
+      15
+     ],
+     "anchor": "left",
+     "glyph_px": 463,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    },
+    {
+     "src_panel_xy": [
+      7,
+      16
+     ],
+     "size": [
+      72,
+      9
+     ],
+     "dst_xy": [
+      11,
+      34
+     ],
+     "anchor": "left",
+     "glyph_px": 292,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    },
+    {
+     "src_panel_xy": [
+      18,
+      26
+     ],
+     "size": [
+      121,
+      9
+     ],
+     "dst_xy": [
+      28,
+      53
+     ],
+     "anchor": "left",
+     "glyph_px": 597,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    },
+    {
+     "src_panel_xy": [
+      18,
+      36
+     ],
+     "size": [
+      115,
+      9
+     ],
+     "dst_xy": [
+      28,
+      73
+     ],
+     "anchor": "left",
+     "glyph_px": 524,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    },
+    {
+     "src_panel_xy": [
+      18,
+      46
+     ],
+     "size": [
+      43,
+      9
+     ],
+     "dst_xy": [
+      28,
+      92
+     ],
+     "anchor": "left",
+     "glyph_px": 221,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    },
+    {
+     "src_panel_xy": [
+      7,
+      56
+     ],
+     "size": [
+      18,
+      9
+     ],
+     "dst_xy": [
+      11,
+      111
+     ],
+     "anchor": "left",
+     "glyph_px": 40,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    }
+   ],
+   "int_field_rgb": [
+    0,
+    0,
+    0
+   ],
+   "gates": {
+    "shell_outside_face_and_panel_identical_to_CONTROLbot_real_render_px_diff": 0,
+    "ext_outside_banner_interior_and_face_window_byte_identical_to_rev6_4": true,
+    "ext_banner_interior_equals_page_real_ticker_render": true,
+    "ext_face_equals_nearest_scale_of_real_LV_CB_FACE_crop": true,
+    "int_outside_pasted_glyphs_equals_nearest_stretch_of_text_free_panel": true,
+    "int_changed_px_vs_stretch": 2137,
+    "int_labels": 6,
+    "int_labels_all_match_source_px_for_px": true,
+    "int_labels_glyph_px_over_border_or_rule": 0,
+    "int_min_label_margin_to_edge": 11
+   }
+  },
+  "HACKbot": {
+   "page": 5,
+   "face_labels_1to1": [],
+   "int_labels": [
+    {
+     "src_panel_xy": [
+      7,
+      6
+     ],
+     "size": [
+      54,
+      9
+     ],
+     "dst_xy": [
+      11,
+      15
+     ],
+     "anchor": "left",
+     "glyph_px": 297,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    },
+    {
+     "src_panel_xy": [
+      7,
+      16
+     ],
+     "size": [
+      102,
+      9
+     ],
+     "dst_xy": [
+      11,
+      34
+     ],
+     "anchor": "left",
+     "glyph_px": 435,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    },
+    {
+     "src_panel_xy": [
+      19,
+      26
+     ],
+     "size": [
+      108,
+      9
+     ],
+     "dst_xy": [
+      30,
+      53
+     ],
+     "anchor": "left",
+     "glyph_px": 456,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 30
+    },
+    {
+     "src_panel_xy": [
+      18,
+      36
+     ],
+     "size": [
+      109,
+      9
+     ],
+     "dst_xy": [
+      28,
+      73
+     ],
+     "anchor": "left",
+     "glyph_px": 508,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    },
+    {
+     "src_panel_xy": [
+      18,
+      46
+     ],
+     "size": [
+      103,
+      9
+     ],
+     "dst_xy": [
+      28,
+      92
+     ],
+     "anchor": "left",
+     "glyph_px": 456,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    },
+    {
+     "src_panel_xy": [
+      7,
+      56
+     ],
+     "size": [
+      18,
+      9
+     ],
+     "dst_xy": [
+      11,
+      111
+     ],
+     "anchor": "left",
+     "glyph_px": 40,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    }
+   ],
+   "int_field_rgb": [
+    0,
+    0,
+    0
+   ],
+   "gates": {
+    "shell_outside_face_and_panel_identical_to_CONTROLbot_real_render_px_diff": 0,
+    "ext_outside_banner_interior_and_face_window_byte_identical_to_rev6_4": true,
+    "ext_banner_interior_equals_page_real_ticker_render": true,
+    "ext_face_equals_nearest_scale_of_real_LV_CB_FACE_crop": true,
+    "int_outside_pasted_glyphs_equals_nearest_stretch_of_text_free_panel": true,
+    "int_changed_px_vs_stretch": 2192,
+    "int_labels": 6,
+    "int_labels_all_match_source_px_for_px": true,
+    "int_labels_glyph_px_over_border_or_rule": 0,
+    "int_min_label_margin_to_edge": 11
+   }
+  },
+  "MOGOTCHIbot": {
+   "page": 6,
+   "face_labels_1to1": [
+    {
+     "src_face_xy": [
+      22,
+      102
+     ],
+     "size": [
+      11,
+      5
+     ],
+     "dst_face_xy": [
+      24,
+      112
+     ],
+     "dst_ext_xy": [
+      110,
+      158
+     ],
+     "glyph_px": 32,
+     "matches_source_px_for_px": true,
+     "bg_under_label_box_before_paste": "black field"
+    },
+    {
+     "src_face_xy": [
+      22,
+      110
+     ],
+     "size": [
+      7,
+      5
+     ],
+     "dst_face_xy": [
+      24,
+      121
+     ],
+     "dst_ext_xy": [
+      110,
+      167
+     ],
+     "glyph_px": 18,
+     "matches_source_px_for_px": true,
+     "bg_under_label_box_before_paste": "black field"
+    }
+   ],
+   "int_labels": [
+    {
+     "src_panel_xy": [
+      7,
+      5
+     ],
+     "size": [
+      78,
+      9
+     ],
+     "dst_xy": [
+      11,
+      14
+     ],
+     "anchor": "left",
+     "glyph_px": 495,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 11
+    },
+    {
+     "src_panel_xy": [
+      18,
+      15
+     ],
+     "size": [
+      73,
+      9
+     ],
+     "dst_xy": [
+      28,
+      33
+     ],
+     "anchor": "left",
+     "glyph_px": 357,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    },
+    {
+     "src_panel_xy": [
+      18,
+      25
+     ],
+     "size": [
+      12,
+      9
+     ],
+     "dst_xy": [
+      28,
+      52
+     ],
+     "anchor": "left",
+     "glyph_px": 62,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    },
+    {
+     "src_panel_xy": [
+      18,
+      35
+     ],
+     "size": [
+      67,
+      9
+     ],
+     "dst_xy": [
+      28,
+      71
+     ],
+     "anchor": "left",
+     "glyph_px": 378,
+     "matches_source_px_for_px": true,
+     "glyph_px_over_non_field_bg": 0,
+     "non_field_bg_px_in_bbox": 0,
+     "min_margin_to_INT_edge": 28
+    }
+   ],
+   "int_field_rgb": [
+    0,
+    0,
+    0
+   ],
+   "gates": {
+    "shell_outside_face_and_panel_identical_to_CONTROLbot_real_render_px_diff": 0,
+    "ext_outside_banner_interior_and_face_window_byte_identical_to_rev6_4": true,
+    "ext_banner_interior_equals_page_real_ticker_render": true,
+    "ext_face_equals_nearest_scale_of_real_face_except_1to1_labels_px": 46,
+    "ext_face_diff_vs_plain_scale_confined_to_label_boxes": true,
+    "int_outside_pasted_glyphs_equals_nearest_stretch_of_text_free_panel": true,
+    "int_changed_px_vs_stretch": 1292,
+    "int_labels": 4,
+    "int_labels_all_match_source_px_for_px": true,
+    "int_labels_glyph_px_over_border_or_rule": 0,
+    "int_min_label_margin_to_edge": 11
+   }
+  }
+ },
+ "scale": {
+  "ext_face": "148/135 = 1.096296 (rev6.4)",
+  "int": "x 1.578947, y 1.901408"
+ }
+}

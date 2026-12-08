@@ -1,0 +1,263 @@
+{
+ "plate": {
+  "bbox": "x69-250 y29-210",
+  "size": "182x182",
+  "band_px_per_side": {
+   "top": 16,
+   "bottom": 16,
+   "left": 16,
+   "right": 16
+  }
+ },
+ "frames": {},
+ "gates": {
+  "INT_byte_identical_to_rev6_2": "825fb2d7b62f146b78dada81676ae9508bdb9e98e5202b53e72f914c8fb4783a",
+  "marquee1": {
+   "outside_new_plate_byte_identical_to_rev6_2": true,
+   "face_byte_identical": true,
+   "band_plate_colour_only": true,
+   "overlap_plate_vs_chip_row_px": 728,
+   "overlap_bbox": "x69-250 y207-210",
+   "overlap_rows": [
+    207,
+    208,
+    209,
+    210
+   ],
+   "overlap_px_changed_from_rev6_2": 728,
+   "overlap_plate_vs_banner_px": 0
+  },
+  "marquee2": {
+   "outside_new_plate_byte_identical_to_rev6_2": true,
+   "face_byte_identical": true,
+   "band_plate_colour_only": true,
+   "overlap_plate_vs_chip_row_px": 728,
+   "overlap_bbox": "x69-250 y207-210",
+   "overlap_rows": [
+    207,
+    208,
+    209,
+    210
+   ],
+   "overlap_px_changed_from_rev6_2": 728,
+   "overlap_plate_vs_banner_px": 0
+  },
+  "marquee3": {
+   "outside_new_plate_byte_identical_to_rev6_2": true,
+   "face_byte_identical": true,
+   "band_plate_colour_only": true,
+   "overlap_plate_vs_chip_row_px": 728,
+   "overlap_bbox": "x69-250 y207-210",
+   "overlap_rows": [
+    207,
+    208,
+    209,
+    210
+   ],
+   "overlap_px_changed_from_rev6_2": 728,
+   "overlap_plate_vs_banner_px": 0
+  }
+ },
+ "leads": [
+  {
+   "side": "T",
+   "i": 0,
+   "bbox": "x109-110 y32-36",
+   "rgb": [
+    156,
+    138,
+    239
+   ]
+  },
+  {
+   "side": "B",
+   "i": 0,
+   "bbox": "x109-110 y203-207",
+   "rgb": [
+    165,
+    134,
+    239
+   ]
+  },
+  {
+   "side": "L",
+   "i": 0,
+   "bbox": "x72-76 y69-70",
+   "rgb": [
+    189,
+    121,
+    231
+   ]
+  },
+  {
+   "side": "R",
+   "i": 0,
+   "bbox": "x243-247 y69-70",
+   "rgb": [
+    189,
+    121,
+    231
+   ]
+  },
+  {
+   "side": "T",
+   "i": 1,
+   "bbox": "x134-135 y32-36",
+   "rgb": [
+    156,
+    138,
+    239
+   ]
+  },
+  {
+   "side": "B",
+   "i": 1,
+   "bbox": "x134-135 y203-207",
+   "rgb": [
+    165,
+    134,
+    239
+   ]
+  },
+  {
+   "side": "L",
+   "i": 1,
+   "bbox": "x72-76 y94-95",
+   "rgb": [
+    222,
+    101,
+    222
+   ]
+  },
+  {
+   "side": "R",
+   "i": 1,
+   "bbox": "x243-247 y94-95",
+   "rgb": [
+    222,
+    101,
+    222
+   ]
+  },
+  {
+   "side": "T",
+   "i": 2,
+   "bbox": "x159-160 y32-36",
+   "rgb": [
+    156,
+    138,
+    239
+   ]
+  },
+  {
+   "side": "B",
+   "i": 2,
+   "bbox": "x159-160 y203-207",
+   "rgb": [
+    165,
+    134,
+    239
+   ]
+  },
+  {
+   "side": "L",
+   "i": 2,
+   "bbox": "x72-76 y119-120",
+   "rgb": [
+    255,
+    40,
+    206
+   ]
+  },
+  {
+   "side": "R",
+   "i": 2,
+   "bbox": "x243-247 y119-120",
+   "rgb": [
+    255,
+    40,
+    206
+   ]
+  },
+  {
+   "side": "T",
+   "i": 3,
+   "bbox": "x184-185 y32-36",
+   "rgb": [
+    156,
+    138,
+    239
+   ]
+  },
+  {
+   "side": "B",
+   "i": 3,
+   "bbox": "x184-185 y203-207",
+   "rgb": [
+    165,
+    134,
+    239
+   ]
+  },
+  {
+   "side": "L",
+   "i": 3,
+   "bbox": "x72-76 y144-145",
+   "rgb": [
+    239,
+    85,
+    222
+   ]
+  },
+  {
+   "side": "R",
+   "i": 3,
+   "bbox": "x243-247 y144-145",
+   "rgb": [
+    239,
+    85,
+    222
+   ]
+  },
+  {
+   "side": "T",
+   "i": 4,
+   "bbox": "x209-210 y32-36",
+   "rgb": [
+    156,
+    138,
+    239
+   ]
+  },
+  {
+   "side": "B",
+   "i": 4,
+   "bbox": "x209-210 y203-207",
+   "rgb": [
+    165,
+    134,
+    239
+   ]
+  },
+  {
+   "side": "L",
+   "i": 4,
+   "bbox": "x72-76 y169-170",
+   "rgb": [
+    206,
+    109,
+    231
+   ]
+  },
+  {
+   "side": "R",
+   "i": 4,
+   "bbox": "x243-247 y169-170",
+   "rgb": [
+    206,
+    109,
+    231
+   ]
+  }
+ ]
+}

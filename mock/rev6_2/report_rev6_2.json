@@ -1,0 +1,309 @@
+{
+ "frames": {
+  "marquee1": {
+   "ext": "rev6_2/ext_1x/CONTROLbot_rev6_2_marquee1_EXT320x240.png",
+   "frame": "rev6_2/frames/CONTROLbot_rev6_2_marquee1.png"
+  },
+  "marquee2": {
+   "ext": "rev6_2/ext_1x/CONTROLbot_rev6_2_marquee2_EXT320x240.png",
+   "frame": "rev6_2/frames/CONTROLbot_rev6_2_marquee2.png"
+  },
+  "marquee3": {
+   "ext": "rev6_2/ext_1x/CONTROLbot_rev6_2_marquee3_EXT320x240.png",
+   "frame": "rev6_2/frames/CONTROLbot_rev6_2_marquee3.png"
+  }
+ },
+ "gates": {},
+ "removed_colours_rev6_1_plate_region": {
+  "grey_lighter_staircase_band (148,146,140)": 3052,
+  "grey_bevel_highlight_and_old_ticks (181,190,198)": 1158,
+  "gutter_column_gradient_colours (purple/magenta, plus notch (173,154,173))": 332,
+  "distinct_colours_removed": 50
+ },
+ "new_colours_in_rev6_1_vs_original": [],
+ "plate": {
+  "bbox": "x77-242 y37-202",
+  "band_px_per_side": {
+   "top": 8,
+   "bottom": 8,
+   "left": 8,
+   "right": 8
+  },
+  "bezel_ring": "x85-234 y45-194 1px (90,97,107)",
+  "plate_colour": [
+   107,
+   117,
+   132
+  ]
+ },
+ "leads": {
+  "size": "5x2 (left/right) and 2x5 (top/bottom) = original tick size, scale 1:1",
+  "pitch": 25,
+  "count": "5 per side, 20 total",
+  "positions": [
+   [
+    "T",
+    0,
+    109,
+    40,
+    2,
+    5
+   ],
+   [
+    "B",
+    0,
+    109,
+    195,
+    2,
+    5
+   ],
+   [
+    "L",
+    0,
+    80,
+    69,
+    5,
+    2
+   ],
+   [
+    "R",
+    0,
+    235,
+    69,
+    5,
+    2
+   ],
+   [
+    "T",
+    1,
+    134,
+    40,
+    2,
+    5
+   ],
+   [
+    "B",
+    1,
+    134,
+    195,
+    2,
+    5
+   ],
+   [
+    "L",
+    1,
+    80,
+    94,
+    5,
+    2
+   ],
+   [
+    "R",
+    1,
+    235,
+    94,
+    5,
+    2
+   ],
+   [
+    "T",
+    2,
+    159,
+    40,
+    2,
+    5
+   ],
+   [
+    "B",
+    2,
+    159,
+    195,
+    2,
+    5
+   ],
+   [
+    "L",
+    2,
+    80,
+    119,
+    5,
+    2
+   ],
+   [
+    "R",
+    2,
+    235,
+    119,
+    5,
+    2
+   ],
+   [
+    "T",
+    3,
+    184,
+    40,
+    2,
+    5
+   ],
+   [
+    "B",
+    3,
+    184,
+    195,
+    2,
+    5
+   ],
+   [
+    "L",
+    3,
+    80,
+    144,
+    5,
+    2
+   ],
+   [
+    "R",
+    3,
+    235,
+    144,
+    5,
+    2
+   ],
+   [
+    "T",
+    4,
+    209,
+    40,
+    2,
+    5
+   ],
+   [
+    "B",
+    4,
+    209,
+    195,
+    2,
+    5
+   ],
+   [
+    "L",
+    4,
+    80,
+    169,
+    5,
+    2
+   ],
+   [
+    "R",
+    4,
+    235,
+    169,
+    5,
+    2
+   ]
+  ],
+  "colours_rgb": {
+   "B0": [
+    165,
+    134,
+    239
+   ],
+   "B1": [
+    165,
+    134,
+    239
+   ],
+   "B2": [
+    165,
+    134,
+    239
+   ],
+   "B3": [
+    165,
+    134,
+    239
+   ],
+   "B4": [
+    165,
+    134,
+    239
+   ],
+   "L0": [
+    189,
+    121,
+    231
+   ],
+   "L1": [
+    222,
+    101,
+    222
+   ],
+   "L2": [
+    255,
+    40,
+    206
+   ],
+   "L3": [
+    239,
+    85,
+    222
+   ],
+   "L4": [
+    206,
+    109,
+    231
+   ],
+   "R0": [
+    189,
+    121,
+    231
+   ],
+   "R1": [
+    222,
+    101,
+    222
+   ],
+   "R2": [
+    255,
+    40,
+    206
+   ],
+   "R3": [
+    239,
+    85,
+    222
+   ],
+   "R4": [
+    206,
+    109,
+    231
+   ],
+   "T0": [
+    156,
+    138,
+    239
+   ],
+   "T1": [
+    156,
+    138,
+    239
+   ],
+   "T2": [
+    156,
+    138,
+    239
+   ],
+   "T3": [
+    156,
+    138,
+    239
+   ],
+   "T4": [
+    156,
+    138,
+    239
+   ]
+  },
+  "colour_source": "lv_cb_reink(role 4) of the selected theme: lv_theme=22 -> lv_cb_slot()=0 (VAPOR GRID) -> lv_cb_g_t=LV_CB_REINK_T[0]=23 -> ext_theme_at(12, x, y) via sec_legible; sampled at x=120, y = source tick centre"
+ }
+}

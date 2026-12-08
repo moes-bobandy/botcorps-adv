@@ -1,0 +1,22 @@
+lv_theme=22 slot=0 lv_cb_g_t=23 name=VAPOR GRID SEC_NTHEME=11 ext_idx=12 multi=1
+PIN L 0 srcpix(49,97) sample(120,97) r4=bbdc rgb=189,121,231
+PIN R 0 srcpix(191,97) sample(120,97) r4=bbdc rgb=189,121,231
+PIN T 0 srcpix(73,74) sample(120,74) r4=9c5d rgb=156,138,239
+PIN B 0 srcpix(73,215) sample(120,215) r4=a43d rgb=165,134,239
+PIN L 1 srcpix(49,120) sample(120,120) r4=db3b rgb=222,101,222
+PIN R 1 srcpix(191,120) sample(120,120) r4=db3b rgb=222,101,222
+PIN T 1 srcpix(96,74) sample(120,74) r4=9c5d rgb=156,138,239
+PIN B 1 srcpix(96,215) sample(120,215) r4=a43d rgb=165,134,239
+PIN L 2 srcpix(49,143) sample(120,143) r4=f959 rgb=255,40,206
+PIN R 2 srcpix(191,143) sample(120,143) r4=f959 rgb=255,40,206
+PIN T 2 srcpix(119,74) sample(120,74) r4=9c5d rgb=156,138,239
+PIN B 2 srcpix(119,215) sample(120,215) r4=a43d rgb=165,134,239
+PIN L 3 srcpix(49,166) sample(120,166) r4=eabb rgb=239,85,222
+PIN R 3 srcpix(191,166) sample(120,166) r4=eabb rgb=239,85,222
+PIN T 3 srcpix(142,74) sample(120,74) r4=9c5d rgb=156,138,239
+PIN B 3 srcpix(142,215) sample(120,215) r4=a43d rgb=165,134,239
+PIN L 4 srcpix(49,189) sample(120,189) r4=cb7c rgb=206,109,231
+PIN R 4 srcpix(191,189) sample(120,189) r4=cb7c rgb=206,109,231
+PIN T 4 srcpix(165,74) sample(120,74) r4=9c5d rgb=156,138,239
+PIN B 4 srcpix(165,215) sample(120,215) r4=a43d rgb=165,134,239
+x-dependence: y=100 x=40:bbbc x=120:bbbc x=200:bbbc

@@ -1,0 +1,390 @@
+{
+ "gates": {
+  "marquee1": {
+   "lead_pixels_match_rev6_2_20of20": true,
+   "rev6_3_lead_spots_filled_plate": true,
+   "rev6_3_lead_px_cleared": 200,
+   "diff_vs_rev6_3_only_in_lead_boxes": true,
+   "outside_plate_region_byte_identical_to_rev6_3": true,
+   "px_changed_vs_rev6_3": 680
+  },
+  "marquee2": {
+   "lead_pixels_match_rev6_2_20of20": true,
+   "rev6_3_lead_spots_filled_plate": true,
+   "rev6_3_lead_px_cleared": 200,
+   "diff_vs_rev6_3_only_in_lead_boxes": true,
+   "outside_plate_region_byte_identical_to_rev6_3": true,
+   "px_changed_vs_rev6_3": 680
+  },
+  "marquee3": {
+   "lead_pixels_match_rev6_2_20of20": true,
+   "rev6_3_lead_spots_filled_plate": true,
+   "rev6_3_lead_px_cleared": 200,
+   "diff_vs_rev6_3_only_in_lead_boxes": true,
+   "outside_plate_region_byte_identical_to_rev6_3": true,
+   "px_changed_vs_rev6_3": 680
+  }
+ },
+ "tweak": [
+  {
+   "side": "T",
+   "i": 0,
+   "ink": [
+    156,
+    138,
+    239
+   ],
+   "dark": [
+    97,
+    86,
+    148
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "B",
+   "i": 0,
+   "ink": [
+    165,
+    134,
+    239
+   ],
+   "dark": [
+    102,
+    83,
+    148
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "L",
+   "i": 0,
+   "ink": [
+    189,
+    121,
+    231
+   ],
+   "dark": [
+    117,
+    75,
+    143
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "R",
+   "i": 0,
+   "ink": [
+    189,
+    121,
+    231
+   ],
+   "dark": [
+    117,
+    75,
+    143
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "T",
+   "i": 1,
+   "ink": [
+    156,
+    138,
+    239
+   ],
+   "dark": [
+    97,
+    86,
+    148
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "B",
+   "i": 1,
+   "ink": [
+    165,
+    134,
+    239
+   ],
+   "dark": [
+    102,
+    83,
+    148
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "L",
+   "i": 1,
+   "ink": [
+    222,
+    101,
+    222
+   ],
+   "dark": [
+    138,
+    63,
+    138
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "R",
+   "i": 1,
+   "ink": [
+    222,
+    101,
+    222
+   ],
+   "dark": [
+    138,
+    63,
+    138
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "T",
+   "i": 2,
+   "ink": [
+    156,
+    138,
+    239
+   ],
+   "dark": [
+    97,
+    86,
+    148
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "B",
+   "i": 2,
+   "ink": [
+    165,
+    134,
+    239
+   ],
+   "dark": [
+    102,
+    83,
+    148
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "L",
+   "i": 2,
+   "ink": [
+    255,
+    40,
+    206
+   ],
+   "dark": [
+    158,
+    25,
+    128
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "R",
+   "i": 2,
+   "ink": [
+    255,
+    40,
+    206
+   ],
+   "dark": [
+    158,
+    25,
+    128
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "T",
+   "i": 3,
+   "ink": [
+    156,
+    138,
+    239
+   ],
+   "dark": [
+    97,
+    86,
+    148
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "B",
+   "i": 3,
+   "ink": [
+    165,
+    134,
+    239
+   ],
+   "dark": [
+    102,
+    83,
+    148
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "L",
+   "i": 3,
+   "ink": [
+    239,
+    85,
+    222
+   ],
+   "dark": [
+    148,
+    53,
+    138
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "R",
+   "i": 3,
+   "ink": [
+    239,
+    85,
+    222
+   ],
+   "dark": [
+    148,
+    53,
+    138
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "T",
+   "i": 4,
+   "ink": [
+    156,
+    138,
+    239
+   ],
+   "dark": [
+    97,
+    86,
+    148
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "B",
+   "i": 4,
+   "ink": [
+    165,
+    134,
+    239
+   ],
+   "dark": [
+    102,
+    83,
+    148
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "L",
+   "i": 4,
+   "ink": [
+    206,
+    109,
+    231
+   ],
+   "dark": [
+    128,
+    68,
+    143
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  },
+  {
+   "side": "R",
+   "i": 4,
+   "ink": [
+    206,
+    109,
+    231
+   ],
+   "dark": [
+    128,
+    68,
+    143
+   ],
+   "ext_ok": true,
+   "shade_ok": true,
+   "inner_touches_bezel": true,
+   "gap_outer_end_to_plate_edge": 8
+  }
+ ]
+}

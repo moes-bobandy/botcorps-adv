@@ -1,0 +1,35 @@
+{
+ "frames": {
+  "marquee1": {
+   "ext": "rev6_1/ext_1x/CONTROLbot_rev6_1_marquee1_EXT320x240.png",
+   "frame": "rev6_1/frames/CONTROLbot_rev6_1_marquee1.png"
+  },
+  "marquee2": {
+   "ext": "rev6_1/ext_1x/CONTROLbot_rev6_1_marquee2_EXT320x240.png",
+   "frame": "rev6_1/frames/CONTROLbot_rev6_1_marquee2.png"
+  },
+  "marquee3": {
+   "ext": "rev6_1/ext_1x/CONTROLbot_rev6_1_marquee3_EXT320x240.png",
+   "frame": "rev6_1/frames/CONTROLbot_rev6_1_marquee3.png"
+  }
+ },
+ "gates": {
+  "INT_byte_identical_to_rev5": "825fb2d7b62f146b78dada81676ae9508bdb9e98e5202b53e72f914c8fb4783a",
+  "labels_in_scaled_group": "none: the plate/face/chip-row source has no GLCD text. Checked at build time against the rev5 text-free sim dump (LV_CB_NOTEXT): it differs from the baseline only inside the control panel (portrait x49-193 y224-280, 820 px), 0 px in group source rows 70-219 and 293-311. The pin-column labels are not scaled and stay byte-identical to rev5."
+ },
+ "scale": {
+  "factor": 1.0962962962962963,
+  "ratio": "148/135 = 1.096296",
+  "filter": "nearest, boundaries anchored on the face so it is exactly square",
+  "both_axes": true
+ },
+ "board_group_src": "x71-248 y45-218 = 178x174 (plate+face+chip row)",
+ "board_group_dst": "x62-256 y37-227 = 195x191",
+ "face_dst": "x86-233 y46-193 = 148x148",
+ "face_center_xy": [
+  160.0,
+  120.0
+ ],
+ "removed": "7 page dots (y26-30) + line below (y31), x123-195, 185 non-black px, replaced by black",
+ "free_interior": "x31-288 y24-229"
+}

@@ -1,0 +1,150 @@
+{
+ "face_window_scale": 1.0962962962962963,
+ "art_interior_box": "x99-219 y57-177 = 121x121",
+ "art_size_ratio": "121/110 = 1.100000",
+ "bots": {
+  "LOGbot": {
+   "page": 0,
+   "gates": {
+    "ext_outside_face_window_byte_identical_to_rev6_5": true,
+    "border_and_rim_inside_window_equal_CONTROLbot": true,
+    "interior_equals_nearest_scale_of_real_110_art": true,
+    "int_byte_identical_to_rev6_5": true
+   },
+   "face_labels_1to1": [],
+   "changed": true
+  },
+  "BOTpheus": {
+   "page": 1,
+   "gates": {
+    "ext_outside_face_window_byte_identical_to_rev6_5": true,
+    "border_and_rim_inside_window_equal_CONTROLbot": true,
+    "interior_equals_nearest_scale_of_real_110_art": true,
+    "int_byte_identical_to_rev6_5": true
+   },
+   "face_labels_1to1": [],
+   "changed": true
+  },
+  "GIBSONbot": {
+   "page": 2,
+   "gates": {
+    "ext_outside_face_window_byte_identical_to_rev6_5": true,
+    "border_and_rim_inside_window_equal_CONTROLbot": true,
+    "interior_equals_nearest_scale_of_real_110_art": true,
+    "int_byte_identical_to_rev6_5": true
+   },
+   "face_labels_1to1": [],
+   "changed": true
+  },
+  "CONTROLbot": {
+   "page": 3,
+   "gates": {
+    "ext_byte_identical_to_rev6_5": true,
+    "int_byte_identical_to_rev6_5": true
+   },
+   "changed": false
+  },
+  "TERMINALbot": {
+   "page": 4,
+   "gates": {
+    "ext_outside_face_window_byte_identical_to_rev6_5": true,
+    "border_and_rim_inside_window_equal_CONTROLbot": true,
+    "interior_equals_nearest_scale_of_real_110_art": true,
+    "int_byte_identical_to_rev6_5": true
+   },
+   "face_labels_1to1": [],
+   "changed": true
+  },
+  "HACKbot": {
+   "page": 5,
+   "gates": {
+    "ext_outside_face_window_byte_identical_to_rev6_5": true,
+    "border_and_rim_inside_window_equal_CONTROLbot": true,
+    "interior_equals_nearest_scale_of_real_110_art": true,
+    "int_byte_identical_to_rev6_5": true
+   },
+   "face_labels_1to1": [],
+   "changed": true
+  },
+  "MOGOTCHIbot": {
+   "page": 6,
+   "gates": {
+    "ext_outside_face_window_byte_identical_to_rev6_5": true,
+    "border_and_rim_inside_window_equal_CONTROLbot": true,
+    "interior_diff_vs_nearest_scale_of_real_art_px": 46,
+    "interior_diff_confined_to_1to1_label_boxes": true,
+    "int_byte_identical_to_rev6_5": true
+   },
+   "face_labels_1to1": [
+    {
+     "src_art_xy": [
+      10,
+      92
+     ],
+     "size": [
+      11,
+      5
+     ],
+     "dst_interior_xy": [
+      11,
+      101
+     ],
+     "dst_ext_xy": [
+      110,
+      158
+     ],
+     "glyph_px": 32,
+     "matches_source_px_for_px": true
+    },
+    {
+     "src_art_xy": [
+      10,
+      100
+     ],
+     "size": [
+      7,
+      5
+     ],
+     "dst_interior_xy": [
+      11,
+      110
+     ],
+     "dst_ext_xy": [
+      110,
+      167
+     ],
+     "glyph_px": 18,
+     "matches_source_px_for_px": true
+    }
+   ],
+   "changed": true
+  }
+ },
+ "CONTROLbot_interior_equals_mapping_of_its_real_110_art": true,
+ "border_measurements": {
+  "face_window": "x86-233 y46-193 (148x148)",
+  "left": {
+   "outer_bezel_x85": "1 px (outside window)",
+   "inner_rim_x86": "1 px plate (107,117,132)",
+   "black_x87-98": 12
+  },
+  "right": {
+   "black_x220-231": 12,
+   "inner_rim_x232": "1 px plate",
+   "bezel_x233": "1 px bezel (90,97,107) inside window",
+   "outer_bezel_x234": "1 px (outside window)"
+  },
+  "top": {
+   "outer_bezel_y45": "1 px (outside window)",
+   "inner_rim_y46": "1 px plate",
+   "black_y47-56": 10
+  },
+  "bottom": {
+   "black_y178-191": 14,
+   "inner_rim_y192": "1 px plate",
+   "bezel_y193": "1 px bezel inside window",
+   "outer_bezel_y194": "1 px (outside window)"
+  },
+  "art_interior": "x99-219 y57-177 = 121x121"
+ }
+}

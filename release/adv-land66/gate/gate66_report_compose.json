@@ -1,0 +1,159 @@
+{
+ "LOGbot": {
+  "ext_px_diff_raw888": 160,
+  "ext_px_not_565_in_mock": 160,
+  "ext_px_diff_after_565": 0,
+  "ext_raw_diff_only_on_not565_px": true,
+  "int_px_diff": 0,
+  "banner_diff": 0,
+  "face_window_diff": 0,
+  "sim": [
+   "GATE66 rc=0 scr=2 page=0 theme=22 tint=1 msg='SCANNING WIFI...' off=10 now=2580",
+   "GATE66 rc=0 scr=2 page=0 theme=22 tint=1 msg='SCANNING WIFI...' off=264 now=14400",
+   "GATE66 page=0 dirty=7 ilab=8 flab=0 cbtxt=0 artnt=0 rerender_diff_vs_glass=0",
+   "  ilab 0 src(5,3) 25x9 -> (15,10)",
+   "  ilab 1 src(36,3) 17x9 -> (62,10)",
+   "  ilab 2 src(104,3) 41x9 -> (176,10)",
+   "  ilab 3 src(4,17) 143x7 -> (6,35)",
+   "  ilab 4 src(4,26) 143x7 -> (6,53)",
+   "  ilab 5 src(4,35) 143x7 -> (6,70)",
+   "  ilab 6 src(4,44) 142x7 -> (6,87)",
+   "  ilab 7 src(3,52) 145x9 -> (5,103)"
+  ],
+  "PASS": true
+ },
+ "BOTpheus": {
+  "ext_px_diff_raw888": 160,
+  "ext_px_not_565_in_mock": 160,
+  "ext_px_diff_after_565": 0,
+  "ext_raw_diff_only_on_not565_px": true,
+  "int_px_diff": 0,
+  "banner_diff": 0,
+  "face_window_diff": 0,
+  "sim": [
+   "GATE66 rc=0 scr=2 page=1 theme=22 tint=1 msg='SCANNING WIFI...' off=102 now=3960",
+   "GATE66 rc=0 scr=2 page=1 theme=22 tint=1 msg='BLE: 3C:84:6A:12:46:0A  -48dBm  APPLE 004C FINDMY  MAC 3C:84:6A:12:46:0A  TYPE AIRTAG' off=30 now=26400",
+   "GATE66 page=1 dirty=7 ilab=6 flab=0 cbtxt=0 artnt=0 rerender_diff_vs_glass=0",
+   "  ilab 0 src(7,6) 60x9 -> (11,15)",
+   "  ilab 1 src(7,16) 132x9 -> (11,34)",
+   "  ilab 2 src(19,26) 102x9 -> (30,53)",
+   "  ilab 3 src(18,36) 127x9 -> (28,73)",
+   "  ilab 4 src(18,46) 103x9 -> (28,92)",
+   "  ilab 5 src(7,56) 18x9 -> (11,111)"
+  ],
+  "PASS": true
+ },
+ "GIBSONbot": {
+  "ext_px_diff_raw888": 160,
+  "ext_px_not_565_in_mock": 160,
+  "ext_px_diff_after_565": 0,
+  "ext_raw_diff_only_on_not565_px": true,
+  "int_px_diff": 0,
+  "banner_diff": 0,
+  "face_window_diff": 0,
+  "sim": [
+   "GATE66 rc=0 scr=2 page=2 theme=22 tint=1 msg='SCANNING WIFI...' off=114 now=4140",
+   "GATE66 rc=0 scr=2 page=2 theme=22 tint=1 msg='BLE: 3C:84:6A:12:46:0A  -48dBm  APPLE 004C FINDMY  MAC 3C:84:6A:12:46:0A  TYPE AIRTAG' off=830 now=38400",
+   "GATE66 page=2 dirty=7 ilab=6 flab=0 cbtxt=0 artnt=0 rerender_diff_vs_glass=0",
+   "  ilab 0 src(7,6) 66x9 -> (11,15)",
+   "  ilab 1 src(7,16) 108x9 -> (11,34)",
+   "  ilab 2 src(18,26) 109x9 -> (28,53)",
+   "  ilab 3 src(18,36) 90x9 -> (28,73)",
+   "  ilab 4 src(18,46) 114x9 -> (28,92)",
+   "  ilab 5 src(7,56) 18x9 -> (11,111)"
+  ],
+  "PASS": true
+ },
+ "CONTROLbot": {
+  "ext_px_diff_raw888": 160,
+  "ext_px_not_565_in_mock": 160,
+  "ext_px_diff_after_565": 0,
+  "ext_raw_diff_only_on_not565_px": true,
+  "int_px_diff": 0,
+  "banner_diff": 0,
+  "face_window_diff": 0,
+  "sim": [
+   "GATE66 rc=0 scr=2 page=3 theme=22 tint=1 msg='SCANNING WIFI...' off=126 now=4320",
+   "GATE66 rc=0 scr=2 page=3 theme=22 tint=1 msg='WIFI: HomeNet-5G  CH6  -52dBm  WPA2  BSSID 3C:84:6A:12:07:01  TYPE AP' off=290 now=50400",
+   "GATE66 page=3 dirty=7 ilab=12 flab=0 cbtxt=12 artnt=0 rerender_diff_vs_glass=0",
+   "  ilab 0 src(4,4) 41x7 -> (5,5)",
+   "  ilab 1 src(49,4) 17x7 -> (82,11)",
+   "  ilab 2 src(4,27) 29x7 -> (5,49)",
+   "  ilab 3 src(49,27) 17x7 -> (89,49)",
+   "  ilab 4 src(4,50) 35x7 -> (5,92)",
+   "  ilab 5 src(49,50) 17x7 -> (89,92)",
+   "  ilab 6 src(76,4) 29x7 -> (128,5)",
+   "  ilab 7 src(76,19) 29x7 -> (128,39)",
+   "  ilab 8 src(114,4) 35x7 -> (190,5)",
+   "  ilab 9 src(120,19) 23x7 -> (196,39)",
+   "  ilab 10 src(99,39) 23x7 -> (163,71)",
+   "  ilab 11 src(102,54) 17x7 -> (167,105)"
+  ],
+  "PASS": true
+ },
+ "TERMINALbot": {
+  "ext_px_diff_raw888": 160,
+  "ext_px_not_565_in_mock": 160,
+  "ext_px_diff_after_565": 0,
+  "ext_raw_diff_only_on_not565_px": true,
+  "int_px_diff": 0,
+  "banner_diff": 0,
+  "face_window_diff": 0,
+  "sim": [
+   "GATE66 rc=0 scr=2 page=4 theme=22 tint=1 msg='SCANNING WIFI...' off=138 now=4500",
+   "GATE66 rc=0 scr=2 page=4 theme=22 tint=1 msg='WIFI: HomeNet-5G  CH6  -52dBm  WPA2  BSSID 3C:84:6A:12:07:01  TYPE AP' off=1090 now=62400",
+   "GATE66 page=4 dirty=7 ilab=6 flab=0 cbtxt=0 artnt=0 rerender_diff_vs_glass=0",
+   "  ilab 0 src(7,6) 78x9 -> (11,15)",
+   "  ilab 1 src(7,16) 72x9 -> (11,34)",
+   "  ilab 2 src(18,26) 121x9 -> (28,53)",
+   "  ilab 3 src(18,36) 115x9 -> (28,73)",
+   "  ilab 4 src(18,46) 43x9 -> (28,92)",
+   "  ilab 5 src(7,56) 18x9 -> (11,111)"
+  ],
+  "PASS": true
+ },
+ "HACKbot": {
+  "ext_px_diff_raw888": 160,
+  "ext_px_not_565_in_mock": 160,
+  "ext_px_diff_after_565": 0,
+  "ext_raw_diff_only_on_not565_px": true,
+  "int_px_diff": 0,
+  "banner_diff": 0,
+  "face_window_diff": 0,
+  "sim": [
+   "GATE66 rc=0 scr=2 page=5 theme=22 tint=1 msg='SCANNING WIFI...' off=150 now=4680",
+   "GATE66 rc=0 scr=2 page=5 theme=22 tint=1 msg='BLE: Flipper Zeph  -58dBm  NO MFG DATA  MAC 3C:84:6A:12:4D:0B  TYPE FLIPPER' off=742 now=74400",
+   "GATE66 page=5 dirty=7 ilab=6 flab=0 cbtxt=0 artnt=0 rerender_diff_vs_glass=0",
+   "  ilab 0 src(7,6) 54x9 -> (11,15)",
+   "  ilab 1 src(7,16) 102x9 -> (11,34)",
+   "  ilab 2 src(19,26) 108x9 -> (30,53)",
+   "  ilab 3 src(18,36) 109x9 -> (28,73)",
+   "  ilab 4 src(18,46) 103x9 -> (28,92)",
+   "  ilab 5 src(7,56) 18x9 -> (11,111)"
+  ],
+  "PASS": true
+ },
+ "MOGOTCHIbot": {
+  "ext_px_diff_raw888": 160,
+  "ext_px_not_565_in_mock": 160,
+  "ext_px_diff_after_565": 0,
+  "ext_raw_diff_only_on_not565_px": true,
+  "int_px_diff": 0,
+  "banner_diff": 0,
+  "face_window_diff": 0,
+  "sim": [
+   "GATE66 rc=0 scr=2 page=6 theme=22 tint=1 msg='SCANNING WIFI...' off=270 now=6480",
+   "GATE66 rc=0 scr=2 page=6 theme=22 tint=1 msg='WIFI: Flock-A7F21C  CH11  -61dBm  WPA2  BSSID 3C:84:6A:12:0E:02  TYPE CCTV' off=322 now=86400",
+   "GATE66 page=6 dirty=7 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0",
+   "  ilab 0 src(7,5) 78x9 -> (11,14)",
+   "  ilab 1 src(18,15) 73x9 -> (28,33)",
+   "  ilab 2 src(18,25) 12x9 -> (28,52)",
+   "  ilab 3 src(18,35) 67x9 -> (28,71)",
+   "  flab 0 src(10,92) 11x5 -> ext(110,158)",
+   "  flab 1 src(10,100) 7x5 -> ext(110,167)"
+  ],
+  "PASS": true
+ },
+ "ALL_PASS": true,
+ "mode": "compose"
+}

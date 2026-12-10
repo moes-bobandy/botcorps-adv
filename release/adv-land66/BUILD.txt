@@ -1,0 +1,10 @@
+BOTcyd v1.2.37 on Cardputer Adv, landscape dual, LOCKED layout rev6.6. This is a Launcher bin. It is NOT flashed.
+source      : github.com/moes-bobandy/botcorps-adv  branch backup/botcyd-adv-landscape/fw-rev6.6  commit 38eeb0f
+              (base: BOTcyd v1.2.37 = 5049370; layout: tag lock/botcyd-adv-landscape-rev6.6 = e51e3bf)
+env         : cardputer-adv-land-launcher (pioarduino 55.03.38, m5stack-stamps3, support_files/launcher_8Mb.csv, app at ota_0 0x170000)
+build id    : v1019z 38eeb0f
+built       : 2026-12-10 11:20 EST (America/New_York)
+image       : ESP32-S3 app image, 7 segments, checksum valid, SHA-256 validation hash valid (esptool image_info)
+size        : 1976992 bytes; RAM static 131352 / 327680; flash 1976479 / 6815744
+EXT/INT gate: tools/adv_land66/gate66.py compose and live modes: 7/7 pages have a 0 px diff vs mock/rev6_6
+              (EXT is compared in RGB565; the 160 face-lead shade px in the mock are not representable in RGB565)

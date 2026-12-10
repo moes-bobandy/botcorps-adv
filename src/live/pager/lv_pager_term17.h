@@ -142,6 +142,9 @@ static inline void lv_c17_put(int role, int px, int py)
 }
 static void lv_c17_char(int x, int y, char ch, int fg, int g1, int g2)
 {
+#ifdef LV_LAND66
+    if (lv_notext) return;
+#endif
     const unsigned uc = (unsigned char)ch;
     if (uc <= 32 || uc > 126) return;
     const uint8_t *col5 = &LV_GLCD[(uc - 32) * 5];
@@ -228,6 +231,9 @@ static void lv_c17_render(int page, int rel)
         n += L + LV_C17_PAUSE;
     }
 }
+#ifdef LV_LAND66
+static uint32_t lv_c17_rt = 0;   /* lv_now of the last typist raster */
+#endif
 static void lv_c17_row(uint16_t *row, int y, int page)
 {
     if (y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH || lv_c17_ix(page) < 0) return;
@@ -244,6 +250,9 @@ static void lv_c17_row(uint16_t *row, int y, int page)
         if (need && (lv_c17_key != (uint32_t)lv_now || lv_c17_keypg != page || lv_c17_slotkey != slot)) {
             lv_c17_key = (uint32_t)lv_now; lv_c17_keypg = page; lv_c17_slotkey = slot;
             lv_c17_render(page, rel);
+#ifdef LV_LAND66
+            lv_c17_rt = lv_now;
+#endif
             if (rel >= lv_c17_settle_ms(page)) lv_c17_settled = 1;
         }
     }

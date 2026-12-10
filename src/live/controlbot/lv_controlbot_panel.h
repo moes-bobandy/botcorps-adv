@@ -120,6 +120,10 @@ static void lv_cb_frame(int x, int y, int w, int h, uint32_t c) { lv_cb_fill(x, 
 static int lv_cb_tw(const char *s) { const int n = (int)strlen(s); return n ? 6 * n - 1 : 0; }
 static void lv_cb_text(int x, int y, const char *s, uint32_t c)
 {
+#ifdef LV_LAND66
+    if (lv_text_rec) lv_text_rec(x, y, s);
+    if (lv_notext) return;
+#endif
     if (lv_cb_rowout && (lv_cb_rowy < y || lv_cb_rowy >= y + 7)) return;   /* v1.2.28: scanline fallback, row not in this text */
     for (int i = 0; s[i]; ++i) { const int g = s[i] < 32 || s[i] > 126 ? 0 : s[i] - 32;
         for (int cx = 0; cx < 5; ++cx) { const uint8_t bits = LV_GLCD[g * 5 + cx]; for (int cy = 0; cy < 7; ++cy) if (bits >> cy & 1) lv_cb_put(x + 6 * i + cx, y + cy, c, true); } }

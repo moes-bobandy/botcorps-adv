@@ -250,6 +250,9 @@ static void lv_lb_render(void)
     }
 }
 static uint32_t lv_lb_key = 0xFFFFFFFFu; static int lv_lb_keytab = -1, lv_lb_keyslot = -1;
+#ifdef LV_LAND66
+static uint32_t lv_lb_rt = 0;
+#endif
 static void lv_lb_panel_row(uint16_t *row, int y)
 {
     if (y < LV_CB_PY0 || y >= LV_CB_PY0 + LV_CB_PH) return;
@@ -267,6 +270,9 @@ static void lv_lb_panel_row(uint16_t *row, int y)
 #endif
     if (lv_lb_keytab != lv_lb_tab || lv_lb_keyslot != slot || lv_lb_key == 0xFFFFFFFFu || lv_lb_key != lk) {
         lv_lb_key = lk; lv_lb_keytab = lv_lb_tab; lv_lb_keyslot = slot; lv_lb_render();
+#ifdef LV_LAND66
+        lv_lb_rt = lv_now;   /* the time this raster was drawn (its plate sheen moves with lv_now) */
+#endif
     }
     memcpy(row + LV_CB_PX0, lv_c17_buf[y - LV_CB_PY0], LV_CB_PW * 2);
 }

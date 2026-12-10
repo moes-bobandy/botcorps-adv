@@ -63,6 +63,9 @@ static void sim_use_pal(void) {}   /* v1.2.28: no clip palette any more (clip pl
 static void blit(int x, int y, int w, int h, const uint16_t *px)
 {
     dev_blit(x, y, w, h, px);
+#ifdef SIM_BLIT_HOOK
+    SIM_BLIT_HOOK(x, y, w, h, px);   /* tools/adv_land66/gate66.cpp live mode: the Adv compositor sees every blit */
+#endif
     for (int r = 0; r < h; ++r) for (int c = 0; c < w; ++c) wput(y + r, x + c, px[r * w + c]);
     g_px_pushed += w * h;
     dev_after_blit();
@@ -196,6 +199,9 @@ static void tick1(const LkIo &io)
     sim_use_pal();
     lv_touch(g_down, g_fx, g_fy);
     lv_tick(io, t_ms);
+#ifdef SIM_TICK_HOOK
+    SIM_TICK_HOOK();
+#endif
     rec_frame();
 }
 static void rec_frame(void)
@@ -210,6 +216,9 @@ static void tickto(const LkIo &io, uint32_t T)
     while (t_ms < T) { t_ms = t_ms + 15 <= T ? t_ms + 15 : T; int rx = 0, ry = 0; if (g_down) g_tm.raw(g_fx, g_fy, &rx, &ry); lv_cal_raw(g_down, rx, ry, t_ms); }
     sim_use_pal();
     lv_tick(io, t_ms);
+#ifdef SIM_TICK_HOOK
+    SIM_TICK_HOOK();
+#endif
     rec_frame();
 }
 static void dump(const char *path)

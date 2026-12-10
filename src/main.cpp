@@ -7,9 +7,14 @@
  */
 
 #include "display/botcorps_display.h"
+#ifndef BOTCORPS_ADV_LAND
 #include "probe/botcorps_probe.h"
 #include "ui/botcorps_band.h"
 #include "ui/botcorps_ui.h"
+#endif
+#ifdef BOTCORPS_ADV_LAND
+#include "live/lv_ui.h"
+#endif
 
 #include <esp_heap_caps.h>
 
@@ -26,6 +31,52 @@
 #define BOTCORPS_VERSION "0.0.0-s0s1"
 #endif
 
+#ifdef BOTCORPS_ADV_LAND
+/* Cardputer Adv landscape dual: BOTcyd v1.2.37 livescan UI, LOCKED landscape layout rev6.6 (src/live/lv_adv.cpp +
+ * src/live/lv_land66.h). EXT ILI9341 320x240 on SPI3 = main glass, INT ST7789 240x135 = the bot's panel. Keyboard only. */
+static void park_ir_led(void)
+{
+    pinMode(44, OUTPUT);
+    digitalWrite(44, HIGH);
+}
+static void park_sd_cs(void)
+{
+    pinMode(BOTCORPS_PIN_SD_CS, OUTPUT);
+    digitalWrite(BOTCORPS_PIN_SD_CS, HIGH);
+}
+void setup(void)
+{
+    park_ir_led();
+    Serial.begin(115200);
+    delay(100);
+    auto cfg = M5.config();
+    M5Cardputer.begin(cfg, true);
+    M5Cardputer.Keyboard.begin(std::make_unique<TCA8418KeyboardReader>());
+    park_ir_led();
+    M5Cardputer.Display.setRotation(1);
+    Serial.printf("\n[botcorps] %s ADV landscape rev6.6 %s\n", BOTCORPS_VERSION, BOTCORPS_BUILD_ID);
+    park_sd_cs();
+    const bool ext = botcorps_dual_begin();
+    botcorps_lcd_resume_after_bus();
+    Serial.printf("[botcorps] dual_flag=%d ext_ok=%d landscape=rev6.6\n", BOTCORPS_DUAL_SCREEN, ext ? 1 : 0);
+    if (!ext) {
+        auto &menu = botcorps_menu();
+        menu.fillScreen(0x0000);
+        menu.setFont(&fonts::Font0);
+        menu.setTextSize(2, 2);
+        menu.setTextColor(0xFFFF, 0x0000);
+        menu.setCursor(8, 40);
+        menu.print("EXT fail");
+        delay(1500);
+    }
+    lv_ui_begin();
+}
+void loop(void)
+{
+    M5Cardputer.update();
+    lv_ui_loop();
+}
+#else
 #ifndef BOTCORPS_CYD
 static void park_ir_led(void)
 {
@@ -244,3 +295,4 @@ void loop(void)
 }
 
 #endif /* BOTCORPS_CYD */
+#endif /* BOTCORPS_ADV_LAND */

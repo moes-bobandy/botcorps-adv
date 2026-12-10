@@ -266,6 +266,9 @@ static uint16_t lv_mg_face_map(uint16_t c, int x, int y)
 static uint16_t lv_mg_ink(int role, int x, int y) { return lv_c17_role_px(role, lv_theme_at(lv_theme, x, y)); }
 static void lv_mg_text35(uint16_t *row, int y, int x, int gy, const char *s, uint16_t c)
 {
+#ifdef LV_LAND66
+    if (lv_notext) return;
+#endif
     if (y < gy || y > gy + 4) return;
     for (int i = 0; s[i]; ++i) {
         int uc = (unsigned char)s[i]; if (uc >= 'a' && uc <= 'z') uc -= 32; if (uc <= 32 || uc > 126) continue;
@@ -425,6 +428,9 @@ static void lv_mg_gput(uint16_t c, int px, int py)
 }
 static void lv_mg_gchar(int x, int y, char ch, uint16_t fg, uint16_t bloom)
 {
+#ifdef LV_LAND66
+    if (lv_notext) return;
+#endif
     const unsigned uc = (unsigned char)ch;
     if (uc <= 32 || uc > 126) return;
     const uint8_t *col5 = &LV_GLCD[(uc - 32) * 5];

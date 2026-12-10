@@ -29,6 +29,12 @@ static void (*lv_band_drain)(void) = nullptr;
 #define LV_BAND_PX (240 * LV_HOST_BAND_ROWS)
 #endif
 struct LvBand { uint16_t *px; int x0, y0, w, h; };
+#ifdef LV_LAND66
+/* Adv landscape rev6.6 (lv_land66.h): 1 = glyph painters draw nothing (text-free panel / face pass); lv_text_rec sees every
+ * CONTROLbot panel label (x, y, text) while it is set. Both idle (0 / nullptr) = v1.2.37 behaviour. */
+static int lv_notext = 0;
+static void (*lv_text_rec)(int x, int y, const char *s) = nullptr;
+#endif
 
 static inline uint16_t lv_rgb(uint8_t r, uint8_t g, uint8_t b) { return (uint16_t)(((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3)); }
 static inline uint16_t lv_hex(uint32_t v) { return lv_rgb((uint8_t)(v >> 16), (uint8_t)(v >> 8), (uint8_t)v); }

@@ -903,7 +903,11 @@ static void lv_ticker_tick(void)
         const uint32_t acc = tk_rem + dt * (uint32_t)(lv_speed + 1); tk_rem = (uint8_t)(acc % 30u);
         if (!lv_hunt_bar_on()) lv_tk_off += (int)(acc / 30u);
     }
+#ifdef LV_LAND66
+    if (lv_tk_off > 318 + w) lv_tk_next();   /* Adv landscape: the EXT banner interior is 318 wide (lv_land66.h) */
+#else
     if (lv_tk_off > (r.x1 - r.x0 + 1) + w) lv_tk_next();
+#endif
     LvTickCtx c{r.x0, r.x1};
 #if LV_CB
     lv_render(lv_cb_tint_active() ? lv_blit_hw : lv_blit, r, lv_scene_ticker, &c);   /* fw-3locks-1116: tinted banner = final colours */

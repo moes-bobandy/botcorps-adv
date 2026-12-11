@@ -1,0 +1,15 @@
+EXT25 minLum=255 (>=250 needs no lift) below250=0.00% minKeyLum=461 faceDistinctInks=110
+EXT26 minLum=253 (>=250 needs no lift) below250=0.00% minKeyLum=436 faceDistinctInks=4
+EXT27 minLum=283 (>=250 needs no lift) below250=0.00% minKeyLum=448 faceDistinctInks=2
+EXT28 minLum=300 (>=250 needs no lift) below250=0.00% minKeyLum=515 faceDistinctInks=120
+EXT29 minLum=297 (>=250 needs no lift) below250=0.00% minKeyLum=488 faceDistinctInks=109
+EXT30 minLum=263 (>=250 needs no lift) below250=0.00% minKeyLum=472 faceDistinctInks=227
+EXT31 minLum=260 (>=250 needs no lift) below250=0.00% minKeyLum=492 faceDistinctInks=10
+EXT32 minLum=302 (>=250 needs no lift) below250=0.00% minKeyLum=496 faceDistinctInks=4
+EXT33 minLum=259 (>=250 needs no lift) below250=0.00% minKeyLum=436 faceDistinctInks=2
+EXT34 minLum=90 (>=250 needs no lift) below250=6.56% minKeyLum=313 faceDistinctInks=6
+EXT35 minLum=85 (>=250 needs no lift) below250=6.56% minKeyLum=324 faceDistinctInks=8
+EXT36 minLum=255 (>=250 needs no lift) below250=0.00% minKeyLum=438 faceDistinctInks=400
+EXT37 minLum=340 (>=250 needs no lift) below250=0.00% minKeyLum=534 faceDistinctInks=3
+EXT38 minLum=274 (>=250 needs no lift) below250=0.00% minKeyLum=464 faceDistinctInks=433
+EXT39 minLum=286 (>=250 needs no lift) below250=0.00% minKeyLum=486 faceDistinctInks=85

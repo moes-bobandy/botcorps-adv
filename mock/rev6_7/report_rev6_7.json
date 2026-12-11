@@ -1,0 +1,246 @@
+{
+ "rev": "6.7",
+ "mock_only": true,
+ "base": "e51e3bf rev6.6",
+ "gate_vapor_7_pages_ext_int_raw888_diff_px": 0,
+ "gate_vapor_pages": [
+  "LOGbot",
+  "BOTpheus",
+  "GIBSONbot",
+  "CONTROLbot",
+  "TERMINALbot",
+  "HACKbot",
+  "MOGOTCHIbot"
+ ],
+ "gate_vapor_both_modes": "no controlbot cmd (rev6.6 path) and explicit controlbot 0: both 0 px on all 14 frames",
+ "not565_template_px_patched_back": 160,
+ "themes_rendered": [
+  {
+   "slot": 0,
+   "name": "VAPOR GRID",
+   "fw_theme": 22,
+   "changed_px": 0,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 1,
+   "name": "HI-VIS BLUE",
+   "fw_theme": 12,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 2,
+   "name": "NV GREEN BLOOM",
+   "fw_theme": 13,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 4,
+   "name": "IR IRONBOW",
+   "fw_theme": 15,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 5,
+   "name": "IR RAINBOW HEAT",
+   "fw_theme": 16,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 6,
+   "name": "IR WHITE-HOT",
+   "fw_theme": 17,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 7,
+   "name": "IR RED-HOT",
+   "fw_theme": 18,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 8,
+   "name": "ALARM STROBE",
+   "fw_theme": 19,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 9,
+   "name": "POLICE SIREN",
+   "fw_theme": 20,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 10,
+   "name": "PERIMETER GRID",
+   "fw_theme": 21,
+   "changed_px": 3121,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 11,
+   "name": "CYBER TEAL",
+   "fw_theme": 0,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 12,
+   "name": "HOLO FOIL",
+   "fw_theme": 24,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 13,
+   "name": "TOXIC",
+   "fw_theme": 2,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 14,
+   "name": "ICE",
+   "fw_theme": 3,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 15,
+   "name": "AMBER CRT",
+   "fw_theme": 23,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 16,
+   "name": "BLAZE ORANGE",
+   "fw_theme": 5,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 17,
+   "name": "GOLD RUSH",
+   "fw_theme": 6,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 18,
+   "name": "SYNTHWAVE",
+   "fw_theme": 7,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 19,
+   "name": "AURORA",
+   "fw_theme": 8,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 20,
+   "name": "PRISM",
+   "fw_theme": 9,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 21,
+   "name": "GLITCH",
+   "fw_theme": 10,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 22,
+   "name": "HOT ROSE",
+   "fw_theme": 11,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 23,
+   "name": "DIGI CAMO",
+   "fw_theme": 25,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 24,
+   "name": "SUNSET GRID",
+   "fw_theme": 26,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 25,
+   "name": "TRON GRID",
+   "fw_theme": 27,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 26,
+   "name": "ACID GRID",
+   "fw_theme": 28,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 27,
+   "name": "PINK BLUE SPLIT",
+   "fw_theme": 29,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 28,
+   "name": "PURPLE LIME SPLIT",
+   "fw_theme": 30,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 29,
+   "name": "ORANGE DARK BLUE SPLIT",
+   "fw_theme": 31,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 30,
+   "name": "TEAL CORAL SPLIT",
+   "fw_theme": 32,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 31,
+   "name": "GOLD VIOLET SPLIT",
+   "fw_theme": 33,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  },
+  {
+   "slot": 32,
+   "name": "MAGENTA MINT SPLIT",
+   "fw_theme": 34,
+   "changed_px": 3159,
+   "nonblack_mask_mismatch": 0
+  }
+ ],
+ "slot3": "NV WHITE PHOSPHOR (fw theme 14) is out of the cycle (v1.2.33, remaps to IR WHITE-HOT): not rendered",
+ "geometry_gate": "per theme: nonblack-mask(max channel>=12) of the chrome template identical to VAPOR (0 mismatch px, all 32); 73641/76800 px identical in all 32 themes; changed px 3159 (3121 for PERIMETER GRID, which shares 38 inks with VAPOR)",
+ "frame_gate": "CONTROLbot + GIBSONbot rendered frames: chrome region (outside banner interior + face window) == template, 0 px diff, all frames"
+}

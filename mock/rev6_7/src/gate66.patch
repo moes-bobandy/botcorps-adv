@@ -1,0 +1,10 @@
+--- /tmp/fw/tools/adv_land66/gate66.cpp	2026-12-10 11:18:09.206969539 -0500
++++ tree/tools/adv_land66/gate66.cpp	2026-12-10 19:07:43.790359766 -0500
+@@ -36,6 +36,7 @@
+     char *sa[3] = {argv[0], argv[2], argv[3]};
+     g66_live = !strcmp(mode, "live");
+     if (!l66_init(malloc)) return 4;
++    if (const char *tp = getenv("G66_TPL")) { static uint16_t tpl[240 * 320]; FILE *tf = fopen(tp, "rb"); if (!tf || fread(tpl, 2, 240 * 320, tf) != 240 * 320) { fprintf(stderr, "tpl\n"); return 5; } fclose(tf); l66_tpl = tpl; }
+     const int rc = sim_main(3, sa);
+     static LkIo s_gio{infl, ibuf}; lv_cb_io = &s_gio;   /* sim_main's LkIo lived on its stack; same inflater + buffer */
+     setvbuf(stdout, nullptr, _IONBF, 0);

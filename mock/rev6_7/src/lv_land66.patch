@@ -1,0 +1,14 @@
+--- /tmp/fw/src/live/lv_land66.h	2026-12-10 11:17:54.925275852 -0500
++++ tree/src/live/lv_land66.h	2026-12-10 19:07:43.790244768 -0500
+@@ -285,9 +285,10 @@
+ }
+ 
+ /* ---- rows ---- */
++static const uint16_t *l66_tpl = L66_TPL;   /* rev6.7 MOCK harness: per-theme chrome template (G66_TPL file), VAPOR default */
+ static void l66_ext_row(int y, uint16_t *o, int page)
+ {
+-    memcpy(o, &L66_TPL[y * L66_EW], L66_EW * 2);
++    memcpy(o, &l66_tpl[y * L66_EW], L66_EW * 2);
+     if (y >= 1 && y <= 23) memcpy(o + 1, &l66_ban[(y - 1) * 318], 318 * 2);
+     if (y < L66_WY || y >= L66_WY + L66_WS) return;
+     if (page == LV_PG_CTL) {

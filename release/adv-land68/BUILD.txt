@@ -1,0 +1,17 @@
+BOTcyd v1.2.37 on Cardputer Adv, landscape dual, rev6.8 SNAPSHOT. This is a Launcher bin. It is NOT flashed. Not merged.
+contents    : the 7 locked rev6.6 landscape home screens + all 47 live CONTROLbot themes (0106805; slot 3 NV WHITE PHOSPHOR stays out of the cycle)
+              + rev6.7 theme-following EXT chrome (pins / leads / chip row) ported into firmware (src/live/lv_land66.h + lv_land68_chrome.h)
+              + rev6.8b CONTROLbot INT label move (ca0fee9: 8 labels 2 px down)
+source      : github.com/moes-bobandy/botcorps-adv  branch backup/botcyd-adv-landscape/fw-rev6.8  commit 146613a (parent ffe55cb = fw-rev6.6)
+              mock reference: backup/botcyd-adv-landscape/mock ca0fee9
+env         : cardputer-adv-land-launcher (pioarduino 55.03.38, m5stack-stamps3, support_files/launcher_8Mb.csv, app at ota_0 0x170000, slot 0x680000)
+build id    : v1019z 146613a
+built       : 2026-12-11 09:45 EST (America/New_York)
+image       : ESP32-S3 app image, 7 segments, checksum valid, SHA-256 validation hash valid (esptool image_info, esptool_image_info.txt)
+size        : 2141648 bytes (31.42% of 6815744 slot; +164656 vs rev6.6); RAM static 131360 / 327680 (+8 vs rev6.6: 2 statics);
+              heap +6318 B at l66_init (l66_chv, theme-chrome colours)
+gates       : tools/adv_land68/gate68.py vs the ca0fee9 mock renders, compose and live: VAPOR 7/7 pages, 47/47 themes CONTROLbot,
+              8/8 themes GIBSONbot (1,5,12,18,22,27,33,47): EXT diff565 0 px, INT 0 px (the mock's 160 face-lead 0.62 shade px are
+              RGB888-exact, not RGB565-representable; fw = nearest 565, raw diffs only there). Mid-session theme change (live): chrome 0 px.
+              tools/adv_land66/gate66.py vs rev6_6: 6/7 PASS; CONTROLbot INT 858 px = the intended rev6.8b label move (= mock 6.6 -> 6.8b diff).
+not tested  : no hardware run; touch / CALbot / NVS theme persistence / heap on device not exercised.

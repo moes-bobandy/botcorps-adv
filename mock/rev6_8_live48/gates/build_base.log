@@ -1,0 +1,72 @@
+Processing cardputer-adv-land-launcher (platform: https://github.com/pioarduino/platform-espressif32/releases/download/55.03.38/platform-espressif32.zip; board: m5stack-stamps3; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+[botcorps] BOTCORPS_BUILD_ID = v1019z UNKNOWN
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/m5stack-stamps3.html
+PLATFORM: Espressif 32 (55.3.38) > M5Stack StampS3
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 8MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, esp-prog-2, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - contrib-piohome @ 3.4.4 
+ - framework-arduinoespressif32 @ 3.3.8 
+ - framework-arduinoespressif32-libs @ 5.5.4+sha.735507283d 
+ - tool-esptoolpy @ 5.2.0 
+ - tool-xtensa-esp-elf-gdb @ 16.3.0+20250913 
+ - toolchain-xtensa-esp-elf @ 14.2.0+20260121
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 49 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- M5GFX @ 0.2.32
+|-- M5Unified @ 0.2.13
+|-- M5Cardputer @ 1.1.1
+|-- NimBLE-Arduino @ 2.3.9
+|-- Preferences @ 3.3.8
+|-- SD @ 3.3.8
+|-- SPI @ 3.3.8
+|-- WiFi @ 3.3.8
+Building in release mode
+Linking .pio/build/cardputer-adv-land-launcher/firmware.elf
+Memory Type Usage Summary
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Memory Type/Section ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ Flash Code          │      1113812 │          │                │               │
+│    .text            │      1113812 │          │                │               │
+│ Flash Data          │       739792 │          │                │               │
+│    .rodata          │       739536 │          │                │               │
+│    .appdesc         │          256 │          │                │               │
+│ DIRAM               │       229635 │    67.19 │         112125 │        341760 │
+│    .bss             │       106504 │    31.16 │                │               │
+│    .text            │        97255 │    28.46 │                │               │
+│    .data            │        24848 │     7.27 │                │               │
+│    .vectors         │         1028 │      0.3 │                │               │
+│ RTC FAST            │           92 │     1.12 │           8100 │          8192 │
+│    .text            │           92 │     1.12 │                │               │
+└─────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
+Total image size: 1976827 bytes (.bin may be padded larger)
+Note: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and application configuration. The total flash size available for the application is not included by default, as it cannot be reliably determined due to the presence of other data like the bootloader, partition table, and application partition size.
+Retrieving maximum program size .pio/build/cardputer-adv-land-launcher/firmware.elf
+Checking size .pio/build/cardputer-adv-land-launcher/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [====      ]  40.1% (used 131352 bytes from 327680 bytes)
+Flash: [===       ]  29.0% (used 1976479 bytes from 6815744 bytes)
+Building .pio/build/cardputer-adv-land-launcher/firmware.bin
+esptool v5.2.0
+Creating ESP32-S3 image...
+Merged 3 ELF sections.
+Successfully created ESP32-S3 image.
+Creating binary "firmware.factory.bin" with:
+    Offset   | File
+ -  0x0000   | bootloader.bin
+ -  0x8000   | partitions.bin
+ -  0xe000   | boot_app0.bin
+ -  0x170000 | firmware.bin
+Successfully created combined binary image.
+========================= [SUCCESS] Took 14.55 seconds =========================
+
+Environment                  Status    Duration
+---------------------------  --------  ------------
+cardputer-adv-land-launcher  SUCCESS   00:00:14.548
+========================= 1 succeeded in 00:00:14.548 =========================

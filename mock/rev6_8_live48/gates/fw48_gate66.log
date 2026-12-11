@@ -1,0 +1,16 @@
+0 LOGbot       EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+1 BOTpheus     EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+2 GIBSONbot    EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+3 CONTROLbot   EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+4 TERMINALbot  EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+5 HACKbot      EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+6 MOGOTCHIbot  EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+ALL_PASS True
+0 LOGbot       EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+1 BOTpheus     EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+2 GIBSONbot    EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+3 CONTROLbot   EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+4 TERMINALbot  EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+5 HACKbot      EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+6 MOGOTCHIbot  EXT diff565=     0 (raw888 160, not565 160)  INT diff=     0  PASS
+ALL_PASS True

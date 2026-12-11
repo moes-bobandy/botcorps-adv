@@ -1,0 +1,442 @@
+{
+ "0": {
+  "slot": 0,
+  "name": "VAPOR GRID",
+  "fw_theme": 22,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 0,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "1": {
+  "slot": 1,
+  "name": "HI-VIS BLUE",
+  "fw_theme": 12,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "2": {
+  "slot": 2,
+  "name": "NV GREEN BLOOM",
+  "fw_theme": 13,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "4": {
+  "slot": 4,
+  "name": "IR IRONBOW",
+  "fw_theme": 15,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "5": {
+  "slot": 5,
+  "name": "IR RAINBOW HEAT",
+  "fw_theme": 16,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "6": {
+  "slot": 6,
+  "name": "IR WHITE-HOT",
+  "fw_theme": 17,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "7": {
+  "slot": 7,
+  "name": "IR RED-HOT",
+  "fw_theme": 18,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "8": {
+  "slot": 8,
+  "name": "ALARM STROBE",
+  "fw_theme": 19,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "9": {
+  "slot": 9,
+  "name": "POLICE SIREN",
+  "fw_theme": 20,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "10": {
+  "slot": 10,
+  "name": "PERIMETER GRID",
+  "fw_theme": 21,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3121,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "11": {
+  "slot": 11,
+  "name": "CYBER TEAL",
+  "fw_theme": 0,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "12": {
+  "slot": 12,
+  "name": "HOLO FOIL",
+  "fw_theme": 24,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "13": {
+  "slot": 13,
+  "name": "TOXIC",
+  "fw_theme": 2,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "14": {
+  "slot": 14,
+  "name": "ICE",
+  "fw_theme": 3,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "15": {
+  "slot": 15,
+  "name": "AMBER CRT",
+  "fw_theme": 23,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "16": {
+  "slot": 16,
+  "name": "BLAZE ORANGE",
+  "fw_theme": 5,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "17": {
+  "slot": 17,
+  "name": "GOLD RUSH",
+  "fw_theme": 6,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "18": {
+  "slot": 18,
+  "name": "SYNTHWAVE",
+  "fw_theme": 7,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "19": {
+  "slot": 19,
+  "name": "AURORA",
+  "fw_theme": 8,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "20": {
+  "slot": 20,
+  "name": "PRISM",
+  "fw_theme": 9,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "21": {
+  "slot": 21,
+  "name": "GLITCH",
+  "fw_theme": 10,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "22": {
+  "slot": 22,
+  "name": "HOT ROSE",
+  "fw_theme": 11,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "23": {
+  "slot": 23,
+  "name": "DIGI CAMO",
+  "fw_theme": 25,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "24": {
+  "slot": 24,
+  "name": "SUNSET GRID",
+  "fw_theme": 26,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "25": {
+  "slot": 25,
+  "name": "TRON GRID",
+  "fw_theme": 27,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "26": {
+  "slot": 26,
+  "name": "ACID GRID",
+  "fw_theme": 28,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "27": {
+  "slot": 27,
+  "name": "PINK BLUE SPLIT",
+  "fw_theme": 29,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "28": {
+  "slot": 28,
+  "name": "PURPLE LIME SPLIT",
+  "fw_theme": 30,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "29": {
+  "slot": 29,
+  "name": "ORANGE DARK BLUE SPLIT",
+  "fw_theme": 31,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "30": {
+  "slot": 30,
+  "name": "TEAL CORAL SPLIT",
+  "fw_theme": 32,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "31": {
+  "slot": 31,
+  "name": "GOLD VIOLET SPLIT",
+  "fw_theme": 33,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "32": {
+  "slot": 32,
+  "name": "MAGENTA MINT SPLIT",
+  "fw_theme": 34,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0,
+  "regress_vs_rev6_7_ext_px": 0,
+  "regress_vs_rev6_7_int_px": 0
+ },
+ "33": {
+  "slot": 33,
+  "name": "DAWN BREAK",
+  "fw_theme": 35,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "34": {
+  "slot": 34,
+  "name": "TEST CARD",
+  "fw_theme": 36,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "35": {
+  "slot": 35,
+  "name": "CHECKER POP",
+  "fw_theme": 37,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "36": {
+  "slot": 36,
+  "name": "TIDE POOL",
+  "fw_theme": 38,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "37": {
+  "slot": 37,
+  "name": "SUNBURST",
+  "fw_theme": 39,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "38": {
+  "slot": 38,
+  "name": "NEBULA",
+  "fw_theme": 40,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "39": {
+  "slot": 39,
+  "name": "TARTAN",
+  "fw_theme": 41,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "40": {
+  "slot": 40,
+  "name": "CHEVRON FLASH",
+  "fw_theme": 42,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "41": {
+  "slot": 41,
+  "name": "HALFTONE",
+  "fw_theme": 43,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "42": {
+  "slot": 42,
+  "name": "TRI SPLIT",
+  "fw_theme": 44,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "43": {
+  "slot": 43,
+  "name": "QUAD SPLIT",
+  "fw_theme": 45,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "44": {
+  "slot": 44,
+  "name": "OIL SLICK",
+  "fw_theme": 46,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "45": {
+  "slot": 45,
+  "name": "CANDY BANDS",
+  "fw_theme": 47,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "46": {
+  "slot": 46,
+  "name": "FIRE ICE",
+  "fw_theme": 48,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ },
+ "47": {
+  "slot": 47,
+  "name": "CODE RAIN",
+  "fw_theme": 49,
+  "geom_nonblack_mask_mismatch": 0,
+  "changed_vs_vapor": 3159,
+  "frame_chrome_vs_template": 0
+ }
+}

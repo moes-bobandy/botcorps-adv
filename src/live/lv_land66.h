@@ -17,6 +17,7 @@
 #include <string.h>
 #include <math.h>
 #include "lv_land66_data.h"
+#include "lv_land68_chrome.h"   /* rev6.8: theme-following EXT chrome (pins / leads / chip row) */
 
 #define L66_EW 320
 #define L66_EH 240
@@ -48,17 +49,21 @@ static bool l66_artnt_ok = false;
 static uint16_t *l66_pan = nullptr;     /* [71 * 152] panel as on the glass */
 static uint16_t *l66_pannt = nullptr;   /* [71 * 152] text-free panel */
 static uint16_t *l66_ban = nullptr;     /* [23 * 318] banner interior, 318 wide */
+static uint16_t *l66_chv = nullptr;     /* rev6.8: [L66C_NV] current colour of every theme-dependent EXT chrome px (6.3 KB) */
+static int l66_lead_slot = -1;           /* CONTROLbot slot the face-lead colours were computed for */
 static void *(*l66_alloc)(size_t) = nullptr;
 static bool l66_init(void *(*alloc_fn)(size_t))
 {
     l66_alloc = alloc_fn;
     l66_face = (uint16_t *)alloc_fn(L66_FS * L66_FS * 2); l66_pan = (uint16_t *)alloc_fn(L66_PH * L66_PW * 2);
     l66_pannt = (uint16_t *)alloc_fn(L66_PH * L66_PW * 2); l66_ban = (uint16_t *)alloc_fn(23 * 318 * 2);
-    if (!l66_face || !l66_pan || !l66_pannt || !l66_ban) return false;
+    l66_chv = (uint16_t *)alloc_fn(L66C_NV * 2);
+    if (!l66_face || !l66_pan || !l66_pannt || !l66_ban || !l66_chv) return false;
+    for (int y = 0, v = 0; y < L66_EH; ++y) for (int i = L66C_DROW[y]; i < L66C_DROW[y + 1]; ++i, ++v) l66_chv[v] = L66_TPL[y * L66_EW + L66C_DX[i]];   /* = rev6.6 VAPOR */
     memset(l66_face, 0, L66_FS * L66_FS * 2); memset(l66_pan, 0, L66_PH * L66_PW * 2); memset(l66_pannt, 0, L66_PH * L66_PW * 2); memset(l66_ban, 0, 23 * 318 * 2);
     return true;
 }
-enum { L66_D_FACE = 1, L66_D_PAN = 2, L66_D_BAN = 4 };
+enum { L66_D_FACE = 1, L66_D_PAN = 2, L66_D_BAN = 4, L66_D_TPL = 8 };   /* TPL (rev6.8): themed EXT chrome changed */
 static uint8_t l66_dirty = 0;
 
 struct L66Lab { int16_t sx, sy, w, h, dx, dy; };
@@ -86,6 +91,10 @@ static void l66_port_blit(int x, int y, int w, int h, const uint16_t *px)
             if (a < b && memcmp(d, s + (a - x), (b - a) * 2)) { memcpy(d, s + (a - x), (b - a) * 2); l66_dirty |= L66_D_PAN; }
         }
         if (py >= 1 && py <= 23 && x + w > 1 && x < 239) l66_dirty |= L66_D_BAN;
+        if (py >= 0 && py < 320) for (int i = L66C_SROW[py]; i < L66C_SROW[py + 1]; ++i) {   /* rev6.8: themed chrome sources */
+            const int sx = L66C_SX[i]; if (sx < x || sx >= x + w) continue;
+            const uint16_t v = s[sx - x]; uint16_t &c = l66_chv[L66C_SV[i]]; if (c != v) { c = v; l66_dirty |= L66_D_TPL; }
+        }
     }
 }
 
@@ -239,6 +248,10 @@ static void l66_layout_ctl(void)
         int px, py;
         if (abs(dl - dr) <= 1) px = (DX0 + DX1 + 1 - w) / 2; else if (dl < dr) px = DX0 + dl; else px = DX1 - dr - w + 1;
         if (abs(dt - db) <= 1) py = (DY0 + DY1 + 1 - h) / 2; else if (dt < db) py = DY0 + dt; else py = DY1 - db - h + 1;
+        /* rev6.8b MOCK (Mobandy 2026-12-11 9:23 AM ET: "Bring the texts down so they aren't touching the edge of the button"):
+         * a label whose top sits 1 px under its cell's 2 px top border (dt == 3 in the portrait cell) moves DOWN 2 px, so the gap
+         * to the border is 3 px. x, font, size, colour unchanged. CONTROLbot panel only (this layout). */
+        if (dt == 3) py += 2;
         l66_add_ilab(rx, ry, w, h, px, py);
     }
 }
@@ -265,11 +278,42 @@ static void l66_layout_face(void)
     }
 }
 
+/* rev6.8: face leads = lv_cb_reink role 4 of the selected CONTROLbot theme at x 120 (rev6.2 sampling), the 1 px shade = nearest RGB565
+ * of round(0.62 x ink) in RGB888 (the rev6.7 mock's to565). */
+static uint16_t l66_shade565(uint16_t v)
+{
+    static const uint8_t bits[3] = {5, 6, 5}; const int sh[3] = {11, 5, 0}; uint16_t o = 0;
+    for (int ch = 0; ch < 3; ++ch) {
+        const int n = bits[ch], l = (v >> sh[ch]) & ((1 << n) - 1), e = n == 5 ? (l << 3) | (l >> 2) : (l << 2) | (l >> 4);
+        const int t = l66_round(e * 0.62); int best = 0, bd = 1 << 20;
+        for (int k = 0; k < (1 << n); ++k) { const int ek = n == 5 ? (k << 3) | (k >> 2) : (k << 2) | (k >> 4), dd = ek > t ? ek - t : t - ek; if (dd < bd) { bd = dd; best = k; } }
+        o |= (uint16_t)(best << sh[ch]);
+    }
+    return o;
+}
+static bool l66_leads_update(void)
+{
+    const int slot = lv_cb_slot();
+    if (slot == l66_lead_slot) return false;
+    l66_lead_slot = slot;
+    const int save = lv_cb_g_t; lv_cb_g_t = LV_CB_REINK_T[slot];
+    uint16_t ink[7];
+    for (int k = 0; k < 7; ++k) ink[k] = lv_cb_reink(4, 0, 120, L66C_LEAD_PY[k], 120, L66C_LEAD_PY[k]);
+    lv_cb_g_t = save;
+    bool ch = false;
+    for (int i = 0; i < L66C_NL; ++i) {
+        const uint8_t k = L66C_LK[i]; const uint16_t v = (k & 0x80) ? l66_shade565(ink[k & 7]) : ink[k & 7];
+        if (l66_chv[L66C_LV[i]] != v) { l66_chv[L66C_LV[i]] = v; ch = true; }
+    }
+    return ch;
+}
+
 /* Run once per frame on HOME after the UI drew. Returns the dirty mask it consumed. */
 static uint8_t l66_update(int page, bool settled)
 {
-    const uint8_t d = l66_dirty;
     if (!settled || !l66_face) return 0;
+    if (l66_leads_update()) l66_dirty |= L66_D_TPL;
+    const uint8_t d = l66_dirty;
     l66_dirty = 0;
 #if LV_MOCK_MOGOTCHIBOT
     const bool mog = page == LV_PG_MOGOTCHI;
@@ -288,6 +332,7 @@ static uint8_t l66_update(int page, bool settled)
 static void l66_ext_row(int y, uint16_t *o, int page)
 {
     memcpy(o, &L66_TPL[y * L66_EW], L66_EW * 2);
+    for (int i = L66C_DROW[y]; i < L66C_DROW[y + 1]; ++i) o[L66C_DX[i]] = l66_chv[i];   /* rev6.8: themed chrome */
     if (y >= 1 && y <= 23) memcpy(o + 1, &l66_ban[(y - 1) * 318], 318 * 2);
     if (y < L66_WY || y >= L66_WY + L66_WS) return;
     if (page == LV_PG_CTL) {

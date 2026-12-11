@@ -160,6 +160,7 @@ static void adv_frame_out(void)
         adv_push_int();
         return;
     }
+    if (d & L66_D_TPL) { adv_push_ext_rows(0, L66_EH - 1, 0, L66_EW - 1, page); if (d & L66_D_PAN) adv_push_int(); return; }   /* rev6.8 themed chrome */
     if (d & L66_D_BAN) adv_push_ext_rows(1, 23, 1, 318, page);
     if (d & L66_D_FACE) adv_push_ext_rows(L66_WY, L66_WY + L66_WS - 1, L66_WX, L66_WX + L66_WS - 1, page);
     if (d & L66_D_PAN) adv_push_int();

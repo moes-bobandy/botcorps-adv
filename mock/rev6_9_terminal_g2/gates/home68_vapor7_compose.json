@@ -1,0 +1,60 @@
+{
+ "f00_p0": {
+  "ext_diff565": 0,
+  "ext_raw888": 160,
+  "mock_not565": 160,
+  "raw_only_on_not565": true,
+  "int_diff": 0,
+  "PASS": true
+ },
+ "f00_p1": {
+  "ext_diff565": 0,
+  "ext_raw888": 160,
+  "mock_not565": 160,
+  "raw_only_on_not565": true,
+  "int_diff": 0,
+  "PASS": true
+ },
+ "f00_p2": {
+  "ext_diff565": 0,
+  "ext_raw888": 160,
+  "mock_not565": 160,
+  "raw_only_on_not565": true,
+  "int_diff": 0,
+  "PASS": true
+ },
+ "f00_p3": {
+  "ext_diff565": 0,
+  "ext_raw888": 160,
+  "mock_not565": 160,
+  "raw_only_on_not565": true,
+  "int_diff": 0,
+  "PASS": true
+ },
+ "f00_p4": {
+  "ext_diff565": 0,
+  "ext_raw888": 160,
+  "mock_not565": 160,
+  "raw_only_on_not565": true,
+  "int_diff": 0,
+  "PASS": true
+ },
+ "f00_p5": {
+  "ext_diff565": 0,
+  "ext_raw888": 160,
+  "mock_not565": 160,
+  "raw_only_on_not565": true,
+  "int_diff": 0,
+  "PASS": true
+ },
+ "f00_p6": {
+  "ext_diff565": 0,
+  "ext_raw888": 160,
+  "mock_not565": 160,
+  "raw_only_on_not565": true,
+  "int_diff": 0,
+  "PASS": true
+ },
+ "ALL_PASS": true,
+ "mode": "compose"
+}

@@ -1,0 +1,22 @@
+VAPOR page 0 LOGbot EXT320x240: diff px 0
+VAPOR page 0 LOGbot INT240x135: diff px 0
+VAPOR page 1 BOTpheus EXT320x240: diff px 0
+VAPOR page 1 BOTpheus INT240x135: diff px 0
+VAPOR page 2 GIBSONbot EXT320x240: diff px 0
+VAPOR page 2 GIBSONbot INT240x135: diff px 0
+VAPOR page 3 CONTROLbot EXT320x240: diff px 0
+VAPOR page 3 CONTROLbot INT240x135: diff px 858
+VAPOR page 4 TERMINALbot EXT320x240: diff px 0
+VAPOR page 4 TERMINALbot INT240x135: diff px 0
+VAPOR page 5 HACKbot EXT320x240: diff px 0
+VAPOR page 5 HACKbot INT240x135: diff px 0
+VAPOR page 6 MOGOTCHIbot EXT320x240: diff px 0
+VAPOR page 6 MOGOTCHIbot INT240x135: diff px 0
+EXT CONTROLbot, all 47 live themes: total diff px 0
+after vs rev6.6 frames: LOGbot EXT 0 INT 0
+after vs rev6.6 frames: BOTpheus EXT 0 INT 0
+after vs rev6.6 frames: GIBSONbot EXT 0 INT 0
+after vs rev6.6 frames: CONTROLbot EXT 0 INT 858
+after vs rev6.6 frames: TERMINALbot EXT 0 INT 0
+after vs rev6.6 frames: HACKbot EXT 0 INT 0
+after vs rev6.6 frames: MOGOTCHIbot EXT 0 INT 0

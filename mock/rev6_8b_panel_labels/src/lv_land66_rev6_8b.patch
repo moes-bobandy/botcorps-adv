@@ -1,0 +1,13 @@
+--- /tmp/r67/tree_c/src/live/lv_land66.h	2026-12-10 19:13:11.448832658 -0500
++++ /tmp/r67/tree_b/src/live/lv_land66.h	2026-12-11 09:27:16.106131745 -0500
+@@ -239,6 +239,10 @@
+         int px, py;
+         if (abs(dl - dr) <= 1) px = (DX0 + DX1 + 1 - w) / 2; else if (dl < dr) px = DX0 + dl; else px = DX1 - dr - w + 1;
+         if (abs(dt - db) <= 1) py = (DY0 + DY1 + 1 - h) / 2; else if (dt < db) py = DY0 + dt; else py = DY1 - db - h + 1;
++        /* rev6.8b MOCK (Mobandy 2026-12-11 9:23 AM ET: "Bring the texts down so they aren't touching the edge of the button"):
++         * a label whose top sits 1 px under its cell's 2 px top border (dt == 3 in the portrait cell) moves DOWN 2 px, so the gap
++         * to the border is 3 px. x, font, size, colour unchanged. CONTROLbot panel only (this layout). */
++        if (dt == 3) py += 2;
+         l66_add_ilab(rx, ry, w, h, px, py);
+     }
+ }

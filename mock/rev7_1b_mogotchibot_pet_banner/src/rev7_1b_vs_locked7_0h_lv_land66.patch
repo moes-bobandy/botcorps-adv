@@ -1,0 +1,63 @@
+--- tree70/src/live/lv_land66.h	2026-12-11 09:44:12.000000000 -0500
++++ tree72/src/live/lv_land66.h	2026-12-12 18:48:10.907238608 -0500
+@@ -180,6 +180,7 @@
+ static inline bool l66_pm(int x, int y) { return l66_pan[y * L66_PW + x] != l66_pannt[y * L66_PW + x]; }
+ /* rev6.4 rollout rule (pager bots): each glyph row band = one label, left anchor at round(x0 * 240/152);
+  * LOGbot tab strip (panel y < 12) = three centred cells SCAN | SYS | EX.DATA. */
++static void l66_dspan(const uint8_t *m, int n, int a, int b, int *d0, int *d1);
+ static void l66_layout_pager(int page)
+ {
+     const double SX = (double)L66_IW / L66_PW, SY = (double)L66_IH / L66_PH;
+@@ -194,6 +195,23 @@
+         bool col[L66_PW]; int cmin = L66_PW, cmax = -1;
+         for (int x = 0; x < L66_PW; ++x) { col[x] = false; for (int r = y0; r <= y1; ++r) if (l66_pm(x, r)) { col[x] = true; break; } if (col[x]) { if (x < cmin) cmin = x; cmax = x; } }
+         const int dy = l66_round((y0 + h / 2.0) * SY - h / 2.0);
++#if LV_MOCK_MOGOTCHIBOT
++        if (page == LV_PG_MOGOTCHI && lv_mg_awake) {   /* rev7.1 mock: 2 x 2 control buttons; each label 1:1, centred in its stretched button */
++            for (int k = 0; k < LV_MG_NCHIP; ++k) {
++                const LvRect &R = LV_MG_CHIPR[k];
++                const int cx0 = R.x0 - L66_PX, cx1 = R.x1 - L66_PX, cy0 = R.y0 - L66_PY, cy1 = R.y1 - L66_PY;
++                if (y0 + L66_PY > R.y1 || y1 + L66_PY < R.y0) continue;
++                int a = -1, b = -1; for (int x = cx0; x <= cx1; ++x) if (x >= 0 && x < L66_PW && col[x]) { if (a < 0) a = x; b = x; }
++                if (a < 0) continue;
++                int ty0 = y0, ty1 = y1; if (ty0 < cy0) ty0 = cy0; if (ty1 > cy1) ty1 = cy1;
++                const int w = b - a + 1, hh = ty1 - ty0 + 1;
++                int DX0, DX1, DY0, DY1;
++                l66_dspan(L66_I240, L66_IW, cx0, cx1, &DX0, &DX1); l66_dspan(L66_I135, L66_IH, cy0, cy1, &DY0, &DY1);
++                l66_add_ilab(a, ty0, w, hh, (DX0 + DX1 + 1 - w) / 2, (DY0 + DY1 + 1 - hh) / 2);
++            }
++            continue;
++        }
++#endif
+ #if LV_CYD19_LOGBOT
+         if (page == LV_PG_LOGBOT && y0 + L66_PY < 232) {
+             static const int A[3] = {6, 36, 104}, B[3] = {6 + 4 * 6 - 1, 36 + 3 * 6 - 1, 104 + 7 * 6 - 1};
+@@ -324,7 +342,27 @@
+     if ((d & L66_D_PAN) || (mog && (d & L66_D_FACE))) l66_notext_pass(page, (d & L66_D_PAN) != 0, mog && (d & L66_D_FACE));
+     if (d & L66_D_PAN) { l66_nilab = 0; if (page == LV_PG_CTL) l66_layout_ctl(); else l66_layout_pager(page); }
+     if (d & L66_D_FACE) { if (mog) l66_layout_face(); else l66_nflab = 0; }
+-    if (d & L66_D_BAN) { LvTickCtx c{1, 318}; LvBand B{l66_ban, 1, 1, 318, 23}; lv_scene_ticker(B, &c); }
++#if LV_MOCK_MOGOTCHIBOT
++    /* rev7.1b mock (Mobandy 2026-12-12 6:44 PM): while the MOGOTCHIbot awake screen is up the banner interior (x1-318, y4-20) is the firmware pet LCD banner
++     * (lv_mg_banner_e, 1:1), re-laid out for 318 px; the stripes (y1-3, y21-23) stay the stock banner's. */
++    const bool mg_aw = lv_mg_awake; lv_mg_awake = false;
++#endif
++    if (d & L66_D_BAN) { LvTickCtx c{1, 318}; LvBand B{l66_ban, 1, 1, 318, 23}; lv_scene_ticker(B, &c);
++#if LV_MOCK_MOGOTCHIBOT
++        lv_mg_awake = mg_aw;
++        if (mg_aw && page == LV_PG_MOGOTCHI) {
++            lv_mg_load(); lv_tk_alert = false; lv_cb_tint_colors(lv_theme);
++            const uint32_t t0 = lv_mg_t0;
++            if (getenv("L66_MG_PHASE")) lv_mg_t0 = lv_now - (uint32_t)atoi(getenv("L66_MG_PHASE"));   /* mock: pick the capture point of the firmware's 2.1 s banner loop */
++            lv_mg_banner_e(B, 1, 4, 318, 20);
++            if (getenv("L66_MG_PRINT")) printf("MGBANNER msg='%s' hun=%d lvl=%d\n", lv_mg_line(), lv_mg_hun, lv_mg_lvl);
++            lv_mg_t0 = t0;
++        }
++#endif
++    }
++#if LV_MOCK_MOGOTCHIBOT
++    lv_mg_awake = mg_aw;
++#endif
+     return d;
+ }
+ 

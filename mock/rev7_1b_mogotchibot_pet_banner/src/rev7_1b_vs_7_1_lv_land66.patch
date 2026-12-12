@@ -1,0 +1,29 @@
+--- tree71/src/live/lv_land66.h	2026-12-12 16:42:06.519940539 -0500
++++ tree72/src/live/lv_land66.h	2026-12-12 18:48:10.907238608 -0500
+@@ -343,11 +343,23 @@
+     if (d & L66_D_PAN) { l66_nilab = 0; if (page == LV_PG_CTL) l66_layout_ctl(); else l66_layout_pager(page); }
+     if (d & L66_D_FACE) { if (mog) l66_layout_face(); else l66_nflab = 0; }
+ #if LV_MOCK_MOGOTCHIBOT
+-    /* rev7.1 mock (Mobandy: "the banner shows its normal home behavior"): the awake MOGOTCHIbot LCD banner is not used on the landscape glass; the stock home ticker is drawn
+-     * (its own hungry FEED ME / FEEDING TIME line included), exactly as on the still home page. */
++    /* rev7.1b mock (Mobandy 2026-12-12 6:44 PM): while the MOGOTCHIbot awake screen is up the banner interior (x1-318, y4-20) is the firmware pet LCD banner
++     * (lv_mg_banner_e, 1:1), re-laid out for 318 px; the stripes (y1-3, y21-23) stay the stock banner's. */
+     const bool mg_aw = lv_mg_awake; lv_mg_awake = false;
+ #endif
+-    if (d & L66_D_BAN) { LvTickCtx c{1, 318}; LvBand B{l66_ban, 1, 1, 318, 23}; lv_scene_ticker(B, &c); }
++    if (d & L66_D_BAN) { LvTickCtx c{1, 318}; LvBand B{l66_ban, 1, 1, 318, 23}; lv_scene_ticker(B, &c);
++#if LV_MOCK_MOGOTCHIBOT
++        lv_mg_awake = mg_aw;
++        if (mg_aw && page == LV_PG_MOGOTCHI) {
++            lv_mg_load(); lv_tk_alert = false; lv_cb_tint_colors(lv_theme);
++            const uint32_t t0 = lv_mg_t0;
++            if (getenv("L66_MG_PHASE")) lv_mg_t0 = lv_now - (uint32_t)atoi(getenv("L66_MG_PHASE"));   /* mock: pick the capture point of the firmware's 2.1 s banner loop */
++            lv_mg_banner_e(B, 1, 4, 318, 20);
++            if (getenv("L66_MG_PRINT")) printf("MGBANNER msg='%s' hun=%d lvl=%d\n", lv_mg_line(), lv_mg_hun, lv_mg_lvl);
++            lv_mg_t0 = t0;
++        }
++#endif
++    }
+ #if LV_MOCK_MOGOTCHIBOT
+     lv_mg_awake = mg_aw;
+ #endif

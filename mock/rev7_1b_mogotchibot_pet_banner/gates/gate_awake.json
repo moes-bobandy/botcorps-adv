@@ -1,0 +1,138 @@
+{
+ "s00_01_awake": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s00_02_stats": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s00_03_scanning": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": null,
+  "marquee_text_in_banner": false
+ },
+ "s00_04_scanned": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": null,
+  "marquee_text_in_banner": false
+ },
+ "s00_05_fed": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": null,
+  "marquee_text_in_banner": false
+ },
+ "s00_06_hungry": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s00_07_dead": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s00_08_dead_stats": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s00_09_rehatched": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": null,
+  "marquee_text_in_banner": false
+ },
+ "s27_01_awake": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s27_02_stats": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s27_03_scanning": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": null,
+  "marquee_text_in_banner": false
+ },
+ "s27_04_scanned": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": null,
+  "marquee_text_in_banner": false
+ },
+ "s27_05_fed": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": null,
+  "marquee_text_in_banner": false
+ },
+ "s27_06_hungry": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s27_07_dead": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s27_08_dead_stats": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s27_09_rehatched": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": null,
+  "marquee_text_in_banner": false
+ },
+ "s38_01_awake": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s38_02_stats": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s38_03_scanning": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": null,
+  "marquee_text_in_banner": false
+ },
+ "s38_04_scanned": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": null,
+  "marquee_text_in_banner": false
+ },
+ "s38_05_fed": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": null,
+  "marquee_text_in_banner": false
+ },
+ "s38_06_hungry": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s38_07_dead": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s38_08_dead_stats": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": 0,
+  "marquee_text_in_banner": false
+ },
+ "s38_09_rehatched": {
+  "outside_window_vs_home_p6_px": 0,
+  "banner_vs_still_home_bytes": null,
+  "marquee_text_in_banner": false
+ },
+ "ALL_PASS": true
+}

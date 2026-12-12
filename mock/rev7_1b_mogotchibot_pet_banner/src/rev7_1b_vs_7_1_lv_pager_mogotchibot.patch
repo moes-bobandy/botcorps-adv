@@ -1,0 +1,17 @@
+--- tree71/src/live/pager/lv_pager_mogotchibot.h	2026-12-12 16:41:16.054791013 -0500
++++ tree72/src/live/pager/lv_pager_mogotchibot.h	2026-12-12 18:45:26.402169159 -0500
+@@ -559,7 +559,14 @@
+     const char *msg = lv_mg_line();
+     const int sc = 2, gw = 6 * sc, tw = (int)strlen(msg) * gw, th = 7 * sc;
+     /* appear centered in the banner (same as A/B/C); clip so hearts / DIS stay put as it slides */
++#ifdef LV_LAND66
++    /* rev7.1b mock (Adv landscape EXT banner interior, 17 rows y4-20): the portrait strip is 23 rows (clip y0+2..y1-2 = 19 rows). In 17 rows that clip is 13 rows and cuts the 14 px text,
++     * so the clip margin is 1 row (y0+1..y1-1 = 15 rows). Every other position is the firmware's own x0/x1/y0 offset. */
++    const int mg_m = (y1 - y0 + 1) < 20 ? 1 : 2;
++    const int cx0 = x0 + 30, cy0 = y0 + mg_m, cx1w = x1 - 50, cy1 = y1 - mg_m;
++#else
+     const int cx0 = x0 + 30, cy0 = y0 + 2, cx1w = x1 - 50, cy1 = y1 - 2;
++#endif
+     const int mid_w = cx1w - cx0 + 1; (void)mid_w;
+     const int tx0 = x0 + ((x1 - x0 + 1) - tw) / 2;
+     const int ty = cy0 + ((cy1 - cy0 + 1) - th) / 2;

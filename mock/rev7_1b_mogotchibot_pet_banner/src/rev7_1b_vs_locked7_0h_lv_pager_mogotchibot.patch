@@ -1,0 +1,47 @@
+--- tree70/src/live/pager/lv_pager_mogotchibot.h	2026-12-11 09:44:11.000000000 -0500
++++ tree72/src/live/pager/lv_pager_mogotchibot.h	2026-12-12 18:45:26.402169159 -0500
+@@ -337,11 +337,17 @@
+     return false;
+ }
+ /* STATS pane: only values the pet code already keeps (level, state, hunger, handshakes, APs eaten, APs to the next level). */
++#ifdef LV_LAND66
++/* rev7.1 mock (Adv landscape): STATS text off in the text-free pass so the compositor pastes it back 1:1 (same as the face HUN/HS text). */
++static inline void lv_mg_gl_row(uint16_t *row, int y, int x0, int gy, const char *s, int role, int xlo, int xhi) { if (lv_notext) return; lv_lb_gl_row(row, y, x0, gy, s, role, xlo, xhi); }
++#else
++#define lv_mg_gl_row lv_lb_gl_row
++#endif
+ static void lv_mg_stats_row(uint16_t *row, int y)
+ {
+     if (lv_mg_win_frame(row, y)) return;
+     const int X0 = LV_PG_FX_X0, Y0 = LV_PG_FX_Y0, XL = X0 + 3, XH = X0 + LV_PG_FX_S - 4;
+-    lv_lb_gl_row(row, y, X0 + (LV_PG_FX_S - 8 * 6 + 1) / 2, Y0 + 7, "MOGOTCHI", C17_HOT, XL, XH);
++    lv_mg_gl_row(row, y, X0 + (LV_PG_FX_S - 8 * 6 + 1) / 2, Y0 + 7, "MOGOTCHI", C17_HOT, XL, XH);
+     if (y == Y0 + 18) for (int x = X0 + 6; x < X0 + LV_PG_FX_S - 6; ++x) row[x] = lv_lb_ink(C17_T1, x, y);
+     const char *st = lv_mg_view == LV_MG_DEAD ? "DEAD" : lv_mg_view == LV_MG_HUNGRY ? "HUNGRY" : lv_mg_view == LV_MG_FEED ? "CAUGHT" : "FED";
+     const int to_next = lv_mg_lvl >= 9 ? -1 : 25 - (int)(lv_mg_life_eaten % 25u);
+@@ -355,8 +361,8 @@
+     static const char *const LAB[6] = { "LEVEL", "STATE", "HUNGER", "ATE", "NEXT LV", "HS" };
+     for (int k = 0; k < 6; ++k) {
+         const int gy = Y0 + 24 + k * 13 + (k >= 3 ? 8 : 0);
+-        lv_lb_gl_row(row, y, X0 + 7, gy, LAB[k], C17_MID, XL, XH);
+-        lv_lb_gl_row(row, y, X0 + 7 + 8 * 6, gy, v[k], C17_LEAD, XL, XH);
++        lv_mg_gl_row(row, y, X0 + 7, gy, LAB[k], C17_MID, XL, XH);
++        lv_mg_gl_row(row, y, X0 + 7 + 8 * 6, gy, v[k], C17_LEAD, XL, XH);
+     }
+     lv_mg_bar(row, y, X0 + 7, X0 + LV_PG_FX_S - 8, Y0 + 24 + 2 * 13 + 10, Y0 + 24 + 2 * 13 + 15, lv_mg_hun, lv_mg_ink(C17_HOT, X0 + 20, y), lv_rgb(28, 32, 36), lv_rgb(58, 64, 72));
+ }
+@@ -553,7 +559,14 @@
+     const char *msg = lv_mg_line();
+     const int sc = 2, gw = 6 * sc, tw = (int)strlen(msg) * gw, th = 7 * sc;
+     /* appear centered in the banner (same as A/B/C); clip so hearts / DIS stay put as it slides */
++#ifdef LV_LAND66
++    /* rev7.1b mock (Adv landscape EXT banner interior, 17 rows y4-20): the portrait strip is 23 rows (clip y0+2..y1-2 = 19 rows). In 17 rows that clip is 13 rows and cuts the 14 px text,
++     * so the clip margin is 1 row (y0+1..y1-1 = 15 rows). Every other position is the firmware's own x0/x1/y0 offset. */
++    const int mg_m = (y1 - y0 + 1) < 20 ? 1 : 2;
++    const int cx0 = x0 + 30, cy0 = y0 + mg_m, cx1w = x1 - 50, cy1 = y1 - mg_m;
++#else
+     const int cx0 = x0 + 30, cy0 = y0 + 2, cx1w = x1 - 50, cy1 = y1 - 2;
++#endif
+     const int mid_w = cx1w - cx0 + 1; (void)mid_w;
+     const int tx0 = x0 + ((x1 - x0 + 1) - tw) / 2;
+     const int ty = cy0 + ((cy1 - cy0 + 1) - th) / 2;

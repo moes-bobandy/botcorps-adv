@@ -1,0 +1,327 @@
+{
+ "f00_awake": {
+  "left": [
+   0,
+   90
+  ],
+  "right": [
+   0,
+   44
+  ],
+  "message": [
+   0,
+   320,
+   [
+    84,
+    5,
+    70,
+    14
+   ]
+  ],
+  "message_rows_portrait_vs_land": [
+   5,
+   18,
+   5,
+   18
+  ],
+  "pass": true
+ },
+ "f00_scanning": {
+  "left": [
+   0,
+   90
+  ],
+  "right": [
+   0,
+   44
+  ],
+  "message": [
+   0,
+   320,
+   [
+    84,
+    5,
+    70,
+    14
+   ]
+  ],
+  "message_rows_portrait_vs_land": [
+   5,
+   18,
+   5,
+   18
+  ],
+  "pass": true
+ },
+ "f00_hungry": {
+  "left": [
+   0,
+   84
+  ],
+  "right": [
+   0,
+   44
+  ],
+  "message": [
+   0,
+   528,
+   [
+    66,
+    5,
+    106,
+    14
+   ]
+  ],
+  "message_rows_portrait_vs_land": [
+   5,
+   18,
+   5,
+   18
+  ],
+  "pass": true
+ },
+ "f00_dead": {
+  "left": [
+   0,
+   72
+  ],
+  "right": [
+   0,
+   44
+  ],
+  "message": [
+   0,
+   616,
+   [
+    54,
+    5,
+    130,
+    14
+   ]
+  ],
+  "message_rows_portrait_vs_land": [
+   5,
+   18,
+   5,
+   18
+  ],
+  "pass": true
+ },
+ "f27_awake": {
+  "left": [
+   0,
+   90
+  ],
+  "right": [
+   0,
+   44
+  ],
+  "message": [
+   0,
+   320,
+   [
+    84,
+    5,
+    70,
+    14
+   ]
+  ],
+  "message_rows_portrait_vs_land": [
+   5,
+   18,
+   5,
+   18
+  ],
+  "pass": true
+ },
+ "f27_scanning": {
+  "left": [
+   0,
+   90
+  ],
+  "right": [
+   0,
+   44
+  ],
+  "message": [
+   0,
+   320,
+   [
+    84,
+    5,
+    70,
+    14
+   ]
+  ],
+  "message_rows_portrait_vs_land": [
+   5,
+   18,
+   5,
+   18
+  ],
+  "pass": true
+ },
+ "f27_hungry": {
+  "left": [
+   0,
+   84
+  ],
+  "right": [
+   0,
+   44
+  ],
+  "message": [
+   0,
+   528,
+   [
+    66,
+    5,
+    106,
+    14
+   ]
+  ],
+  "message_rows_portrait_vs_land": [
+   5,
+   18,
+   5,
+   18
+  ],
+  "pass": true
+ },
+ "f27_dead": {
+  "left": [
+   0,
+   72
+  ],
+  "right": [
+   0,
+   44
+  ],
+  "message": [
+   0,
+   616,
+   [
+    54,
+    5,
+    130,
+    14
+   ]
+  ],
+  "message_rows_portrait_vs_land": [
+   5,
+   18,
+   5,
+   18
+  ],
+  "pass": true
+ },
+ "f38_awake": {
+  "left": [
+   0,
+   90
+  ],
+  "right": [
+   0,
+   44
+  ],
+  "message": [
+   0,
+   320,
+   [
+    84,
+    5,
+    70,
+    14
+   ]
+  ],
+  "message_rows_portrait_vs_land": [
+   5,
+   18,
+   5,
+   18
+  ],
+  "pass": true
+ },
+ "f38_scanning": {
+  "left": [
+   0,
+   90
+  ],
+  "right": [
+   0,
+   44
+  ],
+  "message": [
+   0,
+   320,
+   [
+    84,
+    5,
+    70,
+    14
+   ]
+  ],
+  "message_rows_portrait_vs_land": [
+   5,
+   18,
+   5,
+   18
+  ],
+  "pass": true
+ },
+ "f38_hungry": {
+  "left": [
+   0,
+   84
+  ],
+  "right": [
+   0,
+   44
+  ],
+  "message": [
+   0,
+   528,
+   [
+    66,
+    5,
+    106,
+    14
+   ]
+  ],
+  "message_rows_portrait_vs_land": [
+   5,
+   18,
+   5,
+   18
+  ],
+  "pass": true
+ },
+ "f38_dead": {
+  "left": [
+   0,
+   72
+  ],
+  "right": [
+   0,
+   44
+  ],
+  "message": [
+   0,
+   616,
+   [
+    54,
+    5,
+    130,
+    14
+   ]
+  ],
+  "message_rows_portrait_vs_land": [
+   5,
+   18,
+   5,
+   18
+  ],
+  "pass": true
+ },
+ "ALL_PASS": true
+}

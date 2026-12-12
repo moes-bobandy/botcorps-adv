@@ -1,0 +1,246 @@
+{
+ "s00_all": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1186,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 576
+ },
+ "s00_wifi": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1216,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 604
+ },
+ "s00_ble": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1215,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 601
+ },
+ "s00_sys": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1207,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 590
+ },
+ "s00_pause": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1203,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 592
+ },
+ "s00_clear": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1216,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 601
+ },
+ "s00_save_ok": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1210,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 590
+ },
+ "s00_save_empty": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1213,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 596
+ },
+ "s00_save_sderr": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1189,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 566
+ },
+ "s00_home": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 0,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "home_full_ext_px_vs_rev70": 0
+ },
+ "s27_all": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1185,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 576
+ },
+ "s27_wifi": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1215,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 604
+ },
+ "s27_ble": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1214,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 601
+ },
+ "s27_sys": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1206,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 590
+ },
+ "s27_pause": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1202,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 592
+ },
+ "s27_clear": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1215,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 601
+ },
+ "s27_save_ok": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1209,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 590
+ },
+ "s27_save_empty": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1212,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 596
+ },
+ "s27_save_sderr": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1188,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 566
+ },
+ "s27_home": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 0,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "home_full_ext_px_vs_rev70": 0
+ },
+ "s38_all": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1186,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 576
+ },
+ "s38_wifi": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1216,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 604
+ },
+ "s38_ble": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1215,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 601
+ },
+ "s38_sys": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1207,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 590
+ },
+ "s38_pause": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1203,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 592
+ },
+ "s38_clear": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1216,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 601
+ },
+ "s38_save_ok": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1210,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 590
+ },
+ "s38_save_empty": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1213,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 596
+ },
+ "s38_save_sderr": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 1189,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "readout_px_mismatch_vs_cyd_cells(glyph/divider must equal, fill -> banner bg)": 0,
+  "readout_ink_px": 566
+ },
+ "s38_home": {
+  "ext_outside_banner_interior_px_vs_rev70": 0,
+  "ext_inside_banner_interior_changed_px": 0,
+  "art_box_px_vs_rev70": 0,
+  "int_px_vs_rev70": 0,
+  "home_full_ext_px_vs_rev70": 0
+ },
+ "totals": {
+  "outside_interior": 0,
+  "art_box": 0,
+  "int": 0,
+  "home_full_ext": 0,
+  "readout_mismatch": 0
+ }
+}

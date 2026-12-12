@@ -1,0 +1,176 @@
+{
+ "s00_home": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK ilab=8"
+ ],
+ "s00_all": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s00_wifi": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s00_ble": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s00_sys": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s00_pause": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s00_clear": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s00_save_ok": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s00_save_empty": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s00_save_sderr": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s27_home": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK ilab=8"
+ ],
+ "s27_all": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s27_wifi": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s27_ble": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s27_sys": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s27_pause": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s27_clear": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s27_save_ok": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s27_save_empty": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s27_save_sderr": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s38_home": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK ilab=8"
+ ],
+ "s38_all": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s38_wifi": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s38_ble": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s38_sys": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s38_pause": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s38_clear": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s38_save_ok": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s38_save_empty": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ],
+ "s38_save_sderr": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK readout interior x1..318 y4..20 (318x17) cells x74..245 y4..20 rows 3..19 of the cells (label+value)",
+  "LOGMOCK ilab=7"
+ ]
+}

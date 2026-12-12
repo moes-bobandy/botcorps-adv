@@ -1,0 +1,428 @@
+{
+ "s00_01_awake": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=7 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=22 tint=1 msg='NO THREATS - TAP SCAN' off=266 now=6000"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s00_02_stats": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=6000 tap 158,239 -> mg-stats (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=7 ilab=4 flab=7 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=22 tint=1 msg='NO THREATS - TAP SCAN' off=346 now=7200"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s00_03_scanning": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=6000 tap 83,239 -> mg-scan (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=7 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=22 tint=1 msg='SCANNING WIFI...' off=18 now=6300"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s00_04_scanned": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=6000 tap 83,239 -> mg-scan (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=7 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=22 tint=1 msg='SCAN DONE: 9 WIFI  0 BLE' off=160 now=9600"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s00_05_fed": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=6000 tap 83,239 -> mg-scan (scr=2 seg=-1)",
+   "t=9600 tap 83,271 -> mg-feed (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=7 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=22 tint=1 msg='SCAN DONE: 9 WIFI  0 BLE' off=240 now=10800"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s00_06_hungry": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=7 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=22 tint=1 msg='NO THREATS - TAP SCAN' off=272 now=196090"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s00_07_dead": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=7 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=22 tint=1 msg='NO THREATS - TAP SCAN' off=272 now=406090"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s00_08_dead_stats": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=406090 tap 158,239 -> mg-stats (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=7 ilab=4 flab=7 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=22 tint=1 msg='NO THREATS - TAP SCAN' off=352 now=407290"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s00_09_rehatched": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=406090 tap 158,271 -> mg-hatch (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=7 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=22 tint=1 msg='NO THREATS - TAP SCAN' off=392 now=407890"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s27_01_awake": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=29 tint=1 msg='NO THREATS - TAP SCAN' off=266 now=6000"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s27_02_stats": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=6000 tap 158,239 -> mg-stats (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=7 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=29 tint=1 msg='NO THREATS - TAP SCAN' off=346 now=7200"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s27_03_scanning": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=6000 tap 83,239 -> mg-scan (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=29 tint=1 msg='SCANNING WIFI...' off=18 now=6300"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s27_04_scanned": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=6000 tap 83,239 -> mg-scan (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=29 tint=1 msg='SCAN DONE: 9 WIFI  0 BLE' off=160 now=9600"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s27_05_fed": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=6000 tap 83,239 -> mg-scan (scr=2 seg=-1)",
+   "t=9600 tap 83,271 -> mg-feed (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=29 tint=1 msg='SCAN DONE: 9 WIFI  0 BLE' off=240 now=10800"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s27_06_hungry": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=29 tint=1 msg='NO THREATS - TAP SCAN' off=272 now=196090"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s27_07_dead": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=29 tint=1 msg='NO THREATS - TAP SCAN' off=272 now=406090"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s27_08_dead_stats": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=406090 tap 158,239 -> mg-stats (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=7 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=29 tint=1 msg='NO THREATS - TAP SCAN' off=352 now=407290"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s27_09_rehatched": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=406090 tap 158,271 -> mg-hatch (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=29 tint=1 msg='NO THREATS - TAP SCAN' off=392 now=407890"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s38_01_awake": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=40 tint=1 msg='NO THREATS - TAP SCAN' off=266 now=6000"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s38_02_stats": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=6000 tap 158,239 -> mg-stats (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=7 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=40 tint=1 msg='NO THREATS - TAP SCAN' off=346 now=7200"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s38_03_scanning": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=6000 tap 83,239 -> mg-scan (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=40 tint=1 msg='SCANNING WIFI...' off=18 now=6300"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s38_04_scanned": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=6000 tap 83,239 -> mg-scan (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=40 tint=1 msg='SCAN DONE: 9 WIFI  0 BLE' off=160 now=9600"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s38_05_fed": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=6000 tap 83,239 -> mg-scan (scr=2 seg=-1)",
+   "t=9600 tap 83,271 -> mg-feed (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=40 tint=1 msg='SCAN DONE: 9 WIFI  0 BLE' off=240 now=10800"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s38_06_hungry": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=40 tint=1 msg='NO THREATS - TAP SCAN' off=272 now=196090"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s38_07_dead": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=40 tint=1 msg='NO THREATS - TAP SCAN' off=272 now=406090"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s38_08_dead_stats": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=406090 tap 158,239 -> mg-stats (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=7 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=40 tint=1 msg='NO THREATS - TAP SCAN' off=352 now=407290"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ },
+ "s38_09_rehatched": {
+  "taps": [
+   "t=4200 tap 120,145 -> pager-mogotchibot-wake (scr=2 seg=-1)",
+   "t=406090 tap 158,271 -> mg-hatch (scr=2 seg=-1)"
+  ],
+  "gate": [
+   "GATE66 page=6 dirty=15 ilab=4 flab=2 cbtxt=0 artnt=1 rerender_diff_vs_glass=0"
+  ],
+  "banner": [
+   "GATE66 rc=0 scr=2 page=6 theme=40 tint=1 msg='NO THREATS - TAP SCAN' off=392 now=407890"
+  ],
+  "rc": [
+   0,
+   0
+  ]
+ }
+}

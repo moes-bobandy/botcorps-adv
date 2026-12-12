@@ -1,0 +1,148 @@
+{
+ "s00_all": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6341,
+  "int_px_vs_rev70": 0
+ },
+ "s00_wifi": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6314,
+  "int_px_vs_rev70": 0
+ },
+ "s00_ble": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6495,
+  "int_px_vs_rev70": 0
+ },
+ "s00_sys": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 4941,
+  "int_px_vs_rev70": 0
+ },
+ "s00_pause": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6341,
+  "int_px_vs_rev70": 0
+ },
+ "s00_clear": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 3391,
+  "int_px_vs_rev70": 0
+ },
+ "s00_save_ok": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6321,
+  "int_px_vs_rev70": 0
+ },
+ "s00_save_empty": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 3391,
+  "int_px_vs_rev70": 0
+ },
+ "s00_save_sderr": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6178,
+  "int_px_vs_rev70": 0
+ },
+ "s00_home_extA_bytes_vs_rev70": 0,
+ "s00_home_int_bytes_vs_rev70": 0,
+ "s27_all": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6270,
+  "int_px_vs_rev70": 0
+ },
+ "s27_wifi": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6244,
+  "int_px_vs_rev70": 0
+ },
+ "s27_ble": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6424,
+  "int_px_vs_rev70": 0
+ },
+ "s27_sys": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 4870,
+  "int_px_vs_rev70": 0
+ },
+ "s27_pause": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6270,
+  "int_px_vs_rev70": 0
+ },
+ "s27_clear": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 3393,
+  "int_px_vs_rev70": 0
+ },
+ "s27_save_ok": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6244,
+  "int_px_vs_rev70": 0
+ },
+ "s27_save_empty": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 3393,
+  "int_px_vs_rev70": 0
+ },
+ "s27_save_sderr": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6180,
+  "int_px_vs_rev70": 0
+ },
+ "s27_home_extA_bytes_vs_rev70": 0,
+ "s27_home_int_bytes_vs_rev70": 0,
+ "s38_all": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6342,
+  "int_px_vs_rev70": 0
+ },
+ "s38_wifi": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6315,
+  "int_px_vs_rev70": 0
+ },
+ "s38_ble": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6495,
+  "int_px_vs_rev70": 0
+ },
+ "s38_sys": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 4943,
+  "int_px_vs_rev70": 0
+ },
+ "s38_pause": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6342,
+  "int_px_vs_rev70": 0
+ },
+ "s38_clear": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 3393,
+  "int_px_vs_rev70": 0
+ },
+ "s38_save_ok": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6323,
+  "int_px_vs_rev70": 0
+ },
+ "s38_save_empty": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 3393,
+  "int_px_vs_rev70": 0
+ },
+ "s38_save_sderr": {
+  "ext_outside_art_box_px_vs_rev70": 0,
+  "ext_inside_art_box_changed_px": 6178,
+  "int_px_vs_rev70": 0
+ },
+ "s38_home_extA_bytes_vs_rev70": 0,
+ "s38_home_int_bytes_vs_rev70": 0,
+ "totals": {
+  "outside": 0,
+  "inside": 148725,
+  "int": 0
+ }
+}

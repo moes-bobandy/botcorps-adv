@@ -1,0 +1,829 @@
+{
+ "frames": {
+  "c00_all_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_all_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_all_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_all_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_wifi_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_wifi_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_wifi_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_wifi_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_ble_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_ble_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_ble_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_ble_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_sys_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_sys_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_sys_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_sys_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_pause_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_pause_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_pause_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_pause_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_clear_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_clear_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_clear_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_clear_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_save_ok_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_save_ok_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_save_ok_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_save_ok_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_save_empty_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_save_empty_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_save_empty_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_save_empty_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_save_sderr_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_save_sderr_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_save_sderr_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_save_sderr_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_home_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_home_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_home_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c00_home_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "a00_deauth_o000": {
+   "int_vs_rev70g": 0,
+   "ext_vs_rev70g": 0
+  },
+  "h00_deauth_o000": {
+   "home_ref_ext_vs_rev70g": 0
+  },
+  "a00_deauth_o160": {
+   "int_vs_rev70g": 0,
+   "ext_vs_rev70g": 0
+  },
+  "h00_deauth_o160": {
+   "home_ref_ext_vs_rev70g": 0
+  },
+  "a00_deauth_o330": {
+   "int_vs_rev70g": 0,
+   "ext_vs_rev70g": 0
+  },
+  "h00_deauth_o330": {
+   "home_ref_ext_vs_rev70g": 0
+  },
+  "a00_deauth_o500": {
+   "int_vs_rev70g": 0,
+   "ext_vs_rev70g": 0
+  },
+  "h00_deauth_o500": {
+   "home_ref_ext_vs_rev70g": 0
+  },
+  "a00_flock_o000": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 0,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h00_flock_o000": {},
+  "a00_flock_o160": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 832,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h00_flock_o160": {},
+  "a00_flock_o330": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 1616,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h00_flock_o330": {},
+  "a00_flock_o500": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 1588,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h00_flock_o500": {},
+  "a00_drone_o000": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 0,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h00_drone_o000": {},
+  "a00_drone_o160": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 852,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h00_drone_o160": {},
+  "a00_drone_o330": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 1496,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h00_drone_o330": {},
+  "a00_drone_o500": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 1312,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h00_drone_o500": {},
+  "a00_hack_o000": {
+   "int_vs_rev70g": 0,
+   "former_hack_vs_clear_marquee_same_offset": 0,
+   "info_former_hack_changed_vs_rev70g_hack_alert": 7314
+  },
+  "a00_hack_o160": {
+   "int_vs_rev70g": 0,
+   "former_hack_vs_clear_marquee_same_offset": 0,
+   "info_former_hack_changed_vs_rev70g_hack_alert": 7314
+  },
+  "a00_hack_o330": {
+   "int_vs_rev70g": 0,
+   "former_hack_vs_clear_marquee_same_offset": 0,
+   "info_former_hack_changed_vs_rev70g_hack_alert": 7314
+  },
+  "a00_hack_o500": {
+   "int_vs_rev70g": 0,
+   "former_hack_vs_clear_marquee_same_offset": 0,
+   "info_former_hack_changed_vs_rev70g_hack_alert": 7314
+  },
+  "c27_all_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_all_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_all_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_all_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_wifi_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_wifi_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_wifi_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_wifi_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_ble_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_ble_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_ble_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_ble_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_sys_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_sys_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_sys_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_sys_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_pause_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_pause_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_pause_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_pause_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_clear_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_clear_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_clear_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_clear_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_save_ok_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_save_ok_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_save_ok_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_save_ok_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_save_empty_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_save_empty_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_save_empty_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_save_empty_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_save_sderr_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_save_sderr_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_save_sderr_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_save_sderr_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_home_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_home_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_home_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c27_home_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "a27_deauth_o000": {
+   "int_vs_rev70g": 0,
+   "ext_vs_rev70g": 0
+  },
+  "h27_deauth_o000": {
+   "home_ref_ext_vs_rev70g": 0
+  },
+  "a27_deauth_o160": {
+   "int_vs_rev70g": 0,
+   "ext_vs_rev70g": 0
+  },
+  "h27_deauth_o160": {
+   "home_ref_ext_vs_rev70g": 0
+  },
+  "a27_deauth_o330": {
+   "int_vs_rev70g": 0,
+   "ext_vs_rev70g": 0
+  },
+  "h27_deauth_o330": {
+   "home_ref_ext_vs_rev70g": 0
+  },
+  "a27_deauth_o500": {
+   "int_vs_rev70g": 0,
+   "ext_vs_rev70g": 0
+  },
+  "h27_deauth_o500": {
+   "home_ref_ext_vs_rev70g": 0
+  },
+  "a27_flock_o000": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 0,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h27_flock_o000": {},
+  "a27_flock_o160": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 832,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h27_flock_o160": {},
+  "a27_flock_o330": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 1616,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h27_flock_o330": {},
+  "a27_flock_o500": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 1588,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h27_flock_o500": {},
+  "a27_drone_o000": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 0,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h27_drone_o000": {},
+  "a27_drone_o160": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 852,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h27_drone_o160": {},
+  "a27_drone_o330": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 1496,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h27_drone_o330": {},
+  "a27_drone_o500": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 1312,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h27_drone_o500": {},
+  "a27_hack_o000": {
+   "int_vs_rev70g": 0,
+   "former_hack_vs_clear_marquee_same_offset": 0,
+   "info_former_hack_changed_vs_rev70g_hack_alert": 7314
+  },
+  "a27_hack_o160": {
+   "int_vs_rev70g": 0,
+   "former_hack_vs_clear_marquee_same_offset": 0,
+   "info_former_hack_changed_vs_rev70g_hack_alert": 7314
+  },
+  "a27_hack_o330": {
+   "int_vs_rev70g": 0,
+   "former_hack_vs_clear_marquee_same_offset": 0,
+   "info_former_hack_changed_vs_rev70g_hack_alert": 7314
+  },
+  "a27_hack_o500": {
+   "int_vs_rev70g": 0,
+   "former_hack_vs_clear_marquee_same_offset": 0,
+   "info_former_hack_changed_vs_rev70g_hack_alert": 7314
+  },
+  "c38_all_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_all_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_all_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_all_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_wifi_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_wifi_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_wifi_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_wifi_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_ble_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_ble_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_ble_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_ble_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_sys_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_sys_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_sys_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_sys_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_pause_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_pause_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_pause_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_pause_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_clear_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_clear_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_clear_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_clear_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_save_ok_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_save_ok_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_save_ok_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_save_ok_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_save_empty_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_save_empty_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_save_empty_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_save_empty_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_save_sderr_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_save_sderr_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_save_sderr_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_save_sderr_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_home_o000": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_home_o160": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_home_o330": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "c38_home_o500": {
+   "ext_vs_rev70g": 0,
+   "int_vs_rev70g": 0
+  },
+  "a38_deauth_o000": {
+   "int_vs_rev70g": 0,
+   "ext_vs_rev70g": 0
+  },
+  "h38_deauth_o000": {
+   "home_ref_ext_vs_rev70g": 0
+  },
+  "a38_deauth_o160": {
+   "int_vs_rev70g": 0,
+   "ext_vs_rev70g": 0
+  },
+  "h38_deauth_o160": {
+   "home_ref_ext_vs_rev70g": 0
+  },
+  "a38_deauth_o330": {
+   "int_vs_rev70g": 0,
+   "ext_vs_rev70g": 0
+  },
+  "h38_deauth_o330": {
+   "home_ref_ext_vs_rev70g": 0
+  },
+  "a38_deauth_o500": {
+   "int_vs_rev70g": 0,
+   "ext_vs_rev70g": 0
+  },
+  "h38_deauth_o500": {
+   "home_ref_ext_vs_rev70g": 0
+  },
+  "a38_flock_o000": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 0,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h38_flock_o000": {},
+  "a38_flock_o160": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 832,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h38_flock_o160": {},
+  "a38_flock_o330": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 1616,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h38_flock_o330": {},
+  "a38_flock_o500": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 1588,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h38_flock_o500": {},
+  "a38_drone_o000": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 0,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h38_drone_o000": {},
+  "a38_drone_o160": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 852,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h38_drone_o160": {},
+  "a38_drone_o330": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 1496,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h38_drone_o330": {},
+  "a38_drone_o500": {
+   "int_vs_rev70g": 0,
+   "outside_interior_vs_rev70g": 0,
+   "info_inside_interior_changed_vs_rev70g": 1312,
+   "interior_bg_changed": 0,
+   "banner_vs_home_alert_same_type": 0
+  },
+  "h38_drone_o500": {},
+  "a38_hack_o000": {
+   "int_vs_rev70g": 0,
+   "former_hack_vs_clear_marquee_same_offset": 0,
+   "info_former_hack_changed_vs_rev70g_hack_alert": 7314
+  },
+  "a38_hack_o160": {
+   "int_vs_rev70g": 0,
+   "former_hack_vs_clear_marquee_same_offset": 0,
+   "info_former_hack_changed_vs_rev70g_hack_alert": 7314
+  },
+  "a38_hack_o330": {
+   "int_vs_rev70g": 0,
+   "former_hack_vs_clear_marquee_same_offset": 0,
+   "info_former_hack_changed_vs_rev70g_hack_alert": 7314
+  },
+  "a38_hack_o500": {
+   "int_vs_rev70g": 0,
+   "former_hack_vs_clear_marquee_same_offset": 0,
+   "info_former_hack_changed_vs_rev70g_hack_alert": 7314
+  }
+ },
+ "max": {
+  "ext_vs_rev70g": 0,
+  "int_vs_rev70g": 0,
+  "home_ref_ext_vs_rev70g": 0,
+  "outside_interior_vs_rev70g": 0,
+  "interior_bg_changed": 0,
+  "banner_vs_home_alert_same_type": 0,
+  "former_hack_vs_clear_marquee_same_offset": 0
+ }
+}

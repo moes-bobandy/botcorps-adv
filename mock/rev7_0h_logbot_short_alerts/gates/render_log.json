@@ -1,0 +1,1286 @@
+{
+ "c00_all_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_all_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_all_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_all_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_wifi_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_wifi_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_wifi_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_wifi_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_ble_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_ble_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_ble_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_ble_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_sys_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_sys_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_sys_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_sys_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_pause_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=50400",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_pause_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=50400",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_pause_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=50400",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_pause_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=50400",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_clear_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_clear_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_clear_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_clear_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_save_ok_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_save_ok_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_save_ok_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_save_ok_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_save_empty_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42000",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_save_empty_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42000",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_save_empty_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42000",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_save_empty_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42000",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_save_sderr_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=0 w=552 loop_px=872 msg='NO THREATS - TAP SCAN   SD NONE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_save_sderr_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=160 w=552 loop_px=872 msg='NO THREATS - TAP SCAN   SD NONE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_save_sderr_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=330 w=552 loop_px=872 msg='NO THREATS - TAP SCAN   SD NONE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_save_sderr_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=500 w=552 loop_px=872 msg='NO THREATS - TAP SCAN   SD NONE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c00_home_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK marquee sub=0 off=0 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=14400",
+  "LOGMOCK ilab=8"
+ ],
+ "c00_home_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK marquee sub=0 off=160 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=14400",
+  "LOGMOCK ilab=8"
+ ],
+ "c00_home_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK marquee sub=0 off=330 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=14400",
+  "LOGMOCK ilab=8"
+ ],
+ "c00_home_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK marquee sub=0 off=500 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=14400",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_deauth_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK alert mode=deauth sub=1 tint=0 off=0 now=41400 flash=0 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_deauth_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK alert mode=homealert:deauth sub=0 tint=1 off=0 now=9480 flash=1 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_deauth_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK alert mode=deauth sub=1 tint=0 off=160 now=41400 flash=0 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_deauth_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK alert mode=homealert:deauth sub=0 tint=1 off=160 now=9480 flash=1 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_deauth_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK alert mode=deauth sub=1 tint=0 off=330 now=41400 flash=0 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_deauth_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK alert mode=homealert:deauth sub=0 tint=1 off=330 now=9480 flash=1 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_deauth_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK alert mode=deauth sub=1 tint=0 off=500 now=41400 flash=0 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_deauth_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK alert mode=homealert:deauth sub=0 tint=1 off=500 now=9480 flash=1 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_flock_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=flock sub=1 tint=0 off=0 now=41400 flash=0 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_flock_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:flock sub=0 tint=1 off=0 now=9480 flash=1 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_flock_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=flock sub=1 tint=0 off=160 now=41400 flash=0 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_flock_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:flock sub=0 tint=1 off=160 now=9480 flash=1 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_flock_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=flock sub=1 tint=0 off=330 now=41400 flash=0 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_flock_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:flock sub=0 tint=1 off=330 now=9480 flash=1 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_flock_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=flock sub=1 tint=0 off=500 now=41400 flash=0 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_flock_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:flock sub=0 tint=1 off=500 now=9480 flash=1 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_drone_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=drone sub=1 tint=0 off=0 now=41400 flash=0 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_drone_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:drone sub=0 tint=1 off=0 now=9480 flash=1 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_drone_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=drone sub=1 tint=0 off=160 now=41400 flash=0 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_drone_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:drone sub=0 tint=1 off=160 now=9480 flash=1 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_drone_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=drone sub=1 tint=0 off=330 now=41400 flash=0 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_drone_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:drone sub=0 tint=1 off=330 now=9480 flash=1 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_drone_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=drone sub=1 tint=0 off=500 now=41400 flash=0 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_drone_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:drone sub=0 tint=1 off=500 now=9480 flash=1 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_hack_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_hack_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK marquee sub=0 off=0 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=9480",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_hack_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_hack_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK marquee sub=0 off=160 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=9480",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_hack_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_hack_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK marquee sub=0 off=330 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=9480",
+  "LOGMOCK ilab=8"
+ ],
+ "a00_hack_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "h00_hack_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=22 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK marquee sub=0 off=500 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=9480",
+  "LOGMOCK ilab=8"
+ ],
+ "c27_all_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_all_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_all_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_all_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_wifi_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_wifi_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_wifi_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_wifi_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_ble_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_ble_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_ble_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_ble_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_sys_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_sys_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_sys_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_sys_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_pause_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=50400",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_pause_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=50400",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_pause_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=50400",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_pause_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=50400",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_clear_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_clear_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_clear_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_clear_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_save_ok_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_save_ok_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_save_ok_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_save_ok_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_save_empty_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42000",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_save_empty_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42000",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_save_empty_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42000",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_save_empty_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42000",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_save_sderr_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=0 w=552 loop_px=872 msg='NO THREATS - TAP SCAN   SD NONE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_save_sderr_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=160 w=552 loop_px=872 msg='NO THREATS - TAP SCAN   SD NONE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_save_sderr_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=330 w=552 loop_px=872 msg='NO THREATS - TAP SCAN   SD NONE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_save_sderr_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=500 w=552 loop_px=872 msg='NO THREATS - TAP SCAN   SD NONE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c27_home_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK marquee sub=0 off=0 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=14400",
+  "LOGMOCK ilab=8"
+ ],
+ "c27_home_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK marquee sub=0 off=160 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=14400",
+  "LOGMOCK ilab=8"
+ ],
+ "c27_home_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK marquee sub=0 off=330 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=14400",
+  "LOGMOCK ilab=8"
+ ],
+ "c27_home_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK marquee sub=0 off=500 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=14400",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_deauth_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK alert mode=deauth sub=1 tint=0 off=0 now=41400 flash=0 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_deauth_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK alert mode=homealert:deauth sub=0 tint=1 off=0 now=9480 flash=1 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_deauth_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK alert mode=deauth sub=1 tint=0 off=160 now=41400 flash=0 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_deauth_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK alert mode=homealert:deauth sub=0 tint=1 off=160 now=9480 flash=1 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_deauth_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK alert mode=deauth sub=1 tint=0 off=330 now=41400 flash=0 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_deauth_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK alert mode=homealert:deauth sub=0 tint=1 off=330 now=9480 flash=1 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_deauth_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK alert mode=deauth sub=1 tint=0 off=500 now=41400 flash=0 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_deauth_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK alert mode=homealert:deauth sub=0 tint=1 off=500 now=9480 flash=1 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_flock_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=flock sub=1 tint=0 off=0 now=41400 flash=0 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_flock_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:flock sub=0 tint=1 off=0 now=9480 flash=1 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_flock_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=flock sub=1 tint=0 off=160 now=41400 flash=0 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_flock_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:flock sub=0 tint=1 off=160 now=9480 flash=1 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_flock_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=flock sub=1 tint=0 off=330 now=41400 flash=0 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_flock_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:flock sub=0 tint=1 off=330 now=9480 flash=1 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_flock_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=flock sub=1 tint=0 off=500 now=41400 flash=0 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_flock_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:flock sub=0 tint=1 off=500 now=9480 flash=1 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_drone_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=drone sub=1 tint=0 off=0 now=41400 flash=0 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_drone_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:drone sub=0 tint=1 off=0 now=9480 flash=1 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_drone_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=drone sub=1 tint=0 off=160 now=41400 flash=0 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_drone_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:drone sub=0 tint=1 off=160 now=9480 flash=1 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_drone_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=drone sub=1 tint=0 off=330 now=41400 flash=0 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_drone_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:drone sub=0 tint=1 off=330 now=9480 flash=1 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_drone_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=drone sub=1 tint=0 off=500 now=41400 flash=0 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_drone_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:drone sub=0 tint=1 off=500 now=9480 flash=1 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_hack_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_hack_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK marquee sub=0 off=0 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=9480",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_hack_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_hack_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK marquee sub=0 off=160 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=9480",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_hack_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_hack_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK marquee sub=0 off=330 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=9480",
+  "LOGMOCK ilab=8"
+ ],
+ "a27_hack_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "h27_hack_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=29 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK marquee sub=0 off=500 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=9480",
+  "LOGMOCK ilab=8"
+ ],
+ "c38_all_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_all_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_all_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_all_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_wifi_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_wifi_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_wifi_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_wifi_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=1 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=8 B=22 CYD=6",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_ble_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_ble_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_ble_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_ble_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=2 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=11",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_sys_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_sys_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_sys_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_sys_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=3 paused=0 from=0 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=3 B=3 CYD=3",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_pause_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=50400",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_pause_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=50400",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_pause_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=50400",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_pause_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=1 from=0 seq=152 now=50400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=50400",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_clear_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_clear_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_clear_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_clear_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42300 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42300",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_save_ok_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_save_ok_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_save_ok_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_save_ok_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=64",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=12 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_save_empty_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42000",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_save_empty_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42000",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_save_empty_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42000",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_save_empty_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=127 seq=127 now=42000 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=0 B=0 CYD=0",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=42000",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_save_sderr_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=0 w=552 loop_px=872 msg='NO THREATS - TAP SCAN   SD NONE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_save_sderr_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=160 w=552 loop_px=872 msg='NO THREATS - TAP SCAN   SD NONE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_save_sderr_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=330 w=552 loop_px=872 msg='NO THREATS - TAP SCAN   SD NONE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_save_sderr_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=128 now=41700 save_ok=-1",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=9",
+  "LOGMOCK marquee sub=1 off=500 w=552 loop_px=872 msg='NO THREATS - TAP SCAN   SD NONE   HEAP -- FREE' now=41700",
+  "LOGMOCK ilab=7"
+ ],
+ "c38_home_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK marquee sub=0 off=0 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=14400",
+  "LOGMOCK ilab=8"
+ ],
+ "c38_home_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK marquee sub=0 off=160 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=14400",
+  "LOGMOCK ilab=8"
+ ],
+ "c38_home_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK marquee sub=0 off=330 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=14400",
+  "LOGMOCK ilab=8"
+ ],
+ "c38_home_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=39 now=14400 save_ok=0",
+  "LOGMOCK marquee sub=0 off=500 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=14400",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_deauth_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK alert mode=deauth sub=1 tint=0 off=0 now=41400 flash=0 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_deauth_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK alert mode=homealert:deauth sub=0 tint=1 off=0 now=9480 flash=1 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_deauth_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK alert mode=deauth sub=1 tint=0 off=160 now=41400 flash=0 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_deauth_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK alert mode=homealert:deauth sub=0 tint=1 off=160 now=9480 flash=1 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_deauth_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK alert mode=deauth sub=1 tint=0 off=330 now=41400 flash=0 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_deauth_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK alert mode=homealert:deauth sub=0 tint=1 off=330 now=9480 flash=1 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_deauth_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK alert mode=deauth sub=1 tint=0 off=500 now=41400 flash=0 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_deauth_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK alert mode=homealert:deauth sub=0 tint=1 off=500 now=9480 flash=1 msg='DEAUTH ATTACK? 20 DEAUTH/DISASSOC FRAMES SEEN'",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_flock_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=flock sub=1 tint=0 off=0 now=41400 flash=0 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_flock_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:flock sub=0 tint=1 off=0 now=9480 flash=1 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_flock_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=flock sub=1 tint=0 off=160 now=41400 flash=0 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_flock_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:flock sub=0 tint=1 off=160 now=9480 flash=1 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_flock_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=flock sub=1 tint=0 off=330 now=41400 flash=0 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_flock_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:flock sub=0 tint=1 off=330 now=9480 flash=1 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_flock_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=flock sub=1 tint=0 off=500 now=41400 flash=0 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_flock_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=flock n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:flock sub=0 tint=1 off=500 now=9480 flash=1 msg='FLOCK CAMERA? Flock-A7F21C -61dBm CH11'",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_drone_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=drone sub=1 tint=0 off=0 now=41400 flash=0 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_drone_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:drone sub=0 tint=1 off=0 now=9480 flash=1 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_drone_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=drone sub=1 tint=0 off=160 now=41400 flash=0 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_drone_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:drone sub=0 tint=1 off=160 now=9480 flash=1 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_drone_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=drone sub=1 tint=0 off=330 now=41400 flash=0 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_drone_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:drone sub=0 tint=1 off=330 now=9480 flash=1 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_drone_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=drone sub=1 tint=0 off=500 now=41400 flash=0 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_drone_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK matches type=drone n=1 nf=20 hack_open_wep_matches=3",
+  "LOGMOCK alert mode=homealert:drone sub=0 tint=1 off=500 now=9480 flash=1 msg='DRONE NEARBY? TELLO-5A21B3 -66dBm CH1'",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_hack_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=0 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_hack_o000": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK marquee sub=0 off=0 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=9480",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_hack_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=160 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_hack_o160": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK marquee sub=0 off=160 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=9480",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_hack_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=330 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_hack_o330": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK marquee sub=0 off=330 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=9480",
+  "LOGMOCK ilab=8"
+ ],
+ "a38_hack_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=1 filt=0 paused=0 from=0 seq=127 now=41400 save_ok=0",
+  "LOGMOCK fidelity win_px_diff=0 strip_px_diff=0  cols/nl A=28/16 B=78/27 CYD=25/14  entries A=13 B=27 CYD=10",
+  "LOGMOCK marquee sub=1 off=500 w=660 loop_px=980 msg='NO THREATS - TAP SCAN   SD OK 14.5G FREE   HEAP -- FREE' now=41400",
+  "LOGMOCK ilab=7"
+ ],
+ "h38_hack_o500": [
+  "LOGMOCK rc=0 scr=2 page=0 theme=40 ls_active=0 filt=0 paused=0 from=0 seq=28 now=9480 save_ok=0",
+  "LOGMOCK marquee sub=0 off=500 w=528 loop_px=848 msg='NO THREATS - TAP SCAN   SD ..   HEAP -- FREE' now=9480",
+  "LOGMOCK ilab=8"
+ ]
+}

@@ -1,0 +1,5810 @@
+{
+ "s00_all": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    203,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 2,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s00_wifi": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s00_ble": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s00_sys": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s00_pause": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     22,
+     16,
+     50,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 20
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s00_clear": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s00_save_ok": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     22,
+     16,
+     50,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 20
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    203,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 2,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s00_save_empty": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     22,
+     16,
+     50,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 20
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s00_save_sderr": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     19,
+     16,
+     53,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 17,
+     "right": 17
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    44,
+    8,
+    203,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 10,
+   "gap_text_to_strip_right": 2,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s27_all": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    203,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 2,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s27_wifi": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s27_ble": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s27_sys": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s27_pause": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     22,
+     16,
+     50,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 20
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s27_clear": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s27_save_ok": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     22,
+     16,
+     50,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 20
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    203,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 2,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s27_save_empty": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     22,
+     16,
+     50,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 20
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s27_save_sderr": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     19,
+     16,
+     53,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 17,
+     "right": 17
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    44,
+    8,
+    203,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 10,
+   "gap_text_to_strip_right": 2,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s38_all": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    203,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 2,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s38_wifi": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s38_ble": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s38_sys": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s38_pause": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     22,
+     16,
+     50,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 20
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s38_clear": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s38_save_ok": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     22,
+     16,
+     50,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 20
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    203,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 2,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s38_save_empty": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     22,
+     16,
+     50,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 20
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    41,
+    8,
+    204,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 7,
+   "gap_text_to_strip_right": 1,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "s38_save_sderr": {
+  "chips": [
+   {
+    "chip": 0,
+    "cell": [
+     6,
+     46,
+     59,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 1,
+    "cell": [
+     65,
+     46,
+     117,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     15,
+     13,
+     36,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 14,
+     "right": 15
+    }
+   },
+   {
+    "chip": 2,
+    "cell": [
+     123,
+     46,
+     176,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 16,
+     "right": 17
+    }
+   },
+   {
+    "chip": 3,
+    "cell": [
+     182,
+     46,
+     234,
+     79
+    ],
+    "border_px": {
+     "top": 2,
+     "bottom": 2,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     18,
+     13,
+     34,
+     19
+    ],
+    "gap": {
+     "top": 11,
+     "bottom": 12,
+     "left": 17,
+     "right": 17
+    }
+   },
+   {
+    "chip": 4,
+    "cell": [
+     6,
+     86,
+     78,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     25,
+     16,
+     47,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 23,
+     "right": 23
+    }
+   },
+   {
+    "chip": 5,
+    "cell": [
+     84,
+     86,
+     155,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "label_ink_bbox_in_cell": [
+     21,
+     16,
+     49,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 20,
+     "right": 21
+    }
+   },
+   {
+    "chip": 6,
+    "cell": [
+     161,
+     86,
+     233,
+     124
+    ],
+    "border_px": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "label_ink_bbox_in_cell": [
+     19,
+     16,
+     53,
+     22
+    ],
+    "gap": {
+     "top": 15,
+     "bottom": 15,
+     "left": 17,
+     "right": 17
+    }
+   }
+  ],
+  "strip": {
+   "strip_rect": [
+    34,
+    5,
+    205,
+    40
+   ],
+   "text_ink_bbox": [
+    44,
+    8,
+    203,
+    34
+   ],
+   "gap_text_to_strip_top": 3,
+   "gap_text_to_strip_bottom": 6,
+   "gap_text_to_strip_left": 10,
+   "gap_text_to_strip_right": 2,
+   "gap_strip_top_to_frame_inner_edge": 1,
+   "gap_strip_bottom_to_filter_chip_top": 5,
+   "gap_strip_left_to_frame_inner_edge": 31,
+   "gap_strip_right_to_frame_inner_edge": 31
+  }
+ },
+ "min_chip_label_gap_any_side_px": 11,
+ "min_chip_label_gap_top_px": 11,
+ "min_strip_text_gap_to_strip_edge_px": 1
+}

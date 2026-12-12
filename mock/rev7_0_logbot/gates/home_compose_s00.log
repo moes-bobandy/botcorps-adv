@@ -1,0 +1,8 @@
+f00_p0 LOGbot       EXT565     0 raw  160/ 160 INT     0 PASS
+f00_p1 BOTpheus     EXT565     0 raw  160/ 160 INT     0 PASS
+f00_p2 GIBSONbot    EXT565     0 raw  160/ 160 INT     0 PASS
+f00_p3 CONTROLbot   EXT565     0 raw  160/ 160 INT     0 PASS
+f00_p4 TERMINALbot  EXT565     0 raw  160/ 160 INT     0 PASS
+f00_p5 HACKbot      EXT565     0 raw  160/ 160 INT     0 PASS
+f00_p6 MOGOTCHIbot  EXT565     0 raw  160/ 160 INT     0 PASS
+ALL_PASS True

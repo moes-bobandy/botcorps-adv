@@ -1,0 +1,225 @@
+{
+ "A_outside_art_box_vs_home": {
+  "s00_all": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s00_wifi": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s00_ble": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s00_sys": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s00_pause": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s00_clear": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s00_save_ok": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s00_save_empty": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s00_save_sderr": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s27_all": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s27_wifi": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s27_ble": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s27_sys": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s27_pause": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s27_clear": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s27_save_ok": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s27_save_empty": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s27_save_sderr": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s38_all": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s38_wifi": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s38_ble": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s38_sys": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s38_pause": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s38_clear": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s38_save_ok": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14640
+  },
+  "s38_save_empty": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  },
+  "s38_save_sderr": {
+   "outside_px": 0,
+   "changed_inside_box_px": 14641
+  }
+ },
+ "A_home_vs_locked_ref_slot0": 0,
+ "fidelity": {
+  "s00_all": [
+   0,
+   0
+  ],
+  "s00_wifi": [
+   0,
+   0
+  ],
+  "s00_ble": [
+   0,
+   0
+  ],
+  "s00_sys": [
+   0,
+   0
+  ],
+  "s00_pause": [
+   0,
+   0
+  ],
+  "s00_clear": [
+   0,
+   0
+  ],
+  "s00_save_ok": [
+   0,
+   0
+  ],
+  "s00_save_empty": [
+   0,
+   0
+  ],
+  "s00_save_sderr": [
+   0,
+   0
+  ],
+  "s27_all": [
+   0,
+   0
+  ],
+  "s27_wifi": [
+   0,
+   0
+  ],
+  "s27_ble": [
+   0,
+   0
+  ],
+  "s27_sys": [
+   0,
+   0
+  ],
+  "s27_pause": [
+   0,
+   0
+  ],
+  "s27_clear": [
+   0,
+   0
+  ],
+  "s27_save_ok": [
+   0,
+   0
+  ],
+  "s27_save_empty": [
+   0,
+   0
+  ],
+  "s27_save_sderr": [
+   0,
+   0
+  ],
+  "s38_all": [
+   0,
+   0
+  ],
+  "s38_wifi": [
+   0,
+   0
+  ],
+  "s38_ble": [
+   0,
+   0
+  ],
+  "s38_sys": [
+   0,
+   0
+  ],
+  "s38_pause": [
+   0,
+   0
+  ],
+  "s38_clear": [
+   0,
+   0
+  ],
+  "s38_save_ok": [
+   0,
+   0
+  ],
+  "s38_save_empty": [
+   0,
+   0
+  ],
+  "s38_save_sderr": [
+   0,
+   0
+  ]
+ },
+ "B_vs_home_outside_nothing": "n/a (full-width readout replaces the EXT frame)",
+ "ALL_PASS": true
+}

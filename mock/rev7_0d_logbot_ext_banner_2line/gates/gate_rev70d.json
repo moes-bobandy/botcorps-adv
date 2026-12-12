@@ -1,0 +1,321 @@
+{
+ "s00_all": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8361,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s00_wifi": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8620,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s00_ble": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8557,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s00_sys": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8324,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s00_pause": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8466,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s00_clear": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 7213,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s00_save_ok": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8484,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s00_save_empty": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 7211,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s00_save_sderr": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8235,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s00_home": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 0,
+  "int_px_vs_rev70": 0
+ },
+ "s27_all": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8274,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s27_wifi": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8547,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s27_ble": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8484,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s27_sys": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8237,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s27_pause": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8379,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s27_clear": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 7219,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s27_save_ok": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8415,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s27_save_empty": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 7217,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s27_save_sderr": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8171,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s27_home": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 0,
+  "int_px_vs_rev70": 0
+ },
+ "s38_all": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8362,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s38_wifi": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8622,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s38_ble": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8559,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s38_sys": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8326,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s38_pause": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8468,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s38_clear": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 7215,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s38_save_ok": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8485,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s38_save_empty": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 7213,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s38_save_sderr": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 8234,
+  "int_px_vs_rev70": 0,
+  "cell_px_diff_vs_cyd_SD_TOUCH_HEAP_UPTIME": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "s38_home": {
+  "ext_outside_art_box_px_vs_rev70c": 0,
+  "ext_inside_art_box_changed_px": 0,
+  "int_px_vs_rev70": 0
+ },
+ "totals": {
+  "ext_outside_art_box_vs_rev70c": 0,
+  "int_vs_rev70": 0,
+  "cell_px_diff_vs_cyd": 0,
+  "cells_checked": 108,
+  "banner_bg_not_fill_px": 0
+ }
+}

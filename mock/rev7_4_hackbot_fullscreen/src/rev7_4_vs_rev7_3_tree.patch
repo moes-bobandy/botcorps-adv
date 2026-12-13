@@ -1,0 +1,164 @@
+--- tree75/src/live/lv_scanbot_download.h	2026-12-13 11:01:07.362685895 -0500
++++ tree76/src/live/lv_scanbot_download.h	2026-12-13 13:05:21.676347040 -0500
+@@ -29,6 +29,35 @@
+ #error "LV_DL_GAME needs LV_HC_GAME and LV_RD_INFO"
+ #endif
+ #define LV_DL_NT 5
++#if defined(LV_DL_LAND) && !defined(LV_DL_FID)   /* rev7.4 mock (Adv landscape, EXT 320x240 = band x -40..279): chrome / terminal / flash frames span the band; left-aligned text shifts -40, right-aligned +40; portrait builds unchanged */
++#define DLX0 (-40)
++#define DLW 320
++#define DLXL(x) ((x) - 40)
++#define DLXR(x) ((x) + 40)
++#define DLXF0 (-40)
++#define DLFW 320
++#define DLXFH 206   /* flash frame: x -40..279, y 34..239 (portrait: y 34..246, whose bottom 7 rows are off the 240-row EXT) */
++#else   /* portrait firmware, or the rev7.4 gate build LV_DL_FID (band widened, every element where the firmware has it: the centre 240 columns must equal the portrait frame) */
++#ifdef LV_DL_LAND
++#define DLX0 (-40)
++#define DLW 320
++#else
++#define DLX0 0
++#define DLW 240
++#endif
++#define DLXL(x) (x)
++#define DLXR(x) (x)
++#define DLXF0 0
++#define DLFW 240
++#define DLXFH 213
++#endif
++#ifdef LV_DL_LAND   /* stripe phase: the firmware expression for x >= 0 (so the centre is bit-identical), a floor-division continuation for x < 0 */
++#define DLPH_T(x, y) (((x) >= 0 ? (x) + (y) : (x) + 400 + (y)) / 5)
++#define DLPH_B(x, y) (((x) >= 0 ? (x) - (y) : (x) + 400 - (y)) / 5)
++#else
++#define DLPH_T(x, y) (((x) + (y)) / 5)
++#define DLPH_B(x, y) (((x) - (y)) / 5)
++#endif
+ #define LV_DL_NF 7             /* most folders the layout can draw (7 = feasibility only); level L has lv_dl_nf_for(L) */
+ #define LV_DL_CAM_MS 400      /* camera ease to / from a tower */
+ #define LV_DL_DROP0_MS 300    /* folders start dropping this long after the tap (camera mostly there) */
+@@ -392,24 +421,24 @@
+ static void lv_dl_chrome(LvBand &B)   /* rows 0..33: the INFO top chrome (stripes, label, 11-bar meter, big number) + header strip */
+ {
+     const int frame = (int)((lv_now - lv_dl_t0) * 3 / 100); char t[48];
+-    lvi_rect(B, 0, 0, 240, 24, 0x060913);
+-    for (int y = 0; y < 3; y++) for (int x = 0; x < 240; x++) lvi_px(B, x, y, ((x + y) / 5) & 1 ? 0xeb31ac : 0xdca137);
+-    for (int y = 21; y < 24; y++) for (int x = 0; x < 240; x++) lvi_px(B, x, y, ((x - y) / 5) & 1 ? 0xdca137 : 0xeb31ac);
+-    lvi_txt(B, 3, 5, "HACKBOT // GIBSON", 0xb9bdc9);
++    lvi_rect(B, DLX0, 0, DLW, 24, 0x060913);
++    for (int y = 0; y < 3; y++) for (int x = DLX0; x < DLX0 + DLW; x++) lvi_px(B, x, y, DLPH_T(x, y) & 1 ? 0xeb31ac : 0xdca137);
++    for (int y = 21; y < 24; y++) for (int x = DLX0; x < DLX0 + DLW; x++) lvi_px(B, x, y, DLPH_B(x, y) & 1 ? 0xdca137 : 0xeb31ac);
++    lvi_txt(B, DLXL(3), 5, "HACKBOT // GIBSON", 0xb9bdc9);
+     const bool ended = lv_dl_phase == LV_DL_DONE || lv_dl_phase == LV_DL_TRACED || lv_dl_phase == LV_DL_WIN || lv_dl_phase == LV_DL_OVER;
+     if (lv_dl_tw >= 0) snprintf(t, sizeof t, "TOWER %d", lv_dl_tw + 1); else if (ended) snprintf(t, sizeof t, lv_dl_phase == LV_DL_DONE || lv_dl_phase == LV_DL_WIN ? "GOT IT" : "TRACED"); else snprintf(t, sizeof t, "TOWERS");
+-    lvi_txt(B, 3, 12, t, lv_dl_phase == LV_DL_DONE || lv_dl_phase == LV_DL_WIN ? 0x30ff90 : 0xf3baff, true);
++    lvi_txt(B, DLXL(3), 12, t, lv_dl_phase == LV_DL_DONE || lv_dl_phase == LV_DL_WIN ? 0x30ff90 : 0xf3baff, true);
+     const int tr = lv_dl_trace, lit = (tr * 11 + 999) / 1000; const bool jp = false; (void)frame;   /* timer only: a wrong file no longer flashes the meter */
+     for (int i = 0; i < 11; i++) { int h = 5 + i; unsigned c = i < 6 ? 0x30ff90 : i < 9 ? 0xffb000 : 0xff385c;
+         lvi_rect(B, 84 + i * 6, 20 - h, 5, h, i < lit ? (jp ? 0xff385c : c) : 0x142637); }
+-    snprintf(t, sizeof t, "%d%%", tr / 10); lvi_txt(B, 191 - (int)strlen(t) * 6, 12, t, jp ? 0xffffff : lv_dl_tcol(tr), true);
+-    lvi_txt(B, 200, 5, "TRACE", 0xffb000);
++    snprintf(t, sizeof t, "%d%%", tr / 10); lvi_txt(B, DLXR(191) - (int)strlen(t) * 6, 12, t, jp ? 0xffffff : lv_dl_tcol(tr), true);
++    lvi_txt(B, DLXR(200), 5, "TRACE", 0xffb000);
+     const char *w2 = lv_dl_phase == LV_DL_TRACED || lv_dl_phase == LV_DL_OVER ? "CUT" : ended ? "CLEAR" : tr >= 800 ? "HOT!" : "LIVE";
+-    lvi_txt(B, 200, 14, w2, tr >= 800 || lv_dl_phase == LV_DL_TRACED || lv_dl_phase == LV_DL_OVER ? 0xff385c : 0x75d7e9);
+-    lvi_rect(B, 0, 24, 240, 10, 0x0b1826);
++    lvi_txt(B, DLXR(200), 14, w2, tr >= 800 || lv_dl_phase == LV_DL_TRACED || lv_dl_phase == LV_DL_OVER ? 0xff385c : 0x75d7e9);
++    lvi_rect(B, DLX0, 24, DLW, 10, 0x0b1826);
+     int ns = 0; for (int i = 0; i < LV_DL_NT; ++i) ns += lv_dl_seen[i];
+-    snprintf(t, sizeof t, "HACKBOT // CHECKED %d/%d TOWERS", ns, LV_DL_NT); lvi_txt(B, 3, 27, t, 0x6fc9df);
+-    const int s10 = lv_dl_secs10(); snprintf(t, sizeof t, "L%d %d.%dS", lv_dl_round, s10 / 10, s10 % 10); lvi_txt(B, 237 - lv_w35(t), 27, t, 0xe1ad45);
++    snprintf(t, sizeof t, "HACKBOT // CHECKED %d/%d TOWERS", ns, LV_DL_NT); lvi_txt(B, DLXL(3), 27, t, 0x6fc9df);
++    const int s10 = lv_dl_secs10(); snprintf(t, sizeof t, "L%d %d.%dS", lv_dl_round, s10 / 10, s10 % 10); lvi_txt(B, DLXR(237) - lv_w35(t), 27, t, 0xe1ad45);
+ }
+ #if LV_DL_SELFDESTRUCT
+ #define LV_DL_SD_TITLE (lv_dl_blown ? "BLOWN UP" : "TRACED")
+@@ -446,7 +475,9 @@
+     if (win) snprintf(t, sizeof t, "NEXT: LEVEL %d = FIND %d FILES", lv_dl_round + 1, lv_dl_need_for(lv_dl_round + 1)); else snprintf(t, sizeof t, "RETRY = LEVEL %d AGAIN, NEW SPOTS", lv_dl_round);
+     lv_hc_ctext(B, 184, t, CY);
+     if (lv_dl_best >= 0) { snprintf(t, sizeof t, "BEST %d", lv_dl_best); lv_hc_ctext(B, 194, t, G); }
++#if !defined(LV_DL_LAND) || defined(LV_DL_FID)   /* rev7.4 mock: the Adv has keys, no on-screen NEXT LEVEL / RETRY / BACK buttons */
+     lv_hc_button(B, LV_HC_BTN_L, win ? "NEXT LEVEL" : "RETRY", LV_HC_MAG, true); lv_hc_button(B, LV_HC_BTN_R, "BACK", CY, false);
++#endif
+ }
+ static void lv_dl_banner(LvBand &B, bool win, const char *a, const char *b, const char *sub, uint32_t c, uint32_t t0)
+ {
+@@ -454,7 +485,7 @@
+     lvi_rect(B, 10, 104, 220, 58, 0x000000); lvi_box(B, 10, 104, 220, 58, f % 2 ? c : 0xffffff); lvi_box(B, 12, 106, 216, 54, (c & 0xfefefe) >> 1);
+     b_text(B, 120 - (int)strlen(a) * 6, 112, a, lv_hex(c), 2); b_text(B, 120 - (int)strlen(b) * 6, 130, b, lv_hex(c), 2);
+     lvi_txt(B, 120 - lv_w35(sub) / 2, 150, sub, 0xffffff);
+-    if (!win && f % 2 == 0) for (int k = 0; k < 2; ++k) lvi_box(B, k, 34 + k, 240 - 2 * k, 213 - 2 * k, 0xff385c);
++    if (!win && f % 2 == 0) for (int k = 0; k < 2; ++k) lvi_box(B, DLXF0 + k, 34 + k, DLFW - 2 * k, DLXFH - 2 * k, 0xff385c);
+ }
+ #if LV_DL_SELFDESTRUCT
+ static void lv_dl_sd_draw(LvBand &B)   /* the open tower's fuse: lv_dl_banner's frame law (black, red box, half-dim inner box), on the tower body */
+@@ -643,7 +674,12 @@
+ static void lv_dl_scene(LvBand &B, void *)
+ {
+     if (lv_dl_phase == LV_DL_INTRO) {   /* full-screen terminal: the mission types out */
+-        b_fill(B, B.x0, B.y0, B.w, B.h, 0x0000); b_frame(B, 0, 0, 240, 320, lv_ink(LV_ACC)); b_frame(B, 2, 2, 236, 316, lv_ink(LV_ACCD));
++        b_fill(B, B.x0, B.y0, B.w, B.h, 0x0000);
++#if defined(LV_DL_LAND) && !defined(LV_DL_FID)   /* rev7.4 mock: the terminal frame follows the 320x240 screen edges */
++        b_frame(B, DLX0, 0, DLW, 240, lv_ink(LV_ACC)); b_frame(B, DLX0 + 2, 2, DLW - 4, 236, lv_ink(LV_ACCD));
++#else
++        b_frame(B, 0, 0, 240, 320, lv_ink(LV_ACC)); b_frame(B, 2, 2, 236, 316, lv_ink(LV_ACCD));
++#endif
+         char sz[12], l2[40], hd[40], tl[40], tg[24], tx[LV_DL_MAXT][32]; lv_dl_size(lv_dl_tmb[0], sz, sizeof sz); snprintf(l2, sizeof l2, "> %d TOWERS ONLINE. %d FILES EACH.", LV_DL_NT, lv_dl_nf);
+         snprintf(hd, sizeof hd, "HACKBOT // GIBSON LINK   LEVEL %d", lv_dl_round); snprintf(tg, sizeof tg, "%s", LV_DL_NAMES[lv_dl_tnm[0]]);
+         struct L { const char *s; uint32_t c; int sc; } Ls[24]; int NL = 0;
+@@ -657,17 +693,23 @@
+         add("> TRACE RISES WITH TIME (90S)", 0xffb000, 1); add("> WRONG FILE = ACCESS DENIED", 0xffb000, 1); add("> TRACE 100% = TRACED", 0xff385c, 1); int budget = lv_dl_typed_all ? 1 << 20 : (int)((lv_now - lv_dl_intro_t) / 12); int y = 12;
+         for (int k = 0; k < NL && budget > 0; ++k) {
+             const int len = (int)strlen(Ls[k].s); char t[48]; snprintf(t, sizeof t, "%.*s", budget < len ? budget : len, Ls[k].s); budget -= len + 4;
+-            const int x = Ls[k].sc >= 2 ? 26 : 10;   /* sc 3 = a target row of a 2+ file list (1x, indented) */ if (Ls[k].sc == 2) b_text(B, x, y, t, lv_hex(Ls[k].c), 2); else b_text(B, x, y, t, lv_hex(Ls[k].c));
++            const int x = DLXL(Ls[k].sc >= 2 ? 26 : 10);   /* sc 3 = a target row of a 2+ file list (1x, indented) */ if (Ls[k].sc == 2) b_text(B, x, y, t, lv_hex(Ls[k].c), 2); else b_text(B, x, y, t, lv_hex(Ls[k].c));
+             y += Ls[k].sc == 2 ? 18 : (len ? 12 : 6);
+         }
+         lv_dl_intro_done = budget > 0 || lv_dl_typed_all;
+         if (lv_dl_intro_done) {
++#if defined(LV_DL_LAND) && !defined(LV_DL_FID)   /* rev7.4 mock: the 3 notice lines move up 38 px (252 -> 214) so they stay inside the 240-row EXT and clear the longest (level 5) list; the ">_ TAP TO START" prompt line (a touch prompt) is dropped */
++            b_text35(B, DLXL(10), 214, "TRACE MODE: TIMER ONLY (90S)", lv_hex(LV_TAN));
++            b_text35(B, DLXL(10), 222, "FAKE GAME FILES, NOT SCAN DATA", lv_hex(0x707078));
++            b_text35(B, DLXL(10), 230, "DEFAULT: LEVEL 1 = 1 FILE, +1 A LEVEL, MAX 5", lv_hex(0x707078));
++#else
+             b_text35(B, 10, 252, "TRACE MODE: TIMER ONLY (90S)", lv_hex(LV_TAN));
+             b_text35(B, 10, 260, "FAKE GAME FILES, NOT SCAN DATA", lv_hex(0x707078));
+             b_text35(B, 10, 268, "DEFAULT: LEVEL 1 = 1 FILE, +1 A LEVEL, MAX 5", lv_hex(0x707078));
+             int x = b_text(B, 10, 280, ">_", lv_hex(LV_PROMPT_INK)); x = b_text(B, x + 4, 280, "TAP TO START", lv_hex(0xffffff), 1);
+             if ((lv_now / 500) & 1) b_fill(B, x + 2, 280, 6, 8, lv_hex(0xffffff));
+-        } else if ((lv_now / 250) & 1) b_fill(B, 10, y, 6, 8, lv_hex(0xffffff));
++#endif
++        } else if ((lv_now / 250) & 1) b_fill(B, DLXL(10), y, 6, 8, lv_hex(0xffffff));
+         lv_draw_backbot(B, LV_R_BACKBOT.x0, LV_R_BACKBOT.y0);
+         return;
+     }
+@@ -704,14 +746,14 @@
+     }
+ #if LV_DL_SELFDESTRUCT
+     if ((lv_dl_phase == LV_DL_PLAY && lv_dl_tw >= 0 && lv_dl_sd > 0) || (lv_dl_phase == LV_DL_TRACED && lv_dl_blown)) lv_dl_sd_draw(B);
+-    if (lv_dl_phase == LV_DL_PLAY && lv_dl_tw >= 0 && lv_dl_sd > 0 && lv_dl_sd_real(lv_dl_sd) <= LV_DL_SD_URGENT && !((lv_now - lv_dl_t0) / 200 % 2)) for (int k = 0; k < 2; ++k) lvi_box(B, k, 34 + k, 240 - 2 * k, 213 - 2 * k, 0xff385c);
++    if (lv_dl_phase == LV_DL_PLAY && lv_dl_tw >= 0 && lv_dl_sd > 0 && lv_dl_sd_real(lv_dl_sd) <= LV_DL_SD_URGENT && !((lv_now - lv_dl_t0) / 200 % 2)) for (int k = 0; k < 2; ++k) lvi_box(B, DLXF0 + k, 34 + k, DLFW - 2 * k, DLXFH - 2 * k, 0xff385c);
+     if (lv_dl_sdk && lv_dl_phase == LV_DL_PLAY) { char a[16], t[32]; snprintf(a, sizeof a, "TOWER %d", lv_dl_sdk_tw + 1);
+         if (lv_dl_sdk == 1) { const int s10 = (lv_dl_sdk_left + 99) / 100; snprintf(t, sizeof t, "OUT WITH %d.%dS LEFT", s10 / 10, s10 % 10); lv_dl_banner(B, true, "CLOSE", "CALL", t, 0x30ff90, lv_dl_sdk_t); }
+         else lv_dl_banner(B, true, a, "BLEW", "NO TARGET INSIDE. NOTHING LOST", 0xffb000, lv_dl_sdk_t); }
+ #endif
+     if (lv_dl_deny && lv_dl_phase == LV_DL_PLAY) lv_dl_banner(B, false, "ACCESS", "DENIED", "WRONG FILE", 0xff385c, lv_dl_deny_t);
+     if (lv_dl_found && lv_dl_phase == LV_DL_PLAY) { char t[32]; snprintf(t, sizeof t, "%d OF %d. KEEP GOING", lv_dl_got, lv_dl_need); lv_dl_banner(B, true, "FILE", "FOUND", t, 0x30ff90, lv_dl_found_t); }
+-    if (lv_dl_phase == LV_DL_PLAY && lv_dl_trace >= 800 && !((lv_now - lv_dl_t0) / 200 % 2)) for (int k = 0; k < 2; ++k) lvi_box(B, k, 34 + k, 240 - 2 * k, 213 - 2 * k, 0xff385c);
++    if (lv_dl_phase == LV_DL_PLAY && lv_dl_trace >= 800 && !((lv_now - lv_dl_t0) / 200 % 2)) for (int k = 0; k < 2; ++k) lvi_box(B, DLXF0 + k, 34 + k, DLFW - 2 * k, DLXFH - 2 * k, 0xff385c);
+ #if LV_DL_DECK   /* v1.2.14 (Mobandy 11:34 AM ET "hackerbot has no control ui"): the v1.2.11 MOCK's game deck, real: it replaces the panel + terminal; d-pad cursor = theme frame on folder lv_dl_fsel */
+     if (lv_dl_tw >= 0 && lv_dl_fsel >= 0 && lv_sel_landed((int)(lv_dl_clk.vt - lv_dl_open_t), LV_DL_DROP0_MS, lv_dl_gap(), LV_DL_DROP_MS, lv_dl_fsel)) { const LvRect r = lv_dl_ftap(lv_dl_fsel); const uint16_t k = lv_ink(LV_ACC);
+         b_frame(B, r.x0 + 1, r.y0 + 1, r.x1 - r.x0 - 1, r.y1 - r.y0 - 1, k); b_frame(B, r.x0 + 2, r.y0 + 2, r.x1 - r.x0 - 3, r.y1 - r.y0 - 3, k); }
+--- tree75/src/live/lv_radar.h	2026-12-13 11:01:26.782393325 -0500
++++ tree76/src/live/lv_radar.h	2026-12-13 12:33:52.207240338 -0500
+@@ -1425,7 +1425,11 @@
+ #endif
+ static const LvRect LV_RD_INFO_BTN_L = {0, 262, 119, 289}, LV_RD_INFO_BTN_R = {120, 262, 239, 289};   /* finger targets (drawn 115x22) */
+ static inline void lvi_rect(LvBand &B, int x, int y, int w, int h, uint32_t c) { b_fill(B, x, y, w, h, lv_hex(c)); }
++#ifdef LV_DL_LAND   /* rev7.4 mock: the band is x -40..279 */
++static inline void lvi_px(LvBand &B, int x, int y, uint32_t c) { if (x < -40 || y < 0 || x >= 280 || y >= 320) return; b_pix(B, x, y, lv_hex(c)); }
++#else
+ static inline void lvi_px(LvBand &B, int x, int y, uint32_t c) { if (x < 0 || y < 0 || x >= 240 || y >= 320) return; b_pix(B, x, y, lv_hex(c)); }
++#endif
+ static void lvi_line(LvBand &B, int x, int y, int xx, int yy, uint32_t c)
+ { if ((y < B.y0 && yy < B.y0) || (y >= B.y0 + B.h && yy >= B.y0 + B.h)) return;   /* v1.2.11 speed: wholly outside this band */
+   /* v1.2.17 speed (pull-up glitch): a vertical line visits exactly the rows y..yy at column x (Bresenham with dx = 0), so only

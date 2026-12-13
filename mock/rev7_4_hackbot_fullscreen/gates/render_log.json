@@ -1,0 +1,1961 @@
+{
+ "s00_01_slots_1": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=6 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=18900 clip=18900",
+   "TOWERS n=5 | i0 z3 x[36,49] y[115,165] | i4 z3 x[220,231] y[124,168] | i2 z3 x[134,144] y[132,170] | i3 z3 x[185,195] y[106,172] | i1 z1 x[95,114] y[119,192]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s00_02_slots_2": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=6 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=18990 clip=18990",
+   "TOWERS n=5 | i0 z3 x[35,48] y[115,165] | i4 z3 x[219,231] y[124,168] | i2 z3 x[135,144] y[132,170] | i3 z3 x[182,193] y[106,172] | i1 z1 x[94,114] y[119,192]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s00_03_slots_3": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=6 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=18990 clip=18990",
+   "TOWERS n=5 | i0 z3 x[35,48] y[115,165] | i4 z3 x[219,231] y[124,168] | i2 z3 x[135,144] y[132,170] | i3 z3 x[182,193] y[106,172] | i1 z1 x[94,114] y[119,192]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s00_04_slot1_continue": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=3 tower=0 cam=0 nf=4 need=3 got=2 trace=2 sd=0 now=19080 clip=19080",
+   "TOWERS n=5 | i2 z4 x[165,172] y[117,163] | i4 z3 x[234,247] y[126,167] | i3 z3 x[216,228] y[116,169] | i0 z3 x[81,95] y[112,172] | i1 z1 x[90,110] y[103,192]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s00_05_intro_L1_typing": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=0 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=19650 clip=19650",
+   "TOWERS n=5 | i0 z4 x[60,72] y[116,164] | i4 z3 x[227,239] y[124,168] | i2 z3 x[130,140] y[132,170] | i3 z3 x[199,211] y[106,172] | i1 z2 x[106,124] y[119,190]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s00_06_intro_L1_ready": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=0 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=28500 clip=28500",
+   "TOWERS n=5 | i2 z4 x[186,194] y[133,164] | i0 z4 x[79,90] y[116,165] | i4 z4 x[249,261] y[125,165] | i3 z2 x[215,231] y[99,180] | i1 z2 x[144,157] y[121,183]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s00_07_intro_L3_ready": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=0 round=3 tower=0 cam=0 nf=4 need=3 got=0 trace=0 sd=0 now=28500 clip=28500",
+   "TOWERS n=5 | i2 z4 x[174,182] y[117,163] | i4 z3 x[251,263] y[127,165] | i3 z3 x[230,241] y[118,166] | i0 z2 x[78,94] y[108,178] | i1 z2 x[159,171] y[108,184]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s00_08_intro_L5_ready": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=0 round=5 tower=0 cam=0 nf=5 need=5 got=0 trace=0 sd=0 now=28500 clip=28500",
+   "TOWERS n=5 | i2 z3 x[197,207] y[131,166] | i0 z3 x[93,104] y[127,167] | i1 z2 x[146,156] y[118,174] | i3 z2 x[192,208] y[124,184] | i4 z2 x[247,270] y[129,188]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s00_09_field_L1_idle": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=3 sd=0 now=28800 clip=28800",
+   "TOWERS n=5 | i0 z4 x[70,81] y[116,164] | i4 z3 x[231,243] y[124,168] | i2 z3 x[131,141] y[132,170] | i3 z3 x[200,212] y[106,172] | i1 z2 x[110,127] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_10_tower_cursor": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=3 sd=0 now=28800 clip=28800",
+   "TOWERS n=5 | i0 z4 x[70,81] y[116,164] | i4 z3 x[231,243] y[124,168] | i2 z3 x[131,141] y[132,170] | i3 z3 x[200,212] y[106,172] | i1 z2 x[110,127] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=28620 tap 72,292 -> dl-pad-right (scr=12 seg=-1)"
+  ]
+ },
+ "s00_11_camera_to_tower": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=3 sd=11820 now=28800 clip=28800",
+   "TOWERS n=5 | i0 z4 x[71,82] y[116,164] | i2 z3 x[134,143] y[132,170] | i3 z3 x[202,214] y[106,172] | i1 z2 x[112,129] y[120,189] | i4 z0 x[83,126] y[86,268]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_12_folders_dropping": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=7 sd=11490 now=29130 clip=29130",
+   "TOWERS n=5 | i0 z4 x[66,77] y[116,164] | i2 z3 x[135,145] y[132,170] | i3 z3 x[204,216] y[106,172] | i1 z2 x[114,130] y[119,190] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_13_folders_landed": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=14 sd=10800 now=29820 clip=29820",
+   "TOWERS n=5 | i0 z4 x[51,64] y[115,165] | i2 z3 x[141,151] y[132,170] | i3 z3 x[202,214] y[106,172] | i1 z2 x[114,131] y[119,191] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_14_downloading": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=21 sd=10200 now=30420 clip=30420",
+   "TOWERS n=5 | i0 z3 x[45,59] y[115,166] | i2 z3 x[149,158] y[132,170] | i3 z3 x[191,202] y[106,172] | i1 z1 x[117,135] y[119,193] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,201 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s00_15_denied_wrong_name": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=1 cam=1 nf=3 need=1 got=0 trace=29 sd=9450 now=31170 clip=31170",
+   "TOWERS n=5 | i4 z3 x[228,240] y[124,167] | i2 z3 x[157,165] y[132,170] | i3 z3 x[176,186] y[106,172] | i1 z1 x[123,140] y[118,193] | i0 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,69 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s00_16_denied_wrong_size": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=2 cam=1 nf=3 need=1 got=0 trace=29 sd=9450 now=31170 clip=31170",
+   "TOWERS n=5 | i0 z3 x[55,68] y[114,166] | i4 z3 x[228,240] y[124,167] | i2 z3 x[157,165] y[132,170] | i3 z3 x[176,186] y[106,172] | i1 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,201 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s00_17_download_complete": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=2 round=1 tower=5 cam=1 nf=3 need=1 got=1 trace=28 sd=9630 now=31080 clip=31080",
+   "TOWERS n=5 | i0 z3 x[53,66] y[114,166] | i2 z3 x[156,164] y[132,170] | i3 z3 x[178,189] y[106,172] | i1 z1 x[122,139] y[118,193] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,201 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s00_18_level_clear_card": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=4 round=1 tower=5 cam=1 nf=3 need=1 got=1 trace=28 sd=9630 now=32820 clip=32820",
+   "TOWERS n=5 | i0 z3 x[74,86] y[113,167] | i2 z3 x[160,168] y[133,169] | i3 z3 x[187,199] y[104,173] | i1 z2 x[107,125] y[119,191] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,201 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s00_19_file_found_L3": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=3 tower=3 cam=1 nf=4 need=3 got=1 trace=29 sd=9480 now=31140 clip=31140",
+   "TOWERS n=5 | i4 z3 x[252,264] y[127,166] | i3 z3 x[213,224] y[116,169] | i0 z3 x[82,96] y[111,174] | i1 z2 x[104,122] y[104,190] | i2 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,110 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s00_20_checked_towers": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=3 tower=0 cam=0 nf=4 need=3 got=1 trace=39 sd=0 now=32040 clip=32040",
+   "TOWERS n=5 | i2 z4 x[158,165] y[116,164] | i4 z3 x[235,247] y[127,166] | i3 z3 x[182,191] y[117,167] | i0 z2 x[62,77] y[110,174] | i1 z2 x[86,105] y[105,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,110 -> dl-download (scr=12 seg=-1)",
+   "t=31140 tap 170,292 -> dl-pad-b-towers (scr=12 seg=-1)"
+  ]
+ },
+ "s00_21_fuse_running": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=1 cam=1 nf=3 need=1 got=0 trace=51 sd=7500 now=33120 clip=33120",
+   "TOWERS n=5 | i4 z3 x[230,242] y[125,166] | i2 z3 x[159,167] y[133,168] | i3 z3 x[189,201] y[104,173] | i1 z2 x[100,118] y[119,191] | i0 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_22_fuse_urgent_flash": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=1 cam=1 nf=3 need=1 got=0 trace=103 sd=2850 now=37770 clip=37770",
+   "TOWERS n=5 | i2 z4 x[173,181] y[133,164] | i4 z4 x[240,251] y[125,165] | i3 z2 x[195,209] y[99,179] | i1 z2 x[112,127] y[122,183] | i0 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_23_fuse_close_call": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=2 nf=3 need=1 got=0 trace=110 sd=0 now=38460 clip=38460",
+   "TOWERS n=5 | i2 z4 x[184,192] y[133,164] | i4 z4 x[243,255] y[125,165] | i0 z3 x[80,94] y[110,172] | i3 z2 x[215,231] y[99,180] | i1 z2 x[151,164] y[121,184]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=38220 tap 170,292 -> dl-pad-b-towers (scr=12 seg=-1)"
+  ]
+ },
+ "s00_24_tower_blew": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=2 nf=3 need=1 got=0 trace=138 sd=0 now=40920 clip=40920",
+   "TOWERS n=5 | i2 z4 x[181,189] y[133,164] | i0 z4 x[103,113] y[116,164] | i4 z3 x[230,242] y[125,165] | i3 z2 x[194,208] y[100,179] | i1 z2 x[131,146] y[119,190]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_25_self_destruct_banner": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=3 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=134 sd=0 now=40920 clip=40920",
+   "TOWERS n=5 | i0 z4 x[94,103] y[117,162] | i2 z4 x[171,178] y[133,164] | i3 z2 x[179,191] y[100,179] | i1 z2 x[109,126] y[119,190] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_26_blown_up_card": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=5 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=134 sd=0 now=42720 clip=42720",
+   "TOWERS n=5 | i0 z4 x[85,94] y[118,162] | i2 z4 x[159,166] y[133,165] | i3 z2 x[210,224] y[102,176] | i1 z1 x[90,110] y[118,193] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_27_trace_hot_80pct": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=804 sd=0 now=100920 clip=100920",
+   "TOWERS n=5 | i2 z4 x[152,159] y[133,164] | i0 z4 x[42,55] y[115,165] | i4 z3 x[247,260] y[124,168] | i3 z3 x[168,178] y[106,172] | i1 z1 x[96,115] y[118,193]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_28_trace_complete_banner": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=3 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=1000 sd=0 now=118770 clip=118770",
+   "TOWERS n=5 | i2 z4 x[136,144] y[133,164] | i0 z4 x[69,80] y[115,165] | i4 z3 x[244,257] y[124,168] | i3 z3 x[181,192] y[106,172] | i1 z2 x[118,133] y[122,183]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_29_traced_card": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=5 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=1000 sd=0 now=120420 clip=120420",
+   "TOWERS n=5 | i2 z4 x[155,162] y[133,164] | i0 z3 x[97,108] y[114,167] | i4 z3 x[275,291] y[123,169] | i3 z3 x[198,210] y[105,172] | i1 z2 x[113,129] y[121,185]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_30_pause_menu": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=7 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=1 sd=0 now=28770 clip=28770",
+   "TOWERS n=5 | i0 z4 x[70,81] y[116,164] | i4 z3 x[231,243] y[124,168] | i2 z3 x[131,141] y[132,170] | i3 z3 x[200,212] y[105,172] | i1 z2 x[110,127] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=28620 tap 170,292 -> dl-pad-b-pause (scr=12 seg=-1)"
+  ]
+ },
+ "s00_31_pause_save_selected": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=7 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=1 sd=0 now=28770 clip=28770",
+   "TOWERS n=5 | i0 z4 x[70,81] y[116,164] | i4 z3 x[231,243] y[124,168] | i2 z3 x[131,141] y[132,170] | i3 z3 x[200,212] y[105,172] | i1 z2 x[110,127] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=28620 tap 170,292 -> dl-pad-b-pause (scr=12 seg=-1)",
+   "t=28620 tap 120,180 -> dl-pause-pick (scr=12 seg=-1)"
+  ]
+ },
+ "s00_32_slot_saved": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=8 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=3 sd=0 now=28950 clip=28950",
+   "TOWERS n=5 | i0 z4 x[67,78] y[116,164] | i4 z3 x[229,242] y[124,168] | i2 z3 x[130,140] y[132,170] | i3 z3 x[200,212] y[106,172] | i1 z2 x[109,126] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_33_L3_four_folders": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=3 tower=3 cam=1 nf=4 need=3 got=0 trace=16 sd=10650 now=29970 clip=29970",
+   "TOWERS n=5 | i4 z3 x[243,255] y[126,167] | i3 z3 x[214,226] y[116,170] | i0 z3 x[81,95] y[111,173] | i1 z2 x[90,110] y[104,191] | i2 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_34_L5_five_folders": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=5 tower=4 cam=1 nf=5 need=5 got=0 trace=16 sd=10650 now=29970 clip=29970",
+   "TOWERS n=5 | i2 z3 x[138,146] y[131,166] | i0 z3 x[79,91] y[127,168] | i1 z3 x[99,111] y[119,171] | i4 z1 x[229,252] y[128,196] | i3 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_35_L7_six_folders": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=7 tower=1 cam=1 nf=6 need=5 got=0 trace=16 sd=10650 now=29970 clip=29970",
+   "TOWERS n=5 | i4 z3 x[236,249] y[132,168] | i2 z2 x[167,178] y[125,178] | i1 z2 x[94,110] y[125,180] | i3 z2 x[194,210] y[96,186] | i0 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s00_36_L5_field": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=5 tower=0 cam=0 nf=5 need=5 got=0 trace=3 sd=0 now=28800 clip=28800",
+   "TOWERS n=5 | i2 z3 x[162,170] y[131,166] | i0 z3 x[95,105] y[127,167] | i1 z3 x[95,108] y[118,173] | i3 z2 x[170,182] y[125,181] | i4 z1 x[218,241] y[128,196]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_01_slots_1": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=6 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=18900 clip=18900",
+   "TOWERS n=5 | i0 z3 x[36,49] y[115,165] | i4 z3 x[220,231] y[124,168] | i2 z3 x[134,144] y[132,170] | i3 z3 x[185,195] y[106,172] | i1 z1 x[95,114] y[119,192]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s27_02_slots_2": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=6 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=18990 clip=18990",
+   "TOWERS n=5 | i0 z3 x[35,48] y[115,165] | i4 z3 x[219,231] y[124,168] | i2 z3 x[135,144] y[132,170] | i3 z3 x[182,193] y[106,172] | i1 z1 x[94,114] y[119,192]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s27_03_slots_3": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=6 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=18990 clip=18990",
+   "TOWERS n=5 | i0 z3 x[35,48] y[115,165] | i4 z3 x[219,231] y[124,168] | i2 z3 x[135,144] y[132,170] | i3 z3 x[182,193] y[106,172] | i1 z1 x[94,114] y[119,192]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s27_04_slot1_continue": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=3 tower=0 cam=0 nf=4 need=3 got=2 trace=2 sd=0 now=19080 clip=19080",
+   "TOWERS n=5 | i2 z4 x[165,172] y[117,163] | i4 z3 x[234,247] y[126,167] | i3 z3 x[216,228] y[116,169] | i0 z3 x[81,95] y[112,172] | i1 z1 x[90,110] y[103,192]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s27_05_intro_L1_typing": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=0 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=19650 clip=19650",
+   "TOWERS n=5 | i0 z4 x[60,72] y[116,164] | i4 z3 x[227,239] y[124,168] | i2 z3 x[130,140] y[132,170] | i3 z3 x[199,211] y[106,172] | i1 z2 x[106,124] y[119,190]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s27_06_intro_L1_ready": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=0 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=28500 clip=28500",
+   "TOWERS n=5 | i2 z4 x[186,194] y[133,164] | i0 z4 x[79,90] y[116,165] | i4 z4 x[249,261] y[125,165] | i3 z2 x[215,231] y[99,180] | i1 z2 x[144,157] y[121,183]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s27_07_intro_L3_ready": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=0 round=3 tower=0 cam=0 nf=4 need=3 got=0 trace=0 sd=0 now=28500 clip=28500",
+   "TOWERS n=5 | i2 z4 x[174,182] y[117,163] | i4 z3 x[251,263] y[127,165] | i3 z3 x[230,241] y[118,166] | i0 z2 x[78,94] y[108,178] | i1 z2 x[159,171] y[108,184]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s27_08_intro_L5_ready": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=0 round=5 tower=0 cam=0 nf=5 need=5 got=0 trace=0 sd=0 now=28500 clip=28500",
+   "TOWERS n=5 | i2 z3 x[197,207] y[131,166] | i0 z3 x[93,104] y[127,167] | i1 z2 x[146,156] y[118,174] | i3 z2 x[192,208] y[124,184] | i4 z2 x[247,270] y[129,188]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s27_09_field_L1_idle": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=3 sd=0 now=28800 clip=28800",
+   "TOWERS n=5 | i0 z4 x[70,81] y[116,164] | i4 z3 x[231,243] y[124,168] | i2 z3 x[131,141] y[132,170] | i3 z3 x[200,212] y[106,172] | i1 z2 x[110,127] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_10_tower_cursor": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=3 sd=0 now=28800 clip=28800",
+   "TOWERS n=5 | i0 z4 x[70,81] y[116,164] | i4 z3 x[231,243] y[124,168] | i2 z3 x[131,141] y[132,170] | i3 z3 x[200,212] y[106,172] | i1 z2 x[110,127] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=28620 tap 72,292 -> dl-pad-right (scr=12 seg=-1)"
+  ]
+ },
+ "s27_11_camera_to_tower": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=3 sd=11820 now=28800 clip=28800",
+   "TOWERS n=5 | i0 z4 x[71,82] y[116,164] | i2 z3 x[134,143] y[132,170] | i3 z3 x[202,214] y[106,172] | i1 z2 x[112,129] y[120,189] | i4 z0 x[83,126] y[86,268]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_12_folders_dropping": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=7 sd=11490 now=29130 clip=29130",
+   "TOWERS n=5 | i0 z4 x[66,77] y[116,164] | i2 z3 x[135,145] y[132,170] | i3 z3 x[204,216] y[106,172] | i1 z2 x[114,130] y[119,190] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_13_folders_landed": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=14 sd=10800 now=29820 clip=29820",
+   "TOWERS n=5 | i0 z4 x[51,64] y[115,165] | i2 z3 x[141,151] y[132,170] | i3 z3 x[202,214] y[106,172] | i1 z2 x[114,131] y[119,191] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_14_downloading": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=21 sd=10200 now=30420 clip=30420",
+   "TOWERS n=5 | i0 z3 x[45,59] y[115,166] | i2 z3 x[149,158] y[132,170] | i3 z3 x[191,202] y[106,172] | i1 z1 x[117,135] y[119,193] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,201 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s27_15_denied_wrong_name": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=1 cam=1 nf=3 need=1 got=0 trace=29 sd=9450 now=31170 clip=31170",
+   "TOWERS n=5 | i4 z3 x[228,240] y[124,167] | i2 z3 x[157,165] y[132,170] | i3 z3 x[176,186] y[106,172] | i1 z1 x[123,140] y[118,193] | i0 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,69 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s27_16_denied_wrong_size": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=2 cam=1 nf=3 need=1 got=0 trace=29 sd=9450 now=31170 clip=31170",
+   "TOWERS n=5 | i0 z3 x[55,68] y[114,166] | i4 z3 x[228,240] y[124,167] | i2 z3 x[157,165] y[132,170] | i3 z3 x[176,186] y[106,172] | i1 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,201 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s27_17_download_complete": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=2 round=1 tower=5 cam=1 nf=3 need=1 got=1 trace=28 sd=9630 now=31080 clip=31080",
+   "TOWERS n=5 | i0 z3 x[53,66] y[114,166] | i2 z3 x[156,164] y[132,170] | i3 z3 x[178,189] y[106,172] | i1 z1 x[122,139] y[118,193] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,201 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s27_18_level_clear_card": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=4 round=1 tower=5 cam=1 nf=3 need=1 got=1 trace=28 sd=9630 now=32820 clip=32820",
+   "TOWERS n=5 | i0 z3 x[74,86] y[113,167] | i2 z3 x[160,168] y[133,169] | i3 z3 x[187,199] y[104,173] | i1 z2 x[107,125] y[119,191] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,201 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s27_19_file_found_L3": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=3 tower=3 cam=1 nf=4 need=3 got=1 trace=29 sd=9480 now=31140 clip=31140",
+   "TOWERS n=5 | i4 z3 x[252,264] y[127,166] | i3 z3 x[213,224] y[116,169] | i0 z3 x[82,96] y[111,174] | i1 z2 x[104,122] y[104,190] | i2 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,110 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s27_20_checked_towers": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=3 tower=0 cam=0 nf=4 need=3 got=1 trace=39 sd=0 now=32040 clip=32040",
+   "TOWERS n=5 | i2 z4 x[158,165] y[116,164] | i4 z3 x[235,247] y[127,166] | i3 z3 x[182,191] y[117,167] | i0 z2 x[62,77] y[110,174] | i1 z2 x[86,105] y[105,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,110 -> dl-download (scr=12 seg=-1)",
+   "t=31140 tap 170,292 -> dl-pad-b-towers (scr=12 seg=-1)"
+  ]
+ },
+ "s27_21_fuse_running": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=1 cam=1 nf=3 need=1 got=0 trace=51 sd=7500 now=33120 clip=33120",
+   "TOWERS n=5 | i4 z3 x[230,242] y[125,166] | i2 z3 x[159,167] y[133,168] | i3 z3 x[189,201] y[104,173] | i1 z2 x[100,118] y[119,191] | i0 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_22_fuse_urgent_flash": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=1 cam=1 nf=3 need=1 got=0 trace=103 sd=2850 now=37770 clip=37770",
+   "TOWERS n=5 | i2 z4 x[173,181] y[133,164] | i4 z4 x[240,251] y[125,165] | i3 z2 x[195,209] y[99,179] | i1 z2 x[112,127] y[122,183] | i0 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_23_fuse_close_call": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=2 nf=3 need=1 got=0 trace=110 sd=0 now=38460 clip=38460",
+   "TOWERS n=5 | i2 z4 x[184,192] y[133,164] | i4 z4 x[243,255] y[125,165] | i0 z3 x[80,94] y[110,172] | i3 z2 x[215,231] y[99,180] | i1 z2 x[151,164] y[121,184]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=38220 tap 170,292 -> dl-pad-b-towers (scr=12 seg=-1)"
+  ]
+ },
+ "s27_24_tower_blew": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=2 nf=3 need=1 got=0 trace=138 sd=0 now=40920 clip=40920",
+   "TOWERS n=5 | i2 z4 x[181,189] y[133,164] | i0 z4 x[103,113] y[116,164] | i4 z3 x[230,242] y[125,165] | i3 z2 x[194,208] y[100,179] | i1 z2 x[131,146] y[119,190]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_25_self_destruct_banner": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=3 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=134 sd=0 now=40920 clip=40920",
+   "TOWERS n=5 | i0 z4 x[94,103] y[117,162] | i2 z4 x[171,178] y[133,164] | i3 z2 x[179,191] y[100,179] | i1 z2 x[109,126] y[119,190] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_26_blown_up_card": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=5 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=134 sd=0 now=42720 clip=42720",
+   "TOWERS n=5 | i0 z4 x[85,94] y[118,162] | i2 z4 x[159,166] y[133,165] | i3 z2 x[210,224] y[102,176] | i1 z1 x[90,110] y[118,193] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_27_trace_hot_80pct": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=804 sd=0 now=100920 clip=100920",
+   "TOWERS n=5 | i2 z4 x[152,159] y[133,164] | i0 z4 x[42,55] y[115,165] | i4 z3 x[247,260] y[124,168] | i3 z3 x[168,178] y[106,172] | i1 z1 x[96,115] y[118,193]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_28_trace_complete_banner": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=3 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=1000 sd=0 now=118770 clip=118770",
+   "TOWERS n=5 | i2 z4 x[136,144] y[133,164] | i0 z4 x[69,80] y[115,165] | i4 z3 x[244,257] y[124,168] | i3 z3 x[181,192] y[106,172] | i1 z2 x[118,133] y[122,183]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_29_traced_card": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=5 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=1000 sd=0 now=120420 clip=120420",
+   "TOWERS n=5 | i2 z4 x[155,162] y[133,164] | i0 z3 x[97,108] y[114,167] | i4 z3 x[275,291] y[123,169] | i3 z3 x[198,210] y[105,172] | i1 z2 x[113,129] y[121,185]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_30_pause_menu": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=7 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=1 sd=0 now=28770 clip=28770",
+   "TOWERS n=5 | i0 z4 x[70,81] y[116,164] | i4 z3 x[231,243] y[124,168] | i2 z3 x[131,141] y[132,170] | i3 z3 x[200,212] y[105,172] | i1 z2 x[110,127] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=28620 tap 170,292 -> dl-pad-b-pause (scr=12 seg=-1)"
+  ]
+ },
+ "s27_31_pause_save_selected": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=7 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=1 sd=0 now=28770 clip=28770",
+   "TOWERS n=5 | i0 z4 x[70,81] y[116,164] | i4 z3 x[231,243] y[124,168] | i2 z3 x[131,141] y[132,170] | i3 z3 x[200,212] y[105,172] | i1 z2 x[110,127] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=28620 tap 170,292 -> dl-pad-b-pause (scr=12 seg=-1)",
+   "t=28620 tap 120,180 -> dl-pause-pick (scr=12 seg=-1)"
+  ]
+ },
+ "s27_32_slot_saved": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=8 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=3 sd=0 now=28950 clip=28950",
+   "TOWERS n=5 | i0 z4 x[67,78] y[116,164] | i4 z3 x[229,242] y[124,168] | i2 z3 x[130,140] y[132,170] | i3 z3 x[200,212] y[106,172] | i1 z2 x[109,126] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_33_L3_four_folders": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=3 tower=3 cam=1 nf=4 need=3 got=0 trace=16 sd=10650 now=29970 clip=29970",
+   "TOWERS n=5 | i4 z3 x[243,255] y[126,167] | i3 z3 x[214,226] y[116,170] | i0 z3 x[81,95] y[111,173] | i1 z2 x[90,110] y[104,191] | i2 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_34_L5_five_folders": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=5 tower=4 cam=1 nf=5 need=5 got=0 trace=16 sd=10650 now=29970 clip=29970",
+   "TOWERS n=5 | i2 z3 x[138,146] y[131,166] | i0 z3 x[79,91] y[127,168] | i1 z3 x[99,111] y[119,171] | i4 z1 x[229,252] y[128,196] | i3 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_35_L7_six_folders": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=7 tower=1 cam=1 nf=6 need=5 got=0 trace=16 sd=10650 now=29970 clip=29970",
+   "TOWERS n=5 | i4 z3 x[236,249] y[132,168] | i2 z2 x[167,178] y[125,178] | i1 z2 x[94,110] y[125,180] | i3 z2 x[194,210] y[96,186] | i0 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s27_36_L5_field": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=5 tower=0 cam=0 nf=5 need=5 got=0 trace=3 sd=0 now=28800 clip=28800",
+   "TOWERS n=5 | i2 z3 x[162,170] y[131,166] | i0 z3 x[95,105] y[127,167] | i1 z3 x[95,108] y[118,173] | i3 z2 x[170,182] y[125,181] | i4 z1 x[218,241] y[128,196]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_01_slots_1": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=6 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=18900 clip=18900",
+   "TOWERS n=5 | i0 z3 x[36,49] y[115,165] | i4 z3 x[220,231] y[124,168] | i2 z3 x[134,144] y[132,170] | i3 z3 x[185,195] y[106,172] | i1 z1 x[95,114] y[119,192]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s38_02_slots_2": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=6 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=18990 clip=18990",
+   "TOWERS n=5 | i0 z3 x[35,48] y[115,165] | i4 z3 x[219,231] y[124,168] | i2 z3 x[135,144] y[132,170] | i3 z3 x[182,193] y[106,172] | i1 z1 x[94,114] y[119,192]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s38_03_slots_3": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=6 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=18990 clip=18990",
+   "TOWERS n=5 | i0 z3 x[35,48] y[115,165] | i4 z3 x[219,231] y[124,168] | i2 z3 x[135,144] y[132,170] | i3 z3 x[182,193] y[106,172] | i1 z1 x[94,114] y[119,192]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s38_04_slot1_continue": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=3 tower=0 cam=0 nf=4 need=3 got=2 trace=2 sd=0 now=19080 clip=19080",
+   "TOWERS n=5 | i2 z4 x[165,172] y[117,163] | i4 z3 x[234,247] y[126,167] | i3 z3 x[216,228] y[116,169] | i0 z3 x[81,95] y[112,172] | i1 z1 x[90,110] y[103,192]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s38_05_intro_L1_typing": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=0 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=19650 clip=19650",
+   "TOWERS n=5 | i0 z4 x[60,72] y[116,164] | i4 z3 x[227,239] y[124,168] | i2 z3 x[130,140] y[132,170] | i3 z3 x[199,211] y[106,172] | i1 z2 x[106,124] y[119,190]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s38_06_intro_L1_ready": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=0 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=0 sd=0 now=28500 clip=28500",
+   "TOWERS n=5 | i2 z4 x[186,194] y[133,164] | i0 z4 x[79,90] y[116,165] | i4 z4 x[249,261] y[125,165] | i3 z2 x[215,231] y[99,180] | i1 z2 x[144,157] y[121,183]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s38_07_intro_L3_ready": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=0 round=3 tower=0 cam=0 nf=4 need=3 got=0 trace=0 sd=0 now=28500 clip=28500",
+   "TOWERS n=5 | i2 z4 x[174,182] y[117,163] | i4 z3 x[251,263] y[127,165] | i3 z3 x[230,241] y[118,166] | i0 z2 x[78,94] y[108,178] | i1 z2 x[159,171] y[108,184]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s38_08_intro_L5_ready": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=0 round=5 tower=0 cam=0 nf=5 need=5 got=0 trace=0 sd=0 now=28500 clip=28500",
+   "TOWERS n=5 | i2 z3 x[197,207] y[131,166] | i0 z3 x[93,104] y[127,167] | i1 z2 x[146,156] y[118,174] | i3 z2 x[192,208] y[124,184] | i4 z2 x[247,270] y[129,188]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)"
+  ]
+ },
+ "s38_09_field_L1_idle": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=3 sd=0 now=28800 clip=28800",
+   "TOWERS n=5 | i0 z4 x[70,81] y[116,164] | i4 z3 x[231,243] y[124,168] | i2 z3 x[131,141] y[132,170] | i3 z3 x[200,212] y[106,172] | i1 z2 x[110,127] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_10_tower_cursor": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=3 sd=0 now=28800 clip=28800",
+   "TOWERS n=5 | i0 z4 x[70,81] y[116,164] | i4 z3 x[231,243] y[124,168] | i2 z3 x[131,141] y[132,170] | i3 z3 x[200,212] y[106,172] | i1 z2 x[110,127] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=28620 tap 72,292 -> dl-pad-right (scr=12 seg=-1)"
+  ]
+ },
+ "s38_11_camera_to_tower": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=3 sd=11820 now=28800 clip=28800",
+   "TOWERS n=5 | i0 z4 x[71,82] y[116,164] | i2 z3 x[134,143] y[132,170] | i3 z3 x[202,214] y[106,172] | i1 z2 x[112,129] y[120,189] | i4 z0 x[83,126] y[86,268]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_12_folders_dropping": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=7 sd=11490 now=29130 clip=29130",
+   "TOWERS n=5 | i0 z4 x[66,77] y[116,164] | i2 z3 x[135,145] y[132,170] | i3 z3 x[204,216] y[106,172] | i1 z2 x[114,130] y[119,190] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_13_folders_landed": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=14 sd=10800 now=29820 clip=29820",
+   "TOWERS n=5 | i0 z4 x[51,64] y[115,165] | i2 z3 x[141,151] y[132,170] | i3 z3 x[202,214] y[106,172] | i1 z2 x[114,131] y[119,191] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_14_downloading": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=21 sd=10200 now=30420 clip=30420",
+   "TOWERS n=5 | i0 z3 x[45,59] y[115,166] | i2 z3 x[149,158] y[132,170] | i3 z3 x[191,202] y[106,172] | i1 z1 x[117,135] y[119,193] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,201 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s38_15_denied_wrong_name": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=1 cam=1 nf=3 need=1 got=0 trace=29 sd=9450 now=31170 clip=31170",
+   "TOWERS n=5 | i4 z3 x[228,240] y[124,167] | i2 z3 x[157,165] y[132,170] | i3 z3 x[176,186] y[106,172] | i1 z1 x[123,140] y[118,193] | i0 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,69 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s38_16_denied_wrong_size": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=2 cam=1 nf=3 need=1 got=0 trace=29 sd=9450 now=31170 clip=31170",
+   "TOWERS n=5 | i0 z3 x[55,68] y[114,166] | i4 z3 x[228,240] y[124,167] | i2 z3 x[157,165] y[132,170] | i3 z3 x[176,186] y[106,172] | i1 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,201 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s38_17_download_complete": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=2 round=1 tower=5 cam=1 nf=3 need=1 got=1 trace=28 sd=9630 now=31080 clip=31080",
+   "TOWERS n=5 | i0 z3 x[53,66] y[114,166] | i2 z3 x[156,164] y[132,170] | i3 z3 x[178,189] y[106,172] | i1 z1 x[122,139] y[118,193] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,201 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s38_18_level_clear_card": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=4 round=1 tower=5 cam=1 nf=3 need=1 got=1 trace=28 sd=9630 now=32820 clip=32820",
+   "TOWERS n=5 | i0 z3 x[74,86] y[113,167] | i2 z3 x[160,168] y[133,169] | i3 z3 x[187,199] y[104,173] | i1 z2 x[107,125] y[119,191] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,201 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s38_19_file_found_L3": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=3 tower=3 cam=1 nf=4 need=3 got=1 trace=29 sd=9480 now=31140 clip=31140",
+   "TOWERS n=5 | i4 z3 x[252,264] y[127,166] | i3 z3 x[213,224] y[116,169] | i0 z3 x[82,96] y[111,174] | i1 z2 x[104,122] y[104,190] | i2 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,110 -> dl-download (scr=12 seg=-1)"
+  ]
+ },
+ "s38_20_checked_towers": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=3 tower=0 cam=0 nf=4 need=3 got=1 trace=39 sd=0 now=32040 clip=32040",
+   "TOWERS n=5 | i2 z4 x[158,165] y[116,164] | i4 z3 x[235,247] y[127,166] | i3 z3 x[182,191] y[117,167] | i0 z2 x[62,77] y[110,174] | i1 z2 x[86,105] y[105,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=29820 tap 160,110 -> dl-download (scr=12 seg=-1)",
+   "t=31140 tap 170,292 -> dl-pad-b-towers (scr=12 seg=-1)"
+  ]
+ },
+ "s38_21_fuse_running": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=1 cam=1 nf=3 need=1 got=0 trace=51 sd=7500 now=33120 clip=33120",
+   "TOWERS n=5 | i4 z3 x[230,242] y[125,166] | i2 z3 x[159,167] y[133,168] | i3 z3 x[189,201] y[104,173] | i1 z2 x[100,118] y[119,191] | i0 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_22_fuse_urgent_flash": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=1 cam=1 nf=3 need=1 got=0 trace=103 sd=2850 now=37770 clip=37770",
+   "TOWERS n=5 | i2 z4 x[173,181] y[133,164] | i4 z4 x[240,251] y[125,165] | i3 z2 x[195,209] y[99,179] | i1 z2 x[112,127] y[122,183] | i0 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_23_fuse_close_call": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=2 nf=3 need=1 got=0 trace=110 sd=0 now=38460 clip=38460",
+   "TOWERS n=5 | i2 z4 x[184,192] y[133,164] | i4 z4 x[243,255] y[125,165] | i0 z3 x[80,94] y[110,172] | i3 z2 x[215,231] y[99,180] | i1 z2 x[151,164] y[121,184]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=38220 tap 170,292 -> dl-pad-b-towers (scr=12 seg=-1)"
+  ]
+ },
+ "s38_24_tower_blew": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=2 nf=3 need=1 got=0 trace=138 sd=0 now=40920 clip=40920",
+   "TOWERS n=5 | i2 z4 x[181,189] y[133,164] | i0 z4 x[103,113] y[116,164] | i4 z3 x[230,242] y[125,165] | i3 z2 x[194,208] y[100,179] | i1 z2 x[131,146] y[119,190]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_25_self_destruct_banner": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=3 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=134 sd=0 now=40920 clip=40920",
+   "TOWERS n=5 | i0 z4 x[94,103] y[117,162] | i2 z4 x[171,178] y[133,164] | i3 z2 x[179,191] y[100,179] | i1 z2 x[109,126] y[119,190] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_26_blown_up_card": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=5 round=1 tower=5 cam=1 nf=3 need=1 got=0 trace=134 sd=0 now=42720 clip=42720",
+   "TOWERS n=5 | i0 z4 x[85,94] y[118,162] | i2 z4 x[159,166] y[133,165] | i3 z2 x[210,224] y[102,176] | i1 z1 x[90,110] y[118,193] | i4 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_27_trace_hot_80pct": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=804 sd=0 now=100920 clip=100920",
+   "TOWERS n=5 | i2 z4 x[152,159] y[133,164] | i0 z4 x[42,55] y[115,165] | i4 z3 x[247,260] y[124,168] | i3 z3 x[168,178] y[106,172] | i1 z1 x[96,115] y[118,193]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_28_trace_complete_banner": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=3 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=1000 sd=0 now=118770 clip=118770",
+   "TOWERS n=5 | i2 z4 x[136,144] y[133,164] | i0 z4 x[69,80] y[115,165] | i4 z3 x[244,257] y[124,168] | i3 z3 x[181,192] y[106,172] | i1 z2 x[118,133] y[122,183]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_29_traced_card": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=5 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=1000 sd=0 now=120420 clip=120420",
+   "TOWERS n=5 | i2 z4 x[155,162] y[133,164] | i0 z3 x[97,108] y[114,167] | i4 z3 x[275,291] y[123,169] | i3 z3 x[198,210] y[105,172] | i1 z2 x[113,129] y[121,185]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_30_pause_menu": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=7 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=1 sd=0 now=28770 clip=28770",
+   "TOWERS n=5 | i0 z4 x[70,81] y[116,164] | i4 z3 x[231,243] y[124,168] | i2 z3 x[131,141] y[132,170] | i3 z3 x[200,212] y[105,172] | i1 z2 x[110,127] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=28620 tap 170,292 -> dl-pad-b-pause (scr=12 seg=-1)"
+  ]
+ },
+ "s38_31_pause_save_selected": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=7 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=1 sd=0 now=28770 clip=28770",
+   "TOWERS n=5 | i0 z4 x[70,81] y[116,164] | i4 z3 x[231,243] y[124,168] | i2 z3 x[131,141] y[132,170] | i3 z3 x[200,212] y[105,172] | i1 z2 x[110,127] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)",
+   "t=28620 tap 170,292 -> dl-pad-b-pause (scr=12 seg=-1)",
+   "t=28620 tap 120,180 -> dl-pause-pick (scr=12 seg=-1)"
+  ]
+ },
+ "s38_32_slot_saved": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=8 round=1 tower=0 cam=0 nf=3 need=1 got=0 trace=3 sd=0 now=28950 clip=28950",
+   "TOWERS n=5 | i0 z4 x[67,78] y[116,164] | i4 z3 x[229,242] y[124,168] | i2 z3 x[130,140] y[132,170] | i3 z3 x[200,212] y[106,172] | i1 z2 x[109,126] y[120,189]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_33_L3_four_folders": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=3 tower=3 cam=1 nf=4 need=3 got=0 trace=16 sd=10650 now=29970 clip=29970",
+   "TOWERS n=5 | i4 z3 x[243,255] y[126,167] | i3 z3 x[214,226] y[116,170] | i0 z3 x[81,95] y[111,173] | i1 z2 x[90,110] y[104,191] | i2 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_34_L5_five_folders": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=5 tower=4 cam=1 nf=5 need=5 got=0 trace=16 sd=10650 now=29970 clip=29970",
+   "TOWERS n=5 | i2 z3 x[138,146] y[131,166] | i0 z3 x[79,91] y[127,168] | i1 z3 x[99,111] y[119,171] | i4 z1 x[229,252] y[128,196] | i3 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_35_L7_six_folders": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=7 tower=1 cam=1 nf=6 need=5 got=0 trace=16 sd=10650 now=29970 clip=29970",
+   "TOWERS n=5 | i4 z3 x[236,249] y[132,168] | i2 z2 x[167,178] y[125,178] | i1 z2 x[94,110] y[125,180] | i3 z2 x[194,210] y[96,186] | i0 z0 x[52,108] y[80,288]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ },
+ "s38_36_L5_field": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=12 page=5 phase=1 round=5 tower=0 cam=0 nf=5 need=5 got=0 trace=3 sd=0 now=28800 clip=28800",
+   "TOWERS n=5 | i2 z3 x[162,170] y[131,166] | i0 z3 x[95,105] y[127,167] | i1 z3 x[95,108] y[118,173] | i3 z2 x[170,182] y[125,181] | i4 z1 x[218,241] y[128,196]",
+   "RADMOCK full fidelity: 320-wide HACKbot band, centre 240 cols rows 0-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=13500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)",
+   "t=14100 tap 170,292 -> mo-pad-b-home (scr=13 seg=-1)",
+   "t=17100 tap 120,145 -> pager-hackbot-game (scr=2 seg=-1)",
+   "t=28500 tap 120,145 -> dl-start (scr=12 seg=-1)"
+  ]
+ }
+}

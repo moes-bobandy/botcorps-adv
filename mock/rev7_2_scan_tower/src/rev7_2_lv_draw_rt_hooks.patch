@@ -1,0 +1,34 @@
+--- /tmp/r67/tree72/src/live/lv_draw.h	2026-12-12 18:45:26.346041294 -0500
++++ /tmp/r67/tree73/src/live/lv_draw.h	2026-12-13 05:32:24.182860555 -0500
+@@ -34,6 +34,9 @@
+  * CONTROLbot panel label (x, y, text) while it is set. Both idle (0 / nullptr) = v1.2.37 behaviour. */
+ static int lv_notext = 0;
+ static void (*lv_text_rec)(int x, int y, const char *s) = nullptr;
++/* rev7.2 mock (Adv landscape, GIBSON scan tower deck): b_text / b_text35 text-free pass. Both idle (0 / nullptr) = v1.2.37 behaviour. */
++static int lv_rt_off = 0;
++static void (*lv_rt_rec)(int x, int y, const char *s, int kind) = nullptr;
+ #endif
+ 
+ static inline uint16_t lv_rgb(uint8_t r, uint8_t g, uint8_t b) { return (uint16_t)(((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3)); }
+@@ -70,6 +73,10 @@
+ /* glcd 5x7, advance 6*s. Returns end x. */
+ static inline int b_text(LvBand &B, int x, int y, const char *s, uint16_t c, int sc = 1)
+ {
++#ifdef LV_LAND66
++    if (lv_rt_rec) lv_rt_rec(x, y, s, 100 + sc);
++    if (lv_rt_off) return x + (int)strlen(s) * 6 * sc;
++#endif
+     for (; *s; ++s, x += 6 * sc) {
+         int ch = (uint8_t)*s; if (ch < 0x20 || ch > 0x7e) ch = '?';
+         if (x >= B.x0 + B.w || x + 5 * sc <= B.x0 || y >= B.y0 + B.h || y + 8 * sc <= B.y0) continue;
+@@ -83,6 +90,10 @@
+ /* 3x5 caps, advance 4. */
+ static inline int b_text35(LvBand &B, int x, int y, const char *s, uint16_t c)
+ {
++#ifdef LV_LAND66
++    if (lv_rt_rec) lv_rt_rec(x, y, s, 35);
++    if (lv_rt_off) return x + (int)strlen(s) * 4;
++#endif
+     for (; *s; ++s, x += 4) {
+         int ch = (uint8_t)*s; if (ch < 0x20 || ch > 0x7e) ch = '?';
+         if (y >= B.y0 + B.h || y + 5 <= B.y0) continue;   /* v1.2.11 speed: glyph rows outside the band */

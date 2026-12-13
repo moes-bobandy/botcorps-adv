@@ -1,0 +1,82 @@
+--- /tmp/r67/tree73/src/live/lv_radar.h	2026-12-13 05:32:24.139762003 -0500
++++ /tmp/r67/tree74/src/live/lv_radar.h	2026-12-13 07:17:14.286476000 -0500
+@@ -170,6 +170,10 @@
+ #endif
+         lv_rd_tw[lv_rd_n++] = T;
+     }
++#ifdef LV_RD_LAND_SPREAD   /* rev7.2c mock: spread tower POSITIONS about x=120 by LV_RD_LAND_SPREAD; sizes unchanged */
++    for (int q = 0; q < lv_rd_n; ++q) { LvTower &Q = lv_rd_tw[q]; const int c = (int)lv_lroundf(120 + LV_RD_F * (Q.X - lv_rd_camx) / Q.Z); const int d = (int)lv_lroundf(120 + LV_RD_LAND_SPREAD * (c - 120)) - c;
++        Q.x0 += d; Q.x1 += d; Q.bx0 += d; Q.bx1 += d; }
++#endif
+     for (int a = 1; a < lv_rd_n; ++a) { LvTower t = lv_rd_tw[a]; int b = a - 1; while (b >= 0 && lv_rd_tw[b].Z < t.Z) { lv_rd_tw[b + 1] = lv_rd_tw[b]; --b; } lv_rd_tw[b + 1] = t; } /* far -> near */
+ }
+ static bool lv_rd_cam_hold = false;   /* v1.2.4: HACKbot open-tower camera; skip sway + clamp so the tower stays at x=50 next to the folders */
+@@ -260,6 +264,13 @@
+             const int head = LV_RD_Y0 + (int)((lv_now / 1000.0f * sp + s * 37)) % (LV_RD_Y1 - LV_RD_Y0 + len) ;
+             for (int k = 0; k < len; k += 2) { const int y = head - k; if (y >= LV_RD_Y0 && y <= LV_RD_Y1) b_blend(B, x, y, lv_rd_bg_col(s, 8), k == 0 ? 8 : 6 - k * 5 / len); }
+         }
++#ifdef LV_RD_LAND_W   /* rev7.2c mock: 3 more streaks of the same generator in each 40 px wing (x -38..-1 and 240..277) */
++        for (int s = 18; s < 24; ++s) {
++            const int xw = (s * 53 + 17) % 36, x = s < 21 ? -38 + xw : 240 + xw, len = 10 + (s * 7) % 18, sp = 40 + (s * 29) % 70;
++            const int head = LV_RD_Y0 + (int)((lv_now / 1000.0f * sp + s * 37)) % (LV_RD_Y1 - LV_RD_Y0 + len) ;
++            for (int k = 0; k < len; k += 2) { const int y = head - k; if (y >= LV_RD_Y0 && y <= LV_RD_Y1) b_blend(B, x, y, lv_rd_bg_col(s, 8), k == 0 ? 8 : 6 - k * 5 / len); }
++        }
++#endif
+         break;
+     case 1:   /* BOTS: a slow swarm of little bots drifting down the field and wrapping */
+         for (int s = 0; s < 9; ++s) {
+@@ -1112,14 +1123,28 @@
+         if (sk == 1) mo11_tatami(B, y, Z, ph);   /* MO v11: two-tone tatami under Gibson's own seam rows + lanes */
+ #endif
+         const uint16_t gc = (sk == 1 && LV_MO_BG) ? lv_mix(lv_hex(0xffffff), grid, k, 8) : (sk == 1) ? lv_mix(lv_hex(0xe8dec8), grid, k, 8) : lv_dim(grid, k, 8);   /* dojo-white-bg: the same rows + lanes and depth fade, on white */
+-        if (floorf(Z + ph) != floorf(Zn + ph)) b_fill(B, 0, y, 240, 1, gc);
++        if (floorf(Z + ph) != floorf(Zn + ph))
++#ifdef LV_RD_LAND_W
++        b_fill(B, -40, y, 320, 1, gc);
++#else
++        b_fill(B, 0, y, 240, 1, gc);
++#endif
+         for (int g = -12; g <= 12; ++g) { const int x = (int)lv_lroundf(120 + LV_RD_F * (g * 0.5f - lv_rd_camx) / Z); b_pix(B, x, y, gc); }
+         if (lv_rainmode == 1) {   /* SWEEP: a bright line rolls from the horizon to you */
+             const float sz = 6.0f - fmodf(t * 1.6f, 5.4f);
+-            if (Z >= sz && Zn < sz) b_fill(B, 0, y, 240, 1, lv_hex(0x40ff90));
++            if (Z >= sz && Zn < sz)
++#ifdef LV_RD_LAND_W
++        b_fill(B, -40, y, 320, 1, lv_hex(0x40ff90));
++#else
++        b_fill(B, 0, y, 240, 1, lv_hex(0x40ff90));
++#endif
+         }
+     }
++#ifdef LV_RD_LAND_W
++    b_fill(B, -40, LV_RD_HOR, 320, 1, mag);
++#else
+     b_fill(B, 0, LV_RD_HOR, 240, 1, mag);
++#endif
+ #if LV_BG_ENGINE
+     /* background engine layer (BG STYLE / BG COLOR; default RAIN + GREEN = the original code streaks) */
+     lv_rd_bg(B);
+@@ -1210,8 +1235,13 @@
+     if (lv_rd_fold_mode == 1) lv_rd_fold_draw(B);
+ #endif
+     /* header (after the towers so tall near towers tuck under it) */
++#ifdef LV_RD_LAND_W
++    b_fill(B, -40, 24, 320, 1, lv_ink(LV_ACCD));
++    b_fill(B, -40, 25, 320, 9, lv_hex(0x101018));
++#else
+     b_fill(B, 0, 24, 240, 1, lv_ink(LV_ACCD));
+     b_fill(B, 0, 25, 240, 9, lv_hex(0x101018));
++#endif
+     b_text35(B, 3, 27, "GIBSON // JACKED IN", hdr);
+     char h[40];
+     if (lv_job != LV_J_NONE) snprintf(h, sizeof h, "SCANNING %s", lv_job_now()); else snprintf(h, sizeof h, "%d NODES  %s", lv_nf, LV_RAINMODE_NAME[lv_rainmode]);
+@@ -1235,7 +1265,9 @@
+ #endif
+     }
+     /* footer (item 13): a 3-line boxed mini terminal that types out live radar info over a >_ prompt, legend folded into the prompt */
++#ifndef LV_RD_LAND_NODECK   /* rev7.2c mock: no touch deck on the Adv */
+     lv_rd_term(B, hdr);
++#endif
+ #if LV_RD_CHARGE && !LV_RD_CG_NODRAW
+     lv_rd_cg_draw(B);
+ #if LV_RD_HUNT_METER && LV_RD_HM_TOWER

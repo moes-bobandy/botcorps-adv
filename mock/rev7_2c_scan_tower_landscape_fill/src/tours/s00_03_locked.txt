@@ -1,0 +1,11 @@
+tick 80
+motion 0
+controlbot 0
+page 2
+tick 60
+tap 120 145
+tick 260
+tap 72 292
+tick 40
+tap 215 292
+tick 120

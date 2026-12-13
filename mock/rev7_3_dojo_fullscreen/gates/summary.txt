@@ -1,0 +1,7 @@
+rev7.3 gates (gate binaries rebuilt from tree75 with NO mock defines; byte-identical to the previous gate binaries)
+scan tower rev7.2d: 84 .rgb (3 slots x {A,B,C} x 4 + idle/picked) rebuilt from tree75 radmock5: 0 px vs /tmp/r67/d72/o; 6 committed B INT PNGs + 3 locked EXT PNGs (x4 signal states): 0 px
+home pages 42/42: ab_home.py ALL_PASS True (EXT+INT bytes diff 0); gate68 compose+live (slot 0 pages 0-6, slots 27/38 page 3): ALL_PASS True
+G2 rev6.9c: g2.log 39 frames 0 px, ALL_PASS True
+LOGbot rev7.0h: 1080 frames byte-identical vs /tmp/r67/ls70h/frames (render_log identical)
+MOGOTCHIbot rev7.1b: 109 files (27 frames' .rgb/.bin/.txt) byte-identical vs /tmp/r67/mg71/o2 (only render_log.json differs: paths)
+Dojo fidelity: native 320-band centre 240 cols rows 24-239 vs sim glass frame: 0 px, 48/48 frames (radmock6_fid, no spread)

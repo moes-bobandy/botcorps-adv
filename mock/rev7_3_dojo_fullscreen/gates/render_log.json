@@ -1,0 +1,635 @@
+{
+ "s00_01_hall_idle": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=-1 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=7800 dojo_vt=7800 t0=0 msg='LIVE SCAN: 5 FINDS IN 3 PILLARS - TAP A PILLAR'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)"
+  ]
+ },
+ "s00_02_push_in": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=7950 dojo_vt=7950 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)"
+  ]
+ },
+ "s00_03_search_typing": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=8220 dojo_vt=8220 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)"
+  ]
+ },
+ "s00_04_folders_dropping": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=8790 dojo_vt=8790 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=7312",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)"
+  ]
+ },
+ "s00_05_pillar_open": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=10500 dojo_vt=10500 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)"
+  ]
+ },
+ "s00_06_scan_running": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=1 closing=0 now=11250 dojo_vt=11250 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)"
+  ]
+ },
+ "s00_07_scan_stopped": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=2 closing=0 now=11550 dojo_vt=11550 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=11250 tap 170,292 -> mo-scan-stop (scr=13 seg=-1)"
+  ]
+ },
+ "s00_08_scan_done": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=3 closing=0 now=13500 dojo_vt=13500 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)"
+  ]
+ },
+ "s00_09_scroll1_sheet": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=0 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,95 -> mo-scroll1 (scr=13 seg=-1)"
+  ]
+ },
+ "s00_10_scroll2_sheet": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,157 -> mo-scroll2 (scr=13 seg=-1)"
+  ]
+ },
+ "s00_11_scroll3_sheet": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=2 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,219 -> mo-scroll3 (scr=13 seg=-1)"
+  ]
+ },
+ "s00_12_option_highlight": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=0 spoof_hi=1 spoof_sel=-1 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,95 -> mo-scroll1 (scr=13 seg=-1)",
+   "t=11100 tap 72,292 -> mo-opt-next (scr=13 seg=-1)"
+  ]
+ },
+ "s00_13_option_selected": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=0 spoof_hi=0 spoof_sel=0 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,95 -> mo-scroll1 (scr=13 seg=-1)",
+   "t=11100 tap 215,292 -> mo-opt-sel (scr=13 seg=-1)"
+  ]
+ },
+ "s00_14_closing": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=-1 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=1 now=10680 dojo_vt=10680 t0=7800 msg='LIVE SCAN: 10 FINDS IN 8 PILLARS - TAP A PILLAR'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)"
+  ]
+ },
+ "s00_15_pillar3_open_FLOCK": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=2 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=10500 dojo_vt=10500 t0=7800 msg='FLOCK  THREAT: LOW  LIVE 1 SEEN  BEST -61 DBM'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 215,292 -> FLOCK (scr=13 seg=-1)"
+  ]
+ },
+ "s00_16_pillar5_open_AIRTAG": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=4 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=10500 dojo_vt=10500 t0=7800 msg='AIR TAG  THREAT: MEDIUM  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 215,292 -> AIR TAG (scr=13 seg=-1)"
+  ]
+ },
+ "s27_01_hall_idle": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=-1 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=7800 dojo_vt=7800 t0=0 msg='LIVE SCAN: 5 FINDS IN 3 PILLARS - TAP A PILLAR'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)"
+  ]
+ },
+ "s27_02_push_in": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=7950 dojo_vt=7950 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)"
+  ]
+ },
+ "s27_03_search_typing": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=8220 dojo_vt=8220 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)"
+  ]
+ },
+ "s27_04_folders_dropping": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=8790 dojo_vt=8790 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=7312",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)"
+  ]
+ },
+ "s27_05_pillar_open": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=10500 dojo_vt=10500 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)"
+  ]
+ },
+ "s27_06_scan_running": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=1 closing=0 now=11250 dojo_vt=11250 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)"
+  ]
+ },
+ "s27_07_scan_stopped": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=2 closing=0 now=11550 dojo_vt=11550 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=11250 tap 170,292 -> mo-scan-stop (scr=13 seg=-1)"
+  ]
+ },
+ "s27_08_scan_done": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=3 closing=0 now=13500 dojo_vt=13500 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)"
+  ]
+ },
+ "s27_09_scroll1_sheet": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=0 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,95 -> mo-scroll1 (scr=13 seg=-1)"
+  ]
+ },
+ "s27_10_scroll2_sheet": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,157 -> mo-scroll2 (scr=13 seg=-1)"
+  ]
+ },
+ "s27_11_scroll3_sheet": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=2 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,219 -> mo-scroll3 (scr=13 seg=-1)"
+  ]
+ },
+ "s27_12_option_highlight": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=0 spoof_hi=1 spoof_sel=-1 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,95 -> mo-scroll1 (scr=13 seg=-1)",
+   "t=11100 tap 72,292 -> mo-opt-next (scr=13 seg=-1)"
+  ]
+ },
+ "s27_13_option_selected": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=0 spoof_hi=0 spoof_sel=0 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,95 -> mo-scroll1 (scr=13 seg=-1)",
+   "t=11100 tap 215,292 -> mo-opt-sel (scr=13 seg=-1)"
+  ]
+ },
+ "s27_14_closing": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=-1 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=1 now=10680 dojo_vt=10680 t0=7800 msg='LIVE SCAN: 10 FINDS IN 8 PILLARS - TAP A PILLAR'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)"
+  ]
+ },
+ "s27_15_pillar3_open_FLOCK": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=2 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=10500 dojo_vt=10500 t0=7800 msg='FLOCK  THREAT: LOW  LIVE 1 SEEN  BEST -61 DBM'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 215,292 -> FLOCK (scr=13 seg=-1)"
+  ]
+ },
+ "s27_16_pillar5_open_AIRTAG": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=4 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=10500 dojo_vt=10500 t0=7800 msg='AIR TAG  THREAT: MEDIUM  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 215,292 -> AIR TAG (scr=13 seg=-1)"
+  ]
+ },
+ "s38_01_hall_idle": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=-1 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=7800 dojo_vt=7800 t0=0 msg='LIVE SCAN: 5 FINDS IN 3 PILLARS - TAP A PILLAR'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)"
+  ]
+ },
+ "s38_02_push_in": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=7950 dojo_vt=7950 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)"
+  ]
+ },
+ "s38_03_search_typing": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=8220 dojo_vt=8220 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)"
+  ]
+ },
+ "s38_04_folders_dropping": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=8790 dojo_vt=8790 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=7312",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)"
+  ]
+ },
+ "s38_05_pillar_open": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=10500 dojo_vt=10500 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)"
+  ]
+ },
+ "s38_06_scan_running": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=1 closing=0 now=11250 dojo_vt=11250 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)"
+  ]
+ },
+ "s38_07_scan_stopped": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=2 closing=0 now=11550 dojo_vt=11550 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)",
+   "t=11250 tap 170,292 -> mo-scan-stop (scr=13 seg=-1)"
+  ]
+ },
+ "s38_08_scan_done": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=-1 spoof_hi=0 spoof_sel=-1 scan=3 closing=0 now=13500 dojo_vt=13500 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 215,292 -> mo-scan-start (scr=13 seg=-1)"
+  ]
+ },
+ "s38_09_scroll1_sheet": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=0 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,95 -> mo-scroll1 (scr=13 seg=-1)"
+  ]
+ },
+ "s38_10_scroll2_sheet": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,157 -> mo-scroll2 (scr=13 seg=-1)"
+  ]
+ },
+ "s38_11_scroll3_sheet": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=2 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,219 -> mo-scroll3 (scr=13 seg=-1)"
+  ]
+ },
+ "s38_12_option_highlight": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=0 spoof_hi=1 spoof_sel=-1 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,95 -> mo-scroll1 (scr=13 seg=-1)",
+   "t=11100 tap 72,292 -> mo-opt-next (scr=13 seg=-1)"
+  ]
+ },
+ "s38_13_option_selected": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=0 fold=0 spoof_hi=0 spoof_sel=0 scan=0 closing=0 now=11400 dojo_vt=11400 t0=7800 msg='DEAUTH  THREAT: HIGH  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 160,95 -> mo-scroll1 (scr=13 seg=-1)",
+   "t=11100 tap 215,292 -> mo-opt-sel (scr=13 seg=-1)"
+  ]
+ },
+ "s38_14_closing": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=-1 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=1 now=10680 dojo_vt=10680 t0=7800 msg='LIVE SCAN: 10 FINDS IN 8 PILLARS - TAP A PILLAR'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=18"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 215,292 -> DEAUTH (scr=13 seg=-1)",
+   "t=10500 tap 170,292 -> mo-pad-b-towers (scr=13 seg=-1)"
+  ]
+ },
+ "s38_15_pillar3_open_FLOCK": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=2 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=10500 dojo_vt=10500 t0=7800 msg='FLOCK  THREAT: LOW  LIVE 1 SEEN  BEST -61 DBM'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 215,292 -> FLOCK (scr=13 seg=-1)"
+  ]
+ },
+ "s38_16_pillar5_open_AIRTAG": {
+  "rc": 0,
+  "lines": [
+   "RADMOCK rc=0 scr=13 page=1 have_home=1 sel=4 fold=-1 spoof_hi=0 spoof_sel=-1 scan=0 closing=0 now=10500 dojo_vt=10500 t0=7800 msg='AIR TAG  THREAT: MEDIUM  EX.DATA'",
+   "RADMOCK full fidelity: 320-wide Dojo band, centre 240 cols rows 24-239 vs glass diff=0",
+   "RADMOCK int terminal cols=58 lines=18 entries=14"
+  ],
+  "taps": [
+   "t=4200 tap 120,145 -> pager-botpheus-eb3 (scr=2 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 72,292 -> mo-pad-right (scr=13 seg=-1)",
+   "t=7800 tap 215,292 -> AIR TAG (scr=13 seg=-1)"
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+rev7.3b gates (spread 1.154; gate binaries = copies of the tree75 rebuilds used for rev7.3, byte-identical)
+scan tower rev7.2d: 84 .rgb re-rendered with radmock5 rebuilt from tree75: 0 px vs /tmp/r67/d72/o; committed locked B INT + EXT PNGs: 0 px
+home pages 42/42: ab_home.py ALL_PASS True; gate68 compose+live ALL_PASS True
+G2 rev6.9c: 39 frames 0 px ALL_PASS True
+LOGbot rev7.0h: 1080 frames byte-identical vs /tmp/r67/ls70h/frames
+MOGOTCHIbot rev7.1b: 27 frames (109 files) byte-identical vs /tmp/r67/mg71/o2 except render_log.json (paths)
+diff rev7.3b vs rev7.3: INT 0 px in 48/48; banner 0 px; changed EXT pixels outside pillar regions (+6 px shadow margin) = 0 (diff_vs_rev73.json)

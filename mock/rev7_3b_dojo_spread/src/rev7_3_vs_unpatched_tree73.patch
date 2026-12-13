@@ -1,0 +1,175 @@
+--- tree73/src/live/lv_radar.h	2026-12-13 05:32:24.139762003 -0500
++++ tree75/src/live/lv_radar.h	2026-12-13 11:01:26.782393325 -0500
+@@ -170,6 +170,10 @@
+ #endif
+         lv_rd_tw[lv_rd_n++] = T;
+     }
++#ifdef LV_RD_LAND_SPREAD   /* rev7.2c mock: spread tower POSITIONS about x=120 by LV_RD_LAND_SPREAD; sizes unchanged */
++    for (int q = 0; q < lv_rd_n; ++q) { LvTower &Q = lv_rd_tw[q]; const int c = (int)lv_lroundf(120 + LV_RD_F * (Q.X - lv_rd_camx) / Q.Z); const int d = (int)lv_lroundf(120 + LV_RD_LAND_SPREAD * (c - 120)) - c;
++        Q.x0 += d; Q.x1 += d; Q.bx0 += d; Q.bx1 += d; }
++#endif
+     for (int a = 1; a < lv_rd_n; ++a) { LvTower t = lv_rd_tw[a]; int b = a - 1; while (b >= 0 && lv_rd_tw[b].Z < t.Z) { lv_rd_tw[b + 1] = lv_rd_tw[b]; --b; } lv_rd_tw[b + 1] = t; } /* far -> near */
+ }
+ static bool lv_rd_cam_hold = false;   /* v1.2.4: HACKbot open-tower camera; skip sway + clamp so the tower stays at x=50 next to the folders */
+@@ -260,6 +264,13 @@
+             const int head = LV_RD_Y0 + (int)((lv_now / 1000.0f * sp + s * 37)) % (LV_RD_Y1 - LV_RD_Y0 + len) ;
+             for (int k = 0; k < len; k += 2) { const int y = head - k; if (y >= LV_RD_Y0 && y <= LV_RD_Y1) b_blend(B, x, y, lv_rd_bg_col(s, 8), k == 0 ? 8 : 6 - k * 5 / len); }
+         }
++#ifdef LV_RD_LAND_W   /* rev7.2c mock: 3 more streaks of the same generator in each 40 px wing (x -38..-1 and 240..277) */
++        for (int s = 18; s < 24; ++s) {
++            const int xw = (s * 53 + 17) % 36, x = s < 21 ? -38 + xw : 240 + xw, len = 10 + (s * 7) % 18, sp = 40 + (s * 29) % 70;
++            const int head = LV_RD_Y0 + (int)((lv_now / 1000.0f * sp + s * 37)) % (LV_RD_Y1 - LV_RD_Y0 + len) ;
++            for (int k = 0; k < len; k += 2) { const int y = head - k; if (y >= LV_RD_Y0 && y <= LV_RD_Y1) b_blend(B, x, y, lv_rd_bg_col(s, 8), k == 0 ? 8 : 6 - k * 5 / len); }
++        }
++#endif
+         break;
+     case 1:   /* BOTS: a slow swarm of little bots drifting down the field and wrapping */
+         for (int s = 0; s < 9; ++s) {
+@@ -1112,14 +1123,28 @@
+         if (sk == 1) mo11_tatami(B, y, Z, ph);   /* MO v11: two-tone tatami under Gibson's own seam rows + lanes */
+ #endif
+         const uint16_t gc = (sk == 1 && LV_MO_BG) ? lv_mix(lv_hex(0xffffff), grid, k, 8) : (sk == 1) ? lv_mix(lv_hex(0xe8dec8), grid, k, 8) : lv_dim(grid, k, 8);   /* dojo-white-bg: the same rows + lanes and depth fade, on white */
+-        if (floorf(Z + ph) != floorf(Zn + ph)) b_fill(B, 0, y, 240, 1, gc);
++        if (floorf(Z + ph) != floorf(Zn + ph))
++#ifdef LV_RD_LAND_W
++        b_fill(B, -40, y, 320, 1, gc);
++#else
++        b_fill(B, 0, y, 240, 1, gc);
++#endif
+         for (int g = -12; g <= 12; ++g) { const int x = (int)lv_lroundf(120 + LV_RD_F * (g * 0.5f - lv_rd_camx) / Z); b_pix(B, x, y, gc); }
+         if (lv_rainmode == 1) {   /* SWEEP: a bright line rolls from the horizon to you */
+             const float sz = 6.0f - fmodf(t * 1.6f, 5.4f);
+-            if (Z >= sz && Zn < sz) b_fill(B, 0, y, 240, 1, lv_hex(0x40ff90));
++            if (Z >= sz && Zn < sz)
++#ifdef LV_RD_LAND_W
++        b_fill(B, -40, y, 320, 1, lv_hex(0x40ff90));
++#else
++        b_fill(B, 0, y, 240, 1, lv_hex(0x40ff90));
++#endif
+         }
+     }
++#ifdef LV_RD_LAND_W
++    b_fill(B, -40, LV_RD_HOR, 320, 1, mag);
++#else
+     b_fill(B, 0, LV_RD_HOR, 240, 1, mag);
++#endif
+ #if LV_BG_ENGINE
+     /* background engine layer (BG STYLE / BG COLOR; default RAIN + GREEN = the original code streaks) */
+     lv_rd_bg(B);
+@@ -1130,6 +1155,13 @@
+         const int head = LV_RD_Y0 + (int)((lv_now / 1000.0f * sp + s * 37)) % (LV_RD_Y1 - LV_RD_Y0 + len) ;
+         for (int k = 0; k < len; k += 2) { const int y = head - k; if (y >= LV_RD_Y0 && y <= LV_RD_Y1) b_blend(B, x, y, sk == 1 ? lv_hex(k == 0 ? 0x10d858 : 0x00a83c) : lv_rd_rain_col(8), k == 0 ? 8 : 6 - k * 5 / len); }   /* MO v11: Matrix green shimmer in the dojo */
+     }
++#ifdef LV_RD_LAND_RAINW   /* rev7.3 mock: 3 more streaks of the same generator in each 40 px wing (x -38..-1 and 240..277); the Dojo build only */
++    if (lv_rain) for (int s = 18; s < 24; ++s) {
++        const int xw = (s * 53 + 17) % 36, x = s < 21 ? -38 + xw : 240 + xw, len = 10 + (s * 7) % 18, sp = 40 + (s * 29) % 70;
++        const int head = LV_RD_Y0 + (int)((lv_now / 1000.0f * sp + s * 37)) % (LV_RD_Y1 - LV_RD_Y0 + len) ;
++        for (int k = 0; k < len; k += 2) { const int y = head - k; if (y >= LV_RD_Y0 && y <= LV_RD_Y1) b_blend(B, x, y, sk == 1 ? lv_hex(k == 0 ? 0x10d858 : 0x00a83c) : lv_rd_rain_col(8), k == 0 ? 8 : 6 - k * 5 / len); }
++    }
++#endif
+ #endif
+     /* towers, far to near: translucent faces, bright edges */
+     for (int n = 0; n < lv_rd_n; ++n) {
+@@ -1210,8 +1242,13 @@
+     if (lv_rd_fold_mode == 1) lv_rd_fold_draw(B);
+ #endif
+     /* header (after the towers so tall near towers tuck under it) */
++#ifdef LV_RD_LAND_W
++    b_fill(B, -40, 24, 320, 1, lv_ink(LV_ACCD));
++    b_fill(B, -40, 25, 320, 9, lv_hex(0x101018));
++#else
+     b_fill(B, 0, 24, 240, 1, lv_ink(LV_ACCD));
+     b_fill(B, 0, 25, 240, 9, lv_hex(0x101018));
++#endif
+     b_text35(B, 3, 27, "GIBSON // JACKED IN", hdr);
+     char h[40];
+     if (lv_job != LV_J_NONE) snprintf(h, sizeof h, "SCANNING %s", lv_job_now()); else snprintf(h, sizeof h, "%d NODES  %s", lv_nf, LV_RAINMODE_NAME[lv_rainmode]);
+@@ -1235,7 +1272,9 @@
+ #endif
+     }
+     /* footer (item 13): a 3-line boxed mini terminal that types out live radar info over a >_ prompt, legend folded into the prompt */
++#ifndef LV_RD_LAND_NODECK   /* rev7.2c mock: no touch deck on the Adv */
+     lv_rd_term(B, hdr);
++#endif
+ #if LV_RD_CHARGE && !LV_RD_CG_NODRAW
+     lv_rd_cg_draw(B);
+ #if LV_RD_HUNT_METER && LV_RD_HM_TOWER
+--- tree73/src/live/lv_morpheus_v13.h	2026-12-13 05:32:24.142248664 -0500
++++ tree75/src/live/lv_morpheus_v13.h	2026-12-13 11:01:19.649055958 -0500
+@@ -333,6 +333,17 @@
+     }
+     if (rk > 0) { const int al = rk * fade / 256; if (al > 0) mo11_hrow(B, y, run, x1, b, al); }
+ }
++#ifdef LV_RD_LAND_W   /* rev7.3 mock: the Dojo far wall / rafters / header bar span the 320 px band (x -40..279); portrait builds keep 0..239 */
++#define MO_LX0 (-40)
++#define MO_LX1 279
++#define MO_LK0 (-16)
++#define MO_LK1 40
++#else
++#define MO_LX0 0
++#define MO_LX1 239
++#define MO_LK0 (-12)
++#define MO_LK1 36
++#endif
+ static void mo11_horizon(LvBand &B, int shift)   /* Gibson's skyline, transformed: the dojo's far shoji wall + timber posts + ceiling rafters */
+ {
+     const int top = LV_RD_HOR - 30, beam = top - 3;
+@@ -342,30 +353,30 @@
+     {   /* dojo-white-bg: solid white wall (base fill) + the same framing as plain 1 px grid lines: panel frames, wall top, head beam, sill,
+          * ceiling rafters and cross beams at their existing positions / perspective */
+         const uint16_t G = LV_MO_BG == 2 ? lv_hex(0x000000) : seam; (void)dark; (void)paper;
+-        for (int k = -12; k < 36; ++k) { const int x0 = k * 11 - 6 - shift; if (x0 < -11 || x0 > 240) continue;
++        for (int k = MO_LK0; k < MO_LK1; ++k) { const int x0 = k * 11 - 6 - shift; if (x0 < MO_LX0 - 11 || x0 > MO_LX1 + 1) continue;
+             if (x0 < B.x0 || x0 >= B.x0 + B.w) continue;   /* v1.2.34 dojo-lag: post is outside this band (mo11_bl already clipped) */
+             for (int y = b_ylo(B, top); y < LV_RD_HOR && y < B.y0 + B.h; ++y) mo11_bl(B, x0, y, G, 256); }
+-        if (b_yhit(B, top, top)) mo11_hrow(B, top, 0, 239, G, 256);
+-        if (b_yhit(B, beam, beam)) mo11_hrow(B, beam, 0, 239, G, 256);
+-        if (b_yhit(B, LV_RD_HOR - 2, LV_RD_HOR - 2)) mo11_hrow(B, LV_RD_HOR - 2, 0, 239, G, 256);
++        if (b_yhit(B, top, top)) mo11_hrow(B, top, MO_LX0, MO_LX1, G, 256);
++        if (b_yhit(B, beam, beam)) mo11_hrow(B, beam, MO_LX0, MO_LX1, G, 256);
++        if (b_yhit(B, LV_RD_HOR - 2, LV_RD_HOR - 2)) mo11_hrow(B, LV_RD_HOR - 2, MO_LX0, MO_LX1, G, 256);
+         const float Yc = 2.25f, Zw = 4.8f;
+         for (int r = -6; r <= 6; ++r) { const float X = r * 0.6f, z0 = 1.6f; const float xa = mo_px(X, z0), ya = mo_py(Yc, z0), xb = mo_px(X, Zw), yb = mo_py(Yc, Zw);
+             mo_aline(B, xa, ya < LV_RD_Y0 ? LV_RD_Y0 : ya, xb, yb, G, 256); }
+         for (int q = 0; q < 6; ++q) { const float Z = 1.9f + q * 0.55f; const int y = (int)lv_lroundf(mo_py(Yc, Z)); if (y < LV_RD_Y0 || y >= beam || !b_yhit(B, y, y)) continue;
+-            mo11_hrow(B, y, 0, 239, G, 256); }
++            mo11_hrow(B, y, MO_LX0, MO_LX1, G, 256); }
+         return;
+     }
+ #endif
+-    for (int y = b_ylo(B, top); y < LV_RD_HOR && y < B.y0 + B.h; ++y) mo11_hrow(B, y, 0, 239, paper, 200);   /* backlit paper band */
+-    for (int k = -12; k < 36; ++k) {   /* Gibson's skyline slots (x = k*11 - 6 - shift) become shoji panels; extended past 24 so a far-pillar pan never leaves a gap */
+-        const int x0 = k * 11 - 6 - shift, w = 9; if (x0 < -11 || x0 > 240) continue;
++    for (int y = b_ylo(B, top); y < LV_RD_HOR && y < B.y0 + B.h; ++y) mo11_hrow(B, y, MO_LX0, MO_LX1, paper, 200);   /* backlit paper band */
++    for (int k = MO_LK0; k < MO_LK1; ++k) {   /* Gibson's skyline slots (x = k*11 - 6 - shift) become shoji panels; extended past 24 so a far-pillar pan never leaves a gap */
++        const int x0 = k * 11 - 6 - shift, w = 9; if (x0 < MO_LX0 - 11 || x0 > MO_LX1 + 1) continue;
+         if (x0 + w < B.x0 || x0 >= B.x0 + B.w) continue;   /* v1.2.34 dojo-lag: this panel misses the band (row/pixel writes already clipped) */
+         for (int yy = top + 4; yy < LV_RD_HOR - 2; yy += 6) mo11_hrow(B, yy, x0 + 1, x0 + w - 1, seam, 90);   /* kumiko lattice (perf-all: band rows only) */
+         for (int y = b_ylo(B, top); y < LV_RD_HOR && y < B.y0 + B.h; ++y) { mo11_bl(B, x0 + 4, y, seam, 70); mo11_bl(B, x0, y, dark, ((k + 36) % 3) == 0 ? 230 : 120); }
+         if (((k + 36) % 3) == 0) for (int y = b_ylo(B, top); y < LV_RD_HOR && y < B.y0 + B.h; ++y) mo11_bl(B, x0 + 1, y, dark, 160);   /* heavy timber post every 3 panels */
+     }
+-    for (int y = b_ylo(B, beam); y < top && y < B.y0 + B.h; ++y) mo11_hrow(B, y, 0, 239, dark, 235);   /* kamoi head beam */
+-    if (b_yhit(B, LV_RD_HOR - 2, LV_RD_HOR - 2)) mo11_hrow(B, LV_RD_HOR - 2, 0, 239, dark, 140);                       /* sill */
++    for (int y = b_ylo(B, beam); y < top && y < B.y0 + B.h; ++y) mo11_hrow(B, y, MO_LX0, MO_LX1, dark, 235);   /* kamoi head beam */
++    if (b_yhit(B, LV_RD_HOR - 2, LV_RD_HOR - 2)) mo11_hrow(B, LV_RD_HOR - 2, MO_LX0, MO_LX1, dark, 140);                       /* sill */
+     /* ceiling rafters (world Y 2.25) receding from the camera to the wall at Z 4.8, with Gibson's camera parallax */
+     const float Yc = 2.25f, Zw = 4.8f;
+     for (int r = -6; r <= 6; ++r) {
+@@ -376,7 +387,7 @@
+     }
+     for (int q = 0; q < 6; ++q) {   /* cross beams */
+         const float Z = 1.9f + q * 0.55f; const int y = (int)lv_lroundf(mo_py(Yc, Z)); if (y < LV_RD_Y0 || y >= beam || !b_yhit(B, y, y + 1)) continue;
+-        mo11_hrow(B, y, 0, 239, dark, 150 - q * 14); mo11_hrow(B, y + 1, 0, 239, lv_hex(0xd8c6a0), 60 - q * 6);   /* perf-all r2: rows y and y+1 never overlap, so row-at-a-time == the old pixel interleave */
++        mo11_hrow(B, y, MO_LX0, MO_LX1, dark, 150 - q * 14); mo11_hrow(B, y + 1, MO_LX0, MO_LX1, lv_hex(0xd8c6a0), 60 - q * 6);   /* perf-all r2: rows y and y+1 never overlap, so row-at-a-time == the old pixel interleave */
+     }
+ }
+ 
+@@ -458,7 +469,7 @@
+ static void mo_chrome(LvBand &B)   /* header bar rows 24..34: charcoal + parchment ink + green // */
+ {
+     const uint16_t ink = lv_hex(0xe8dec8); char t[32];
+-    b_fill(B, 0, 24, 240, 1, lv_hex(MO11_BEAM)); b_fill(B, 0, 25, 240, 9, lv_hex(MO11_CHAR)); b_fill(B, 0, 34, 240, 1, lv_hex(MO11_G));
++    b_fill(B, MO_LX0, 24, MO_LX1 - MO_LX0 + 1, 1, lv_hex(MO11_BEAM)); b_fill(B, MO_LX0, 25, MO_LX1 - MO_LX0 + 1, 9, lv_hex(MO11_CHAR)); b_fill(B, MO_LX0, 34, MO_LX1 - MO_LX0 + 1, 1, lv_hex(MO11_G));
+     int x = b_text35(B, 3, 27, LV_BOTPHEUS_NAME ? "BOTPHEUS" : "MORPHEUS", ink); x = b_text35(B, x + 4, 27, "//", lv_hex(MO11_GH)); const int xe = b_text35(B, x + 4, 27, "DOJO CONSTRUCT", ink);
+     if (itw_mo_sel >= 0) snprintf(t, sizeof t, "PILLAR %d/%d  LOCKED", itw_mo_sel + 1, MO_N); else if (mo_live_np) snprintf(t, sizeof t, "%d LIVE  %d PILLARS", mo_live_np, MO_N); else snprintf(t, sizeof t, "%d PILLARS  EX.DATA", MO_N);
+     const int rx = 237 - lv_w35(t); b_text35(B, rx, 27, t, lv_hex(0xbfb294));

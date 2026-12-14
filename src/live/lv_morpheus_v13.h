@@ -165,7 +165,7 @@ static LvTower mo11_tw[MO_N]; static bool mo11_have[MO_N]; static float mo11_cam
 static float mo11_dxv[MO_N], mo11_dzv[MO_N], mo11_hk[MO_N];   /* this frame's drift, by device (dump) */
 /* ---- ghost icon sprites (built on enter, sized to each pillar's face width at its base depth) ---- */
 #define MO_SP 44
-static uint8_t mo_hg[12][MO_SP * MO_SP], mo_hb[12][MO_SP * MO_SP], mo_hl[12][MO_SP * MO_SP]; static int mo_hs[12], mo_hn[12]; static float mo_hsv[12];
+static uint8_t mo_hg[MO_N][MO_SP * MO_SP], mo_hb[MO_N][MO_SP * MO_SP], mo_hl[MO_N][MO_SP * MO_SP]; static int mo_hs[MO_N], mo_hn[MO_N]; static float mo_hsv[MO_N];   /* dojofix: sized to MO_N (was 12) */
 static int mo_src(int i, int r, int c)
 {
     if (MO_ICON[i] < 0) { const int rr = r * 12 / 16, cc = c * 12 / 16; return MO_DEAUTH[rr][cc] == '.' ? 0 : 2; }
@@ -175,7 +175,7 @@ static void mo_build(void)
 {
     /* fw-3locks-1116: the 15.5 KB build scratch is heap-borrowed for the build only (was static .bss; DRAM overflowed). Same values. */
     float *const C = (float *)malloc(2 * sizeof(float) * MO_SP * MO_SP); if (!C) return; float *const T = C + MO_SP * MO_SP;
-    for (int i = 0; i < 12; ++i) {
+    for (int i = 0; i < MO_N; ++i) {   /* dojofix: was 12 > MO_N (10): read MO_ICON[]/MO11_Z0[] and wrote the arrays past index 9 */
         const float Z = MO11_Z0[i], fw = 2 * LV_RD_F * 0.12f * MO11_TW / Z; float s = (fw - 4) / 16; s = s < 0.5f ? 0.5f : s > 1.0f ? 1.0f : s; mo_hsv[i] = s;
         const int n = (int)(16 * s + 0.5f), pad = 3, S = n + 2 * pad; mo_hs[i] = S; mo_hn[i] = n;
         for (int y = 0; y < S; ++y) for (int x = 0; x < S; ++x) {

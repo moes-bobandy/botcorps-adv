@@ -1,0 +1,46 @@
+t=0 BACKLIGHT 80% (duty 204/255) (SIM)
+t=0 CONTROLbot boot settings scan=0 vol=40 bri=80 chime=1 time=0 bar=3 tone=0 rain=1 rainmode=0
+t=17000 tap 120,160 -> FLOCK (scr=13 seg=-1)
+t=26000 tap 160,75 -> mo-scroll1 (scr=13 seg=-1)
+DUMP h1_disarmed scr=13 seg=-1 clipframe=-1 t=27500
+OVL h1_disarmed
+t=27500 NVS hunta=17 (SIM)
+t=27500 tap 45,216 -> mo-hunt-arm (scr=13 seg=-1)
+DUMP h2_armed scr=13 seg=-1 clipframe=-1 t=28500
+OVL h2_armed
+t=28500 tap 160,75 -> mo-scroll1 (scr=13 seg=-1)
+t=29500 tap 216,293 -> mo-scan-start (scr=13 seg=-1)
+t=30700 SPEAKER 2000 Hz vol 40% (SIM)
+t=30790 SPEAKER 0 Hz vol 40% (SIM)
+  | 15210 1 BLE -79 JBL Flip 6
+  | 15210 1 BLE -83 6A:12:7E:12
+  | 15210 1 BLE -86 [TV] Samsung Q60
+  | 15210 1 BLE -91 6A:12:8C:14
+  | 15210 1 ble: 11 found (5010 ms), radio off
+  | 15210 2 SCAN DONE: 9 WIFI  11 BLE
+  | 27500 1 FLOCKbot ARMED: WiFi+BLE: Flock SSIDs,
+  | 29500 0 scan wifi: radio on, scanning
+  | 30700 2 !! FLOCKbot HIT: Flock-A7F21C -61dBm
+  | 30700 0 WIFI -52 ch6 HomeNet-5G
+  | 30700 0 WIFI -61 ch11 Flock-A7F21C
+  | 30700 0 WIFI -66 ch1 TELLO-5A21B3
+  | 30700 0 WIFI -70 ch1 xfinitywifi
+  | 30700 0 WIFI -73 ch6 DIRECT-6B-HP OfficeJet
+  | 30700 0 WIFI -80 ch149 6A:12:2A:06
+  | 30700 0 WIFI -82 ch36 Tesla_Model3
+  | 30700 0 WIFI -84 ch9 NETGEAR42
+  | 30700 0 WIFI -88 ch3 CoffeeShop Guest
+  | 30700 0 wifi: 9 found (1200 ms), radio off
+  | 30700 1 scan ble: NimBLE on, 5 s active scan
+t=38000 tap 160,75 -> mo-scroll1 (scr=13 seg=-1)
+DUMP h3_alert scr=13 seg=-1 clipframe=-1 t=39500
+OVL h3_alert
+t=39500 tap 160,75 -> mo-scroll1 (scr=13 seg=-1)
+t=40500 tap 216,293 -> mo-scan-start (scr=13 seg=-1)
+t=49000 tap 160,75 -> mo-scroll1 (scr=13 seg=-1)
+DUMP h4_rescan_nochime scr=13 seg=-1 clipframe=-1 t=50500
+OVL h4_rescan_nochime
+DUMP h5_gibson_alert scr=8 seg=-1 clipframe=-1 t=52000
+OVL h5_gibson_alert
+px pushed by overlays: 67450382
+MOUI tot=1972522 part=0

@@ -770,7 +770,8 @@ static void mo_info_sheet(LvBand &B, int i, int j)
     mo_hspan(B, y + 50, x + 5, x + w - 6, in, 256);
     const uint16_t lit = lv_hex(MO_LOOK == 2 ? 0x00a83c : 0x30ff90), dim = lv_hex(MO_LOOK == 2 ? 0xcfe8d8 : MO_LOOK == 3 ? 0x3a2414 : 0x0a3a20);
     (void)tab;
-    int ry = y + 55; const int ry1 = y + h - 22;   /* 3x5 rows, 8 px pitch, clear of the footer line */
+    const bool armc = j == 0 && det;   /* v1.2.41: the S1 SCAN sheet of every pillar with a detector carries the HUNT ARM chip */
+    int ry = y + 55; const int ry1 = armc ? y + h - 22 - MO_ARM_H - 2 : y + h - 22;   /* 3x5 rows, 8 px pitch, clear of the footer line */
     auto row = [&](const char *s_, uint16_t c) { if (ry <= ry1 && s_[0]) b_text35(B, x + 6, ry, s_, c); ry += 8; };
     char ln[40], a[24];
     if (j == 2) {   /* device guide: what it is / how it is spotted / how to protect yourself */
@@ -789,7 +790,8 @@ static void mo_info_sheet(LvBand &B, int i, int j)
         mo_ago(a, sizeof a, mo_seen_t(i)); snprintf(ln, sizeof ln, "SEEN %s", a); row(ln, muted); ry += 2;
         for (int q = 0; q < nf; ++q) {
             if (ry + 8 > ry1) { snprintf(ln, sizeof ln, "+%d MORE", nf - q); row(ln, muted); break; }
-            const LvFind &f = mo_fk(mo_find(i, q)); lv_macstr(f.mac, a); row(a, lit);
+            const LvFind &f = mo_fk(mo_find(i, q)); lv_macstr(f.mac, a);
+            if (f.alert) { snprintf(ln, sizeof ln, "!!%s", a); row(ln, lv_hex(0xff385c)); } else row(a, lit);   /* v1.2.41: armed-hunt hit */
             if (f.kind == LV_K_WIFI) { char nm[12]; mo_up(nm, sizeof nm, f.name, 9); snprintf(ln, sizeof ln, " %d CH%u %s", f.rssi, (unsigned)f.ch, nm); }
             else if (f.mfg != 0xFFFF) snprintf(ln, sizeof ln, " %d DBM  %04X", f.rssi, (unsigned)f.mfg);
             else snprintf(ln, sizeof ln, " %d DBM  BLE", f.rssi);
@@ -805,5 +807,14 @@ static void mo_info_sheet(LvBand &B, int i, int j)
             row(ln, ink);
         }
     }
-    b_text35(B, x + 6, y + h - 14, "RX ONLY  NO TX", muted);
+    if (!armc) { b_text35(B, x + 6, y + h - 14, "RX ONLY  NO TX", muted); return; }
+    /* v1.2.41 HUNT ARM chip (MO_ARM_R): 76 x 36 touch target at the foot of the S1 sheet; the RX ONLY line moves inside it */
+    const bool on = lv_hunt_armed(MO_HUNT[i]); const LvRect R = MO_ARM_R;
+    const uint16_t af = on ? lv_hex(0xff385c) : lv_hex(MO_LOOK == 2 ? 0xdcf5e6 : MO_LOOK == 1 ? 0x0b3a22 : 0x3a2414);
+    const uint16_t at = on ? lv_hex(0xffffff) : ink, as = on ? lv_hex(0xffe0e6) : muted;
+    for (int yy = R.y0; yy <= R.y1; ++yy) if (yy >= B.y0 && yy < B.y0 + B.h) mo_hspan(B, yy, R.x0, R.x1, af, 256);
+    b_frame(B, R.x0, R.y0, R.x1 - R.x0 + 1, R.y1 - R.y0 + 1, on ? lv_hex(0xffffff) : out);
+    const char *t1 = on ? "!! ARMED" : "ARM HUNT"; b_text(B, (R.x0 + R.x1 + 1) / 2 - (int)strlen(t1) * 3, R.y0 + 4, t1, at);
+    const char *t2 = on ? "TAP TO DISARM" : "TAP TO ARM"; b_text35(B, (R.x0 + R.x1 + 1) / 2 - lv_w35(t2) / 2, R.y0 + 15, t2, as);
+    b_text35(B, (R.x0 + R.x1 + 1) / 2 - lv_w35("RX ONLY  NO TX") / 2, R.y0 + 25, "RX ONLY  NO TX", as);
 }

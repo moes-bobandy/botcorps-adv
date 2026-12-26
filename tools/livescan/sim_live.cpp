@@ -184,10 +184,14 @@ static void fk_cb_save(const LvCbSet &c) { printf("t=%u NVS scan=%u vol=%u bri=%
 static void fk_cb_bright(int pct) { printf("t=%u BACKLIGHT %d%% (duty %d/255) (SIM)\n", t_ms, pct, pct * 255 / 100); }
 static void fk_cb_tone(int hz, int vol) { printf("t=%u SPEAKER %d Hz vol %d%% (SIM)\n", t_ms, hz, vol); }
 #endif
+static char fk_kv_k[16][16]; static uint32_t fk_kv_v[16]; static int fk_kv_n = 0;   /* v1.2.41 SIM NVS for kv_save / kv_load */
+static void fk_kv_save(const char *k, uint32_t v) { int i = 0; while (i < fk_kv_n && strcmp(fk_kv_k[i], k)) ++i; if (i == fk_kv_n && fk_kv_n < 16) snprintf(fk_kv_k[fk_kv_n++], 16, "%s", k); if (i < 16) fk_kv_v[i] = v; printf("t=%u NVS %s=%u (SIM)\n", t_ms, k, (unsigned)v); }
+static uint32_t fk_kv_load(const char *k, uint32_t d) { for (int i = 0; i < fk_kv_n; ++i) if (!strcmp(fk_kv_k[i], k)) return fk_kv_v[i]; return d; }
 static const LvRadio FAKE = {fk_wifi_start, fk_wifi_poll, fk_ble_start, fk_ble_poll, fk_deauth_start, fk_deauth_poll, fk_stop, fk_sys, fk_save, fk_cal_save, fk_set_rot, fk_mac_load, fk_mac_save
 #if LV_BG_ENGINE
     , fk_bg_save
 #endif
+    , fk_kv_save, fk_kv_load   /* v1.2.41 */
 };
 static bool g_down = false; static int g_fx, g_fy; static FILE *g_rec = nullptr;
 static void dump(const char *path);

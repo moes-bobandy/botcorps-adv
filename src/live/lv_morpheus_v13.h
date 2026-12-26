@@ -148,6 +148,8 @@ static inline uint32_t mo_vnow(void) { return lv_sel_clk_now(mo_clk, lv_now); } 
 /* v1.2.11 (Mobandy 2026-11-20 "None of the folders are responsive or interactive"): a landed folder is a button.
  * Tap = press flash + it opens (green frame, its real facts in the footer); tap it again or another one to switch. */
 static int mo_fold_sel = -1;
+#define MO_ARM_H 36   /* v1.2.41 HUNT ARM chip on the S1 SCAN sheet (sheet x 4..87, y 56..243): 76 x 36, >= the 36 px touch floor */
+static const LvRect MO_ARM_R = {8, (int16_t)(56 + 188 - 6 - MO_ARM_H), 83, (int16_t)(56 + 188 - 7)};
 #ifndef MO_DOJO_TOWER_LOOK
 #define MO_DOJO_TOWER_LOOK 1   /* mock 2026-12-02: no wood on open-tower scan-info / start-scan / spoof sheet; colored tower shows scan state. Sim-only, not in a bin. */
 #endif
@@ -1054,6 +1056,10 @@ static const char *itw_mo_tap(int x, int y)
     if (y >= 287) { lv_term_from_mo = true; lv_go_soon(LV_SC_TERMBOT, 0); return "mo-terminal"; }   /* v1.2.23: G2 is THE TERMINALbot screen */
     if (itw_mo_sel >= 0) {
         if (lv_in(MO_BTN, x, y)) return mo_b_action("mo-towers");
+        if (mo_fold_sel == 0 && mo_has_det(itw_mo_sel) && lv_in(MO_ARM_R, x, y)) {   /* v1.2.41 HUNT ARM chip: toggle this device's hunt */
+            lv_press(MO_ARM_R); const int h = MO_HUNT[itw_mo_sel]; const bool on = !lv_hunt_armed(h); lv_hunt_arm_set(h, on);
+            return on ? "mo-hunt-arm" : "mo-hunt-disarm";
+        }
         const int j = mo_fold_hit(x, y);
         if (j >= 0) {   /* v1.2.11: folder = button (press flash on the whole folder, then open / close it) */
             const int ty = MO12_FY0 + j * MO12_FDY;

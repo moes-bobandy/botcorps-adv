@@ -513,6 +513,44 @@ static void lv_sort(void)
         lv_f[j + 1] = t;
     }
 }
+/* v1.2.41 HUNT ARM (Mobandy 2026-12-26: "the arm control lives on each device bot's own screen" = the Dojo pillar's S1 SCAN sheet).
+ * lv_hunt_arm = bit h set for every armed LV_H_* hunt, NVS "botcorps" key "hunta" (default: DEAUTH only, which keeps the old
+ * deauth-watch chime). Every stored find that matches an armed hunt gets f.alert = 1 (the !! marker, the alert-first sort,
+ * the red GIBSON tower). A MAC chimes ONCE: lv_alert_seen remembers the last LV_ALERT_RING alerted MACs (FNV-1a hash).
+ * Receive-only: arming only changes how finds are flagged; no radio call is added. */
+#define LV_ALERT_RING 16
+static uint16_t lv_hunt_arm = 1u << LV_H_DEAUTH; static bool lv_hunt_arm_ok = false;
+static uint32_t lv_alert_seen[LV_ALERT_RING]; static uint8_t lv_alert_n = 0, lv_alert_w = 0;
+static void lv_hunt_arm_load(void)
+{
+    if (lv_hunt_arm_ok || !lv_radio) return;
+    lv_hunt_arm_ok = true;
+    if (lv_radio->kv_load) lv_hunt_arm = (uint16_t)(lv_radio->kv_load("hunta", 1u << LV_H_DEAUTH) & ((1u << LV_NHUNT) - 1));
+}
+static bool lv_hunt_armed(int h) { lv_hunt_arm_load(); return h >= 0 && h < LV_NHUNT && (lv_hunt_arm >> h & 1); }
+static bool lv_armed_match(const LvFind &f)
+{
+    lv_hunt_arm_load();
+    for (int h = 0; h < LV_NHUNT; ++h) if (h != LV_H_DEAUTH && (lv_hunt_arm >> h & 1) && lv_hunt_match(h, f)) return true;
+    return false;
+}
+static void lv_hunt_arm_set(int h, bool on)
+{
+    if (h < 0 || h >= LV_NHUNT) return;
+    lv_hunt_arm_load();
+    if (on) lv_hunt_arm |= (uint16_t)(1u << h); else lv_hunt_arm &= (uint16_t)~(1u << h);
+    if (lv_radio && lv_radio->kv_save) lv_radio->kv_save("hunta", lv_hunt_arm);
+    lv_event(false, "%s %s: %s", LV_HUNT_BOT[h], on ? "ARMED" : "DISARMED", LV_HUNT_DESC[h]);   /* the hunt description on the ticker */
+}
+static uint32_t lv_mac_hash(const uint8_t *m) { uint32_t x = 2166136261u; for (int k = 0; k < 6; ++k) x = (x ^ m[k]) * 16777619u; return x; }
+static bool lv_alert_first(const uint8_t *m)   /* true the first time this MAC alerts (then remembered) */
+{
+    const uint32_t x = lv_mac_hash(m);
+    for (int k = 0; k < lv_alert_n; ++k) if (lv_alert_seen[k] == x) return false;
+    lv_alert_seen[lv_alert_w] = x; lv_alert_w = (uint8_t)((lv_alert_w + 1) % LV_ALERT_RING); if (lv_alert_n < LV_ALERT_RING) ++lv_alert_n;
+    return true;
+}
+static int lv_armed_hunt_of(const LvFind &f) { for (int h = 0; h < LV_NHUNT; ++h) if (h != LV_H_DEAUTH && (lv_hunt_arm >> h & 1) && lv_hunt_match(h, f)) return h; return -1; }
 /* hunt fix (1109): the MAC a running GIBSON hunt re-scan must never lose to the LV_MAXF cap (nullptr = none) */
 static const uint8_t *lv_store_keep = nullptr;
 /* v1.2.41 BLE crowd-out fix: each radio kind is guaranteed up to LV_MIN_KIND of the LV_MAXF slots. Before, a WIFI+BLE pass
@@ -542,8 +580,17 @@ static void lv_store(int kind, const LvFind *src, int n)
         if (i < 0 || (q >= 0 && i == keep)) continue;
         LvFind f = src[i]; f.kind = (uint8_t)kind; f.name[32] = 0;
         lv_classify(f);
-        f.alert = (lv_hunt >= 0 && lv_hunt_match(lv_hunt, f)) ? 1 : 0;
+        f.alert = ((lv_hunt >= 0 && lv_hunt_match(lv_hunt, f)) || lv_armed_match(f)) ? 1 : 0;   /* v1.2.41: + armed hunts */
         lv_f[lv_nf++] = f;
+    }
+    {   /* v1.2.41: one chime per newly alerted MAC (lv_event alert = the CONTROLbot chime), never again for the same MAC */
+        int nnew = 0, first = -1;
+        for (int i = 0; i < lv_nf; ++i) if (lv_f[i].kind == kind && lv_f[i].alert && lv_alert_first(lv_f[i].mac)) { if (first < 0) first = i; ++nnew; }
+        if (first >= 0) {
+            const LvFind &a = lv_f[first]; char l[34]; lv_label(a, l, sizeof l); const int h = lv_armed_hunt_of(a);
+            char more[12] = ""; if (nnew > 1) snprintf(more, sizeof more, " +%d", nnew - 1);
+            lv_event(true, "!! %s HIT: %s %ddBm%s", h >= 0 ? LV_HUNT_BOT[h] : "HUNT", l, a.rssi, more);
+        }
     }
     ++lv_scan_seq;   /* v1.2.32 */
     lv_store_t[kind == LV_K_WIFI ? 0 : 1] = lv_now;
@@ -604,7 +651,7 @@ static void lv_job_tick(void)
         if (r >= 0) {
             lv_job = LV_J_NONE; lv_deauth_t = lv_now;
             lv_print("deauth watch done: %lu deauth/disassoc in %lu mgmt frames", (unsigned long)d, (unsigned long)m);
-            if (d) lv_event(true, "DEAUTH ATTACK? %lu DEAUTH/DISASSOC FRAMES SEEN", (unsigned long)d);
+            if (d) lv_event(lv_hunt_armed(LV_H_DEAUTH), "DEAUTH ATTACK? %lu DEAUTH/DISASSOC FRAMES SEEN", (unsigned long)d);
             else lv_event(false, "DEAUTH WATCH: NO DEAUTH FRAMES (%lu MGMT)", (unsigned long)m);
             lv_hunt = -1;
         }

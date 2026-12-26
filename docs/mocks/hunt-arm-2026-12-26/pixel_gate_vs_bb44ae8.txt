@@ -1,0 +1,7 @@
+DIFF dj_gate/dj_fold.rgb
+DIFF dojo_tower_fix_stills/spoof_folder_subfolder.rgb
+DIFF radar_lock/gibson_radar.rgb
+DIFF radar_lock/k5_watch.rgb
+DIFF radar_lock/k6_hunt.rgb
+DIFF radar_lock/k7_hunt_ticker.rgb
+SCRIPTS=53 FILES=606 DIFF=6

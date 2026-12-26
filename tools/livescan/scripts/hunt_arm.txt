@@ -1,0 +1,31 @@
+tick 300
+go 13
+tick 60
+tickto 17000
+tap 120 160
+tickto 26000
+tap 160 75
+tickto 27500
+dump h1_disarmed
+tap 45 216
+tickto 28500
+dump h2_armed
+tap 160 75
+tickto 29500
+tap 216 293
+tickto 30800
+log
+tickto 38000
+tap 160 75
+tickto 39500
+dump h3_alert
+tap 160 75
+tickto 40500
+tap 216 293
+tickto 49000
+tap 160 75
+tickto 50500
+dump h4_rescan_nochime
+go 8
+tickto 52000
+dump h5_gibson_alert

@@ -335,6 +335,7 @@ enum { LV_J_NONE, LV_J_WIFI, LV_J_BLE, LV_J_ALL, LV_J_DEAUTH };
 static int lv_job = LV_J_NONE, lv_job_phase = 0, lv_hunt = -1;
 static uint32_t lv_job_t0;
 static uint32_t lv_deauth_n, lv_mgmt_n; static uint8_t lv_deauth_ch; static bool lv_deauth_have = false;
+static uint32_t lv_store_t[2] = {0, 0}, lv_deauth_t = 0;   /* 2026-12-26 Dojo live folders: lv_now when each kind's finds / the deauth watch were last stored (LAST SEEN) */
 
 /* scan view */
 static int lv_mode = 0; /* 0 ALL 1 WIFI 2 BLE 3 DEAUTH */
@@ -530,6 +531,7 @@ static void lv_store(int kind, const LvFind *src, int n)
         lv_f[lv_nf++] = f;
     }
     ++lv_scan_seq;   /* v1.2.32 */
+    lv_store_t[kind == LV_K_WIFI ? 0 : 1] = lv_now;
     if (kind == LV_K_WIFI) { ++lv_wifi_seq; lv_wifi_eaten += (uint32_t)n; }
     lv_sort();
     lv_page = 0; lv_sel = -1; lv_detail = false; lv_tk_item = 0;
@@ -585,7 +587,7 @@ static void lv_job_tick(void)
         if (d != lv_deauth_n || ch != lv_deauth_ch)
         lv_deauth_n = d; lv_mgmt_n = m; lv_deauth_ch = ch; lv_deauth_have = true;
         if (r >= 0) {
-            lv_job = LV_J_NONE;
+            lv_job = LV_J_NONE; lv_deauth_t = lv_now;
             lv_print("deauth watch done: %lu deauth/disassoc in %lu mgmt frames", (unsigned long)d, (unsigned long)m);
             if (d) lv_event(true, "DEAUTH ATTACK? %lu DEAUTH/DISASSOC FRAMES SEEN", (unsigned long)d);
             else lv_event(false, "DEAUTH WATCH: NO DEAUTH FRAMES (%lu MGMT)", (unsigned long)m);

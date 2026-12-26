@@ -147,7 +147,7 @@ static LvSelClk mo_clk;   /* lv_select.h (LOCKED shared selection) */
 static inline uint32_t mo_vnow(void) { return lv_sel_clk_now(mo_clk, lv_now); }   /* the Dojo clock, read outside the frame (taps) */
 /* v1.2.11 (Mobandy 2026-11-20 "None of the folders are responsive or interactive"): a landed folder is a button.
  * Tap = press flash + it opens (green frame, its real facts in the footer); tap it again or another one to switch. */
-static int mo_fold_sel = -1; static int mo_spoof_hi = 0, mo_spoof_sel = -1;   /* mock 2026-12-01: option highlight / selection inside a spoof sheet */
+static int mo_fold_sel = -1;
 #ifndef MO_DOJO_TOWER_LOOK
 #define MO_DOJO_TOWER_LOOK 1   /* mock 2026-12-02: no wood on open-tower scan-info / start-scan / spoof sheet; colored tower shows scan state. Sim-only, not in a bin. */
 #endif
@@ -442,16 +442,15 @@ static void mo_goto_tower(int i)   /* stay in close-up; switch pillar; folders a
 {
     if (i < 0 || i >= MO_N) return;
     mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow();
-    mo_pick = i; mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; mo_scan_reset();
+    mo_pick = i; mo_fold_sel = -1; mo_scan_reset();
 }
 static const char *mo_b_action(const char *leave_tag)   /* B / < TOWERS: stop a running scan, else up one level, else exit the tower */
 {
     if (itw_mo_sel < 0) return leave_tag;
-    if (mo_scan_st == MO_SCAN_RUN) { mo_scan_st = MO_SCAN_STOP; return "mo-scan-stop"; }
-    if (mo_spoof_sel >= 0) { mo_spoof_sel = -1; return "mo-opt-back"; }
-    if (mo_fold_sel >= 0) { mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; return "mo-folder-back"; }
+    if (mo_scan_st == MO_SCAN_RUN) { mo_scan_st = MO_SCAN_STOP; lv_job_stop(); return "mo-scan-stop"; }
+    if (mo_fold_sel >= 0) { mo_fold_sel = -1; return "mo-folder-back"; }
     mo_pick = itw_mo_sel; mo_last = itw_mo_sel; mo_closing = true; mo_close_t = mo_vnow();
-    itw_mo_sel = -1; itw_mo_phase = 0; mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; mo_scan_reset();
+    itw_mo_sel = -1; itw_mo_phase = 0; mo_fold_sel = -1; mo_scan_reset();
     return leave_tag;
 }
 #endif
@@ -480,7 +479,7 @@ static void mo_panel(LvBand &B)   /* open pillar only: rows 247..285, parchment 
     char t[40];
     if (mo_live(i)) snprintf(t, sizeof t, "%s  %d DBM  LIVE %d SEEN", MO_KNAME[MO_KIND[i]], mo_live_db[i], mo_live_n[i]);
     else if (MO_HUNT[i] == LV_H_DEAUTH && mo_live_n[i]) snprintf(t, sizeof t, "%s  LIVE %d FRAMES", MO_KNAME[MO_KIND[i]], mo_live_n[i]);
-    else snprintf(t, sizeof t, "%s  %d DBM  EX.DATA", MO_KNAME[MO_KIND[i]], MO11_RSSI[i]);
+    else snprintf(t, sizeof t, "%s  %s", MO_KNAME[MO_KIND[i]], MO_HUNT[i] < 0 ? "NO DETECTOR" : "NO MATCH");   /* 2026-12-26: no example dBm */
     b_text35(B, 34, 277, t, sub);
     const uint16_t c = lv_hex(MO11_G); b_fill(B, 173, 249, 63, 34, lv_hex(MO11_CHAR)); b_frame(B, 173, 249, 63, 34, c); b_frame(B, 175, 251, 59, 30, lv_hex(0x0a5a28));
     b_text(B, 173 + (63 - 8 * 6 + 1) / 2, 262, "< TOWERS", lv_hex(MO11_GH));
@@ -494,7 +493,7 @@ static void mo_terminal(LvBand &B)   /* footer terminal rows 287..319, x 1..238 
     if (itw_mo_sel < 0) { snprintf(a, sizeof a, "HEIGHT = EXAMPLE SIGNAL  EX.DATA"); snprintf(b, sizeof b, "TAP A PILLAR = OPEN IT"); }
     else if (mo_fold_sel >= 0) { snprintf(a, sizeof a, "%s", mo_fold_line(itw_mo_sel, mo_fold_sel, 0)); snprintf(b, sizeof b, "%s", mo_fold_line(itw_mo_sel, mo_fold_sel, 1)); }
     else if (mo_live_n[itw_mo_sel]) { snprintf(a, sizeof a, "PILLAR OPEN  THREAT: %s  LIVE SCAN", MO_TNAME[MO_THREAT[itw_mo_sel]]); snprintf(b, sizeof b, "LOADED %s  3 SCROLLS", MO_DEV[itw_mo_sel].name); }
-    else { snprintf(a, sizeof a, "PILLAR OPEN  THREAT: %s  EX.DATA", MO_TNAME[MO_THREAT[itw_mo_sel]]); snprintf(b, sizeof b, "LOADED %s  3 SCROLLS", MO_DEV[itw_mo_sel].name); }
+    else { snprintf(a, sizeof a, "PILLAR OPEN  THREAT: %s  NOT SEEN", MO_TNAME[MO_THREAT[itw_mo_sel]]); snprintf(b, sizeof b, "LOADED %s  3 SCROLLS", MO_DEV[itw_mo_sel].name); }
     b_text35(B, x0 + 4, y0 + 4, a, g); b_text35(B, x0 + 4, y0 + 11, b, ink);
     b_fill(B, x0 + 2, y0 + 18, x1 - x0 - 3, 1, lv_hex(0x3a3228));
     int x = b_text(B, x0 + 4, y0 + 22, ">", lv_hex(MO11_GH)); const char *pr = itw_mo_sel < 0 ? "FREE YOUR MIND" : mo_fold_sel >= 0 ? "TAP AGAIN = CLOSE IT" : "< TOWERS TO GO BACK"; x = b_text(B, x + 3, y0 + 22, pr, lv_hex(MO11_GH));
@@ -743,7 +742,7 @@ static void mo11_layout(void)
         char m[LV_TKLEN];
         if (mo_live(itw_mo_sel)) snprintf(m, sizeof m, "%s  THREAT: %s  LIVE %d SEEN  BEST %d DBM", MO_DEV[itw_mo_sel].name, MO_TNAME[MO_THREAT[itw_mo_sel]], mo_live_n[itw_mo_sel], mo_live_db[itw_mo_sel]);
         else if (mo_live_n[itw_mo_sel]) snprintf(m, sizeof m, "%s  THREAT: %s  LIVE %d FRAMES", MO_DEV[itw_mo_sel].name, MO_TNAME[MO_THREAT[itw_mo_sel]], mo_live_n[itw_mo_sel]);
-        else snprintf(m, sizeof m, "%s  THREAT: %s  EX.DATA", MO_DEV[itw_mo_sel].name, MO_TNAME[MO_THREAT[itw_mo_sel]]);
+        else snprintf(m, sizeof m, "%s  THREAT: %s  NOT SEEN", MO_DEV[itw_mo_sel].name, MO_TNAME[MO_THREAT[itw_mo_sel]]);
         if (strcmp(m, lv_tk_msg)) { snprintf(lv_tk_msg, sizeof lv_tk_msg, "%s", m); lv_tk_off = LV_R_TICK.x1 - LV_R_TICK.x0 - 4; }
         lv_tk_alert = MO_THREAT[itw_mo_sel] == 0; }
     else {   /* EB3: idle banner = the real example threat count over the 18 example devices */
@@ -797,7 +796,7 @@ static void mo11_overlay(LvBand &B)   /* skin-1 hook: called by lv_scene_radar a
         if (mo_fold_sel >= 0 && mo_fold_sel < nland) {   /* v1.2.11: the opened folder wears a 2 px green frame */
             const int fy = ys[mo_fold_sel] + 8; const uint16_t g = lv_hex(MO11_GH);
             if (b_yhit(B, fy - 13, fy + MO12_FH + 3)) { b_frame(B, MO12_FX - 4, fy - 13, MO12_FW + 8, MO12_FH + 17, g); b_frame(B, MO12_FX - 3, fy - 12, MO12_FW + 6, MO12_FH + 15, g); }
-            mo_spoof_sheet(B, sel, mo_fold_sel); }   /* mock 2026-12-01: action sheet for the tapped spoof folder */
+            mo_info_sheet(B, sel, mo_fold_sel); }   /* 2026-12-26: live readout sheet for the tapped folder (info only) */
         mo12_search(B, T, sel, (int)el);
 #if !(LV_MO_STRIP && LV_RD_PAD && LV_RD_FOLD)
         mo_panel(B);
@@ -866,7 +865,7 @@ static void mo_strip(LvBand &B)
           if (mo_fold_sel >= 0) {
               snprintf(a, sizeof a, "S%d %s", mo_fold_sel + 1, MO_FOLD_NAME[cur][mo_fold_sel]);
               while (lv_w35(a) > 108 && a[0]) a[strlen(a) - 1] = 0;
-              snprintf(b, sizeof b, mo_spoof_sel >= 0 ? "SEL %d/3" : "OPT %d/3", (mo_spoof_sel >= 0 ? mo_spoof_sel : mo_spoof_hi) + 1);
+              snprintf(b, sizeof b, "%s", mo_fold_stat(cur));
           } else snprintf(b, sizeof b, "%s", ST[st]);
           const uint16_t stc = mo_fold_sel >= 0 ? lv_hex(0x70ff90)
               : st == MO_SCAN_RUN ? lv_hex(0xfff060) : st == MO_SCAN_DONE ? lv_hex(0x70ff90) : st == MO_SCAN_STOP ? lv_hex(0xff9060) : lv_hex(0xffffff);
@@ -877,7 +876,7 @@ static void mo_strip(LvBand &B)
                  if (mo_fold_sel >= 0) {
                      snprintf(a, sizeof a, "S%d %s", mo_fold_sel + 1, MO_FOLD_NAME[cur][mo_fold_sel]);
                      while (lv_w35(a) > 140 && a[0]) a[strlen(a) - 1] = 0;
-                     snprintf(b, sizeof b, mo_spoof_sel >= 0 ? "SEL %d/3" : "OPT %d/3", (mo_spoof_sel >= 0 ? mo_spoof_sel : mo_spoof_hi) + 1);
+                     snprintf(b, sizeof b, "%s", mo_fold_stat(cur));
                  } else snprintf(b, sizeof b, "OPEN %d/%d", cur + 1, MO_N);
              } else snprintf(b, sizeof b, "SEL %d/%d", cur + 1, MO_N);
              b_text35(B, 10, 253, a, lv_hex(0xffffff)); b_text35(B, 10 + 168, 253, b, itw_mo_sel >= 0 ? lv_hex(0xff2ad4) : ink); } }
@@ -924,26 +923,25 @@ static const char *mo_strip_tap(int x, int y)
     if (id == 10) { mo_speed = mo_speed % 3 + 1; static const char *const S[3] = {"mo-speed-1x", "mo-speed-2x", "mo-speed-3x"}; return S[mo_speed - 1]; }
     if (itw_mo_sel >= 0) {
         if (id == 6) return mo_b_action("mo-pad-b-towers");   /* stop scan / up one level / leave tower */
-        if (mo_fold_sel >= 0) {   /* inside a spoof subscreen: right pin steps the highlight, A / pad selects it */
-            if (id == 2) { mo_spoof_hi = (mo_spoof_hi + 1) % 3; return "mo-opt-next"; }
-            if (id == 1) { mo_spoof_hi = (mo_spoof_hi + 2) % 3; return "mo-opt-prev"; }
-            if (id == 5) { mo_spoof_sel = mo_spoof_hi; return "mo-opt-sel"; }
+        if (mo_fold_sel >= 0) {   /* 2026-12-26: inside a live readout folder (info only): pins step S1/S2/S3, A has no option to pick */
+            if (id == 2) { mo_fold_sel = (mo_fold_sel + 1) % 3; return "mo-fold-next"; }
+            if (id == 1) { mo_fold_sel = (mo_fold_sel + 2) % 3; return "mo-fold-prev"; }
             return "mo-strip";
         }
         if (id == 1 || id == 2) { mo_goto_tower((itw_mo_sel + (id == 2 ? 1 : MO_N - 1)) % MO_N); return id == 2 ? "mo-pad-next-tower" : "mo-pad-prev-tower"; }
-        if (id == 5) { mo_scan_st = MO_SCAN_RUN; mo_scan_t0 = mo_vnow(); return "mo-scan-start"; }
+        if (id == 5) { mo_scan_st = MO_SCAN_RUN; mo_scan_t0 = mo_vnow(); mo_scan_for(itw_mo_sel); return "mo-scan-start"; }   /* 2026-12-26: START SCAN runs the real receive-only pass for this pillar's device */
         return "mo-strip";
     }
     if (id == 6) { lv_go_soon(LV_SC_HOME, 0); return "mo-pad-b-home"; }
     if (mo_closing) return "mo-camera-moving";
     if (id == 1 || id == 2) { mo_pick = mo_pick < 0 ? 0 : (mo_pick + (id == 2 ? 1 : MO_N - 1)) % MO_N; return id == 1 ? "mo-pad-left" : "mo-pad-right"; }
-    if (id == 5) { const int i = mo_pick < 0 ? 0 : mo_pick; mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; return MO_DEV[i].name; }   /* = a pillar tap */
+    if (id == 5) { const int i = mo_pick < 0 ? 0 : mo_pick; mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1; return MO_DEV[i].name; }   /* = a pillar tap */
     return "mo-strip";
 }
 #endif
 static void itw_mo_scene(LvBand &B, void *)
 {
-    lv_hc_swap();
+    lv_hc_swap(); mo_swapped = true;   /* 2026-12-26: real finds now in lv_hc_w (live folders read them there) */
     lv_rd_skin_tw = MO11_TW; lv_rd_skin_th = MO11_TH;
     const int rain = lv_rain; lv_rain = 1;   /* the Construct always shows the code rain */
     lv_rd_skin = 1;
@@ -954,12 +952,12 @@ static void itw_mo_scene(LvBand &B, void *)
     lv_rd_skin_fa = MO11_FA; lv_scene_radar(B, 0); lv_rd_skin = 0; lv_rd_skin_fa = 3; lv_rd_skin_tw = 1.0f; lv_rd_skin_th = 1.0f;
     mo12_B = nullptr;
     lv_rain = rain;
-    lv_hc_swap();
+    mo_swapped = false; lv_hc_swap();
 }
 static void itw_mo_enter(void)
 {
     mo_build(); itw_nt = MO_N; itw_mo_sel = -1; itw_mo_phase = 0; itw_mo_nav = false; mo_closing = false; mo_last = -1;
-    lv_sel_clk_reset(mo_clk, lv_now); mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; mo_scan_reset();
+    lv_sel_clk_reset(mo_clk, lv_now); mo_fold_sel = -1; mo_scan_reset();
     LvHcWorld &w = lv_hc_w; memset(&w, 0, sizeof w);
     for (int i = 0; i < MO_N; ++i) {
         snprintf(itw_lab[i], sizeof itw_lab[i], "%s", MO_DEV[i].name); itw_icon[i] = MO_ICON[i];
@@ -975,7 +973,7 @@ static void itw_mo_frame(void)
 {
     mo_emb_mark_frame();
     mo_live_update();   /* v1.2.10: real finds -> pillars, before the render swaps the example world in */
-    if (itw_mo_sel >= 0 && mo_scan_st == MO_SCAN_RUN && (int)(lv_now - mo_scan_t0) >= MO_SCAN_MS) mo_scan_st = MO_SCAN_DONE;
+    if (itw_mo_sel >= 0 && mo_scan_st == MO_SCAN_RUN && (int)(lv_now - mo_scan_t0) >= MO_SCAN_MS && lv_job == LV_J_NONE) mo_scan_st = MO_SCAN_DONE;   /* 2026-12-26: done when the real pass is */
     if (itw_mo_sel < 0 && !mo_closing && mo_scan_st) mo_scan_reset();
     const uint32_t real = lv_now; uint32_t cap = LV_SEL_NOCAP;
     if (itw_mo_sel >= 0 || mo_closing) {   /* v1.2.11: cap the step while the camera / folders move (lv_select.h clock) */
@@ -1056,35 +1054,26 @@ static const char *itw_mo_tap(int x, int y)
     if (y >= 287) { lv_term_from_mo = true; lv_go_soon(LV_SC_TERMBOT, 0); return "mo-terminal"; }   /* v1.2.23: G2 is THE TERMINALbot screen */
     if (itw_mo_sel >= 0) {
         if (lv_in(MO_BTN, x, y)) return mo_b_action("mo-towers");
-        if (mo_fold_sel >= 0 && x >= 4 && x <= 87) {   /* tap an option row on the action sheet */
-            for (int k = 0; k < 3; ++k) {
-                const int ry = MO_SPOOF_OPT_Y + k * MO_SPOOF_OPT_DY;
-                if (y >= ry - 2 && y < ry + MO_SPOOF_OPT_DY - 2) {
-                    if (mo_spoof_hi == k) mo_spoof_sel = k; else mo_spoof_hi = k;
-                    return mo_spoof_sel == k ? "mo-opt-sel" : "mo-opt-hi";
-                }
-            }
-        }
         const int j = mo_fold_hit(x, y);
         if (j >= 0) {   /* v1.2.11: folder = button (press flash on the whole folder, then open / close it) */
             const int ty = MO12_FY0 + j * MO12_FDY;
             lv_press({(int16_t)(MO12_FX - 4), (int16_t)(ty - 2), (int16_t)(MO12_FX + MO12_FW + 3), (int16_t)(ty + 8 + MO12_FH + 2)});
-            if (mo_fold_sel == j) { mo_fold_sel = -1; mo_spoof_sel = -1; mo_spoof_hi = 0; }
-            else { mo_fold_sel = j; mo_spoof_hi = 0; mo_spoof_sel = -1; }
+            if (mo_fold_sel == j) { mo_fold_sel = -1; }
+            else { mo_fold_sel = j; }
             static const char *const T[3] = {"mo-scroll1", "mo-scroll2", "mo-scroll3"}; return T[j];
         }
         return "mo-open";
     }
     if (mo_closing) return "mo-camera-moving";
     const int i = mo_hit(x, y);
-    if (i >= 0) { mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1; mo_spoof_hi = 0; mo_spoof_sel = -1; return MO_DEV[i].name; }
+    if (i >= 0) { mo12_plan(i); itw_mo_sel = i; itw_mo_phase = 1; itw_mo_t0 = mo_vnow(); mo_fold_sel = -1; return MO_DEV[i].name; }
     return "mo-none";
 }
 static const char *mo_fold_line(int i, int j, int k)   /* footer lines for an opened folder: its real name + fact */
 {
     static char L[48];
     if (k == 0) snprintf(L, sizeof L, "SCROLL %d OPEN  %s  %s", j + 1, MO_DEV[i].name, MO_FOLD_NAME[i][j]);
-    else snprintf(L, sizeof L, "%s", MO_FOLD_ACT[i][j]);
+    else snprintf(L, sizeof L, "%s", mo_fold_act(i, j));
     return L;
 }
 static void mo_dump(void)

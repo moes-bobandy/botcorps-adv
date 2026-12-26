@@ -1,0 +1,50 @@
+tick 300
+go 13
+tick 60
+tickto 17000
+tap 120 160
+tickto 26000
+dump t2_idle
+tap 216 293
+tickto 26700
+dump t2_midscan
+tickto 34000
+dump t2_done
+tap 160 75
+tickto 35500
+dump t2_sheet_scan
+tap 160 140
+tickto 37000
+dump t2_sheet_signal
+tap 160 215
+tickto 38500
+dump t2_sheet_guide
+tap 172 293
+tickto 39500
+tap 77 293
+tickto 48500
+dump t3_open
+tap 77 293
+tickto 57500
+dump t4_open
+tap 77 293
+tickto 66500
+dump t5_open
+tap 77 293
+tickto 75500
+dump t6_open
+tap 77 293
+tickto 84500
+dump t7_open
+tap 77 293
+tickto 93500
+dump t8_open
+tap 77 293
+tickto 102500
+dump t9_open
+tap 77 293
+tickto 111500
+dump t0_open
+tap 77 293
+tickto 120500
+dump t1_open

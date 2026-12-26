@@ -1,0 +1,21 @@
+tick 300
+go 13
+tick 60
+tickto 17000
+tap 120 160
+tickto 26000
+tap 22 293
+tickto 35000
+tap 22 293
+tickto 44000
+dump d_idle_nomatch
+tap 160 75
+tickto 45500
+dump d_sheet_nomatch
+tap 172 293
+tickto 46500
+tap 216 293
+tickto 49000
+dump d_midwatch
+tickto 60000
+dump d_done

@@ -77,6 +77,7 @@ static LvFind mk(const char *n, int rssi, int ch, int auth, uint16_t mfg, uint8_
     f.rssi = (int8_t)rssi; f.ch = (uint8_t)ch; f.auth = (uint8_t)auth; f.mfg = mfg; f.apple = apple; f.svc = svc; return f;
 }
 static int fk_overlap = 0, fk_starts = 0;
+static int fk_crowd = 0;   /* v1.2.41 sim only: extra SAMPLE Wi-Fi APs per pass (crowd N) */
 static int fk_wifi_start(void) { fk_starts++; if (fk_job) fk_overlap++; fk_job = 1; fk_t0 = t_ms; return 0; }
 static uint32_t fk_ble_ms = 5000; static int fk_ovr_m5 = -1, fk_ovr_rssi = 0, fk_ble_n = 0, fk_holdpoll = 0;  /* scanhold: freeze in-flight poll (sim only, for HOLD stills) */
 static int fk_ble_start(uint32_t ms) { fk_ble_ms = ms; fk_ble_n++; fk_starts++; if (fk_job) fk_overlap++; fk_job = 2; fk_t0 = t_ms; return 0; }
@@ -91,6 +92,7 @@ static int fk_wifi_poll(LvFind *o, int max)
                         mk("xfinitywifi", -70, 1, 0, 0, 0, 0, 4), mk("DIRECT-6B-HP OfficeJet", -73, 6, 3, 0, 0, 0, 5), mk("", -80, 149, 6, 0, 0, 0, 6),
                         mk("Tesla_Model3", -82, 36, 3, 0, 0, 0, 7), mk("NETGEAR42", -84, 9, 4, 0, 0, 0, 8), mk("CoffeeShop Guest", -88, 3, 0, 0, 0, 0, 9)};
     int n = (int)(sizeof F / sizeof F[0]); if (n > max) n = max; memcpy(o, F, n * sizeof(LvFind)); fk_job = 0;
+    for (int k = 0; k < fk_crowd && n < max; ++k, ++n) { char nm[16]; snprintf(nm, sizeof nm, "CROWD-AP-%02d", k); o[n] = mk(nm, -55 - (k % 40), 1 + k % 11, 3, 0, 0, 0, (uint8_t)(100 + k)); }   /* v1.2.41 'crowd N': SAMPLE extra APs (crowded-Wi-Fi test) */
     for (int i = 0; i < n; ++i) if (o[i].mac[5] == fk_ovr_m5) o[i].rssi = (int8_t)fk_ovr_rssi;   /* 'sig' command: SAMPLE dBm for a hunt test */
     for (int i = 0; i < n; ++i) if (o[i].mac[5] == fk_ovr_m5 && fk_ovr_rssi <= -127) { memmove(o + i, o + i + 1, (n - i - 1) * sizeof(LvFind)); --n; break; }   /* 1109 mock: sig M -127 = WiFi target missed this pass */
     return n;
@@ -613,6 +615,14 @@ int main(int argc, char **argv)
             else return 2;
             printf("t=%u termface %s phase=%d\n", t_ms, kind, phase);
         }
+        else if (!strcmp(cmd, "crowd")) { if (fscanf(sc, "%d", &fk_crowd) != 1) return 2; }   /* v1.2.41: SAMPLE extra APs */
+        else if (!strcmp(cmd, "scanall")) { lv_job_start(LV_J_ALL, -1); }   /* v1.2.41: one WIFI+BLE pass, as LOGbot / G2 start it */
+        else if (!strcmp(cmd, "fstate")) {   /* v1.2.41: what lv_store kept: counts per kind + every BLE find */
+            int nw = 0, nb = 0; for (int i = 0; i < lv_nf; ++i) (lv_f[i].kind == LV_K_WIFI ? nw : nb)++;
+            printf("t=%u FSTATE nf=%d/%d wifi=%d ble=%d min_kind=%d\n", t_ms, lv_nf, LV_MAXF, nw, nb, (int)LV_MIN_KIND);
+            for (int i = 0; i < lv_nf; ++i) if (lv_f[i].kind == LV_K_BLE) { char lb[34]; lv_label(lv_f[i], lb, sizeof lb); printf("  BLE %3d %-18s %s\n", lv_f[i].rssi, lb, LV_ICON_NAME[lv_f[i].icon]); }
+            int wmin = 0; for (int i = 0; i < lv_nf; ++i) if (lv_f[i].kind == LV_K_WIFI && lv_f[i].rssi < wmin) wmin = lv_f[i].rssi;
+            printf("  weakest kept WIFI %d dBm\n", wmin); }
         else if (!strcmp(cmd, "log")) { const uint32_t a = lv_log_first(); for (uint32_t k = lv_log_seq > 20 && lv_log_seq - 20 > a ? lv_log_seq - 20 : a; k < lv_log_seq; ++k) { const LvLogE *e = lv_log_at(k); if (e) printf("  | %u %d %s\n", e->ms, e->kind, e->t); } }   /* v1.2.28: the LOGbot ring (the TTY ring is removed) */
     }
     printf("px pushed by overlays: %ld\n", g_px_pushed);

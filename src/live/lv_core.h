@@ -515,11 +515,26 @@ static void lv_sort(void)
 }
 /* hunt fix (1109): the MAC a running GIBSON hunt re-scan must never lose to the LV_MAXF cap (nullptr = none) */
 static const uint8_t *lv_store_keep = nullptr;
+/* v1.2.41 BLE crowd-out fix: each radio kind is guaranteed up to LV_MIN_KIND of the LV_MAXF slots. Before, a WIFI+BLE pass
+ * stored Wi-Fi first and BLE only got what was left, so 48+ APs meant 0 BLE finds (AirTag, Flipper, Meta never stored).
+ * Now the weakest finds of the OTHER kind are dropped to make that room (lv_f is kept sorted alert-first, then by dBm,
+ * so the tail is the weakest; the hunted lv_store_keep MAC is never dropped). Symmetric, so a BLE-dense room cannot
+ * crowd out Wi-Fi either. 0 = the old behaviour. No new RAM: it works in place on lv_f. */
+#ifndef LV_MIN_KIND
+#define LV_MIN_KIND 16
+#endif
 static void lv_store(int kind, const LvFind *src, int n)
 {
     int k = 0;
     for (int i = 0; i < lv_nf; ++i) if (lv_f[i].kind != kind) lv_f[k++] = lv_f[i];
     lv_nf = k;
+    {   /* v1.2.41: free room for this kind's guaranteed share by dropping the other kind's weakest finds */
+        int over = (n < LV_MIN_KIND ? n : LV_MIN_KIND) - (LV_MAXF - lv_nf);
+        for (int i = lv_nf - 1; i >= 0 && over > 0; --i) {
+            if (lv_store_keep && !memcmp(lv_f[i].mac, lv_store_keep, 6)) continue;
+            memmove(&lv_f[i], &lv_f[i + 1], (size_t)(lv_nf - 1 - i) * sizeof(LvFind)); --lv_nf; --over;
+        }
+    }
     int keep = -1;   /* the hunted target goes in first, wherever the radio reported it */
     if (lv_store_keep) for (int i = 0; i < n; ++i) if (!memcmp(src[i].mac, lv_store_keep, 6)) { keep = i; break; }
     for (int q = -1; q < n && lv_nf < LV_MAXF; ++q) {

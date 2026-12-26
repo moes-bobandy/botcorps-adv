@@ -1,0 +1,10 @@
+tick 3000
+fstate
+crowd 60
+scanall
+tick 300
+fstate
+crowd 0
+scanall
+tick 300
+fstate

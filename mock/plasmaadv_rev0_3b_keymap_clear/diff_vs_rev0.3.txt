@@ -1,0 +1,12 @@
+frame 01  changed_px=0  bbox=-  png_bytes_identical=True
+frame 02  changed_px=0  bbox=-  png_bytes_identical=True
+frame 03  changed_px=0  bbox=-  png_bytes_identical=True
+frame 04  changed_px=0  bbox=-  png_bytes_identical=True
+frame 05  changed_px=0  bbox=-  png_bytes_identical=True
+frame 06  changed_px=0  bbox=-  png_bytes_identical=True
+frame 07  changed_px=0  bbox=-  png_bytes_identical=True
+frame 08  changed_px=0  bbox=-  png_bytes_identical=True
+frame 09  changed_px=0  bbox=-  png_bytes_identical=True
+frame 10  changed_px=0  bbox=-  png_bytes_identical=True
+frame 11  changed_px=0  bbox=-  png_bytes_identical=True
+frame 12  changed_px=3183  bbox=x 58..232, y 36..114  png_bytes_identical=False

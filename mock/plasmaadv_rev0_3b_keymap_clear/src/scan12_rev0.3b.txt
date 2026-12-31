@@ -1,0 +1,32 @@
+panel borders x=23 and x=216; screen 0..239
+row 0 boxes L (27, 56) R (102, 131) | left desc x 60..94 gap_after_box=3 gap_before_right_box=7 | right desc x 138..214 gap_after_box=6 clearance_to_panel_border=1 | OK
+row 1 boxes L (27, 56) R (102, 131) | left desc x 60..94 gap_after_box=3 gap_before_right_box=7 | right desc x 138..208 gap_after_box=6 clearance_to_panel_border=7 | OK
+row 2 boxes L (27, 56) R (102, 131) | left desc x 60..94 gap_after_box=3 gap_before_right_box=7 | right desc x 138..208 gap_after_box=6 clearance_to_panel_border=7 | OK
+row 3 boxes L (27, 56) R (102, 134) | left desc x 60..94 gap_after_box=3 gap_before_right_box=7 | right desc x 138..214 gap_after_box=3 clearance_to_panel_border=1 | OK
+row 4 boxes L (27, 56) R (102, 134) | left desc x 60..82 gap_after_box=3 gap_before_right_box=19 | right desc x 138..208 gap_after_box=3 clearance_to_panel_border=7 | OK
+row 5 boxes L (27, 56) R (102, 131) | left desc x 60..94 gap_after_box=3 gap_before_right_box=7 | right desc x 138..160 gap_after_box=6 clearance_to_panel_border=55 | OK
+row 6 boxes L (27, 56) R (102, 134) | left desc x 60..100 gap_after_box=3 gap_before_right_box=1 | right desc x 138..160 gap_after_box=3 clearance_to_panel_border=55 | OK
+row 7 boxes L (27, 56) R (102, 131) | left desc x 60..76 gap_after_box=3 gap_before_right_box=25 | right desc x 138..178 gap_after_box=6 clearance_to_panel_border=37 | OK
+rain px right of panel (not text): 7
+white text px right of panel right border (rows 22..117): 0
+RESULT PASS
+key label ink inside boxes (side clearance to box border):
+ row 0 L label x 41..42  left clearance 13  right clearance 13  OK
+ row 0 R label x 114..118  left clearance 11  right clearance 15  OK
+ row 1 L label x 39..43  left clearance 11  right clearance 12  OK
+ row 1 R label x 114..118  left clearance 11  right clearance 15  OK
+ row 2 L label x 41..42  left clearance 13  right clearance 13  OK
+ row 2 R label x 114..118  left clearance 11  right clearance 15  OK
+ row 3 L label x 40..41  left clearance 12  right clearance 14  OK
+ row 3 R label x 104..132  left clearance 1  right clearance 1  OK
+ row 4 L label x 40..43  left clearance 12  right clearance 12  OK
+ row 4 R label x 104..132  left clearance 1  right clearance 1  OK
+ row 5 L label x 40..43  left clearance 12  right clearance 12  OK
+ row 5 R label x 108..124  left clearance 5  right clearance 9  OK
+ row 6 L label x 39..43  left clearance 11  right clearance 12  OK
+ row 6 R label x 104..132  left clearance 1  right clearance 1  OK
+ row 7 L label x 39..43  left clearance 11  right clearance 12  OK
+ row 7 R label x 114..118  left clearance 11  right clearance 15  OK
+title row (KEY MAP + subtitle):
+ title ink x 23 216 panel borders 23/216
+LABEL CHECK PASS

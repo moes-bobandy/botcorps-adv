@@ -8,9 +8,10 @@ LIBS="/workspace/plasma-cyd-remote/test-ble/libraries"   # ESP32-BLE-Gamepad 0.8
 FLAGS="$(cat "$ROOT/../../mock/tour/sim_flags.txt") -I$ROOT/src/lvsrc/live"
 OUT="${OUT:-/workspace/plasmaadv_fw/build}"
 BIN="${BIN:-/workspace/bins/plasmaadv/PLASMAadv-v0.1.0-app.bin}"
-mkdir -p "$OUT" "$(dirname "$BIN")"
+mkdir -p "$OUT" "$(dirname "$BIN")" "$OUT/plasmaadv"
+rm -rf "$OUT/plasmaadv"; mkdir -p "$OUT/plasmaadv"; cp -a "$ROOT/src/." "$OUT/plasmaadv/"   # arduino-cli needs the folder name = plasmaadv.ino
 arduino-cli compile --fqbn "$FQBN" --libraries "$LIBS" \
   --library /home/box/Arduino/libraries/M5Cardputer --library /home/box/Arduino/libraries/M5Unified --library /home/box/Arduino/libraries/M5GFX \
-  --build-property "compiler.cpp.extra_flags=$FLAGS" --output-dir "$OUT" "$ROOT/src"
+  --build-property "compiler.cpp.extra_flags=$FLAGS" --output-dir "$OUT" "$OUT/plasmaadv"
 cp -f "$OUT/plasmaadv.ino.bin" "$BIN"
 ls -l "$BIN"; sha256sum "$BIN"

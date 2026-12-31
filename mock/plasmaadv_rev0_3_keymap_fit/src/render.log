@@ -1,0 +1,16 @@
+t=0 BACKLIGHT 80% (duty 204/255) (SIM)
+t=0 CONTROLbot boot settings scan=0 vol=40 bri=80 chime=1 time=0 bar=3 tone=0 rain=1 rainmode=0
+px pushed by overlays: 270584
+PLASMA f01 theme=22 link=0 x=0.0 y=0.0 spd=100
+PLASMA f02 theme=22 link=1 x=0.0 y=0.0 spd=100
+PLASMA f03 theme=22 link=1 x=36.0 y=0.0 spd=100
+PLASMA f04 theme=22 link=1 x=18.0 y=14.0 spd=10
+PLASMA f05 theme=22 link=1 x=18.0 y=14.0 spd=100
+PLASMA f06 theme=22 link=1 x=0.0 y=0.0 spd=100
+PLASMA f07 theme=22 link=1 x=24.0 y=30.0 spd=100
+PLASMA f08 theme=22 link=1 x=24.0 y=30.0 spd=100
+PLASMA f09 theme=22 link=1 x=24.0 y=30.0 spd=100
+PLASMA f10 theme=22 link=1 x=62.5 y=30.0 spd=100
+PLASMA f11 theme=22 link=1 x=62.5 y=30.0 spd=100
+PLASMA f12 theme=22 link=1 x=0.0 y=0.0 spd=100
+MOUI tot=0 part=0

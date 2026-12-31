@@ -1,0 +1,16 @@
+frame 01  changed_px=0  bbox=-  png_bytes_identical=True
+frame 02  changed_px=0  bbox=-  png_bytes_identical=True
+frame 03  changed_px=0  bbox=-  png_bytes_identical=True
+frame 04  changed_px=0  bbox=-  png_bytes_identical=True
+frame 05  changed_px=0  bbox=-  png_bytes_identical=True
+frame 06  changed_px=0  bbox=-  png_bytes_identical=True
+frame 07  changed_px=0  bbox=-  png_bytes_identical=True
+frame 08  changed_px=0  bbox=-  png_bytes_identical=True
+frame 09  changed_px=0  bbox=-  png_bytes_identical=True
+frame 10  changed_px=199  bbox=x 46..117, y 69..99  png_bytes_identical=False
+frame 11  changed_px=119  bbox=x 46..89, y 82..99  png_bytes_identical=False
+frame 12  changed_px=0  bbox=-  png_bytes_identical=True
+sheet 1x changed px=336 bbox=(54, 6, 345, 600)
+sheet 1x changed px outside title band + frames 10/11: 0
+sheet 4x changed px=5255 bbox=(216, 23, 1383, 2403)
+sheet 4x changed px outside title band + frames 10/11: 0

@@ -1,4 +1,4 @@
-/* PLASMAadv UI: the rev0.3 mock draw code (mock/plasmaadv_rev0_3_keymap_fit/src/plasmamock.cpp), unchanged,
+/* PLASMAadv UI: the rev0.3b mock draw code (mock/plasmaadv_rev0_3b_keymap_clear/src/plasmamock.cpp), unchanged,
  * drawing through the BOTcorps v1.2.37 firmware helpers (lv_core.h / lv_draw.h / lv_radar.h / lv_radar_pad.h).
  * Shared by the device firmware (plasmaadv.ino) and the host gate (gate_host.cpp). */
 #pragma once
@@ -184,11 +184,11 @@ static void legend(void)
     PA_TX(TX0 + 4, TY0 + 3, "KEY MAP", MAG);
     T35(TX0 + TW - 4 - lv_w35("MYPLASM GAMEPAD MAP ON ADV KEYS"), TY0 + 4, "MYPLASM GAMEPAD MAP ON ADV KEYS", GRY);
     const char *L[][2] = {{",", "X- JOG"}, {"/", "X+ JOG"}, {".", "Y- JOG"}, {";", "Y+ JOG"}, {"[", "Z UP"}, {"]", "Z DOWN"}, {"O", "XY ZERO"}, {"P", "Z=0"}};
-    const char *R[][2] = {{"L", "PLASMA ON/OFF"}, {"M", "SPEED 100% MAX"}, {"N", "SPEED 10% FINE"}, {"ENTER", "HOLD 2S START"}, {"ENTER", "SHORT = STOP"}, {"ESC", "STOP"}, {"SPACE", "STOP"}, {"K", "KEY MAP"}};
+    const char *R[][2] = {{"L", "PLASMA ON/OFF"}, {"M", "SPD 100% MAX"}, {"N", "SPD 10% FINE"}, {"ENTER", "HOLD 2S START"}, {"ENTER", "SHORT = STOP"}, {"ESC", "STOP"}, {"SPACE", "STOP"}, {"K", "KEY MAP"}};
     for (int i = 0; i < 8; ++i) {
         const int y = TY0 + 15 + i * 10;
-        keycap(TX0 + 3, y - 1, L[i][0]); PA_TX(TX0 + 34, y, L[i][1], WHT);
-        keycap(TX0 + 92, y - 1, R[i][0]); PA_TX(TX0 + 126, y, R[i][1], WHT);
+        keycap(TX0 + 3, y - 1, L[i][0]); PA_TX(TX0 + 36, y, L[i][1], WHT);
+        keycap(TX0 + 78, y - 1, R[i][0]); PA_TX(TX0 + 114, y, R[i][1], WHT);
     }
 }
 

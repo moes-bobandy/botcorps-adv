@@ -1,4 +1,4 @@
-/* PLASMAadv v0.1.0 - Cardputer ADV (ESP32-S3) BLE gamepad pendant for Proma MyPlasm + rev0.3 virtual table UI.
+/* PLASMAadv v0.1.1 - Cardputer ADV (ESP32-S3) BLE gamepad pendant for Proma MyPlasm + rev0.3b virtual table UI.
  * BLE gamepad: ESP32-BLE-Gamepad 0.8.0 + NimBLE-Arduino, same configuration as PLASMAcyd (read-only source
  * codebot-plasmacyd/wt-35/test-ble-35). UI: plasmaadv_ui.h = rev0.3 mock draw code on the BOTcorps v1.2.37 helpers.
  * Build only. Not flashed here. */
